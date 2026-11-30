@@ -1,13 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ post.title }} | {{ config.siteName }}{% endblock %}
 
-{% block head %}
-<meta property="og:title" content="{{ post.title }}" />
-<meta property="og:type" content="article" />
-{% if post.feature %}
-<meta property="og:image" content="{{ post.feature }}" />
-{% endif %}
-{% endblock %}
+{# og:* / twitter:* / JSON-LD 由 Gridea Pro 渲染时统一注入（绝对地址、含描述），主题不再重复输出 #}
 
 {% block content %}
 <article class="article-container">
@@ -38,13 +32,33 @@
 
   {% if post.feature %}
   <div class="article-feature">
-    <img src="{{ post.feature }}" alt="{{ post.title }}" />
+    <img src="{{ post.feature }}" alt="{{ post.title }}" fetchpriority="high" />
   </div>
   {% endif %}
 
   <div class="article-content">
     {{ post.content|safe }}
   </div>
+
+  {# ── 推荐阅读：post.relatedPosts 由 Gridea Pro 构建时按内容相似度算好（最多 4 篇，可能为空） ── #}
+  {% if post.relatedPosts %}
+  <section class="related-posts" aria-labelledby="related-posts-title">
+    <h2 id="related-posts-title" class="related-posts__title">推荐阅读</h2>
+    <div class="related-posts__grid">
+      {% for p in post.relatedPosts %}
+      <a href="{{ p.link }}" class="related-card">
+        {% if p.feature %}
+        <div class="related-card__img"><img src="{{ p.feature }}" alt="{{ p.title }}" loading="lazy" /></div>
+        {% endif %}
+        <div class="related-card__body">
+          <span class="related-card__title">{{ p.title }}</span>
+          {% if p.dateFormat %}<span class="related-card__meta meta-text">{{ p.dateFormat }}</span>{% endif %}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 
   {# ── Prev / Next navigation ── #}
   <nav class="post-nav">

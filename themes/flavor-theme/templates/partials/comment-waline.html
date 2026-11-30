@@ -1,14 +1,78 @@
 <section class="comment-section">
+  {% include "partials/comment-waline-style.html" %}
   <h2 class="comment-section__title">评论</h2>
   <div id="waline"></div>
-  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
-  <script type="module">
-    import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
-    init({
-      el: '#waline',
-      serverURL: '{{ commentSetting.serverURLs }}',
-      dark: true,
-      locale: { placeholder: '说点什么吧…' }
-    });
+  <script>
+    // 评论区快滚到时才加载 Waline 脚本和样式，不拖慢首屏。
+    (function () {
+      var box = document.getElementById('waline');
+      if (!box) return;
+      var started = false;
+      var server = '{{ commentSetting.serverURLs }}';
+      var hints = { nick: '昵称', mail: '邮箱', link: '网址(https://)' };
+
+      // Waline 没有配置项能做到的三处调整；它会重绘列表和表头，所以每次变化后重新套用。
+      function polish() {
+        box.querySelectorAll('.wl-header input').forEach(function (input) {
+          var hint = hints[input.name];
+          if (hint && input.placeholder !== hint) input.placeholder = hint;
+        });
+        var count = box.querySelector('.wl-count');
+        if (count && !count.querySelector('.wl-feed')) {
+          var feed = document.createElement('a');
+          feed.className = 'wl-feed';
+          feed.href = server.replace(/\/$/, '') + '/api/comment/rss?path=' + encodeURIComponent(location.pathname);
+          feed.target = '_blank';
+          feed.rel = 'noopener';
+          feed.setAttribute('aria-label', '订阅本文评论');
+          count.appendChild(feed);
+        }
+        // 回复框右上角的 × 换成「提交」旁的「取消」按钮，点它等于点原来的 ×
+        box.querySelectorAll('.wl-close').forEach(function (close) {
+          var info = close.parentElement.querySelector('.wl-info');
+          if (!info || info.querySelector('.wl-cancel')) return;
+          var cancel = document.createElement('button');
+          cancel.type = 'button';
+          cancel.className = 'wl-btn wl-cancel';
+          cancel.textContent = '取消';
+          cancel.addEventListener('click', function () { close.click(); });
+          info.insertBefore(cancel, info.querySelector('.wl-btn.primary'));
+        });
+        // 0 个赞时只显示图标
+        box.querySelectorAll('.wl-like').forEach(function (like) {
+          like.toggleAttribute('data-zero', like.textContent.trim() === '0');
+        });
+      }
+      function load() {
+        if (started) return;
+        started = true;
+        var css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = 'https://unpkg.com/@waline/client@3.16.3/dist/waline.css';
+        document.head.appendChild(css);
+        import('https://unpkg.com/@waline/client@3.16.3/dist/waline.js').then(function (waline) {
+          waline.init({
+            el: '#waline',
+            serverURL: server,
+            lang: 'zh-CN',
+            noRss: true,
+            dark: 'html:not(.theme-light)',
+            locale: { placeholder: '说点什么吧…', comment: '条评论' }
+          });
+          new MutationObserver(polish).observe(box, { childList: true, subtree: true, characterData: true });
+          polish();
+        });
+      }
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting) { io.disconnect(); load(); }
+        }, { rootMargin: '600px 0px' });
+        io.observe(box);
+      } else {
+        load();
+      }
+      // 带锚点打开（如从回复通知邮件跳过来）时立即加载
+      if (location.hash) load();
+    })();
   </script>
 </section>
