@@ -1,0 +1,133 @@
+<style>
+/* Waline 样式写在页面里而不是 styles/ 下：PWA 对样式文件缓存优先，发布后老访客会拿到旧样式。
+   选择器用 #waline 开头，保证压过 Waline 自带样式。配色取自主题变量，深浅模式自动跟随。 */
+#waline [data-waline] {
+  --waline-theme-color: var(--color-badge-gold);
+  --waline-active-color: var(--color-badge-gold);
+  --waline-badge-color: var(--color-badge-gold);
+  --waline-color: var(--color-text-body);
+  --waline-bg-color: var(--color-bg);
+  --waline-bg-color-light: var(--color-surface);
+  --waline-bg-color-hover: var(--color-border-light);
+  --waline-border-color: var(--color-border);
+  --waline-info-bg-color: var(--color-surface);
+  --waline-info-color: var(--color-text-muted);
+  --waline-code-bg-color: var(--color-surface);
+  --waline-box-shadow: none;
+}
+
+/* ── 输入框：沿用原 Valine 的版式 ── */
+#waline .wl-comment > .wl-login-info { margin-inline-end: 8px; }
+#waline .wl-panel { margin: 0 0 10px; padding: 10px; border: 1px solid var(--color-border); border-radius: 4px; background: transparent; }
+#waline .wl-header { overflow: visible; padding: 0; border: 0; border-radius: 0; }
+#waline .wl-header-item { border: 0; }
+#waline .wl-header label { position: absolute; width: 1px; min-width: 0; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#waline .wl-header input { width: 100%; padding: 10px 5px; border: 0; border-bottom: 1px dashed var(--color-border); border-radius: 0; background: transparent; color: var(--color-text-primary); font-size: 12.4px; line-height: 1.75; }
+#waline .wl-editor { width: 100%; min-height: 122px; margin: 0; padding: 10px 5px; border-radius: 0; background: transparent; color: var(--color-text-primary); font-size: 14px; line-height: 1.75; }
+#waline .wl-header input::placeholder,
+#waline .wl-editor::placeholder { color: var(--color-text-muted); }
+#waline .wl-footer { margin: 10px 0 0; }
+#waline .wl-actions .wl-action { color: var(--color-text-muted); }
+#waline .wl-actions .wl-action:hover,
+#waline .wl-actions .wl-action.active { color: var(--color-text-primary); }
+#waline .wl-text-number { display: none; }
+#waline .wl-info .wl-btn { border-color: var(--color-border); border-radius: 6px; color: var(--color-text-muted); }
+#waline .wl-info .wl-btn.primary { background: var(--color-surface); color: var(--color-text-primary); }
+#waline .wl-info .wl-btn:hover { border-color: var(--color-border-hover); background: var(--color-border-light); color: var(--color-text-primary); }
+#waline .wl-close { display: none; }  /* 由「取消」按钮代替 */
+
+/* ── 标题行：评论数 + 订阅图标 ── */
+#waline .wl-meta-head { padding: 8px 0 0; }
+/* 0 条时 Waline 不输出数字，补一个 */
+#waline .wl-count { display: flex; align-items: center; column-gap: 4px; font-size: 15px; line-height: 24px; }
+#waline .wl-count:not(:has(.wl-num))::before { content: "0"; }
+#waline .wl-feed { position: relative; display: inline-flex; align-items: center; margin-inline-start: 2px; padding: 5px; color: var(--color-text-muted); }
+#waline .wl-feed:hover,
+#waline .wl-feed:focus-visible { color: var(--waline-theme-color); }
+#waline .wl-feed::before { content: ""; display: inline-block; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+#waline .wl-feed::after { content: "订阅本文评论"; position: absolute; inset-inline-start: 100%; font-size: 12px; font-weight: 400; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--transition-fast); }
+#waline .wl-feed:focus-visible::after { opacity: 1; }
+@media (hover: hover) { #waline .wl-feed:hover::after { opacity: 1; } }
+
+/* ── 评论列表 ── */
+#waline .wl-card-item { padding: 16px 0 0; }
+#waline .wl-cards .wl-user { --avatar-size: 36px; margin-inline-end: 12px; }
+#waline .wl-cards .wl-quote .wl-user { --avatar-size: 28px; margin-inline-end: 10px; }
+#waline .wl-user-avatar { border: 1px solid var(--color-border); }
+
+#waline .wl-card { margin: 0; padding: 0 0 4px; border-bottom: 1px dashed var(--color-border); background: transparent; }
+#waline .wl-card-item:last-child > .wl-card { border-bottom: 0; }
+#waline .wl-card .wl-head { line-height: 24px; }
+#waline .wl-head .wl-nick { max-width: calc(100% - 190px); margin-inline-end: 8px; overflow: hidden; line-height: 20px; vertical-align: middle; text-overflow: ellipsis; white-space: nowrap; }
+#waline .wl-head .wl-badge,
+#waline .wl-head .wl-time { vertical-align: middle; }
+#waline .wl-head .wl-time { margin: 0; }
+#waline .wl-card .wl-meta { line-height: 1; }
+#waline .wl-meta > span { margin-inline-end: 8px; padding: 0; background: none; }
+#waline .wl-card .wl-content { margin: 0 0 6px; padding-top: 6px; }
+#waline .wl-card .wl-quote { padding-inline-start: 14px; border-inline-start: 1px dashed var(--color-border); }
+#waline .wl-card .wl-quote:empty { display: none; }
+
+/* ── 正文里的 Markdown（发表后的评论和预览共用）：主题全局清掉了间距和列表符号，这里补回 ── */
+#waline .wl-preview .wl-content { font-size: 14px; line-height: 2; }
+#waline .wl-content :is(p, ul, ol, blockquote, pre, table, hr) { margin: 0 0 8px; }
+#waline .wl-content .wl-reply-to { margin: 0 .5em 0 0; }  /* 「@某人」是浮动段落，不能带段后距 */
+#waline .wl-content blockquote > :last-child { margin-bottom: 0; }
+#waline .wl-content ul:has(> li > input[type="checkbox"]) { padding-inline-start: 0; }
+#waline .wl-content :is(h1, h2, h3, h4, h5, h6) { margin: 12px 0 6px; font-size: 1em; line-height: 1.6; letter-spacing: 0; }
+#waline .wl-content h1 { font-size: 1.3em; }
+#waline .wl-content h2 { font-size: 1.2em; }
+#waline .wl-content h3 { font-size: 1.1em; }
+#waline .wl-content > div > :first-child { margin-top: 0; }
+#waline .wl-content > div > :last-child,
+#waline .wl-content > :last-child { margin-bottom: 0; }
+#waline .wl-content :is(ul, ol) { padding-inline-start: 1.5em; }
+#waline .wl-content ul { list-style: disc; }
+#waline .wl-content ol { list-style: decimal; }
+#waline .wl-content ul ul { list-style: circle; }
+#waline .wl-content li > :is(ul, ol, p) { margin: 0; }
+#waline .wl-content li:has(> input[type="checkbox"]) { list-style: none; }
+#waline .wl-content blockquote { padding-inline-start: 12px; border-inline-start: 2px solid var(--color-border-hover); color: var(--color-text-muted); }
+#waline .wl-content :not(pre) > code { padding: 1px 5px; border-radius: 4px; background: var(--color-surface); color: var(--color-text-primary); font-size: .92em; }
+#waline .wl-content pre { padding: 10px 14px; border: 1px solid var(--color-border); background: var(--color-surface); }
+#waline .wl-content pre code { color: var(--color-text-body); }
+#waline .wl-content table { display: block; overflow-x: auto; border-collapse: collapse; }
+#waline .wl-content :is(th, td) { padding: 2px 10px; border: 1px solid var(--color-border); }
+#waline .wl-content hr { border: 0; border-top: 1px dashed var(--color-border-hover); }
+#waline .wl-content img { display: inline-block; max-width: 100%; }
+
+/* 电脑端：回复的虚线挂在父评论头像正下方，减少缩进 */
+@media (min-width: 581px) {
+  #waline .wl-card .wl-quote { margin-inline-start: -30px; }
+}
+
+/* 点赞与回复：在名字那一行靠右，细线小图标 */
+#waline .wl-card .wl-comment-actions { display: flex; float: right; align-items: center; gap: 14px; height: 24px; margin-inline: 8px 2px; }
+#waline .wl-comment-actions button { gap: 4px; min-height: 24px; padding: 0; color: var(--color-text-muted); font-size: 12px; }
+#waline .wl-comment-actions button:hover,
+#waline .wl-comment-actions button.active { color: var(--waline-theme-color); }
+#waline .wl-comment-actions svg { width: 15px; height: 15px; }
+#waline .wl-comment-actions .wl-like svg,
+#waline .wl-comment-actions .wl-reply svg { display: none; }
+#waline .wl-comment-actions .wl-like::before,
+#waline .wl-comment-actions .wl-reply::before { content: ""; width: 15px; height: 15px; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+#waline .wl-like { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'/%3E%3C/svg%3E"); }
+#waline .wl-like[title="取消喜欢"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'/%3E%3C/svg%3E"); }
+#waline .wl-reply { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.9 20A9 9 0 1 0 4 16.1L2 22Z'/%3E%3C/svg%3E"); }
+#waline .wl-like[data-zero] { font-size: 0; }
+#waline .wl-comment-actions .wl-like:hover,
+#waline .wl-comment-actions .wl-like[title="取消喜欢"] { color: #e5484d; }  /* Waline 只用按钮文字标记已赞，没有类名 */
+
+/* ── 手机：头像只占名字两行，正文通栏，回复只缩进一条细线 ── */
+@media (max-width: 580px) {
+  #waline .wl-card-item { display: block; }
+  #waline .wl-card-item > .wl-user { --avatar-size: 32px; position: absolute; inset-inline-start: 0; top: 18px; margin: 0; }
+  #waline .wl-quote .wl-card-item > .wl-user { --avatar-size: 30px; }
+  #waline .wl-card { width: auto; }
+  #waline .wl-card > .wl-head,
+  #waline .wl-card > .wl-meta { min-height: 18px; padding-inline-start: 42px; }
+  #waline .wl-card .wl-quote { padding-inline-start: 12px; }
+  #waline .wl-info .wl-btn { margin-inline-start: 6px; padding-inline: .8em; }
+  #waline .wl-sort li + li { margin-inline-start: .6em; }
+}
+</style>

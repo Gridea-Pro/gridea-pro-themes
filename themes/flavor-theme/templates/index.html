@@ -1,11 +1,13 @@
 {% extends "base.html" %}
 {% block title %}{{ config.siteName }}{% endblock %}
 {% block content %}
+{# 首页主题由 H1 声明（站名 + 定位）；Hero 是推荐文章，保持 h2。视觉上站名已在顶栏，这里只给搜索引擎和读屏软件 #}
+<h1 class="sr-only">{{ config.siteName }} · {{ config.siteDescription }}</h1>
 
 {# Hero Section - only if showHero and heroImage are set #}
 {% if theme_config.showHero and theme_config.heroImage %}
 <section class="hero-section">
-  <img class="hero-image" src="{{ theme_config.heroImage }}" alt="" />
+  <img class="hero-image" src="{{ theme_config.heroImage }}" alt="{{ theme_config.heroImageAlt }}" fetchpriority="high" />
   <div class="hero-overlay"></div>
   <div class="hero-content">
     {% if theme_config.heroTitle %}
@@ -30,7 +32,7 @@
   <section class="section-popular">
     <div class="section-header">
       <h2 class="section-title">热门文章</h2>
-      <a href="/post" class="section-more meta-text">查看全部 &rarr;</a>
+      <a href="/post/" class="section-more meta-text">查看全部 &rarr;</a>
     </div>
     <div class="compact-grid">
       {% for post in posts %}
