@@ -172,6 +172,7 @@
       html.classList.add("vc-search-open");
       input.focus();
       input.select();
+      if ($$(".vc-search__item", list).length) setActive(Math.max(activeIndex, 0));
       load().catch(function () {
         setStatus("搜索索引加载失败，请稍后重试");
       });
@@ -275,10 +276,16 @@
     function notePointer(e) { lastPointer = e.pointerType || "mouse"; }
     doc.addEventListener("pointerdown", notePointer, true);
     doc.addEventListener("pointermove", notePointer, true);
+    doc.addEventListener("keydown", function () { lastPointer = "keyboard"; }, true);
     items.forEach(function (item) {
       var trigger = item.firstElementChild;
+      // 按下时记录菜单是否已展开：部分浏览器轻触会先聚焦链接，focusin 会在 click 前展开菜单
+      var openAtPress = false;
+      trigger.addEventListener("pointerdown", function () {
+        openAtPress = item.classList.contains("is-open");
+      });
       trigger.addEventListener("click", function (e) {
-        if (lastPointer === "touch" && !item.classList.contains("is-open")) {
+        if (lastPointer === "touch" && !openAtPress) {
           e.preventDefault();
           items.forEach(function (other) { setOpen(other, other === item); });
         }
@@ -384,7 +391,7 @@
           var text = code.innerText.replace(/\n$/, "");
           navigator.clipboard.writeText(text).then(
             function () {
-              btn.textContent = "已复制";
+              btn.textContent = "已复制 ✓";
               setTimeout(function () { btn.textContent = "复制"; }, 1600);
             },
             function () {
