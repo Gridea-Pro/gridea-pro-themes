@@ -1,0 +1,104 @@
+{# 顶栏：品牌、Gridea Pro 菜单（支持二级菜单）、搜索、配色预设、明暗切换、移动端菜单 #}
+<header class="zyyo-navbar" data-navbar>
+  <span class="zyyo-navbar__progress" data-scroll-progress aria-hidden="true"></span>
+  <div class="zyyo-container zyyo-navbar__inner">
+    <a class="zyyo-navbar__brand" href="/" data-brand-home>
+      <span class="brand-lissajous" aria-hidden="true">
+        {% if theme_config.brandLogo %}
+        <img src="{{ theme_config.brandLogo }}" alt="" class="brand-lissajous__img" width="24" height="24" decoding="async">
+        {% else %}
+        <svg viewBox="0 0 32 20" width="24" height="15" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path d="M8.5 16C4.4 16 1.5 13.3 1.5 10C1.5 6.7 4.4 4 8.5 4C13.6 4 18.4 16 23.5 16C27.6 16 30.5 13.3 30.5 10C30.5 6.7 27.6 4 23.5 4C18.4 4 13.6 16 8.5 16Z"></path>
+        </svg>
+        {% endif %}
+      </span>
+      <span class="zyyo-navbar__wordmark">{{ theme_config.displayName|default:theme_config.siteName }}</span>
+    </a>
+
+    {% if menus %}
+    <nav class="zyyo-navbar__links" aria-label="主导航" data-nav-links>
+      {% for menu in menus %}
+      {% if menu.children %}
+      <div class="vc-nav-item" data-nav-dropdown>
+        <a href="{{ menu.link }}" data-nav-link aria-haspopup="true" aria-expanded="false"{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ menu.name }}<svg class="vc-nav-item__caret" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a>
+        <div class="vc-nav-dropdown">
+          {% for child in menu.children %}
+          <a href="{{ child.link }}"{% if child.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ child.name }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      {% else %}
+      <a href="{{ menu.link }}" data-nav-link{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ menu.name }}</a>
+      {% endif %}
+      {% endfor %}
+      <span class="zyyo-navbar__indicator" data-nav-indicator aria-hidden="true"></span>
+    </nav>
+    {% endif %}
+
+    <div class="zyyo-navbar__actions">
+      <button type="button" class="icon-btn" data-search-open aria-label="搜索文章" title="搜索文章（Ctrl K）">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+      </button>
+
+      <div class="preset-switcher" data-preset-switcher>
+        <button type="button" class="icon-btn" data-preset-trigger aria-label="切换配色预设" aria-expanded="false" aria-haspopup="menu" title="切换配色预设">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+          </svg>
+        </button>
+        <div class="preset-popover" data-preset-popover role="menu" hidden>
+          <span class="preset-popover__title">氛围配色</span>
+          <button type="button" class="preset-option" role="menuitemradio" data-preset-option="dark" aria-checked="false"><span class="preset-dot preset-dot--dark"></span><span>暗夜深邃</span></button>
+          <button type="button" class="preset-option" role="menuitemradio" data-preset-option="light" aria-checked="false"><span class="preset-dot preset-dot--light"></span><span>极简留白</span></button>
+          <button type="button" class="preset-option" role="menuitemradio" data-preset-option="nebula" aria-checked="false"><span class="preset-dot preset-dot--nebula"></span><span>深空星云</span></button>
+          <button type="button" class="preset-option" role="menuitemradio" data-preset-option="mint" aria-checked="false"><span class="preset-dot preset-dot--mint"></span><span>薄荷清透</span></button>
+          <button type="button" class="preset-option" role="menuitemradio" data-preset-option="dusk" aria-checked="false"><span class="preset-dot preset-dot--dusk"></span><span>暖暮琥珀</span></button>
+        </div>
+      </div>
+
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="切换浅色或深色模式" title="切换浅色 / 深色模式">
+        <svg class="icon icon--sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-15.66 5.66-1.41 1.41m12.73-12.73-1.41 1.41"></path>
+        </svg>
+        <svg class="icon icon--moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+
+      {% if menus %}
+      <button type="button" class="icon-btn mobile-nav-toggle" data-mobile-nav-toggle aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-nav-drawer">
+        <svg class="icon icon--menu" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" x2="20" y1="7" y2="7"></line>
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="17" y2="17"></line>
+        </svg>
+        <svg class="icon icon--close" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" x2="6" y1="6" y2="18"></line>
+          <line x1="6" x2="18" y1="6" y2="18"></line>
+        </svg>
+      </button>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if menus %}
+  <nav id="mobile-nav-drawer" class="mobile-nav-drawer" data-mobile-nav-drawer aria-label="移动端主导航" hidden>
+    <div class="zyyo-container mobile-nav-drawer__inner">
+      {% for menu in menus %}
+      <a href="{{ menu.link }}" data-mobile-nav-link{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ menu.name }}</a>
+      {% for child in menu.children %}
+      <a class="vc-mobile-sublink" href="{{ child.link }}" data-mobile-nav-link{% if child.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ child.name }}</a>
+      {% endfor %}
+      {% endfor %}
+    </div>
+  </nav>
+  {% endif %}
+</header>

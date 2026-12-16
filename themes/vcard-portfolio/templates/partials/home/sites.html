@@ -1,0 +1,50 @@
+{# 常用站点导览：分类切换 + 站点列表，可选右侧配图 #}
+<section id="section-sites" class="editorial-section portal-split{% if not theme_config.showPortalArt %} portal-split--full{% endif %}" aria-labelledby="section-sites-heading">
+  <div class="zyyo-container portal-split__grid">
+    <div class="portal-split__left">
+      <div class="editorial-head">
+        <span class="editorial-index">PORTAL</span>
+        <h2 id="section-sites-heading" class="editorial-title">{{ theme_config.sitesTitle|default:"常用站点与引导" }}</h2>
+      </div>
+
+      {% if theme_config.siteCategories %}
+      <div class="hairline-tabs" role="tablist" aria-label="站点分类切换" data-site-cat-tabs hidden>
+        <button type="button" role="tab" class="hairline-tab" data-site-cat="__all__" aria-selected="true">全部</button>
+        {% for cat in theme_config.siteCategories %}{% if cat.name %}
+        <button type="button" role="tab" class="hairline-tab" data-site-cat="{{ cat.name }}" aria-selected="false">{{ cat.name }}</button>
+        {% endif %}{% endfor %}
+        <span class="hairline-tabs__indicator" data-tab-indicator aria-hidden="true"></span>
+      </div>
+      {% endif %}
+
+      <div class="sites-list" data-sites-grid>
+        {% for site in theme_config.siteItems %}{% if site.title and site.url %}
+        <a class="site-row" data-site-card data-site-category="{{ site.category|default:"未分类" }}" href="{{ site.url }}"{% if site.openMode != "self" and "://" in site.url %} target="_blank" rel="noopener noreferrer"{% endif %}>
+          <div class="site-row__icon">
+            {% if site.iconUrl %}
+            <img src="{{ site.iconUrl }}" alt="" width="20" height="20" loading="lazy">
+            {% else %}
+            {% set iconName = site.icon %}{% include "partials/site-icon.html" %}
+            {% endif %}
+          </div>
+          <div class="site-row__body">
+            <h3 class="site-row__title">{{ site.title }}</h3>
+            {% if site.description %}<p class="site-row__desc">{{ site.description }}</p>{% endif %}
+          </div>
+          <span class="site-row__arrow" aria-hidden="true">↗</span>
+        </a>
+        {% endif %}{% endfor %}
+      </div>
+    </div>
+
+    {% if theme_config.showPortalArt %}
+    <figure class="portal-split__right">
+      {% if theme_config.portalBg %}
+      <img src="{{ theme_config.portalBg }}" alt="" class="portal-split__artwork portal-split__artwork--custom" loading="lazy" decoding="async">
+      {% else %}
+      <img src="/media/art/mid-prism.webp" alt="" class="portal-split__artwork" loading="lazy" decoding="async">
+      {% endif %}
+    </figure>
+    {% endif %}
+  </div>
+</section>

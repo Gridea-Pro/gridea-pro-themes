@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{# 闪念：统计读数 + 发布热力图 + 标签筛选 + 闪念卡片流 #}
+
+{% block title %}闪念 - {{ theme_config.siteName }}{% endblock %}
+{% block body_class %}vc-page-memos{% endblock %}
+
+{% block content %}
+<div class="zyyo-container zyyo-subpage-wrap">
+  {% set pageIndex = "MEMOS" %}{% set pageTitle = "闪念" %}{% set pageDesc = "" %}{% set pageCount = 0 %}
+  {% include "partials/page-head.html" %}
+  {% if memos %}
+  {% include "partials/memo-heatmap.html" %}
+  <div class="hairline-tabs vc-memo-filter" role="tablist" aria-label="按标签筛选闪念" data-memo-filter hidden>
+    <button type="button" role="tab" class="hairline-tab" data-memo-filter-tag="" aria-selected="true">全部</button>
+    <span class="hairline-tabs__indicator" data-memo-filter-indicator aria-hidden="true"></span>
+  </div>
+  <p class="vc-memo-status" data-memo-status hidden aria-live="polite"></p>
+  <div class="vc-memo-list" data-memo-list>
+    {% for memo in memos %}
+    <article class="glass-card vc-memo" id="memo-{{ memo.id }}" data-memo data-memo-date="{{ memo.createdAtISO }}" data-memo-tags="{{ memo.tags|join:"," }}">
+      <div class="prose vc-prose vc-memo__content">{{ memo.content|safe }}</div>
+      <footer class="vc-memo__footer">
+        <time class="vc-memo__date" datetime="{{ memo.createdAtISO }}">{{ memo.dateFormat }}</time>
+        {% if memo.tags %}
+        <ul class="pill-tags vc-memo__tags" aria-label="标签">
+          {% for tag in memo.tags %}<li><button type="button" class="pill-tag" data-memo-tag="{{ tag }}">#{{ tag }}</button></li>{% endfor %}
+        </ul>
+        {% endif %}
+      </footer>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  {% set emptyTitle = "暂无闪念" %}{% set emptyDesc = "在 Gridea Pro 里记录闪念后会显示在这里。" %}
+  {% include "partials/empty-state.html" %}
+  {% endif %}
+</div>
+{% endblock %}

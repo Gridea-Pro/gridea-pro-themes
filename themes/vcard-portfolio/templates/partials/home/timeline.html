@@ -1,0 +1,41 @@
+{# 开发历程：左侧个人简介卡片 + 右侧里程碑时间线 #}
+<section id="section-timeline" class="editorial-section editorial-section--timeline" aria-labelledby="section-timeline-heading">
+  <div class="zyyo-container">
+    <div class="editorial-head">
+      <span class="editorial-index">JOURNEY</span>
+      <h2 id="section-timeline-heading" class="editorial-title">{{ theme_config.timelineTitle|default:"开发历程与里程碑" }}</h2>
+    </div>
+    <div class="timeline-layout{% if not theme_config.timelineIntro %} timeline-layout--single{% endif %}">
+      {% if theme_config.timelineIntro %}
+      <aside class="timeline-intro-col">
+        <div class="timeline-intro-card">
+          <span class="timeline-intro-card__label">ABOUT ME</span>
+          <p class="timeline-intro-card__text">{{ theme_config.timelineIntro }}</p>
+        </div>
+      </aside>
+      {% endif %}
+      {% if theme_config.timelineItems %}
+      <ol class="timeline-rail">
+        {% for node in theme_config.timelineItems %}{% if node.title or node.period %}
+        <li class="timeline-node{% if node.highlight %} is-highlight{% endif %}">
+          <span class="timeline-node__dot" aria-hidden="true"></span>
+          <div class="timeline-node__card">
+            <div class="timeline-node__meta">
+              {% if node.period %}<span class="timeline-node__period">{{ node.period }}</span>{% endif %}
+              {% if node.org %}<span class="timeline-node__org">{{ node.org }}</span>{% endif %}
+            </div>
+            {% if node.title %}<h3 class="timeline-node__title">{{ node.title }}</h3>{% endif %}
+            {% if node.description %}<p class="timeline-node__desc">{{ node.description }}</p>{% endif %}
+            {% if node.tags %}
+            <ul class="tech-chip-list timeline-node__tags">
+              {% for part in node.tags|split:"," %}{% for token in part|split:"，" %}{% if token and token != " " %}<li class="tech-chip">{{ token }}</li>{% endif %}{% endfor %}{% endfor %}
+            </ul>
+            {% endif %}
+          </div>
+        </li>
+        {% endif %}{% endfor %}
+      </ol>
+      {% endif %}
+    </div>
+  </div>
+</section>

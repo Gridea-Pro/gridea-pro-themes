@@ -1,0 +1,50 @@
+{#- 布局：所有页面共用的外壳（壁纸层、顶栏、内容区、页脚、返回顶部、搜索面板） -#}
+{%- set hasSites = theme_config.showSites and theme_config.siteItems -%}
+{%- set hasProjects = theme_config.showProjects and theme_config.projects -%}
+{%- set hasSkills = theme_config.showSkills and theme_config.skills -%}
+{%- set hasAiUsage = theme_config.showAiUsage and (theme_config.aiDataUrl or theme_config.aiSnapshot or theme_config.aiDemo) -%}
+{%- set hasTimeline = theme_config.showTimeline and (theme_config.timelineItems or theme_config.timelineIntro) -%}
+{%- set hasContact = theme_config.showContact and (theme_config.contactEmail or theme_config.contactWechat or theme_config.contactQq or theme_config.contactQr or theme_config.contactQrSecondary or theme_config.contactDescription or theme_config.contactServices) -%}
+{%- set hasAnySection = hasSites or hasProjects or hasSkills or hasAiUsage or hasTimeline or hasContact -%}
+<!DOCTYPE html>
+<html lang="{{ theme_config.language|default:"zh-CN" }}"
+  data-default-theme="{{ theme_config.defaultColorMode|default:"dark" }}"
+  data-preset="{{ theme_config.themePreset|default:"dark" }}"
+  data-card-blur="{% if theme_config.cardBlur %}true{% else %}false{% endif %}"
+  data-click-effect="{% if theme_config.clickEffect %}true{% else %}false{% endif %}"
+  data-bg-blur="{{ theme_config.bgBlur|default:"12" }}"
+  data-has-wallpaper="{% if theme_config.bgImage %}true{% else %}false{% endif %}">
+<head>
+  <title>{% block title %}{{ theme_config.siteName }}{% endblock %}</title>
+  {% include "partials/head.html" %}
+  {% block head_extra %}{% endblock %}
+</head>
+<body class="zyyo-body {% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <div class="bg-stage" aria-hidden="true">
+    {% if theme_config.bgImage %}
+    <div class="bg-stage__wallpaper" style="background-image: url('{{ theme_config.bgImage }}'); filter: blur({{ theme_config.bgBlur|default:"12" }}px);"></div>
+    <div class="bg-stage__scrim"></div>
+    {% endif %}
+  </div>
+
+  {% include "partials/navbar.html" %}
+
+  <div class="zyyo-page {% block page_class %}zyyo-page--subpage{% endblock %}">
+    <main id="main-content" class="zyyo-main" tabindex="-1">
+      {% block content %}{% endblock %}
+    </main>
+    {% include "partials/footer.html" %}
+  </div>
+
+  <button type="button" class="back-to-top" data-back-to-top hidden aria-label="返回顶部" title="返回顶部">
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"></path>
+    </svg>
+  </button>
+
+  {% include "partials/search.html" %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

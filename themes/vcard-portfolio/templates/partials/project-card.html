@@ -1,0 +1,127 @@
+{# 软件作品卡片。调用方在循环里提供 item（theme_config.projects 的一项） #}
+{% if item.slug %}{% set projectSlug = item.slug %}{% else %}{% set projectSlug = item.title|lower %}{% endif %}
+<article class="glass-card project-card{% if item.featured %} project-card--featured{% endif %}"
+  data-project-card
+  data-project-featured="{% if item.featured %}true{% else %}false{% endif %}"
+  data-project-stack="{{ item.stack }}"
+  data-project-slug="{{ projectSlug }}"
+  data-project-page-url="{{ item.detailUrl }}"
+  data-project-title="{{ item.title }}"
+  data-project-type="{{ item.type }}"
+  data-project-ownership="{{ item.ownership }}"
+  data-project-status="{{ item.status }}"
+  data-project-version="{{ item.version }}"
+  data-project-role="{{ item.role }}"
+  data-project-period="{{ item.period }}"
+  data-project-cover="{{ item.cover }}"
+  data-project-summary="{{ item.summary }}"
+  data-project-description="{{ item.description }}"
+  data-project-repo="{{ item.repoUrl }}"
+  data-project-demo="{{ item.demoUrl }}"
+  data-project-docs="{{ item.docsUrl }}"
+  data-project-download="{{ item.downloadUrl }}"
+  data-project-platform="{{ item.platform }}"
+  data-project-package-size="{{ item.packageSize }}"
+  data-project-mirror-url="{{ item.mirrorUrl }}"
+  data-project-mirror-code="{{ item.mirrorCode }}"
+  data-project-changelog="{{ item.changelog }}">
+  {% if item.cover %}
+  <button type="button" class="project-card__cover project-card__cover-btn" data-project-modal-trigger aria-label="查看 {{ item.title }} 详情">
+    <span class="project-card__stage">
+      <span class="project-card__frame">
+        <img src="{{ item.cover }}" alt="" class="project-card__cover-img" loading="lazy" decoding="async">
+      </span>
+    </span>
+  </button>
+  {% else %}
+  <button type="button" class="project-card__banner project-card__banner-btn" data-project-modal-trigger aria-label="查看 {{ item.title }} 详情">
+    <span class="project-card__banner-icon">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="4 17 10 11 4 5"></polyline>
+        <line x1="12" x2="20" y1="19" y2="19"></line>
+      </svg>
+    </span>
+    <span class="project-card__banner-slug">/{{ projectSlug }}</span>
+    {% if item.version %}<span class="project-card__banner-ver">{{ item.version }}</span>{% endif %}
+  </button>
+  {% endif %}
+
+  <div class="project-card__body">
+    {% if item.featured or item.type or item.ownership or item.status or (item.version and item.cover) %}
+    <div class="project-card__eyebrow-row">
+      {% if item.featured or item.type or item.ownership %}
+      <div class="project-card__eyebrow">
+        {% if item.featured %}<span class="eyebrow-featured">★ 精选</span>{% endif %}
+        {% if item.type %}<span>{{ item.type }}</span>{% endif %}
+        {% if item.type and item.ownership %}<span class="eyebrow-sep" aria-hidden="true">·</span>{% endif %}
+        {% if item.ownership %}<span class="{% if item.ownership == "原创项目" %}is-original{% else %}is-fork{% endif %}">{{ item.ownership }}</span>{% endif %}
+      </div>
+      {% endif %}
+      <div class="project-card__status-cluster">
+        {% if item.status %}
+        <span class="badge badge--status {% if item.status == "已发布" %}badge--status-released{% elif item.status == "维护中" %}badge--status-active{% elif item.status == "开发中" %}badge--status-wip{% elif item.status == "暂停中" %}badge--status-paused{% else %}badge--status-archived{% endif %}">
+          <span class="badge__dot" aria-hidden="true"></span>
+          <span>{{ item.status }}</span>
+        </span>
+        {% endif %}
+        {% if item.version and item.cover %}<span class="project-card__ver-tag">{{ item.version }}</span>{% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    <h3 class="project-card__title">
+      <button type="button" class="project-card__main-link project-card__modal-btn" data-project-modal-trigger>{{ item.title }}</button>
+    </h3>
+
+    {% if item.role or item.period or item.platform or item.packageSize %}
+    <p class="project-card__meta">
+      {% if item.role %}<span>{{ item.role }}</span>{% endif %}
+      {% if item.role and item.period %}<span aria-hidden="true">·</span>{% endif %}
+      {% if item.period %}<span>{{ item.period }}</span>{% endif %}
+      {% if item.platform %}{% if item.role or item.period %}<span aria-hidden="true">·</span>{% endif %}<span>{{ item.platform }}</span>{% endif %}
+      {% if item.packageSize %}{% if item.role or item.period or item.platform %}<span aria-hidden="true">·</span>{% endif %}<span>{{ item.packageSize }}</span>{% endif %}
+    </p>
+    {% endif %}
+
+    {% if item.summary %}<p class="project-card__summary">{{ item.summary }}</p>{% endif %}
+
+    {% if item.stack %}
+    <ul class="tech-chip-list tech-chip-list--card" aria-label="项目技术栈" data-chip-limit="4">
+      {% for part in item.stack|split:"," %}{% for tech in part|split:"，" %}{% if tech and tech != " " %}
+      <li class="tech-chip">{{ tech }}</li>
+      {% endif %}{% endfor %}{% endfor %}
+    </ul>
+    {% endif %}
+
+    <div class="project-card__footer">
+      <button type="button" class="project-card__detail-trigger" data-project-modal-trigger>
+        <span>查看图文详情</span>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </button>
+      {% include "partials/project-actions.html" %}
+    </div>
+  </div>
+
+  {% if theme_config.projectBlocks %}
+  <template data-project-blocks>
+    <div class="modal-blocks-list">
+      {% for blk in theme_config.projectBlocks %}
+      {% if blk.project == projectSlug or blk.project == item.title %}{% if blk.image or blk.text %}
+      <div class="modal-block">
+        {% if blk.image %}
+        <figure class="modal-block__figure">
+          <img src="{{ blk.image }}" alt="{{ blk.caption|default:item.title }}" loading="lazy" decoding="async">
+          {% if blk.caption %}<figcaption>{{ blk.caption }}</figcaption>{% endif %}
+        </figure>
+        {% endif %}
+        {% if blk.text %}<p class="modal-block__text">{{ blk.text }}</p>{% endif %}
+      </div>
+      {% endif %}{% endif %}
+      {% endfor %}
+    </div>
+  </template>
+  {% endif %}
+</article>

@@ -1,0 +1,42 @@
+{# head 公共部分。SEO 标签（description / Open Graph / canonical / JSON-LD）由 Gridea Pro 注入，主题不重复输出 #}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico">
+{% if theme_config.feedEnabled %}<link rel="alternate" type="application/rss+xml" title="{{ theme_config.siteName }}" href="/feed.xml">{% endif %}
+<script>
+  (function () {
+    var root = document.documentElement;
+    var defaultMode = root.getAttribute("data-default-theme") || "dark";
+    var defaultPreset = root.getAttribute("data-preset") || "dark";
+    var storedMode = null;
+    var storedPreset = null;
+    try {
+      storedMode = window.localStorage.getItem("vcard-portfolio-mode");
+      storedPreset = window.localStorage.getItem("vcard-portfolio-preset");
+    } catch (e) {
+      storedMode = null;
+      storedPreset = null;
+    }
+    var validPresets = { dark: 1, light: 1, nebula: 1, mint: 1, dusk: 1 };
+    var preset = storedPreset && validPresets[storedPreset] ? storedPreset : (validPresets[defaultPreset] ? defaultPreset : "dark");
+    var mode = storedMode === "light" || storedMode === "dark" ? storedMode : defaultMode;
+    if (mode === "system") {
+      var prefersLight = false;
+      try {
+        prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+      } catch (e) {
+        prefersLight = false;
+      }
+      mode = prefersLight ? "light" : "dark";
+    }
+    if ((preset === "light" || preset === "mint") && !storedMode) {
+      mode = "light";
+    }
+    root.setAttribute("data-theme", mode === "light" ? "light" : "dark");
+    root.setAttribute("data-preset", preset);
+  })();
+</script>
+<link rel="stylesheet" href="/styles/main.css">
+<link rel="stylesheet" href="/styles/gridea.css">
+<script type="module" src="/scripts/main.js"></script>
+<script src="/scripts/blog.js" defer></script>

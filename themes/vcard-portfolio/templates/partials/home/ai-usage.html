@@ -1,0 +1,105 @@
+{# AI 协作用量：读数条、每日用量热力图、主力模型占比与色阶图例，数据来自数据地址、内嵌快照或演示数据 #}
+<section id="section-ai-usage" class="editorial-section editorial-section--ai-usage" aria-labelledby="section-ai-usage-heading">
+  <div class="zyyo-container">
+    <div class="editorial-head editorial-head--split">
+      <div>
+        <span class="editorial-index">AI TELEMETRY</span>
+        <h2 id="section-ai-usage-heading" class="editorial-title">{{ theme_config.aiUsageTitle|default:"AI 协作用量" }}</h2>
+        {% if theme_config.aiSubtitle %}<p class="ai-telemetry__subtitle">{{ theme_config.aiSubtitle }}</p>{% endif %}
+      </div>
+      <div class="ai-telemetry__switches">
+        <div class="ai-seg-bar" role="tablist" aria-label="统计维度切换" data-ai-metric-tabs>
+          <span class="ai-seg-bar__indicator" data-ai-seg-indicator aria-hidden="true"></span>
+          <button type="button" role="tab" class="ai-seg-btn" data-ai-metric="tokens" aria-selected="{% if theme_config.aiDefaultMetric == "requests" %}false{% else %}true{% endif %}">Token</button>
+          <button type="button" role="tab" class="ai-seg-btn" data-ai-metric="requests" aria-selected="{% if theme_config.aiDefaultMetric == "requests" %}true{% else %}false{% endif %}">调用次数</button>
+        </div>
+        <div class="ai-seg-bar" role="tablist" aria-label="时间跨度切换" data-ai-range-tabs>
+          <span class="ai-seg-bar__indicator" data-ai-seg-indicator aria-hidden="true"></span>
+          <button type="button" role="tab" class="ai-seg-btn" data-ai-range="180" aria-selected="{% if theme_config.aiDefaultRange == "365" %}false{% else %}true{% endif %}">近半年</button>
+          <button type="button" role="tab" class="ai-seg-btn" data-ai-range="365" aria-selected="{% if theme_config.aiDefaultRange == "365" %}true{% else %}false{% endif %}">近一年</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card ai-telemetry-card" data-ai-telemetry
+      data-ai-url="{{ theme_config.aiDataUrl }}"
+      data-ai-default-range="{% if theme_config.aiDefaultRange == "365" %}365{% else %}180{% endif %}"
+      data-ai-default-metric="{% if theme_config.aiDefaultMetric == "requests" %}requests{% else %}tokens{% endif %}"
+      data-ai-hide-cost="{% if theme_config.aiHideCost %}true{% else %}false{% endif %}"
+      data-ai-currency="{{ theme_config.aiCurrency|default:"USD" }}"
+      data-ai-demo="{% if theme_config.aiDemo %}true{% else %}false{% endif %}">
+      {% if theme_config.aiSnapshot %}<div hidden data-ai-snapshot>{{ theme_config.aiSnapshot }}</div>{% endif %}
+
+      <div class="ai-kpi-strip" data-ai-kpis>
+        <div class="ai-kpi-item">
+          <span class="ai-kpi-item__label">累计吞吐</span>
+          <strong class="ai-kpi-item__value" data-ai-kpi="tokens">--</strong>
+          <span class="ai-kpi-item__unit">Tokens</span>
+        </div>
+        <div class="ai-kpi-item">
+          <span class="ai-kpi-item__label">累计调用</span>
+          <strong class="ai-kpi-item__value" data-ai-kpi="requests">--</strong>
+          <span class="ai-kpi-item__unit">Requests</span>
+        </div>
+        <div class="ai-kpi-item">
+          <span class="ai-kpi-item__label">活跃天数</span>
+          <strong class="ai-kpi-item__value" data-ai-kpi="active_days">--</strong>
+          <span class="ai-kpi-item__unit">Days</span>
+        </div>
+        <div class="ai-kpi-item">
+          <span class="ai-kpi-item__label">连续协作</span>
+          <strong class="ai-kpi-item__value" data-ai-kpi="streak">--</strong>
+          <span class="ai-kpi-item__unit">Streak</span>
+        </div>
+        {% if not theme_config.aiHideCost %}
+        <div class="ai-kpi-item" data-ai-kpi-cost-wrap>
+          <span class="ai-kpi-item__label">估算投入</span>
+          <strong class="ai-kpi-item__value" data-ai-kpi="cost">--</strong>
+          <span class="ai-kpi-item__unit">{{ theme_config.aiCurrency|default:"USD" }}</span>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="ai-heatmap-stage" data-ai-heatmap-stage>
+        <div class="ai-heatmap-scroll" data-ai-heatmap-scroll>
+          <div class="ai-heatmap-canvas">
+            <div class="ai-heatmap-months" data-ai-months aria-hidden="true"></div>
+            <div class="ai-heatmap-body">
+              <div class="ai-heatmap-weekdays" aria-hidden="true">
+                <span></span><span>一</span><span></span><span>三</span><span></span><span>五</span><span></span>
+              </div>
+              <div class="ai-heatmap-grid" data-ai-grid role="grid" aria-label="每日 AI 用量热力图"></div>
+            </div>
+          </div>
+        </div>
+        <div class="ai-heatmap-tooltip" data-ai-tooltip role="tooltip" hidden>
+          <div class="ai-heatmap-tooltip__date" data-ai-tip-date></div>
+          <div class="ai-heatmap-tooltip__metrics" data-ai-tip-metrics></div>
+          <div class="ai-heatmap-tooltip__model" data-ai-tip-model></div>
+        </div>
+      </div>
+
+      <div class="ai-telemetry-footer">
+        <div class="ai-models-panel" data-ai-models-panel hidden>
+          <div class="ai-models-bar" data-ai-models-bar aria-hidden="true"></div>
+          <div class="ai-models-legend" data-ai-models-legend role="toolbar" aria-label="按主力模型高亮热力图"></div>
+        </div>
+        <div class="ai-meta-footer">
+          <div class="ai-sync-status" data-ai-sync-status>
+            <span class="ai-sync-status__dot" aria-hidden="true"></span>
+            <span data-ai-sync-text>加载用量数据中...</span>
+          </div>
+          <div class="ai-ramp-legend" aria-label="热度色阶图例">
+            <span>低</span>
+            <span class="ai-cell ai-cell--l0" aria-hidden="true"></span>
+            <span class="ai-cell ai-cell--l1" aria-hidden="true"></span>
+            <span class="ai-cell ai-cell--l2" aria-hidden="true"></span>
+            <span class="ai-cell ai-cell--l3" aria-hidden="true"></span>
+            <span class="ai-cell ai-cell--l4" aria-hidden="true"></span>
+            <span>高</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

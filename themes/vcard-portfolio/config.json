@@ -1,0 +1,1006 @@
+{
+  "name": "vcard-portfolio",
+  "version": "1.0.0",
+  "engine": "jinja2",
+  "templateEngine": "jinja2",
+  "author": "Dream（Atelier 数字工坊）· Gridea Pro 移植",
+  "description": "暗房琥珀风格的个人主页与软件作品集主题，含站点导览、作品展陈、技术栈、AI 用量热力图、开发历程和完整博客页面。移植自 Halo 主题 halo-theme-atelier。",
+  "repository": "https://github.com/Gridea-Pro/gridea-pro-themes",
+  "preview": "/media/preview.png",
+  "customConfig": [
+    {
+      "name": "profileAvatar",
+      "label": "头像",
+      "group": "个人资料",
+      "type": "picture-upload",
+      "value": "",
+      "note": "留空时使用站点头像。"
+    },
+    {
+      "name": "brandLogo",
+      "label": "品牌标志",
+      "group": "个人资料",
+      "type": "picture-upload",
+      "value": "",
+      "note": "显示在顶栏和页脚的品牌位置。留空时显示默认线条标志。"
+    },
+    {
+      "name": "displayName",
+      "label": "显示名称",
+      "group": "个人资料",
+      "type": "input",
+      "value": "",
+      "note": "顶栏和首屏使用的名称。留空时使用站点名称。"
+    },
+    {
+      "name": "roleTitle",
+      "label": "身份",
+      "group": "个人资料",
+      "type": "input",
+      "value": "软件开发者",
+      "note": "显示在首屏问候语后。"
+    },
+    {
+      "name": "location",
+      "label": "所在地",
+      "group": "个人资料",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "sinceYear",
+      "label": "起始年份",
+      "group": "个人资料",
+      "type": "input",
+      "value": "",
+      "note": "显示在首屏右下角的读数中，例如 2020。"
+    },
+    {
+      "name": "showGreeting",
+      "label": "首屏问候语",
+      "group": "个人资料",
+      "type": "toggle",
+      "value": true,
+      "note": "按访问时间显示问候语、身份和所在地。"
+    },
+    {
+      "name": "welcomePrefix",
+      "label": "标题前缀",
+      "group": "个人资料",
+      "type": "input",
+      "value": "Hello, I'm"
+    },
+    {
+      "name": "welcomeHighlight",
+      "label": "标题强调文字",
+      "group": "个人资料",
+      "type": "input",
+      "value": "",
+      "note": "以强调色显示。留空时使用显示名称。"
+    },
+    {
+      "name": "welcomeSuffix",
+      "label": "标题后缀",
+      "group": "个人资料",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "welcomeSubtitle",
+      "label": "副标题",
+      "group": "个人资料",
+      "type": "input",
+      "value": "专注于构建简洁实用的软件工具、开源工程与个人服务。",
+      "note": "留空时使用站点描述。"
+    },
+    {
+      "name": "bio",
+      "label": "个人简介",
+      "group": "个人资料",
+      "type": "textarea",
+      "value": "",
+      "note": "显示在首屏副标题下方和关于页。"
+    },
+    {
+      "name": "profileTags",
+      "label": "个人标签",
+      "group": "个人资料",
+      "type": "array",
+      "value": [],
+      "note": "显示在首屏社交链接旁。",
+      "arrayItems": [
+        {
+          "name": "label",
+          "label": "标签",
+          "type": "input"
+        }
+      ]
+    },
+    {
+      "name": "socialLinks",
+      "label": "社交链接",
+      "group": "社交链接",
+      "type": "array",
+      "value": [],
+      "note": "显示在首屏和关于页。链接以 http 开头时在新窗口打开。",
+      "arrayItems": [
+        {
+          "name": "label",
+          "label": "名称",
+          "type": "input"
+        },
+        {
+          "name": "url",
+          "label": "链接",
+          "type": "input"
+        },
+        {
+          "name": "icon",
+          "label": "图标",
+          "type": "select",
+          "value": "link",
+          "options": [
+            {
+              "label": "链接",
+              "value": "link"
+            },
+            {
+              "label": "GitHub",
+              "value": "github"
+            },
+            {
+              "label": "Gitee",
+              "value": "gitee"
+            },
+            {
+              "label": "邮箱",
+              "value": "email"
+            },
+            {
+              "label": "地球",
+              "value": "globe"
+            },
+            {
+              "label": "对话",
+              "value": "chat"
+            },
+            {
+              "label": "代码",
+              "value": "code"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "showSites",
+      "label": "站点导览区块",
+      "group": "站点导览",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "name": "sitesTitle",
+      "label": "区块标题",
+      "group": "站点导览",
+      "type": "input",
+      "value": "常用站点与引导"
+    },
+    {
+      "name": "siteCategories",
+      "label": "站点分类",
+      "group": "站点导览",
+      "type": "array",
+      "value": [],
+      "note": "添加分类后，区块顶部显示分类切换。",
+      "arrayItems": [
+        {
+          "name": "name",
+          "label": "分类名称",
+          "type": "input"
+        }
+      ]
+    },
+    {
+      "name": "siteItems",
+      "label": "站点",
+      "group": "站点导览",
+      "type": "array",
+      "value": [],
+      "note": "分类名称与站点分类中的名称一致时归入该分类。",
+      "arrayItems": [
+        {
+          "name": "title",
+          "label": "名称",
+          "type": "input"
+        },
+        {
+          "name": "description",
+          "label": "说明",
+          "type": "input"
+        },
+        {
+          "name": "url",
+          "label": "链接",
+          "type": "input"
+        },
+        {
+          "name": "category",
+          "label": "分类名称",
+          "type": "input"
+        },
+        {
+          "name": "icon",
+          "label": "图标",
+          "type": "select",
+          "value": "globe",
+          "options": [
+            {
+              "label": "地球",
+              "value": "globe"
+            },
+            {
+              "label": "终端",
+              "value": "terminal"
+            },
+            {
+              "label": "文档",
+              "value": "book"
+            },
+            {
+              "label": "云",
+              "value": "cloud"
+            },
+            {
+              "label": "工具",
+              "value": "wrench"
+            },
+            {
+              "label": "应用",
+              "value": "grid"
+            },
+            {
+              "label": "代码",
+              "value": "code"
+            },
+            {
+              "label": "下载",
+              "value": "download"
+            }
+          ]
+        },
+        {
+          "name": "iconUrl",
+          "label": "自定义图标",
+          "type": "picture-upload"
+        },
+        {
+          "name": "openMode",
+          "label": "打开方式",
+          "type": "select",
+          "value": "blank",
+          "options": [
+            {
+              "label": "新窗口",
+              "value": "blank"
+            },
+            {
+              "label": "当前窗口",
+              "value": "self"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "showPortalArt",
+      "label": "站点导览配图",
+      "group": "站点导览",
+      "type": "toggle",
+      "value": false,
+      "note": "在站点列表右侧显示配图。"
+    },
+    {
+      "name": "portalBg",
+      "label": "站点导览配图图片",
+      "group": "站点导览",
+      "type": "picture-upload",
+      "value": "",
+      "note": "留空时使用主题自带配图。"
+    },
+    {
+      "name": "showProjects",
+      "label": "软件作品区块",
+      "group": "软件作品",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "name": "projectsTitle",
+      "label": "区块标题",
+      "group": "软件作品",
+      "type": "input",
+      "value": "软件作品与项目"
+    },
+    {
+      "name": "projects",
+      "label": "作品",
+      "group": "软件作品",
+      "type": "array",
+      "value": [],
+      "note": "技术栈用逗号分隔。项目介绍和更新日志中的 \\n 表示换行，支持简单的 Markdown。",
+      "arrayItems": [
+        {
+          "name": "title",
+          "label": "名称",
+          "type": "input"
+        },
+        {
+          "name": "slug",
+          "label": "链接标识",
+          "type": "input"
+        },
+        {
+          "name": "summary",
+          "label": "简介",
+          "type": "input"
+        },
+        {
+          "name": "cover",
+          "label": "封面",
+          "type": "picture-upload"
+        },
+        {
+          "name": "type",
+          "label": "类型",
+          "type": "select",
+          "value": "开源软件",
+          "options": [
+            {
+              "label": "开源软件",
+              "value": "开源软件"
+            },
+            {
+              "label": "桌面应用",
+              "value": "桌面应用"
+            },
+            {
+              "label": "网站",
+              "value": "网站"
+            },
+            {
+              "label": "插件",
+              "value": "插件"
+            },
+            {
+              "label": "工具库",
+              "value": "工具库"
+            },
+            {
+              "label": "其他",
+              "value": "其他"
+            }
+          ]
+        },
+        {
+          "name": "ownership",
+          "label": "来源",
+          "type": "select",
+          "value": "原创项目",
+          "options": [
+            {
+              "label": "原创项目",
+              "value": "原创项目"
+            },
+            {
+              "label": "二开项目",
+              "value": "二开项目"
+            }
+          ]
+        },
+        {
+          "name": "status",
+          "label": "状态",
+          "type": "select",
+          "value": "维护中",
+          "options": [
+            {
+              "label": "已发布",
+              "value": "已发布"
+            },
+            {
+              "label": "维护中",
+              "value": "维护中"
+            },
+            {
+              "label": "开发中",
+              "value": "开发中"
+            },
+            {
+              "label": "暂停中",
+              "value": "暂停中"
+            },
+            {
+              "label": "已归档",
+              "value": "已归档"
+            }
+          ]
+        },
+        {
+          "name": "version",
+          "label": "版本",
+          "type": "input"
+        },
+        {
+          "name": "stack",
+          "label": "技术栈",
+          "type": "input"
+        },
+        {
+          "name": "role",
+          "label": "角色",
+          "type": "input"
+        },
+        {
+          "name": "period",
+          "label": "周期",
+          "type": "input"
+        },
+        {
+          "name": "platform",
+          "label": "适用平台",
+          "type": "input"
+        },
+        {
+          "name": "packageSize",
+          "label": "安装包体积",
+          "type": "input"
+        },
+        {
+          "name": "description",
+          "label": "项目介绍",
+          "type": "input"
+        },
+        {
+          "name": "changelog",
+          "label": "更新日志",
+          "type": "input"
+        },
+        {
+          "name": "demoUrl",
+          "label": "演示地址",
+          "type": "input"
+        },
+        {
+          "name": "repoUrl",
+          "label": "仓库地址",
+          "type": "input"
+        },
+        {
+          "name": "docsUrl",
+          "label": "文档地址",
+          "type": "input"
+        },
+        {
+          "name": "downloadUrl",
+          "label": "下载地址",
+          "type": "input"
+        },
+        {
+          "name": "mirrorUrl",
+          "label": "备用下载地址",
+          "type": "input"
+        },
+        {
+          "name": "mirrorCode",
+          "label": "提取码",
+          "type": "input"
+        },
+        {
+          "name": "detailUrl",
+          "label": "详情页地址",
+          "type": "input"
+        },
+        {
+          "name": "featured",
+          "label": "精选",
+          "type": "toggle",
+          "value": false
+        },
+        {
+          "name": "hidden",
+          "label": "隐藏",
+          "type": "toggle",
+          "value": false
+        }
+      ]
+    },
+    {
+      "name": "projectBlocks",
+      "label": "作品图文",
+      "group": "软件作品",
+      "type": "array",
+      "value": [],
+      "note": "显示在作品详情弹窗中。所属作品填写作品的链接标识或名称。",
+      "arrayItems": [
+        {
+          "name": "project",
+          "label": "所属作品",
+          "type": "input"
+        },
+        {
+          "name": "image",
+          "label": "图片",
+          "type": "picture-upload"
+        },
+        {
+          "name": "caption",
+          "label": "图片说明",
+          "type": "input"
+        },
+        {
+          "name": "text",
+          "label": "文字",
+          "type": "input"
+        }
+      ]
+    },
+    {
+      "name": "showSkills",
+      "label": "技术栈区块",
+      "group": "技术栈",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "name": "skillsTitle",
+      "label": "区块标题",
+      "group": "技术栈",
+      "type": "input",
+      "value": "技术栈与工具"
+    },
+    {
+      "name": "skills",
+      "label": "技术栈",
+      "group": "技术栈",
+      "type": "array",
+      "value": [],
+      "note": "技能项用逗号分隔。",
+      "arrayItems": [
+        {
+          "name": "category",
+          "label": "领域",
+          "type": "input"
+        },
+        {
+          "name": "tags",
+          "label": "技能项",
+          "type": "input"
+        }
+      ]
+    },
+    {
+      "name": "showAiUsage",
+      "label": "AI 用量区块",
+      "group": "AI 用量",
+      "type": "toggle",
+      "value": true,
+      "note": "填写数据地址或内嵌数据，或开启演示数据后显示。"
+    },
+    {
+      "name": "aiUsageTitle",
+      "label": "区块标题",
+      "group": "AI 用量",
+      "type": "input",
+      "value": "AI 协作用量"
+    },
+    {
+      "name": "aiSubtitle",
+      "label": "区块说明",
+      "group": "AI 用量",
+      "type": "input",
+      "value": "记录日常 AI 工程协作节奏、Token 吞吐与主力模型分布。"
+    },
+    {
+      "name": "aiDataUrl",
+      "label": "数据地址",
+      "group": "AI 用量",
+      "type": "input",
+      "value": "",
+      "note": "返回用量 JSON 的地址。"
+    },
+    {
+      "name": "aiSnapshot",
+      "label": "内嵌数据",
+      "group": "AI 用量",
+      "type": "textarea",
+      "value": "",
+      "note": "用量 JSON 的内容，会公开在页面源码中。"
+    },
+    {
+      "name": "aiDefaultRange",
+      "label": "默认时间跨度",
+      "group": "AI 用量",
+      "type": "select",
+      "value": "180",
+      "options": [
+        {
+          "label": "近半年",
+          "value": "180"
+        },
+        {
+          "label": "近一年",
+          "value": "365"
+        }
+      ]
+    },
+    {
+      "name": "aiDefaultMetric",
+      "label": "默认统计维度",
+      "group": "AI 用量",
+      "type": "select",
+      "value": "tokens",
+      "options": [
+        {
+          "label": "Token",
+          "value": "tokens"
+        },
+        {
+          "label": "调用次数",
+          "value": "requests"
+        }
+      ]
+    },
+    {
+      "name": "aiHideCost",
+      "label": "隐藏估算投入",
+      "group": "AI 用量",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "name": "aiCurrency",
+      "label": "投入币种",
+      "group": "AI 用量",
+      "type": "input",
+      "value": "USD"
+    },
+    {
+      "name": "aiDemo",
+      "label": "演示数据",
+      "group": "AI 用量",
+      "type": "toggle",
+      "value": false,
+      "note": "没有真实数据时显示随机生成的示例用量。"
+    },
+    {
+      "name": "showTimeline",
+      "label": "开发历程区块",
+      "group": "开发历程",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "name": "timelineTitle",
+      "label": "区块标题",
+      "group": "开发历程",
+      "type": "input",
+      "value": "开发历程与里程碑"
+    },
+    {
+      "name": "timelineIntro",
+      "label": "个人简介",
+      "group": "开发历程",
+      "type": "textarea",
+      "value": "",
+      "note": "显示在时间线左侧的 ABOUT ME 卡片和关于页。"
+    },
+    {
+      "name": "timelineItems",
+      "label": "里程碑",
+      "group": "开发历程",
+      "type": "array",
+      "value": [],
+      "note": "标签用逗号分隔。",
+      "arrayItems": [
+        {
+          "name": "period",
+          "label": "时间",
+          "type": "input"
+        },
+        {
+          "name": "title",
+          "label": "标题",
+          "type": "input"
+        },
+        {
+          "name": "org",
+          "label": "组织",
+          "type": "input"
+        },
+        {
+          "name": "description",
+          "label": "说明",
+          "type": "input"
+        },
+        {
+          "name": "tags",
+          "label": "标签",
+          "type": "input"
+        },
+        {
+          "name": "highlight",
+          "label": "重点",
+          "type": "toggle",
+          "value": false
+        }
+      ]
+    },
+    {
+      "name": "showContact",
+      "label": "联系区块",
+      "group": "联系方式",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "name": "contactTitle",
+      "label": "区块标题",
+      "group": "联系方式",
+      "type": "input",
+      "value": "联系与技术支持"
+    },
+    {
+      "name": "contactStatus",
+      "label": "在线状态",
+      "group": "联系方式",
+      "type": "input",
+      "value": "工作日在线 · 欢迎交流"
+    },
+    {
+      "name": "contactHeadline",
+      "label": "联系标题",
+      "group": "联系方式",
+      "type": "input",
+      "value": "欢迎咨询软件试用、技术交流与定制合作"
+    },
+    {
+      "name": "contactDescription",
+      "label": "联系说明",
+      "group": "联系方式",
+      "type": "textarea",
+      "value": ""
+    },
+    {
+      "name": "contactServices",
+      "label": "服务范围",
+      "group": "联系方式",
+      "type": "input",
+      "value": "",
+      "note": "服务项用逗号分隔。"
+    },
+    {
+      "name": "contactEmail",
+      "label": "邮箱",
+      "group": "联系方式",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "contactWechat",
+      "label": "微信号",
+      "group": "联系方式",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "contactQq",
+      "label": "QQ 号或群号",
+      "group": "联系方式",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "contactQr",
+      "label": "主二维码",
+      "group": "联系方式",
+      "type": "picture-upload",
+      "value": ""
+    },
+    {
+      "name": "contactQrCaption",
+      "label": "主二维码说明",
+      "group": "联系方式",
+      "type": "input",
+      "value": "微信扫码联系 / 技术支持"
+    },
+    {
+      "name": "contactQrSecondary",
+      "label": "副二维码",
+      "group": "联系方式",
+      "type": "picture-upload",
+      "value": ""
+    },
+    {
+      "name": "contactQrSecondaryCaption",
+      "label": "副二维码说明",
+      "group": "联系方式",
+      "type": "input",
+      "value": "更新通知与交流群"
+    },
+    {
+      "name": "homePostCount",
+      "label": "首页文章数",
+      "group": "博客",
+      "type": "select",
+      "value": "6",
+      "note": "首页最新文章区块显示的篇数。",
+      "options": [
+        {
+          "label": "不显示",
+          "value": "0"
+        },
+        {
+          "label": "3 篇",
+          "value": "3"
+        },
+        {
+          "label": "6 篇",
+          "value": "6"
+        },
+        {
+          "label": "9 篇",
+          "value": "9"
+        },
+        {
+          "label": "12 篇",
+          "value": "12"
+        }
+      ]
+    },
+    {
+      "name": "homePostsTitle",
+      "label": "首页文章区块标题",
+      "group": "博客",
+      "type": "input",
+      "value": "最新文章"
+    },
+    {
+      "name": "themePreset",
+      "label": "配色预设",
+      "group": "外观",
+      "type": "select",
+      "value": "dark",
+      "note": "访客在顶栏切换配色后，以访客的选择为准。",
+      "options": [
+        {
+          "label": "暗夜深邃",
+          "value": "dark"
+        },
+        {
+          "label": "极简留白",
+          "value": "light"
+        },
+        {
+          "label": "深空星云",
+          "value": "nebula"
+        },
+        {
+          "label": "薄荷清透",
+          "value": "mint"
+        },
+        {
+          "label": "暖暮琥珀",
+          "value": "dusk"
+        }
+      ]
+    },
+    {
+      "name": "defaultColorMode",
+      "label": "默认明暗模式",
+      "group": "外观",
+      "type": "select",
+      "value": "dark",
+      "note": "极简留白和薄荷清透预设默认使用浅色。",
+      "options": [
+        {
+          "label": "深色",
+          "value": "dark"
+        },
+        {
+          "label": "浅色",
+          "value": "light"
+        },
+        {
+          "label": "跟随系统",
+          "value": "system"
+        }
+      ]
+    },
+    {
+      "name": "bgImage",
+      "label": "全站壁纸",
+      "group": "外观",
+      "type": "picture-upload",
+      "value": "",
+      "note": "设置后替换首屏和页脚的默认配图。"
+    },
+    {
+      "name": "bgBlur",
+      "label": "壁纸模糊程度",
+      "group": "外观",
+      "type": "select",
+      "value": "12",
+      "options": [
+        {
+          "label": "不模糊",
+          "value": "0"
+        },
+        {
+          "label": "轻度",
+          "value": "6"
+        },
+        {
+          "label": "中度",
+          "value": "12"
+        },
+        {
+          "label": "重度",
+          "value": "20"
+        }
+      ]
+    },
+    {
+      "name": "heroBg",
+      "label": "首屏配图",
+      "group": "外观",
+      "type": "picture-upload",
+      "value": "",
+      "note": "留空时使用主题自带配图。"
+    },
+    {
+      "name": "footerBg",
+      "label": "页脚配图",
+      "group": "外观",
+      "type": "picture-upload",
+      "value": "",
+      "note": "留空时使用主题自带配图。"
+    },
+    {
+      "name": "cardBlur",
+      "label": "卡片毛玻璃效果",
+      "group": "外观",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "name": "clickEffect",
+      "label": "点击波纹效果",
+      "group": "外观",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "name": "icp",
+      "label": "ICP 备案号",
+      "group": "页脚",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "policeIcp",
+      "label": "公安备案号",
+      "group": "页脚",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "footerNote",
+      "label": "页脚附注",
+      "group": "页脚",
+      "type": "input",
+      "value": "",
+      "note": "显示在版权信息后。"
+    }
+  ]
+}

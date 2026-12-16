@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{# 分类列表：分类卡片（封面、名称、说明、文章数） #}
+
+{% block title %}分类 - {{ theme_config.siteName }}{% endblock %}
+{% block body_class %}vc-page-categories{% endblock %}
+
+{% block content %}
+<div class="zyyo-container zyyo-subpage-wrap">
+  {% set pageIndex = "CATEGORIES" %}{% set pageTitle = "分类" %}{% set pageDesc = "" %}{% set pageCount = 0 %}
+  {% include "partials/page-head.html" %}
+  {% if categories %}
+  <div class="vc-category-grid">
+    {% for category in categories %}
+    <a class="glass-card vc-category-card" href="{{ category.link }}">
+      {% if category.cover %}<span class="vc-category-card__cover"><img src="{{ category.cover }}" alt="" loading="lazy" decoding="async"></span>{% endif %}
+      <span class="vc-category-card__body">
+        <span class="vc-category-card__count">{{ category.count }} 篇</span>
+        <strong class="vc-category-card__name">{{ category.name }}</strong>
+        {% if category.description %}<span class="vc-category-card__desc">{{ category.description }}</span>{% endif %}
+      </span>
+      <span class="site-row__arrow" aria-hidden="true">↗</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  {% set emptyTitle = "暂无分类" %}{% set emptyDesc = "给文章设置分类后会显示在这里。" %}
+  {% include "partials/empty-state.html" %}
+  {% endif %}
+</div>
+{% endblock %}

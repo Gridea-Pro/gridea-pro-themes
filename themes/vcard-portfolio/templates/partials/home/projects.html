@@ -1,0 +1,46 @@
+{# 软件作品：搜索、状态与类型筛选、技术栈筛选、作品卡片网格（筛选栏由脚本按卡片数据生成） #}
+<section id="section-projects" class="editorial-section editorial-section--projects" aria-labelledby="section-projects-heading">
+  <div class="zyyo-container">
+    <div class="editorial-head editorial-head--split">
+      <div>
+        <span class="editorial-index">SOFTWARE</span>
+        <h2 id="section-projects-heading" class="editorial-title">{{ theme_config.projectsTitle|default:"软件作品与项目" }}</h2>
+      </div>
+      <div class="project-search-box" data-project-search-wrap hidden>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="search" class="project-search-input" data-project-search placeholder="搜索项目名称、简介或技术栈..." aria-label="搜索软件项目">
+      </div>
+    </div>
+
+    <div class="project-toolbar" data-stack-filter hidden>
+      <div class="project-toolbar__main">
+        <div class="project-facet-bar" role="toolbar" aria-label="按状态与类型筛选" data-project-facet-list hidden>
+          <span class="project-facet-bar__indicator" data-facet-indicator aria-hidden="true"></span>
+        </div>
+        <div class="project-toolbar__controls">
+          <button type="button" class="stack-drawer-toggle" data-stack-drawer-toggle aria-expanded="false" hidden>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+            <span data-stack-toggle-label>技术栈筛选</span>
+            <span class="stack-drawer-toggle__caret" aria-hidden="true">▾</span>
+          </button>
+        </div>
+      </div>
+      <div class="project-stack-drawer" data-stack-drawer hidden>
+        <div class="stack-filter-bar__buttons" role="toolbar" aria-label="技术栈筛选" data-stack-filter-list></div>
+      </div>
+    </div>
+
+    <div class="projects-grid" data-project-grid>
+      {% for item in theme_config.projects %}{% if item.title and not item.hidden %}
+      {% include "partials/project-card.html" %}
+      {% endif %}{% endfor %}
+    </div>
+
+    <p class="filter-empty-notice" data-stack-filter-empty hidden>没有符合当前筛选或搜索条件的软件项目。</p>
+  </div>
+</section>

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{# 关于页：/about/。展示个人资料（头像、名称、身份、简介、社交链接、个人标签）、个人简介卡片与联系方式 #}
+
+{% block title %}关于 - {{ theme_config.siteName }}{% endblock %}
+{% block body_class %}vc-page-about{% endblock %}
+
+{% block content %}
+{% set aboutAvatar = theme_config.profileAvatar|default:config.avatar %}
+{% set aboutName = theme_config.displayName|default:theme_config.siteName %}
+<div class="zyyo-container zyyo-subpage-wrap">
+  {% set pageIndex = "ABOUT" %}{% set pageTitle = "关于" %}{% set pageDesc = "" %}{% set pageCount = 0 %}
+  {% include "partials/page-head.html" %}
+  <article class="glass-card project-detail-card vc-about">
+    <header class="vc-about__identity">
+      {% if aboutAvatar %}<img class="vc-about__avatar" src="{{ aboutAvatar }}" alt="{{ aboutName }}" width="72" height="72" decoding="async">{% endif %}
+      <div>
+        <h2 class="vc-about__name">{{ aboutName }}</h2>
+        {% if theme_config.roleTitle or theme_config.location %}
+        <p class="vc-about__role">
+          {% if theme_config.roleTitle %}<span>{{ theme_config.roleTitle }}</span>{% endif %}
+          {% if theme_config.roleTitle and theme_config.location %}<span aria-hidden="true">·</span>{% endif %}
+          {% if theme_config.location %}<span>{{ theme_config.location }}</span>{% endif %}
+        </p>
+        {% endif %}
+      </div>
+    </header>
+
+    <div class="prose vc-prose">
+      {% if theme_config.welcomeSubtitle or theme_config.siteDescription %}<p class="vc-about__lead">{{ theme_config.welcomeSubtitle|default:theme_config.siteDescription }}</p>{% endif %}
+      {% if theme_config.bio %}<p>{{ theme_config.bio }}</p>{% endif %}
+      {% if theme_config.timelineIntro %}<p>{{ theme_config.timelineIntro }}</p>{% endif %}
+    </div>
+
+    {% if theme_config.profileTags %}
+    <ul class="hero-tags vc-about__tags" aria-label="个人标签">
+      {% for t in theme_config.profileTags %}{% if t.label %}<li class="hero-tag">{{ t.label }}</li>{% endif %}{% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if theme_config.socialLinks %}
+    <ul class="hero-socials vc-about__socials" aria-label="社交与联系方式">
+      {% for s in theme_config.socialLinks %}{% if s.label and s.url %}
+      <li>
+        <a class="hero-social-pill" href="{{ s.url }}"{% if "://" in s.url %} target="_blank" rel="noopener noreferrer"{% endif %} title="{{ s.label }}">
+          {% set iconName = s.icon %}{% include "partials/site-icon.html" %}
+          <span>{{ s.label }}</span>
+        </a>
+      </li>
+      {% endif %}{% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if theme_config.contactEmail %}
+    <div class="contact-channels vc-about__contact">
+      <div class="contact-channel-row">
+        <div class="contact-channel-row__meta">
+          <span class="contact-channel-row__label">EMAIL · 邮箱</span>
+          <a class="contact-channel-row__value" href="mailto:{{ theme_config.contactEmail }}">{{ theme_config.contactEmail }}</a>
+        </div>
+        <div class="contact-channel-row__actions">
+          <a class="btn btn--secondary btn--sm" href="mailto:{{ theme_config.contactEmail }}">发邮件 ↗</a>
+          <button type="button" class="btn btn--ghost btn--sm" data-copy-text="{{ theme_config.contactEmail }}">复制</button>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    {% include "partials/comments.html" %}
+  </article>
+</div>
+{% endblock %}

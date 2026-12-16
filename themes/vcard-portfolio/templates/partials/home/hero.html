@@ -1,0 +1,101 @@
+{# 首屏：头像与身份信息、问候标题、简介、跳转按钮、社交链接与个人标签、右下角时钟读数 #}
+{% set heroAvatar = theme_config.profileAvatar|default:config.avatar %}
+{% set heroName = theme_config.displayName|default:theme_config.siteName %}
+{% set heroSubline = theme_config.welcomeSubtitle|default:theme_config.siteDescription %}
+<section class="hero-stage" aria-labelledby="hero-heading">
+  {% if not theme_config.bgImage or theme_config.heroBg %}
+  <div class="hero-stage__backdrop" aria-hidden="true" data-hero-parallax>
+    {% if theme_config.heroBg %}
+    <img src="{{ theme_config.heroBg }}" alt="" class="hero-stage__artwork hero-stage__artwork--custom" loading="eager" decoding="async">
+    {% else %}
+    <img src="/media/art/hero-lissajous.webp" alt="" class="hero-stage__artwork" loading="eager" decoding="async">
+    {% endif %}
+    <div class="hero-stage__vignette"></div>
+  </div>
+  {% endif %}
+
+  <div class="zyyo-container hero-stage__grid">
+    <div class="hero-stage__content">
+      <div class="hero-identity-row">
+        {% if heroAvatar %}
+        <div class="hero-avatar">
+          <img src="{{ heroAvatar }}" alt="{{ heroName }}" width="48" height="48" decoding="async">
+        </div>
+        {% endif %}
+        {% if theme_config.showGreeting %}
+        <p class="hero-eyebrow">
+          <span class="hero-eyebrow__dot" aria-hidden="true"></span>
+          <span data-greeting-text>欢迎访问个人主页</span>
+          {% if theme_config.roleTitle %}<span class="hero-eyebrow__sep">·</span><span>{{ theme_config.roleTitle }}</span>{% endif %}
+          {% if theme_config.location %}<span class="hero-eyebrow__sep">·</span><span>{{ theme_config.location }}</span>{% endif %}
+        </p>
+        {% endif %}
+      </div>
+
+      <h1 id="hero-heading" class="hero-headline">
+        {% if theme_config.welcomePrefix %}<span class="hero-headline__line">{{ theme_config.welcomePrefix }} </span>{% endif %}
+        <span class="hero-headline__line hero-headline__accent">{{ theme_config.welcomeHighlight|default:heroName }}</span>
+        {% if theme_config.welcomeSuffix %}<span class="hero-headline__line"> {{ theme_config.welcomeSuffix }}</span>{% endif %}
+      </h1>
+
+      {% if heroSubline %}<p class="hero-subline">{{ heroSubline }}</p>{% endif %}
+      {% if theme_config.bio %}<p class="hero-bio-note">{{ theme_config.bio }}</p>{% endif %}
+
+      {% if hasAnySection or hasHomePosts %}
+      <div class="hero-actions">
+        {% if hasProjects %}
+        <a class="btn btn--primary" href="#section-projects"><span>探索软件作品</span><span aria-hidden="true">↓</span></a>
+        {% elif hasSites %}
+        <a class="btn btn--primary" href="#section-sites"><span>常用站点导览</span><span aria-hidden="true">↓</span></a>
+        {% elif hasSkills %}
+        <a class="btn btn--primary" href="#section-skills"><span>技术栈与工具</span><span aria-hidden="true">↓</span></a>
+        {% elif hasAiUsage %}
+        <a class="btn btn--primary" href="#section-ai-usage"><span>查看 AI 用量</span><span aria-hidden="true">↓</span></a>
+        {% elif hasTimeline %}
+        <a class="btn btn--primary" href="#section-timeline"><span>开发历程与里程碑</span><span aria-hidden="true">↓</span></a>
+        {% elif hasContact %}
+        <a class="btn btn--primary" href="#section-contact"><span>联系与技术支持</span><span aria-hidden="true">↓</span></a>
+        {% elif hasHomePosts %}
+        <a class="btn btn--primary" href="#section-posts"><span>阅读最新文章</span><span aria-hidden="true">↓</span></a>
+        {% endif %}
+        {% if hasProjects and hasSites %}
+        <a class="btn btn--ghost" href="#section-sites"><span>常用站点导览</span></a>
+        {% endif %}
+        {% if hasContact and (hasProjects or hasSites or hasSkills or hasTimeline) %}
+        <a class="btn btn--ghost" href="#section-contact"><span>联系与支持</span></a>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      {% if theme_config.socialLinks or theme_config.profileTags %}
+      <div class="hero-meta-strip">
+        {% if theme_config.socialLinks %}
+        <ul class="hero-socials" aria-label="社交与联系方式">
+          {% for s in theme_config.socialLinks %}{% if s.label and s.url %}
+          <li>
+            <a class="hero-social-pill" href="{{ s.url }}"{% if "://" in s.url %} target="_blank" rel="noopener noreferrer"{% endif %} aria-label="{{ s.label }}" title="{{ s.label }}">
+              {% set iconName = s.icon %}{% include "partials/site-icon.html" %}
+              <span>{{ s.label }}</span>
+            </a>
+          </li>
+          {% endif %}{% endfor %}
+        </ul>
+        {% endif %}
+        {% if theme_config.profileTags %}
+        <ul class="hero-tags" aria-label="个人标签">
+          {% for t in theme_config.profileTags %}{% if t.label %}<li class="hero-tag">{{ t.label }}</li>{% endif %}{% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="hero-readout" aria-hidden="true">
+      <span class="hero-readout__rule"></span>
+      <span class="hero-readout__text">
+        <span data-live-clock>00:00</span>
+        {% if theme_config.sinceYear %}<span> · SINCE </span><span>{{ theme_config.sinceYear }}</span>{% else %}<span> · HARMONIC PORTAL</span>{% endif %}
+      </span>
+    </div>
+  </div>
+</section>
