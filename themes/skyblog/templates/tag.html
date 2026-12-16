@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block page %}topics{% endblock %}
+{% block title %}# {{ current_tag.name }}{% if pagination and pagination.currentPage > 1 %} · 第 {{ pagination.currentPage }} 页{% endif %} · {{ config.siteName }}{% endblock %}
+{% block content %}
+<section class="py-8 sm:py-12 sb-page-head">
+  <div class="topic-title inline-flex items-center gap-2">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4 7 20M17 4l-2 16M4 9h16M3 15h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9 4 7 20" stroke="var(--color-link)" stroke-width="2" stroke-linecap="round"/></svg>
+    <h1 class="text-2xl font-semibold text-ink"># {{ current_tag.name }}</h1>
+    <span class="topic-current-count">{% if pagination %}{{ pagination.totalPosts }}{% else %}{{ current_tag.count }}{% endif %} 篇文章</span>
+  </div>
+</section>
+{% include "partials/post-masonry.html" %}
+{% include "partials/pagination.html" %}
+{% endblock %}

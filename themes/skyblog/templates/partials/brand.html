@@ -1,0 +1,17 @@
+{# 站点标识：文字 / 首字图标 / 图片，与原主题 brand-lockup 结构一致 #}
+{% if theme_config.brandTitle %}{% set brand_title = theme_config.brandTitle %}{% else %}{% set brand_title = config.siteName|default:"S" %}{% endif %}
+{% if theme_config.brandImage %}{% set brand_image = theme_config.brandImage %}{% else %}{% set brand_image = config.avatar %}{% endif %}
+{% if theme_config.brandDisplay == "logo" or theme_config.brandDisplay == "image" %}{% set brand_display = theme_config.brandDisplay %}{% else %}{% set brand_display = "text" %}{% endif %}
+<span class="brand-lockup brand-lockup--{{ brand_display }}">
+  {% if brand_display == "logo" or brand_display == "image" and not brand_image %}
+  <span class="brand-icon" aria-hidden="true"><span class="brand-mark"><span>{{ brand_title|slice:":1" }}</span></span></span>
+  {% elif brand_display == "image" %}
+  <img class="brand-image" src="{{ brand_image }}" alt="" width="36" height="36">
+  {% endif %}
+  {% if brand_display == "text" %}
+  <span class="brand-copy">
+    <strong>{{ brand_title }}</strong>
+    {% if theme_config.brandSubtitle %}<small>{{ theme_config.brandSubtitle }}</small>{% endif %}
+  </span>
+  {% endif %}
+</span>

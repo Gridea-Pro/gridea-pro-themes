@@ -1,0 +1,40 @@
+{# SkyBlog 外壳：桌面左侧栏 + 内容区，移动端顶栏 + 底部悬浮导航。结构与类名沿用 sky blog4 原主题。 #}
+<!DOCTYPE html>
+<html lang="{{ theme_config.language|default:"zh-CN" }}"
+  data-theme-toggle-enabled="{% if theme_config.showThemeToggle == false %}false{% else %}true{% endif %}"
+  data-color-scheme="{{ theme_config.colorScheme|default:"auto" }}"
+  data-sidebar-density="{% if theme_config.sidebarDensity == "compact" %}compact{% else %}balanced{% endif %}"
+  data-feed-density="{% if theme_config.feedDensity == "compact" %}compact{% else %}balanced{% endif %}"
+  data-brand-palette="{{ theme_config.palette|default:"coral" }}"
+  data-brand-primary="{{ theme_config.primaryColor|default:"#FF2442" }}"
+  data-brand-secondary="{{ theme_config.secondaryColor|default:"#E91536" }}"
+  data-brand-highlight="{{ theme_config.highlightColor|default:"#FF6878" }}">
+<head>
+  {% include "partials/head.html" %}
+  <title>{% block title %}{{ config.siteName }}{% endblock %}</title>
+</head>
+<body class="bg-page text-ink" data-page="{% block page %}{% endblock %}">
+  <a href="#page-root" class="skip-link">跳到主内容</a>
+  <div class="xhs-app-shell flex min-h-[100dvh]">
+    {% include "partials/sidebar.html" %}
+    <div class="xhs-workspace flex min-w-0 flex-1 flex-col">
+      {% include "partials/topbar.html" %}
+      <main id="page-root" tabindex="-1" class="xhs-main min-w-0 flex-1">
+        <div class="xhs-content-canvas">
+          {% block content %}{% endblock %}
+          <footer class="mobile-legal-footer lg:hidden" aria-label="备案信息">
+            {% include "partials/legal.html" %}
+          </footer>
+          {% if theme_config.footerInfo %}<div class="site-footer sb-footer-info">{{ theme_config.footerInfo|safe }}</div>{% endif %}
+        </div>
+      </main>
+    </div>
+    {% include "partials/dock.html" %}
+  </div>
+  {% if theme_config.showSearch != false %}{% include "partials/search.html" %}{% endif %}
+  <p id="app-status" class="app-status" role="status" aria-live="polite" aria-atomic="true"></p>
+  <script src="/scripts/skyblog.js" defer></script>
+  {% block scripts %}{% endblock %}
+  {% if theme_config.customJS %}<script>{{ theme_config.customJS|safe }}</script>{% endif %}
+</body>
+</html>

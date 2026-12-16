@@ -1,0 +1,29 @@
+{# 导航栏目：读取 Gridea Pro「菜单」，没有菜单时用原主题的默认四项。
+   使用前先 set nav_mode = "side"（桌面侧栏）或 "dock"（移动端底栏）。 #}
+{% if menus %}
+  {% for menu in menus %}
+    {% if nav_mode == "side" or forloop.Counter <= 6 %}
+      {% if menu.link == "/" %}{% set section = "home" %}
+      {% elif "about" in menu.link %}{% set section = "about" %}
+      {% elif "memos" in menu.link %}{% set section = "moments" %}
+      {% elif "archives" in menu.link or "/post" in menu.link or "blog" in menu.link %}{% set section = "archives" %}
+      {% elif "categor" in menu.link %}{% set section = "categories" %}
+      {% elif "tag" in menu.link %}{% set section = "topics" %}
+      {% elif "link" in menu.link %}{% set section = "links" %}
+      {% else %}{% set section = "link" %}{% endif %}
+      <a class="{% if nav_mode == "side" %}side-nav-item nav-link{% else %}mobile-dock-item{% endif %}" href="{{ menu.link }}" data-nav="{{ section }}" title="{{ menu.name }}"{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>
+        <span class="{% if nav_mode == "side" %}nav-icon{% else %}mobile-dock-icon{% endif %}" aria-hidden="true">{% include "partials/nav-icon.html" %}</span>
+        <span class="{% if nav_mode == "side" %}side-nav-label truncate{% else %}mobile-dock-label dui-dock-label{% endif %}">{{ menu.name }}</span>
+      </a>
+    {% endif %}
+  {% endfor %}
+{% else %}
+  {% set section = "home" %}
+  <a class="{% if nav_mode == "side" %}side-nav-item nav-link{% else %}mobile-dock-item{% endif %}" href="/" data-nav="home" title="首页"><span class="{% if nav_mode == "side" %}nav-icon{% else %}mobile-dock-icon{% endif %}" aria-hidden="true">{% include "partials/nav-icon.html" %}</span><span class="{% if nav_mode == "side" %}side-nav-label truncate{% else %}mobile-dock-label dui-dock-label{% endif %}">首页</span></a>
+  {% set section = "archives" %}
+  <a class="{% if nav_mode == "side" %}side-nav-item nav-link{% else %}mobile-dock-item{% endif %}" href="/archives/" data-nav="archives" title="文章"><span class="{% if nav_mode == "side" %}nav-icon{% else %}mobile-dock-icon{% endif %}" aria-hidden="true">{% include "partials/nav-icon.html" %}</span><span class="{% if nav_mode == "side" %}side-nav-label truncate{% else %}mobile-dock-label dui-dock-label{% endif %}">文章</span></a>
+  {% set section = "categories" %}
+  <a class="{% if nav_mode == "side" %}side-nav-item nav-link{% else %}mobile-dock-item{% endif %}" href="/{{ theme_config.categoriesPath|default:"categories" }}/" data-nav="categories" title="分类"><span class="{% if nav_mode == "side" %}nav-icon{% else %}mobile-dock-icon{% endif %}" aria-hidden="true">{% include "partials/nav-icon.html" %}</span><span class="{% if nav_mode == "side" %}side-nav-label truncate{% else %}mobile-dock-label dui-dock-label{% endif %}">分类</span></a>
+  {% set section = "topics" %}
+  <a class="{% if nav_mode == "side" %}side-nav-item nav-link{% else %}mobile-dock-item{% endif %}" href="/{{ theme_config.tagsPath|default:"tags" }}/" data-nav="topics" title="标签"><span class="{% if nav_mode == "side" %}nav-icon{% else %}mobile-dock-icon{% endif %}" aria-hidden="true">{% include "partials/nav-icon.html" %}</span><span class="{% if nav_mode == "side" %}side-nav-label truncate{% else %}mobile-dock-label dui-dock-label{% endif %}">标签</span></a>
+{% endif %}

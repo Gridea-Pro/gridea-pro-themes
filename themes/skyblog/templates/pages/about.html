@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block page %}about{% endblock %}
+{% block title %}关于 · {{ config.siteName }}{% endblock %}
+{% block content %}
+<article class="page-detail content-reader">
+  <div class="post-author-bar sheet-author-info sb-about-head">
+    <span class="sheet-avatar" aria-hidden="true">
+      {% if config.avatar %}<img src="{{ config.avatar }}" alt="{{ config.siteName }}" width="64" height="64">
+      {% else %}<em>{{ config.siteName|default:"关"|slice:":1" }}</em>{% endif %}
+    </span>
+    <div class="min-w-0 flex-1">
+      <p class="truncate text-sm font-medium leading-tight text-ink sm:text-[15px]">{{ config.siteName }}</p>
+      {% if config.siteDescription %}<p class="mt-0.5 text-xs leading-tight text-faint">{{ config.siteDescription }}</p>{% endif %}
+    </div>
+  </div>
+  <h1 class="page-title">关于</h1>
+  <div class="prose-xhs page-body">
+    {% if theme_config.aboutContent %}{{ theme_config.aboutContent|safe }}{% else %}<p>{{ config.siteDescription|default:"这里还没有介绍。" }}</p>{% endif %}
+  </div>
+</article>
+{% endblock %}
