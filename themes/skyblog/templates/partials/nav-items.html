@@ -13,8 +13,16 @@
       {% elif "tag" in menu.link %}{% set section = "topics" %}
       {% elif "link" in menu.link %}{% set section = "links" %}
       {% else %}{% set section = "link" %}{% endif %}
-      {% if nav_mode == "dock" and menu.children and (not menu.link or menu.link|slice:":1" == "#") %}
-      {# 只用来分组、链接为 # 的父菜单：底栏里点它打开「更多菜单」查看子菜单 #}
+      {# 只用来分组的父菜单：链接为 #（Gridea Pro 会把「内部」类型的 # 改写成 /#）或为空 #}
+      {% set is_group = not menu.link or menu.link|slice:":1" == "#" or menu.link|slice:":2" == "/#" %}
+      {% if is_group and nav_mode == "side" %}
+      {# 侧栏：分组父菜单显示成不可点的标题，子菜单列在下面 #}
+      <span class="side-nav-item sb-nav-group">
+        <span class="nav-icon" aria-hidden="true">{% include "partials/nav-icon.html" %}</span>
+        <span class="side-nav-label truncate">{{ menu.name }}</span>
+      </span>
+      {% elif is_group and nav_mode == "dock" and menu.children %}
+      {# 底栏：点分组父菜单打开「更多菜单」查看子菜单 #}
       <button type="button" class="mobile-dock-item" data-open-menu data-nav="{{ section }}" title="{{ menu.name }}" aria-haspopup="dialog" aria-expanded="false">
         <span class="mobile-dock-icon" aria-hidden="true">{% include "partials/nav-icon.html" %}</span>
         <span class="mobile-dock-label dui-dock-label">{{ menu.name }}</span>

@@ -60,7 +60,7 @@
     items.forEach(function (item) {
       if (item.target === '_blank') return;
       var href = item.getAttribute('href') || '';
-      if (!href || href.charAt(0) === '#') return;
+      if (!href || href.charAt(0) === '#' || href.indexOf('/#') === 0) return;
       var url;
       try { url = new URL(href, location.href); } catch (e) { return; }
       if (url.origin !== location.origin) return;

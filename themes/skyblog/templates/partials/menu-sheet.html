@@ -14,7 +14,8 @@
       {% elif "tag" in menu.link %}{% set section = "topics" %}
       {% elif "link" in menu.link %}{% set section = "links" %}
       {% else %}{% set section = "link" %}{% endif %}
-      {% if not menu.link or menu.link|slice:":1" == "#" %}
+      {% set is_group = not menu.link or menu.link|slice:":1" == "#" or menu.link|slice:":2" == "/#" %}
+      {% if is_group %}
         {% if menu.children %}<p class="sb-menu-group">{{ menu.name }}</p>{% endif %}
       {% elif forloop.Counter > 6 %}
       <a class="side-nav-item sb-menu-item" href="{{ menu.link }}" data-nav="{{ section }}" title="{{ menu.name }}"{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}><span class="side-nav-label truncate">{{ menu.name }}</span></a>
