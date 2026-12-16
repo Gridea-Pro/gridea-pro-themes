@@ -324,7 +324,7 @@ function ne() {
           : r >= 12 && r < 18
             ? (i = "下午好，探索产品与工程细节")
             : r >= 18 && r < 23
-              ? (i = "晚上好，欢迎浏览作品与导航")
+              ? (i = "晚上好，欢迎浏览作品与导览")
               : (i = "夜深了，注意休息"),
           t.forEach((l) => {
             l.textContent = i;
@@ -487,7 +487,7 @@ function St(t) {
       n.classList.add("is-zoomable"),
       n.title || (n.title = "点击放大查看原图"),
       n.addEventListener("click", (e) => {
-        e.stopPropagation();
+        (e.stopPropagation(), n.closest("a") && e.preventDefault());
         const a =
           n
             .closest("figure")
@@ -1077,7 +1077,7 @@ function le() {
       const S = document.createElement("summary");
       S.className = "changelog-panel__summary";
       const h = document.createElement("span");
-      h.textContent = "版本更新日志（Changelog）";
+      h.textContent = "更新日志";
       const T = document.createElement("span");
       return (
         (T.className = "changelog-panel__hint"),
@@ -1148,7 +1148,7 @@ function le() {
         }
         if (T) {
           const b = document.createElement("span");
-          ((b.className = `badge badge--ownership ${T === "原创作品" ? "badge--ownership-original" : "badge--ownership-fork"}`),
+          ((b.className = `badge badge--ownership ${T === "原创" ? "badge--ownership-original" : "badge--ownership-fork"}`),
             (b.textContent = T),
             e.appendChild(b));
         }
@@ -1209,7 +1209,7 @@ function le() {
           const N = document.createElement("div");
           if (((N.className = "project-mirror-bar"), x)) {
             const D = Mt(x);
-            D && N.appendChild(R(D, "备用 / 网盘下载 ↗", !1));
+            D && N.appendChild(R(D, "备用下载 ↗", !1));
           }
           if ($) {
             const D = document.createElement("div");
@@ -1268,11 +1268,11 @@ function le() {
           (M.hidden = M.childElementCount === 0)),
         _ &&
           (_.replaceChildren(),
-          rt && _.appendChild(R(rt, "立即下载", !0, !0)),
+          rt && _.appendChild(R(rt, "下载安装包", !0, !0)),
           pt && _.appendChild(R(pt, "在线演示", !rt)),
           wt && _.appendChild(R(wt, "源码仓库", !1)),
           gt && _.appendChild(R(gt, "文档", !1)),
-          E && _.appendChild(R(E, "独立二级页 ↗", !1)),
+          E && _.appendChild(R(E, "查看详情页 ↗", !1)),
           (_.hidden = _.childElementCount === 0)));
       const nt = C.getBoundingClientRect(),
         Q = nt.left + nt.width / 2 - window.innerWidth / 2,
@@ -2171,7 +2171,7 @@ function ye() {
             Date.now() - W.ts < 300 * 1e3 &&
             Array.isArray(W.data?.days)
           ) {
-            ((S = W.data), (h = "远程同步（缓存）"), rt());
+            ((S = W.data), (h = "数据地址缓存"), rt());
             return;
           }
         }
@@ -2181,7 +2181,7 @@ function ye() {
         if ($.ok) {
           const W = await $.json();
           if (W && Array.isArray(W.days)) {
-            ((S = W), (h = "远程实时同步"));
+            ((S = W), (h = "数据地址"));
             try {
               window.sessionStorage.setItem(
                 x,
@@ -2195,11 +2195,11 @@ function ye() {
       } catch {}
     }
     if (v) {
-      ((S = v), (h = "快照同步"), rt());
+      ((S = v), (h = "内嵌数据"), rt());
       return;
     }
     if (i) {
-      ((S = he()), (h = "演示模式"), rt());
+      ((S = he()), (h = "演示数据"), rt());
       return;
     }
     q && (q.hidden = !0);

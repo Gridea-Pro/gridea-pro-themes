@@ -42,7 +42,7 @@
 | 页脚 | `partials/footer.html` | 站点简介、首页区块链接、版权、ICP 与公安备案、Gridea Pro 的页脚信息 |
 | 首页区块 | `partials/home/*.html` | hero、sites、projects、skills、ai-usage、timeline、posts、contact |
 | 作品卡片 | `partials/project-card.html` `project-actions.html` | 与原主题一致的卡片和详情弹窗数据 |
-| 图标 | `partials/site-icon.html` | 原主题的 12 个线性图标 |
+| 图标 | `partials/site-icon.html` | 13 个线性图标：原主题的 12 个，加新增的链接图标 |
 | 文章卡片 | `partials/post-card.html` `post-list.html` | 有封面时显示图文卡片；置顶文章带「置顶」标记 |
 | 分页 | `partials/pagination.html` | 上一页 / 当前页 / 下一页 |
 | 上一篇 / 下一篇 | `partials/post-nav.html` | |

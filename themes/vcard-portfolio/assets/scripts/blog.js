@@ -181,6 +181,8 @@
       if (root.hidden) return;
       root.hidden = true;
       html.classList.remove("vc-search-open");
+      input.setAttribute("aria-expanded", "false");
+      input.removeAttribute("aria-activedescendant");
       if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
     }
 
@@ -268,20 +270,30 @@
       var trigger = item.firstElementChild;
       if (trigger) trigger.setAttribute("aria-expanded", on ? "true" : "false");
     }
+    // 记录最近一次指针类型：触屏轻触会补发 mouseenter，不能让它抢先展开菜单
+    var lastPointer = "mouse";
+    function notePointer(e) { lastPointer = e.pointerType || "mouse"; }
+    doc.addEventListener("pointerdown", notePointer, true);
+    doc.addEventListener("pointermove", notePointer, true);
     items.forEach(function (item) {
       var trigger = item.firstElementChild;
-      var touched = false;
-      item.addEventListener("pointerdown", function (e) {
-        touched = e.pointerType === "touch";
-      });
       trigger.addEventListener("click", function (e) {
-        if (touched && !item.classList.contains("is-open")) {
+        if (lastPointer === "touch" && !item.classList.contains("is-open")) {
           e.preventDefault();
           items.forEach(function (other) { setOpen(other, other === item); });
         }
       });
       item.addEventListener("mouseenter", function () {
+        if (lastPointer === "touch") return;
         if (!item.classList.contains("is-dismissed")) setOpen(item, true);
+      });
+      trigger.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowDown") return;
+        e.preventDefault();
+        item.classList.remove("is-dismissed");
+        setOpen(item, true);
+        var first = item.querySelector(".vc-nav-dropdown a");
+        if (first) first.focus();
       });
       item.addEventListener("mouseleave", function () {
         item.classList.remove("is-dismissed");
