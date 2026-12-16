@@ -1,0 +1,80 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAFAFB">
+<link rel="icon" href="/favicon.ico">
+{% if theme_config.feedEnabled %}<link rel="alternate" type="application/rss+xml" title="{{ config.siteName }}" href="/feed.xml">{% endif %}
+{# 明暗模式与强调色在首屏前就要定好，避免闪白。逻辑移植自 sky blog4 原主题的内联脚本（GPL-3.0）。 #}
+<script>
+(function () {
+  var root = document.documentElement;
+  var storageKey = 'skyblog-color-scheme';
+  var mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  var configured = ['light', 'dark', 'auto'].indexOf(root.dataset.colorScheme) >= 0 ? root.dataset.colorScheme : 'auto';
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var colorPattern = /^#[\da-f]{6}$/i;
+  function toRgb(v) { var h = v.slice(1); return [0, 2, 4].map(function (o) { return parseInt(h.slice(o, o + 2), 16); }); }
+  function toHex(c) { return ('#' + c.map(function (x) { return Math.round(x).toString(16).padStart(2, '0'); }).join('')).toUpperCase(); }
+  function mix(a, b, t) { var x = toRgb(a), y = toRgb(b); return toHex(x.map(function (c, i) { return c + (y[i] - c) * t; })); }
+  function lum(v) { return toRgb(v).map(function (c) { var n = c / 255; return n > 0.04045 ? Math.pow((n + 0.055) / 1.055, 2.4) : n / 12.92; }).reduce(function (s, c, i) { return s + c * [0.2126, 0.7152, 0.0722][i]; }, 0); }
+  function contrast(a, b) { var v = [lum(a), lum(b)].sort(function (p, q) { return q - p; }); return (v[0] + 0.05) / (v[1] + 0.05); }
+  function ensureContrast(fg, bg, toward) {
+    if (contrast(fg, bg) >= 4.5) return fg.toUpperCase();
+    for (var s = 1; s <= 100; s++) { var c = mix(fg, toward, s / 100); if (contrast(c, bg) >= 4.5) return c; }
+    return toward;
+  }
+  var palettes = { coral: ['#FF2442', '#E91536', '#FF6878'], pine: ['#098273', '#075E57', '#54C9A0'], indigo: ['#535AD8', '#4436AC', '#9699FA'] };
+  var d = root.dataset;
+  var colors = Object.prototype.hasOwnProperty.call(palettes, d.brandPalette) ? palettes[d.brandPalette]
+    : [d.brandPrimary, d.brandSecondary, d.brandHighlight].map(function (v, i) { return colorPattern.test(v || '') ? v : palettes.coral[i]; });
+  root.style.setProperty('--brand-primary', colors[0]);
+  root.style.setProperty('--brand-secondary', colors[1]);
+  root.style.setProperty('--brand-highlight', colors[2]);
+  root.style.setProperty('--brand-action', ensureContrast(colors[0], '#FFFFFF', '#000000'));
+  root.style.setProperty('--brand-interactive-light', ensureContrast(colors[0], '#FAFAFB', '#000000'));
+  root.style.setProperty('--brand-interactive-dark', ensureContrast(colors[0], '#101114', '#FFFFFF'));
+  var canToggle = d.themeToggleEnabled !== 'false';
+  var stored = null;
+  if (canToggle) { try { var v = localStorage.getItem(storageKey); stored = (v === 'light' || v === 'dark') ? v : null; } catch (e) {} }
+  var mode = stored || configured;
+  function apply() {
+    var dark = mode === 'dark' || (mode === 'auto' && mediaQuery.matches);
+    root.classList.toggle('dark', dark);
+    root.dataset.colorScheme = mode;
+    root.style.colorScheme = dark ? 'dark' : 'light';
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = dark ? '#101114' : '#FAFAFB';
+    root.style.setProperty('--brand-interactive', 'var(--brand-interactive-' + (dark ? 'dark' : 'light') + ')');
+    window.dispatchEvent(new CustomEvent('skyblog:color-scheme-change', { detail: { mode: mode, isDark: dark } }));
+  }
+  var seq = 0;
+  function transition(origin) {
+    if (reducedMotion.matches || typeof document.startViewTransition !== 'function') { apply(); return; }
+    var id = ++seq;
+    root.style.setProperty('--theme-transition-x', ((origin && origin.x) || window.innerWidth / 2) + 'px');
+    root.style.setProperty('--theme-transition-y', ((origin && origin.y) || window.innerHeight / 2) + 'px');
+    root.classList.add('is-theme-transitioning');
+    function clear() {
+      if (id !== seq) return;
+      root.classList.remove('is-theme-transitioning');
+      root.style.removeProperty('--theme-transition-x');
+      root.style.removeProperty('--theme-transition-y');
+    }
+    try { document.startViewTransition(apply).finished.then(clear, clear); } catch (e) { root.classList.remove('is-theme-transitioning'); apply(); }
+  }
+  window.skyblogTheme = {
+    isDark: function () { return root.classList.contains('dark'); },
+    toggleColorScheme: function (origin) {
+      if (!canToggle) return;
+      mode = root.classList.contains('dark') ? 'light' : 'dark';
+      try { localStorage.setItem(storageKey, mode); } catch (e) {}
+      transition(origin);
+    }
+  };
+  apply();
+  mediaQuery.addEventListener('change', function () { if (mode === 'auto') apply(); });
+})();
+</script>
+<link rel="stylesheet" href="/styles/main.css">
+<link rel="stylesheet" href="/styles/gridea.css">
+{% if theme_config.customCSS %}<style>{{ theme_config.customCSS|safe }}</style>{% endif %}

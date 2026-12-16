@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block page %}topics{% endblock %}
+{% block title %}标签 · {{ config.siteName }}{% endblock %}
+{% block content %}
+<section class="topic-page py-8 sm:py-12">
+  <div class="topic-title inline-flex items-center gap-2">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4 7 20M17 4l-2 16M4 9h16M3 15h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9 4 7 20" stroke="var(--color-link)" stroke-width="2" stroke-linecap="round"/></svg>
+    <h1 class="text-2xl font-semibold text-ink">全部标签</h1>
+  </div>
+  {% if tags %}
+  <div class="topic-grid mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" data-topic-grid>
+    {% for topic in tags %}
+    <a href="{{ topic.link }}" class="topic-card rounded-xl px-3 py-2.5" data-post-count="{{ topic.count }}" style="--bar: {{ topic.count }}">
+      <span class="topic-summary text-sm">
+        <span class="font-medium text-ink"># {{ topic.name }}</span>
+        <span class="font-semibold text-sub" aria-hidden="true">{{ topic.count }}</span>
+      </span>
+      <span class="sr-only">{{ topic.count }} 篇文章</span>
+      <span class="topic-bar" aria-hidden="true"></span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}{% set empty_kind = "tags" %}{% include "partials/empty.html" %}{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{# 移动端「更多菜单」：底栏只放前 6 个一级菜单，这里列出第 7 个以后的菜单和所有子菜单 #}
+<dialog class="sb-menu-sheet" data-menu-sheet aria-labelledby="sb-menu-title">
+  <div class="sb-menu-head">
+    <h2 id="sb-menu-title">更多菜单</h2>
+    <button type="button" class="sb-search-close" data-menu-close>关闭</button>
+  </div>
+  <nav class="sb-menu-list" aria-labelledby="sb-menu-title">
+    {% for menu in menus %}
+      {% if menu.link == "/" %}{% set section = "home" %}
+      {% elif "about" in menu.link %}{% set section = "about" %}
+      {% elif "memos" in menu.link %}{% set section = "moments" %}
+      {% elif "archives" in menu.link or "/post" in menu.link or "blog" in menu.link %}{% set section = "archives" %}
+      {% elif "categor" in menu.link %}{% set section = "categories" %}
+      {% elif "tag" in menu.link %}{% set section = "topics" %}
+      {% elif "link" in menu.link %}{% set section = "links" %}
+      {% else %}{% set section = "link" %}{% endif %}
+      {% set is_group = not menu.link or menu.link == "#" or menu.link == "/#" %}
+      {% if is_group %}
+        {% if menu.children %}<p class="sb-menu-group">{{ menu.name }}</p>{% endif %}
+      {% elif forloop.Counter > 6 %}
+      <a class="side-nav-item sb-menu-item" href="{{ menu.link }}" data-nav="{{ section }}" title="{{ menu.name }}"{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}><span class="side-nav-label truncate">{{ menu.name }}</span></a>
+      {% elif menu.children %}
+      <p class="sb-menu-group">{{ menu.name }}</p>
+      {% endif %}
+      {% for child in menu.children %}
+      <a class="side-nav-item sb-menu-item sb-nav-child" href="{{ child.link }}" data-nav="link" data-nav-child title="{{ child.name }}"{% if child.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}><span class="side-nav-label truncate">{{ child.name }}</span></a>
+      {% endfor %}
+    {% endfor %}
+  </nav>
+</dialog>

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block page %}moments{% endblock %}
+{% block title %}闪念 · {{ config.siteName }}{% endblock %}
+{% block content %}
+<h1 class="sr-only">闪念</h1>
+{# 标签栏：skyblog.js 汇总本页闪念的标签后生成，点击按标签筛选；没有标签时不显示 #}
+<div class="filter-sticky sticky z-40 bg-page" data-memo-filter hidden>
+  <div class="channel-scroll -mx-1 px-1">
+    <nav class="channel-track scrollbar-none flex items-center gap-5 overflow-x-auto py-2.5 sm:gap-7 sm:py-3" aria-label="闪念标签">
+      <a href="?" data-memo-tag="" aria-current="page" class="channel-tab channel-tab--active min-h-11 shrink-0 py-3 text-sm font-medium text-sub hover:text-ink sm:text-[15px]">全部</a>
+    </nav>
+  </div>
+</div>
+{% if memos and theme_config.showHeatmap != false %}{% include "partials/heatmap.html" %}{% endif %}
+<section class="home-feed moment-feed" aria-label="闪念列表">
+  {% if memos %}
+  <div class="masonry moment-masonry pt-1" data-masonry>
+    {% for memo in memos %}
+    <article class="xhs-card moment-card moment-card--text animate-card-in" id="memo-{{ memo.id }}" data-memo data-date="{{ memo.createdAtISO }}" data-tags="{% for t in memo.tags %}{{ t }}{% if not forloop.Last %}|{% endif %}{% endfor %}">
+      <div class="moment-card-body">
+        <div class="moment-card-copy prose-xhs">{{ memo.content|safe }}</div>
+        {% if memo.tags %}
+        <div class="moment-card-tags" aria-label="标签">
+          {% for t in memo.tags %}<a href="?tag={{ t|urlencode }}" data-memo-tag="{{ t }}">#{{ t }}</a>{% endfor %}
+        </div>
+        {% endif %}
+        <div class="moment-card-meta">
+          <a href="#memo-{{ memo.id }}" class="moment-owner" aria-label="这条闪念的链接">
+            {% if config.avatar %}<img src="{{ config.avatar }}" alt="{{ config.siteName }}的头像" width="24" height="24" loading="lazy">
+            {% else %}<span class="moment-owner-avatar" aria-hidden="true">{{ config.siteName|default:"匿"|slice:":1" }}</span>{% endif %}
+            <span class="moment-byline">
+              <span>{{ config.siteName }}</span>
+              <time class="moment-card-date" datetime="{{ memo.createdAtISO }}" title="{{ memo.createdAt }}">{{ memo.createdAtISO|slice:"5:10" }}</time>
+            </span>
+          </a>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="content-empty" data-memo-filter-empty hidden>这个标签下没有闪念</p>
+  {% else %}{% set empty_kind = "memos" %}{% include "partials/empty.html" %}{% endif %}
+</section>
+{% endblock %}

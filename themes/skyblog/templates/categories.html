@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block page %}categories{% endblock %}
+{% block title %}分类 · {{ config.siteName }}{% endblock %}
+{% block content %}
+<section class="topic-page py-8 sm:py-12">
+  <div class="topic-title inline-flex items-center gap-2">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="14" width="18" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M7 7h6" stroke="var(--color-link)" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <h1 class="text-2xl font-semibold text-ink">内容分类</h1>
+  </div>
+  {% if categories %}
+  <div class="topic-grid mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" data-topic-grid>
+    {% for topic in categories %}
+    <a href="{{ topic.link }}" class="topic-card rounded-xl px-3 py-2.5" data-post-count="{{ topic.count }}" style="--bar: {{ topic.count }}">
+      <span class="topic-summary text-sm">
+        <span class="font-medium text-ink">{{ topic.name }}</span>
+        <span class="font-semibold text-sub" aria-hidden="true">{{ topic.count }}</span>
+      </span>
+      <span class="sr-only">{{ topic.count }} 篇文章</span>
+      {% if topic.description %}<span class="sb-topic-desc">{{ topic.description }}</span>{% endif %}
+      <span class="topic-bar" aria-hidden="true"></span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}{% set empty_kind = "categories" %}{% include "partials/empty.html" %}{% endif %}
+</section>
+{% endblock %}

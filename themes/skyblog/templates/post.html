@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block page %}archives{% endblock %}
+{% block title %}{{ post.title }} · {{ config.siteName }}{% endblock %}
+{% block content %}
+<article class="post-detail content-reader" data-post-detail>
+  {% if post.feature %}
+  <div class="post-hero">
+    <img src="{{ post.feature }}" alt="{{ post.title }}" width="1200" height="760" fetchpriority="high" decoding="async">
+  </div>
+  {% endif %}
+  <div class="post-author-bar sheet-author-info">
+    <span class="sheet-avatar" aria-hidden="true">
+      {% if config.avatar %}<img src="{{ config.avatar }}" alt="{{ config.siteName }}" width="40" height="40" loading="lazy">
+      {% else %}<em>{{ config.siteName|default:"匿"|slice:":1" }}</em>{% endif %}
+    </span>
+    <div class="min-w-0 flex-1">
+      <p class="truncate text-sm font-medium leading-tight text-ink sm:text-[15px]"><a href="/">{{ config.siteName }}</a></p>
+      <p class="mt-0.5 text-xs leading-tight text-faint">
+        <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+        {% if post.categories %}<span class="mx-1.5 text-faint/60">·</span>{% for category in post.categories %}<a href="{{ category.link }}" class="topic-link">{{ category.name }}</a>{% if not forloop.Last %} <span class="text-faint/60">/</span> {% endif %}{% endfor %}{% endif %}
+        {% if post.stats and post.stats.text %}<span class="mx-1.5 text-faint/60">·</span><span>{{ post.stats.text }}</span>{% endif %}
+      </p>
+    </div>
+  </div>
+  <h1 class="post-title">{{ post.title }}</h1>
+  <div class="prose-xhs post-body">{{ post.content|safe }}</div>
+  {% if post.tags %}
+  <div class="post-tags">
+    {% for tag in post.tags %}<a href="{{ tag.link }}" class="topic-link"># {{ tag.name }}</a>{% endfor %}
+  </div>
+  {% endif %}
+  {% if theme_config.showShare != false %}
+  <div class="post-detail-actions">
+    <button type="button" class="content-action-button" data-share data-share-title="{{ post.title }}" aria-label="分享">
+      <svg class="share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="share-done" d="m4 12.4 5.1 5L20 6.5" pathLength="1"/><path d="M12 15V3.5"/><path d="m8.2 7.1 3.8-3.6 3.8 3.6"/><path d="M5.5 13.5v4.75c0 .83.67 1.5 1.5 1.5h10c.83 0 1.5-.67 1.5-1.5v-4.75"/></svg>
+      <span>分享</span>
+    </button>
+  </div>
+  {% endif %}
+  {% include "partials/post-nav.html" %}
+  {% if theme_config.showRelatedPosts != false %}{% include "partials/related-posts.html" %}{% endif %}
+  {% include "partials/comments.html" %}
+</article>
+{% endblock %}

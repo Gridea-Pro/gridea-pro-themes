@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block page %}links{% endblock %}
+{% block title %}友情链接 · {{ config.siteName }}{% endblock %}
+{% block content %}
+<section class="topic-page py-8 sm:py-12">
+  <div class="topic-title inline-flex items-center gap-2">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10.6 6.3 12.4 4.5a4.2 4.2 0 0 1 6 6l-1.9 1.8M13.4 17.7l-1.8 1.8a4.2 4.2 0 0 1-6-6l1.9-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m9.2 14.8 5.6-5.6" stroke="var(--color-link)" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <h1 class="text-2xl font-semibold text-ink">友情链接</h1>
+    {% if links %}<span class="topic-current-count">{{ links|length }} 个站点</span>{% endif %}
+  </div>
+  {% if links %}
+  <div class="sb-link-grid mt-6">
+    {% for link in links %}
+    <a href="{{ link.siteLink }}" class="topic-card sb-link-card rounded-xl" target="_blank" rel="noopener noreferrer">
+      {% if link.avatar %}<img class="sb-link-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}" width="44" height="44" loading="lazy" decoding="async">
+      {% else %}<span class="sb-link-avatar sb-link-avatar--text" aria-hidden="true">{{ link.siteName|default:"友"|slice:":1" }}</span>{% endif %}
+      <span class="sb-link-copy">
+        <strong class="text-ink">{{ link.siteName }}</strong>
+        {% if link.description %}<span class="text-sub">{{ link.description }}</span>{% endif %}
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}{% set empty_kind = "links" %}{% set empty_text = "还没有友情链接" %}{% include "partials/empty.html" %}{% endif %}
+</section>
+{% endblock %}

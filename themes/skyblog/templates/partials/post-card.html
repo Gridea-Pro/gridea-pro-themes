@@ -1,0 +1,27 @@
+{# 瀑布流卡片（原主题 xhs-card）。有封面图显示封面，没有封面显示摘要和「阅读全文」 #}
+<article class="xhs-card animate-card-in{% if not post.feature or theme_config.showFeatureImage == false %} post-card--text{% endif %}">
+  {% if post.feature and theme_config.showFeatureImage != false %}
+  <div class="cover">
+    <a class="block outline-none" href="{{ post.link }}" aria-label="打开文章：{{ post.title }}">
+      <img src="{{ post.feature }}" alt="{{ post.title }}" width="600" height="760" loading="{% if forloop.First %}eager{% else %}lazy{% endif %}" decoding="async" class="block w-full">
+    </a>
+  </div>
+  {% endif %}
+  <div class="post-card-body px-1 pb-1 pt-2">
+    <h2 class="line-clamp-2 text-sm font-medium leading-normal text-ink">
+      {% if post.isTop %}<span class="sb-top-badge">置顶</span>{% endif %}<a href="{{ post.link }}">{{ post.title }}</a>
+    </h2>
+    {% if not post.feature or theme_config.showFeatureImage == false %}
+      {% if post.description %}<p class="post-card-excerpt">{{ post.description }}</p>{% endif %}
+      <a class="card-read-more" href="{{ post.link }}" aria-label="阅读全文 · {{ post.title }}"><span>阅读全文</span><span aria-hidden="true">↗</span></a>
+    {% endif %}
+    <div class="post-card-meta">
+      <div class="post-card-owner">
+        {% if config.avatar %}<img src="{{ config.avatar }}" alt="{{ config.siteName }}的头像" class="h-6 w-6 shrink-0 rounded-full object-cover" width="24" height="24" loading="lazy">
+        {% else %}<span class="post-owner-avatar" aria-hidden="true">{{ config.siteName|default:"匿"|slice:":1" }}</span>{% endif %}
+        <span class="truncate text-sub">{{ config.siteName }}</span>
+      </div>
+    </div>
+    <time class="moment-card-date" datetime="{{ post.date }}">{{ post.date|slice:"5:10" }}</time>
+  </div>
+</article>
