@@ -59,8 +59,10 @@
     var bestLength = 0;
     items.forEach(function (item) {
       if (item.target === '_blank') return;
+      var href = item.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#') return;
       var url;
-      try { url = new URL(item.getAttribute('href'), location.href); } catch (e) { return; }
+      try { url = new URL(href, location.href); } catch (e) { return; }
       if (url.origin !== location.origin) return;
       var path = normalizePath(url.pathname);
       if (path === '/') {
@@ -80,7 +82,7 @@
     return null;
   }
   function initNavHighlight() {
-    $$('.xhs-side-nav, .mobile-app-dock').forEach(function (nav) {
+    $$('.xhs-side-nav, .mobile-app-dock, .sb-menu-list').forEach(function (nav) {
       var items = $$('[data-nav]', nav);
       var current = pickNavItem(items);
       items.forEach(function (item) {
@@ -226,7 +228,9 @@
     scroll.scrollLeft = scroll.scrollWidth;
   }
 
-  /* ---------- 瀑布流：按原主题逻辑把卡片放进最短的一列 ---------- */
+  /* ---------- 瀑布流：按原主题逻辑把卡片放进最短的一列 ----------
+     每张卡片分到的列会记住，只有容器宽度、列数、间距变化或闪念筛选后才重新分列，
+     这样封面图加载完成后卡片只在本列内上下移动，不会跨列跳动 */
   var masonries = [];
   function layoutMasonry(state) {
     var box = state.box;
@@ -236,16 +240,28 @@
     var cols = Number(style.getPropertyValue('--masonry-columns')) || 2;
     var gap = parseFloat(style.getPropertyValue('--masonry-gap')) || 12;
     var cardWidth = Math.max(0, (width - gap * (cols - 1)) / cols);
+    var key = width + '|' + cols + '|' + gap;
+    if (state.key !== key || state.reset) {
+      state.key = key;
+      state.reset = false;
+      state.cards.forEach(function (card) {
+        delete card.dataset.masonryColumn;
+        $$('.cover img, .moment-cover img', card).forEach(function (img) { applyCoverShape(img); });
+      });
+    }
     var heights = [];
     for (var i = 0; i < cols; i++) heights.push(0);
     var cards = state.cards.filter(function (card) { return !card.hidden; });
     cards.forEach(function (card) { card.style.width = cardWidth + 'px'; });
     cards.forEach(function (card) {
-      var col = 0;
-      for (var c = 1; c < cols; c++) if (heights[c] < heights[col]) col = c;
+      var col = card.dataset.masonryColumn === undefined ? -1 : Number(card.dataset.masonryColumn);
+      if (col < 0 || col >= cols) {
+        col = 0;
+        for (var c = 1; c < cols; c++) if (heights[c] < heights[col]) col = c;
+        card.dataset.masonryColumn = String(col);
+      }
       card.style.left = col * (cardWidth + gap) + 'px';
       card.style.top = heights[col] + 'px';
-      card.dataset.masonryColumn = String(col);
       heights[col] += card.offsetHeight + gap;
     });
     box.style.height = Math.max(0, Math.max.apply(null, heights) - gap) + 'px';
@@ -254,8 +270,12 @@
     if (state.frame) return;
     state.frame = requestAnimationFrame(function () { state.frame = 0; layoutMasonry(state); });
   }
-  function relayoutMasonry(scope) {
-    masonries.forEach(function (state) { if (!scope || scope.contains(state.box)) scheduleMasonry(state); });
+  function relayoutMasonry(scope, reset) {
+    masonries.forEach(function (state) {
+      if (scope && !scope.contains(state.box)) return;
+      if (reset) state.reset = true;
+      scheduleMasonry(state);
+    });
   }
   function initMasonry() {
     $$('[data-masonry]').forEach(function (box) {
@@ -282,11 +302,19 @@
     var ratio = width / height;
     return ratio < 0.9 ? 'portrait' : ratio > 1.1 ? 'landscape' : 'square';
   }
+  // 已经排好、而且在屏幕内的卡片不改封面比例，避免眼前的卡片突然变形（原主题同样处理）
+  function applyCoverShape(img) {
+    var cover = img.closest('.xhs-card .cover, .xhs-card .moment-cover');
+    if (!cover || !img.complete || !img.naturalWidth || !img.naturalHeight) return;
+    var card = cover.closest('.xhs-card');
+    if (card && card.dataset.masonryColumn !== undefined && cover.getBoundingClientRect().top < window.innerHeight) return;
+    cover.dataset.coverShape = coverShape(img.naturalWidth, img.naturalHeight);
+  }
   function initCovers() {
     $$('.xhs-card .cover img, .xhs-card .moment-cover img, .post-hero img').forEach(function (img) {
       var cover = img.closest('.cover, .moment-cover');
       function loaded() {
-        if (cover && img.naturalWidth && img.naturalHeight) cover.dataset.coverShape = coverShape(img.naturalWidth, img.naturalHeight);
+        applyCoverShape(img);
         img.classList.remove('is-loading');
         img.classList.add('is-loaded');
         if (cover) {
@@ -341,7 +369,7 @@
         if (match) shown++;
       });
       if (empty) empty.hidden = shown > 0;
-      relayoutMasonry();
+      relayoutMasonry(null, true);
       $$('[data-memo-tag]', track).forEach(function (tab) {
         var on = tab.dataset.memoTag === tag;
         tab.classList.toggle('channel-tab--active', on);
@@ -422,6 +450,32 @@
     if (stats) stats.textContent = total + ' 条 · ' + activeDays + ' 天';
     var scroll = $('.sb-heatmap-scroll', box);
     if (scroll) scroll.scrollLeft = scroll.scrollWidth;
+  }
+
+  /* ---------- 移动端「更多菜单」：放底栏放不下的菜单和子菜单 ---------- */
+  function initMenuSheet() {
+    var sheet = $('[data-menu-sheet]');
+    var button = $('[data-open-menu]');
+    if (!sheet || !button || typeof sheet.showModal !== 'function' || !$('a', sheet)) return;
+    button.hidden = false;
+    var opener = null;
+    button.addEventListener('click', function () {
+      opener = button;
+      sheet.showModal();
+      document.body.classList.add('no-scroll');
+      button.setAttribute('aria-expanded', 'true');
+    });
+    function close() { if (sheet.open) sheet.close(); }
+    $('[data-menu-close]', sheet).addEventListener('click', close);
+    sheet.addEventListener('click', function (event) {
+      if (event.target === sheet || (event.target.closest && event.target.closest('a'))) close();
+    });
+    sheet.addEventListener('close', function () {
+      document.body.classList.remove('no-scroll');
+      button.setAttribute('aria-expanded', 'false');
+      if (opener) opener.focus({ preventScroll: true });
+    });
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', function (e) { if (e.matches) close(); });
   }
 
   /* ---------- 搜索：读取 /api/search.json ---------- */
@@ -613,6 +667,7 @@
     initMemoFilter();
     initHeatmap();
     initSearch();
+    initMenuSheet();
     initShare();
     initPoliceRecord();
     initChannelTracks();

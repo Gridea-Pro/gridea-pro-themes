@@ -1,0 +1,19 @@
+{# 移动端「更多菜单」：底栏只放前 6 个一级菜单，这里列出第 7 个以后的菜单和所有子菜单 #}
+<dialog class="sb-menu-sheet" data-menu-sheet aria-labelledby="sb-menu-title">
+  <div class="sb-menu-head">
+    <h2 id="sb-menu-title">更多菜单</h2>
+    <button type="button" class="sb-search-close" data-menu-close>关闭</button>
+  </div>
+  <nav class="sb-menu-list" aria-labelledby="sb-menu-title">
+    {% for menu in menus %}
+      {% if forloop.Counter > 6 %}
+      <a class="side-nav-item sb-menu-item" href="{{ menu.link }}" data-nav="link" title="{{ menu.name }}"{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}><span class="side-nav-label truncate">{{ menu.name }}</span></a>
+      {% elif menu.children %}
+      <p class="sb-menu-group">{{ menu.name }}</p>
+      {% endif %}
+      {% for child in menu.children %}
+      <a class="side-nav-item sb-menu-item sb-nav-child" href="{{ child.link }}" data-nav="link" data-nav-child title="{{ child.name }}"{% if child.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}><span class="side-nav-label truncate">{{ child.name }}</span></a>
+      {% endfor %}
+    {% endfor %}
+  </nav>
+</dialog>
