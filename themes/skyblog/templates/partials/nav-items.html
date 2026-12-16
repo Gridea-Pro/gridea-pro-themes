@@ -1,4 +1,5 @@
 {# 导航栏目：读取 Gridea Pro「菜单」，没有菜单时用原主题的默认四项。
+   桌面侧栏会在父菜单下方缩进列出子菜单；移动端底栏位置有限，只放前 6 个一级菜单。
    使用前先 set nav_mode = "side"（桌面侧栏）或 "dock"（移动端底栏）。 #}
 {% if menus %}
   {% for menu in menus %}
@@ -15,6 +16,11 @@
         <span class="{% if nav_mode == "side" %}nav-icon{% else %}mobile-dock-icon{% endif %}" aria-hidden="true">{% include "partials/nav-icon.html" %}</span>
         <span class="{% if nav_mode == "side" %}side-nav-label truncate{% else %}mobile-dock-label dui-dock-label{% endif %}">{{ menu.name }}</span>
       </a>
+      {% if nav_mode == "side" and menu.children %}
+        {% for child in menu.children %}
+      <a class="side-nav-item nav-link sb-nav-child" href="{{ child.link }}" data-nav="link" data-nav-child title="{{ child.name }}"{% if child.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}><span class="side-nav-label truncate">{{ child.name }}</span></a>
+        {% endfor %}
+      {% endif %}
     {% endif %}
   {% endfor %}
 {% else %}
