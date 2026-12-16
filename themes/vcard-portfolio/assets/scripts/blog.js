@@ -158,7 +158,8 @@
             frag.appendChild(li);
           });
           list.appendChild(frag);
-          setActive(0);
+          if (root.hidden) activeIndex = 0;
+          else setActive(0);
         })
         .catch(function () {
           setStatus("搜索索引加载失败，请稍后重试");
@@ -280,12 +281,14 @@
     items.forEach(function (item) {
       var trigger = item.firstElementChild;
       // 按下时记录菜单是否已展开：部分浏览器轻触会先聚焦链接，focusin 会在 click 前展开菜单
-      var openAtPress = false;
+      var openAtPress = null;
       trigger.addEventListener("pointerdown", function () {
         openAtPress = item.classList.contains("is-open");
       });
       trigger.addEventListener("click", function (e) {
-        if (lastPointer === "touch" && !openAtPress) {
+        var wasOpen = openAtPress === null ? item.classList.contains("is-open") : openAtPress;
+        openAtPress = null;
+        if (lastPointer === "touch" && !wasOpen) {
           e.preventDefault();
           items.forEach(function (other) { setOpen(other, other === item); });
         }
