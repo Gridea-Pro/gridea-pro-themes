@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{# 标签列表：全部标签及文章数 #}
+
+{% block title %}标签 - {{ theme_config.siteName }}{% endblock %}
+{% block body_class %}vc-page-tags{% endblock %}
+
+{% block content %}
+<div class="zyyo-container zyyo-subpage-wrap">
+  {% set pageIndex = "TAGS" %}{% set pageTitle = "标签" %}{% set pageDesc = "" %}{% set pageCount = 0 %}
+  {% include "partials/page-head.html" %}
+  {% if tags %}
+  <ul class="vc-tag-cloud" aria-label="全部标签">
+    {% for tag in tags %}
+    <li><a class="vc-tag-pill" href="{{ tag.link }}"><span>#{{ tag.name }}</span><span class="vc-tag-pill__count">{{ tag.count }}</span></a></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  {% set emptyTitle = "暂无标签" %}{% set emptyDesc = "" %}
+  {% include "partials/empty-state.html" %}
+  {% endif %}
+</div>
+{% endblock %}

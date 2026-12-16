@@ -1,0 +1,84 @@
+{# 联系与技术支持：在线状态、标题、说明、服务范围、邮箱 / 微信 / QQ 复制按钮、可放大的二维码 #}
+{% set qrCaption = theme_config.contactQrCaption|default:"微信扫码联系 / 技术支持" %}
+{% set qrSecondaryCaption = theme_config.contactQrSecondaryCaption|default:"更新通知与交流群" %}
+<section id="section-contact" class="editorial-section editorial-section--contact" aria-labelledby="section-contact-heading">
+  <div class="zyyo-container">
+    <div class="editorial-head">
+      <span class="editorial-index">CONTACT</span>
+      <h2 id="section-contact-heading" class="editorial-title">{{ theme_config.contactTitle|default:"联系与技术支持" }}</h2>
+    </div>
+    <div class="contact-panel{% if not theme_config.contactQr and not theme_config.contactQrSecondary %} contact-panel--single{% endif %}">
+      <div class="contact-panel__info">
+        {% if theme_config.contactStatus %}
+        <p class="contact-status-pill">
+          <span class="contact-status-pill__dot" aria-hidden="true"></span>
+          <span>{{ theme_config.contactStatus }}</span>
+        </p>
+        {% endif %}
+        {% if theme_config.contactHeadline %}<h3 class="contact-panel__headline">{{ theme_config.contactHeadline }}</h3>{% endif %}
+        {% if theme_config.contactDescription %}<p class="contact-panel__desc">{{ theme_config.contactDescription }}</p>{% endif %}
+        {% if theme_config.contactServices %}
+        <ul class="contact-services-list" aria-label="支持与服务范围">
+          {% for part in theme_config.contactServices|split:"," %}{% for token in part|split:"，" %}{% if token and token != " " %}<li class="contact-service-chip">{{ token }}</li>{% endif %}{% endfor %}{% endfor %}
+        </ul>
+        {% endif %}
+        {% if theme_config.contactEmail or theme_config.contactWechat or theme_config.contactQq %}
+        <div class="contact-channels">
+          {% if theme_config.contactEmail %}
+          <div class="contact-channel-row">
+            <div class="contact-channel-row__meta">
+              <span class="contact-channel-row__label">EMAIL · 邮箱</span>
+              <a class="contact-channel-row__value" href="mailto:{{ theme_config.contactEmail }}">{{ theme_config.contactEmail }}</a>
+            </div>
+            <div class="contact-channel-row__actions">
+              <a class="btn btn--secondary btn--sm" href="mailto:{{ theme_config.contactEmail }}"><span>发送邮件</span><span aria-hidden="true"> ↗</span></a>
+              <button type="button" class="btn btn--ghost btn--sm" data-copy-text="{{ theme_config.contactEmail }}">复制邮箱</button>
+            </div>
+          </div>
+          {% endif %}
+          {% if theme_config.contactWechat %}
+          <div class="contact-channel-row">
+            <div class="contact-channel-row__meta">
+              <span class="contact-channel-row__label">WECHAT · 微信号</span>
+              <span class="contact-channel-row__value">{{ theme_config.contactWechat }}</span>
+            </div>
+            <div class="contact-channel-row__actions">
+              <button type="button" class="btn btn--primary btn--sm" data-copy-text="{{ theme_config.contactWechat }}">复制微信号</button>
+            </div>
+          </div>
+          {% endif %}
+          {% if theme_config.contactQq %}
+          <div class="contact-channel-row">
+            <div class="contact-channel-row__meta">
+              <span class="contact-channel-row__label">QQ · QQ 号或群号</span>
+              <span class="contact-channel-row__value">{{ theme_config.contactQq }}</span>
+            </div>
+            <div class="contact-channel-row__actions">
+              <button type="button" class="btn btn--secondary btn--sm" data-copy-text="{{ theme_config.contactQq }}">复制号码</button>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+        {% endif %}
+      </div>
+      {% if theme_config.contactQr or theme_config.contactQrSecondary %}
+      <div class="contact-panel__qr">
+        {% if theme_config.contactQr %}
+        <button type="button" class="contact-qr-card" data-qr-zoom-src="{{ theme_config.contactQr }}" data-qr-zoom-title="{{ qrCaption }}" aria-label="放大查看二维码：{{ qrCaption }}">
+          <div class="contact-qr-card__frame"><img src="{{ theme_config.contactQr }}" alt="{{ qrCaption }}" loading="lazy" decoding="async"></div>
+          <span class="contact-qr-card__caption">{{ qrCaption }}</span>
+          <span class="contact-qr-card__hint">点击放大扫码</span>
+        </button>
+        {% endif %}
+        {% if theme_config.contactQrSecondary %}
+        <button type="button" class="contact-qr-card" data-qr-zoom-src="{{ theme_config.contactQrSecondary }}" data-qr-zoom-title="{{ qrSecondaryCaption }}" aria-label="放大查看二维码：{{ qrSecondaryCaption }}">
+          <div class="contact-qr-card__frame"><img src="{{ theme_config.contactQrSecondary }}" alt="{{ qrSecondaryCaption }}" loading="lazy" decoding="async"></div>
+          <span class="contact-qr-card__caption">{{ qrSecondaryCaption }}</span>
+          <span class="contact-qr-card__hint">点击放大扫码</span>
+        </button>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

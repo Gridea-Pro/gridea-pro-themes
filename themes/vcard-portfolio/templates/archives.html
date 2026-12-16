@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{# 归档：按年份分组的文章时间线，带分页 #}
+
+{% block title %}文章归档 - {{ theme_config.siteName }}{% endblock %}
+{% block body_class %}vc-page-archives{% endblock %}
+
+{% block content %}
+<div class="zyyo-container zyyo-subpage-wrap">
+  {% set pageIndex = "ARCHIVE" %}{% set pageTitle = "文章归档" %}{% set pageDesc = "" %}{% set pageCount = pagination.totalPosts %}
+  {% include "partials/page-head.html" %}
+  {% if archives %}
+  <div class="vc-archive">
+    {% for group in archives %}
+    <section class="vc-archive__year" aria-labelledby="vc-archive-{{ group.Year }}">
+      <h2 id="vc-archive-{{ group.Year }}" class="vc-archive__year-title">{{ group.Year }}<span class="vc-archive__year-count">{{ group.Posts|length }} 篇</span></h2>
+      <ol class="glass-card vc-archive__list">
+        {% for post in group.Posts %}
+        <li class="vc-archive__row">
+          <time class="vc-archive__date" datetime="{{ post.date }}">{{ post.date|slice:"5:10" }}</time>
+          <a class="vc-archive__title" href="{{ post.link }}">{{ post.title }}</a>
+          {% if post.categories %}<span class="vc-archive__cat">{% for category in post.categories %}{% if loop.first %}{{ category.name }}{% endif %}{% endfor %}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endfor %}
+  </div>
+  {% include "partials/pagination.html" %}
+  {% else %}
+  {% set emptyTitle = "暂无文章" %}{% set emptyDesc = "" %}
+  {% include "partials/empty-state.html" %}
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{# 页脚：氛围配图、品牌与标语、首页区块导览、版权、备案号、Gridea Pro 页脚信息 #}
+<footer class="zyyo-footer">
+  {% if not theme_config.bgImage or theme_config.footerBg %}
+  <div class="zyyo-footer__atmosphere" aria-hidden="true">
+    <img src="{% if theme_config.footerBg %}{{ theme_config.footerBg }}{% else %}/media/art/closing-wave.webp{% endif %}" alt="" class="zyyo-footer__art" loading="lazy" decoding="async">
+    <div class="zyyo-footer__feather"></div>
+  </div>
+  {% endif %}
+  <div class="zyyo-container zyyo-footer__inner">
+    <div class="zyyo-footer__top">
+      <div class="zyyo-footer__brand">
+        <span class="brand-lissajous" aria-hidden="true">
+          {% if theme_config.brandLogo %}
+          <img src="{{ theme_config.brandLogo }}" alt="" class="brand-lissajous__img" width="24" height="24" loading="lazy" decoding="async">
+          {% else %}
+          <svg viewBox="0 0 32 20" width="26" height="16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M8.5 16C4.4 16 1.5 13.3 1.5 10C1.5 6.7 4.4 4 8.5 4C13.6 4 18.4 16 23.5 16C27.6 16 30.5 13.3 30.5 10C30.5 6.7 27.6 4 23.5 4C18.4 4 13.6 16 8.5 16Z"></path>
+          </svg>
+          {% endif %}
+        </span>
+        <a class="zyyo-footer__title" href="/">{{ theme_config.siteName }}</a>
+        {% if theme_config.siteDescription %}<span class="zyyo-footer__tagline">{{ theme_config.siteDescription }}</span>{% endif %}
+      </div>
+      {% if hasAnySection %}
+      <nav class="zyyo-footer__links" aria-label="页脚导览">
+        {% if hasSites %}<a href="/#section-sites">站点导览</a>{% endif %}
+        {% if hasProjects %}<a href="/#section-projects">软件作品</a>{% endif %}
+        {% if hasSkills %}<a href="/#section-skills">技术栈</a>{% endif %}
+        {% if hasAiUsage %}<a href="/#section-ai-usage">AI 用量</a>{% endif %}
+        {% if hasTimeline %}<a href="/#section-timeline">开发历程</a>{% endif %}
+        {% if hasContact %}<a href="/#section-contact">联系方式</a>{% endif %}
+      </nav>
+      {% endif %}
+    </div>
+    <div class="zyyo-footer__bottom">
+      <p class="zyyo-footer__copy">
+        <span>&copy; </span><span>{{ now|date:"2006" }}</span> <span>{{ theme_config.siteName }}</span>{% if theme_config.footerNote %}<span> · {{ theme_config.footerNote }}</span>{% endif %}
+      </p>
+      {% if theme_config.icp or theme_config.policeIcp %}
+      <div class="zyyo-footer__icp">
+        {% if theme_config.icp %}<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">{{ theme_config.icp }}</a>{% endif %}
+        {% if theme_config.policeIcp %}
+        <a href="https://beian.mps.gov.cn/#/query/webSearch" target="_blank" rel="noopener noreferrer" class="zyyo-footer__police" data-police-icp="{{ theme_config.policeIcp }}">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span>{{ theme_config.policeIcp }}</span>
+        </a>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+    {% if theme_config.footerInfo %}<div class="zyyo-footer__injected vc-footer-info">{{ theme_config.footerInfo|safe }}</div>{% endif %}
+  </div>
+</footer>

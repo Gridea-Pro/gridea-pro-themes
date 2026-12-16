@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{# 文章详情：返回链接、日期 / 更新 / 分类徽章、标题、封面、目录、正文、标签、上下篇、相关文章、评论 #}
+
+{% block title %}{{ post.title }} - {{ theme_config.siteName }}{% endblock %}
+{% block body_class %}vc-page-post{% endblock %}
+
+{% block content %}
+<div class="zyyo-container zyyo-subpage-wrap{% if post.toc %} vc-article-layout{% endif %}">
+  <article class="glass-card project-detail-card vc-article">
+    {% include "partials/back-link.html" %}
+    <header class="project-detail__header">
+      <div class="project-card__badges">
+        <time class="badge badge--version" datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+        {% if post.updatedAtFormat and post.updatedAtFormat != post.dateFormat %}<span class="badge badge--type">更新于 {{ post.updatedAtFormat }}</span>{% endif %}
+        {% for category in post.categories %}<a class="badge badge--status" href="{{ category.link }}">{{ category.name }}</a>{% endfor %}
+        {% if post.stats.text %}<span class="badge badge--type">{{ post.stats.text }}</span>{% endif %}
+      </div>
+      <h1 class="project-detail__title">{{ post.title }}</h1>
+    </header>
+
+    {% if post.feature %}
+    <figure class="project-detail__cover">
+      <img src="{{ post.feature }}" alt="{{ post.title }} 配图" decoding="async">
+    </figure>
+    {% endif %}
+
+    <div class="prose vc-prose" data-prose-lightbox>{{ post.content|safe }}</div>
+
+    {% if post.tags %}
+    <ul class="pill-tags vc-article__tags" aria-label="标签">
+      {% for tag in post.tags %}<li><a class="pill-tag" href="{{ tag.link }}">#{{ tag.name }}</a></li>{% endfor %}
+    </ul>
+    {% endif %}
+
+    {% include "partials/post-nav.html" %}
+    {% include "partials/related-posts.html" %}
+    {% include "partials/comments.html" %}
+  </article>
+
+  {% if post.toc %}
+  <aside class="vc-article-aside">
+    {% include "partials/toc.html" %}
+  </aside>
+  {% endif %}
+</div>
+{% endblock %}
