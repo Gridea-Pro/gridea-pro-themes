@@ -38,6 +38,7 @@
 |------|------|------|
 | 外壳 | `base.html` | 侧栏、顶栏、底部导航、搜索弹窗、页脚 |
 | 侧栏 / 顶栏 / 底栏 | `partials/sidebar.html` `topbar.html` `dock.html` | 导航读取 Gridea Pro「菜单」，没有菜单时显示首页 / 文章 / 分类 / 标签；当前栏目自动高亮。侧栏显示全部菜单和子菜单；移动端底栏放前 6 个一级菜单，其余菜单和子菜单在顶栏的「更多菜单」里 |
+| 更多菜单 | `partials/menu-sheet.html` + `skyblog.js` | 移动端从底部弹出，列出底栏放不下的菜单和全部子菜单；链接为 `#` 的分组父菜单在底栏点开就是这里 |
 | 站点标识 | `partials/brand.html` | 文字 / 图标 / 图片三种显示方式 |
 | 文章卡片 | `partials/post-card.html` `post-masonry.html` | 有封面显示图文卡片，没有封面显示文字卡片（摘要 + 阅读全文）；置顶文章带「置顶」标记 |
 | 分页 | `partials/pagination.html` | 上一页 / 当前页 / 下一页 |

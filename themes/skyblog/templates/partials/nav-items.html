@@ -13,10 +13,18 @@
       {% elif "tag" in menu.link %}{% set section = "topics" %}
       {% elif "link" in menu.link %}{% set section = "links" %}
       {% else %}{% set section = "link" %}{% endif %}
+      {% if nav_mode == "dock" and menu.children and (not menu.link or menu.link|slice:":1" == "#") %}
+      {# 只用来分组、链接为 # 的父菜单：底栏里点它打开「更多菜单」查看子菜单 #}
+      <button type="button" class="mobile-dock-item" data-open-menu data-nav="{{ section }}" title="{{ menu.name }}" aria-haspopup="dialog" aria-expanded="false">
+        <span class="mobile-dock-icon" aria-hidden="true">{% include "partials/nav-icon.html" %}</span>
+        <span class="mobile-dock-label dui-dock-label">{{ menu.name }}</span>
+      </button>
+      {% else %}
       <a class="{% if nav_mode == "side" %}side-nav-item nav-link{% else %}mobile-dock-item{% endif %}" href="{{ menu.link }}" data-nav="{{ section }}" title="{{ menu.name }}"{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>
         <span class="{% if nav_mode == "side" %}nav-icon{% else %}mobile-dock-icon{% endif %}" aria-hidden="true">{% include "partials/nav-icon.html" %}</span>
         <span class="{% if nav_mode == "side" %}side-nav-label truncate{% else %}mobile-dock-label dui-dock-label{% endif %}">{{ menu.name }}</span>
       </a>
+      {% endif %}
       {% if nav_mode == "side" and menu.children %}
         {% for child in menu.children %}
       <a class="side-nav-item nav-link sb-nav-child" href="{{ child.link }}" data-nav="link" data-nav-child title="{{ child.name }}"{% if child.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}><span class="side-nav-label truncate">{{ child.name }}</span></a>

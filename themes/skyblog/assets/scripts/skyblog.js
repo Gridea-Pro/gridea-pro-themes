@@ -123,7 +123,7 @@
       expand.tabIndex = folded ? 0 : -1;
       expand.setAttribute('aria-expanded', String(!folded));
       if (folded && dock.contains(document.activeElement) && document.activeElement !== expand) expand.focus({ preventScroll: true });
-      $$('a', dock).forEach(function (a) { a.inert = folded; });
+      $$('.mobile-dock-item', dock).forEach(function (item) { item.inert = folded; });
       reset();
       settleUntil = performance.now() + (reducedMotion.matches ? 0 : SETTLE);
     }
@@ -455,15 +455,17 @@
   /* ---------- 移动端「更多菜单」：放底栏放不下的菜单和子菜单 ---------- */
   function initMenuSheet() {
     var sheet = $('[data-menu-sheet]');
-    var button = $('[data-open-menu]');
-    if (!sheet || !button || typeof sheet.showModal !== 'function' || !$('a', sheet)) return;
-    button.hidden = false;
+    var buttons = $$('[data-open-menu]');
+    if (!sheet || !buttons.length || typeof sheet.showModal !== 'function' || !$('a', sheet)) return;
     var opener = null;
-    button.addEventListener('click', function () {
-      opener = button;
-      sheet.showModal();
-      document.body.classList.add('no-scroll');
-      button.setAttribute('aria-expanded', 'true');
+    buttons.forEach(function (button) {
+      button.hidden = false;
+      button.addEventListener('click', function () {
+        opener = button;
+        sheet.showModal();
+        document.body.classList.add('no-scroll');
+        button.setAttribute('aria-expanded', 'true');
+      });
     });
     function close() { if (sheet.open) sheet.close(); }
     $('[data-menu-close]', sheet).addEventListener('click', close);
@@ -472,11 +474,14 @@
     });
     sheet.addEventListener('close', function () {
       document.body.classList.remove('no-scroll');
-      button.setAttribute('aria-expanded', 'false');
-      if (opener) opener.focus({ preventScroll: true });
+      if (opener) {
+        opener.setAttribute('aria-expanded', 'false');
+        opener.focus({ preventScroll: true });
+      }
     });
     window.matchMedia('(min-width: 1024px)').addEventListener('change', function (e) { if (e.matches) close(); });
   }
+
 
   /* ---------- 搜索：读取 /api/search.json ---------- */
   function escapeHtml(text) {
