@@ -1050,7 +1050,7 @@ function le() {
       const g = document.createElement("button");
       ((g.type = "button"),
         (g.className = "project-modal__close"),
-        g.setAttribute("aria-label", "关闭项目详情"),
+        g.setAttribute("aria-label", "关闭作品详情"),
         (g.textContent = "✕"),
         g.addEventListener("click", X),
         p.append(o, g),
@@ -1148,7 +1148,7 @@ function le() {
         }
         if (T) {
           const b = document.createElement("span");
-          ((b.className = `badge badge--ownership ${T === "原创项目" ? "badge--ownership-original" : "badge--ownership-fork"}`),
+          ((b.className = `badge badge--ownership ${T === "原创作品" ? "badge--ownership-original" : "badge--ownership-fork"}`),
             (b.textContent = T),
             e.appendChild(b));
         }
@@ -1271,7 +1271,7 @@ function le() {
           rt && _.appendChild(R(rt, "立即下载", !0, !0)),
           pt && _.appendChild(R(pt, "在线演示", !rt)),
           wt && _.appendChild(R(wt, "源码仓库", !1)),
-          gt && _.appendChild(R(gt, "项目文档", !1)),
+          gt && _.appendChild(R(gt, "文档", !1)),
           E && _.appendChild(R(E, "独立二级页 ↗", !1)),
           (_.hidden = _.childElementCount === 0)));
       const nt = C.getBoundingClientRect(),

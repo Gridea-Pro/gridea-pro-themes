@@ -76,10 +76,14 @@
     }
 
     function highlight(text, terms) {
-      var safe = escapeHTML(text);
-      if (!terms.length) return safe;
-      var re = new RegExp("(" + terms.map(function (t) { return escapeRegExp(escapeHTML(t)); }).join("|") + ")", "gi");
-      return safe.replace(re, "<mark>$1</mark>");
+      if (!terms.length) return escapeHTML(text);
+      var re = new RegExp("(" + terms.map(escapeRegExp).join("|") + ")", "gi");
+      return String(text)
+        .split(re)
+        .map(function (part, i) {
+          return i % 2 ? "<mark>" + escapeHTML(part) + "</mark>" : escapeHTML(part);
+        })
+        .join("");
     }
 
     function snippet(content, terms) {
@@ -95,21 +99,27 @@
       var items = $$(".vc-search__item", list);
       if (!items.length) {
         activeIndex = -1;
+        input.removeAttribute("aria-activedescendant");
+        input.setAttribute("aria-expanded", "false");
         return;
       }
       activeIndex = (i + items.length) % items.length;
+      input.setAttribute("aria-expanded", "true");
       items.forEach(function (el, n) {
         var on = n === activeIndex;
         el.classList.toggle("is-active", on);
         el.setAttribute("aria-selected", on ? "true" : "false");
-        if (on) el.scrollIntoView({ block: "nearest" });
+        if (on) {
+          input.setAttribute("aria-activedescendant", el.id);
+          if (el.scrollIntoView) el.scrollIntoView({ block: "nearest" });
+        }
       });
     }
 
     function render(query) {
       var q = query.trim().toLowerCase();
       list.innerHTML = "";
-      activeIndex = -1;
+      setActive(-1);
       if (!q) {
         setStatus("输入关键词开始搜索");
         return;
@@ -270,11 +280,20 @@
           items.forEach(function (other) { setOpen(other, other === item); });
         }
       });
-      item.addEventListener("mouseenter", function () { setOpen(item, true); });
-      item.addEventListener("mouseleave", function () { setOpen(item, false); });
-      item.addEventListener("focusin", function () { setOpen(item, true); });
+      item.addEventListener("mouseenter", function () {
+        if (!item.classList.contains("is-dismissed")) setOpen(item, true);
+      });
+      item.addEventListener("mouseleave", function () {
+        item.classList.remove("is-dismissed");
+        setOpen(item, false);
+      });
+      item.addEventListener("focusin", function () {
+        if (!item.classList.contains("is-dismissed")) setOpen(item, true);
+      });
       item.addEventListener("focusout", function (e) {
-        if (!item.contains(e.relatedTarget)) setOpen(item, false);
+        if (item.contains(e.relatedTarget)) return;
+        item.classList.remove("is-dismissed");
+        setOpen(item, false);
       });
     });
     doc.addEventListener("click", function (e) {
@@ -285,10 +304,12 @@
     doc.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
       items.forEach(function (item) {
-        if (item.classList.contains("is-open")) {
-          setOpen(item, false);
-          if (item.contains(doc.activeElement)) item.firstElementChild.focus();
-        }
+        var focused = item.contains(doc.activeElement);
+        var hovered = item.matches(":hover");
+        if (!item.classList.contains("is-open") && !focused && !hovered) return;
+        item.classList.add("is-dismissed");
+        setOpen(item, false);
+        if (focused) item.firstElementChild.focus();
       });
     });
   }

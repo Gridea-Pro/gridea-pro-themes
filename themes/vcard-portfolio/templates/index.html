@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {# 首页：第 1 页是作品集主页（首屏 + 各区块 + 最新文章），第 2 页起是文章列表 #}
 
-{% block title %}{% if pagination.currentPage > 1 %}文章 · 第 {{ pagination.currentPage }} 页 - {{ theme_config.siteName }}{% else %}{{ theme_config.siteName }}{% if theme_config.siteDescription %} - {{ theme_config.siteDescription }}{% endif %}{% endif %}{% endblock %}
+{% block title %}{% if pagination.currentPage > 1 %}全部文章 · 第 {{ pagination.currentPage }} 页 - {{ theme_config.siteName }}{% else %}{{ theme_config.siteName }}{% if theme_config.siteDescription %} - {{ theme_config.siteDescription }}{% endif %}{% endif %}{% endblock %}
 {% block body_class %}{% if pagination.currentPage > 1 %}vc-page-blog{% else %}vc-page-home{% endif %}{% endblock %}
 {% block page_class %}{% if pagination.currentPage > 1 %}zyyo-page--subpage{% else %}zyyo-page--home{% endif %}{% endblock %}
 
@@ -9,6 +9,8 @@
 {% if pagination.currentPage > 1 %}
 <div class="zyyo-container zyyo-subpage-wrap">
   {% set pageIndex = "JOURNAL" %}{% set pageTitle = "全部文章" %}{% set pageDesc = "" %}{% set pageCount = pagination.totalPosts %}
+  {# 首页只展示部分文章，第 2 页的上一页改为文章列表第 1 页，保证翻页时文章连续 #}
+  {% set listFirstPath = theme_config.postPath|default:"post" %}
   {% include "partials/page-head.html" %}
   {% include "partials/post-list.html" %}
 </div>

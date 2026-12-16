@@ -2,7 +2,7 @@
  * vCard Portfolio · 评论组件
  * 读取 Gridea Pro 评论设置（写在 [data-comments] 的 data-* 属性上），评论区进入视口后再加载对应服务：
  * Valine、Waline、Twikoo、Gitalk、Giscus、Disqus（填写 API Key 时使用 DisqusJS）、Cusdis。
- * 明暗模式切换时同步评论组件的配色。
+ * 明暗模式切换时，Waline、Giscus、Disqus、Cusdis 同步配色。
  */
 (function () {
   "use strict";
@@ -68,7 +68,8 @@
   function missing(fields) {
     var empty = fields.filter(function (f) { return !attr(f[0]); }).map(function (f) { return f[1]; });
     if (empty.length) {
-      setStatus("评论服务未配置完整：缺少 " + empty.join("、") + "。请在 Gridea Pro 的评论设置中补充。");
+      setStatus("评论暂不可用。");
+      if (window.console) console.warn("[vcard-portfolio] 评论设置缺少：" + empty.join("、"));
       return true;
     }
     return false;
@@ -96,7 +97,7 @@
           appId: attr("app-id"),
           appKey: attr("app-key"),
           path: pagePath(),
-          placeholder: "写下你的想法…",
+          placeholder: "发表评论",
           visitor: false,
           lang: langCode() === "zh-CN" ? "zh-CN" : "en",
         };
@@ -246,7 +247,8 @@
     var name = attr("platform");
     var key = Object.keys(platforms).filter(function (k) { return k.toLowerCase() === name.toLowerCase(); })[0];
     if (!key) {
-      setStatus("暂不支持该评论服务：" + name);
+      setStatus("评论暂不可用。");
+      if (window.console) console.warn("[vcard-portfolio] 不支持的评论服务：" + name);
       return;
     }
     var result;
