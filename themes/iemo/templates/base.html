@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="{{ theme_config.language|default:"zh-CN" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}{{ config.siteName }}{% endblock %}</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="alternate" type="application/rss+xml" title="{{ config.siteName }}" href="/feed.xml">
+  <script>
+    // 首屏前定深浅模式，避免闪烁。模式：auto / light / dark，存 localStorage。
+    (function () {
+      var root = document.documentElement;
+      var mode = 'auto';
+      try { mode = localStorage.getItem('iemo-theme') || 'auto'; } catch (e) {}
+      var dark = mode === 'dark' || (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.classList.toggle('dark', dark);
+      root.dataset.themeMode = mode;
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles/main.css">
+  {% if theme_config.customCSS %}<style>{{ theme_config.customCSS|safe }}</style>{% endif %}
+  {% if theme_config.customHeadHtml %}{{ theme_config.customHeadHtml|safe }}{% endif %}
+</head>
+<body>
+  <div class="container {% block body_class %}page{% endblock %}">
+    {% include "partials/header.html" %}
+    <main>
+      {% include "partials/nav.html" %}
+      <div class="content">
+        <article class="content-article{% if theme_config.pageAnimation %} anim-{{ theme_config.pageAnimation }}{% endif %}" id="content-article">
+          {% block content %}{% endblock %}
+        </article>
+        {% include "partials/aside.html" %}
+      </div>
+    </main>
+  </div>
+  <div class="drawer-scrim" id="drawer-scrim" hidden></div>
+  {% include "partials/search-modal.html" %}
+  <script src="/scripts/main.js" defer></script>
+  {% block scripts %}{% endblock %}
+  {% if theme_config.customBodyEndHtml %}{{ theme_config.customBodyEndHtml|safe }}{% endif %}
+</body>
+</html>

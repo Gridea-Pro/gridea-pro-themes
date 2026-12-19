@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}说说 · {{ config.siteName }}{% endblock %}
+{% block body_class %}note{% endblock %}
+{% block content %}
+{% set heading_title = "说说" %}
+{% set heading_en = "Moments." %}
+{% include "partials/heading.html" %}
+{% include "partials/heatmap.html" %}
+<div class="note-page">
+  {% if memos and memos|length > 0 %}
+  <ul>
+    {% for memo in memos %}
+    <li class="memo-item" data-date="{{ memo.createdAtISO }}">
+      <div class="top">
+        <div class="left">
+          {% if config.avatar %}<img src="{{ config.avatar }}" alt="{{ config.siteName }}">{% else %}<span class="memo-avatar-fallback" aria-hidden="true">{{ config.siteName|slice:":1" }}</span>{% endif %}
+        </div>
+        <div class="right">
+          <div class="note-author">{{ config.siteName }}</div>
+          <div class="note-date"><time datetime="{{ memo.createdAtISO }}">{{ memo.createdAt }}</time></div>
+        </div>
+      </div>
+      <div class="center">
+        <div class="notes-content markdown-body">{{ memo.content|safe }}</div>
+      </div>
+      {% if memo.tags and memo.tags|length > 0 %}
+      <div class="bottom">
+        {% for t in memo.tags %}<span class="memo-tag">#{{ t }}</span>{% endfor %}
+      </div>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty-text">还没有说说。</p>
+  {% endif %}
+</div>
+{% endblock %}
