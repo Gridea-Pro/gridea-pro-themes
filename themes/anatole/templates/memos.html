@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}闪念 · {{ config.siteName }}{% endblock %}
+{% block body_class %}memos{% endblock %}
+{% block content %}
+{% set heading_title = "闪念" %}
+{% set heading_subtitle = memos|length %}
+{% include "partials/page-heading.html" %}
+<div class="post-page">
+  <div class="post animated fadeInDown">
+    {% include "partials/heatmap.html" %}
+    {% if memos and memos|length > 0 %}
+    <ul class="memo-list">
+      {% for memo in memos %}
+      <li class="memo-item" data-date="{{ memo.createdAtISO }}">
+        {% if config.avatar %}<img class="memo-avatar" src="{{ config.avatar }}" alt="{{ config.siteName }}">{% else %}<span class="memo-avatar memo-avatar-fallback" aria-hidden="true">{{ config.siteName|slice:":1" }}</span>{% endif %}
+        <div class="memo-body">
+          <div class="memo-content markdown-body">{{ memo.content|safe }}</div>
+          <div class="memo-meta">
+            <time datetime="{{ memo.createdAtISO }}">{{ memo.createdAt }}</time>
+            {% if memo.tags and memo.tags|length > 0 %}{% for t in memo.tags %}<span class="memo-tag">#{{ t }}</span>{% endfor %}{% endif %}
+          </div>
+        </div>
+        <time class="memo-date" datetime="{{ memo.createdAtISO }}">{{ memo.createdAtISO }}</time>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="empty-text">还没有闪念。</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

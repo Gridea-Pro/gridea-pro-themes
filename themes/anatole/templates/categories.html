@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}分类目录 · {{ config.siteName }}{% endblock %}
+{% block content %}
+{% set heading_title = "分类目录" %}
+{% set heading_subtitle = categories|length %}
+{% include "partials/page-heading.html" %}
+<div class="post-page">
+  <div class="post animated fadeInDown">
+    {% if categories and categories|length > 0 %}
+    <div class="taxonomy-grid">
+      {% for category in categories %}
+      <div class="taxonomy-block">
+        {% if category.cover %}<a href="{{ category.link }}"><img class="taxonomy-cover" src="{{ category.cover }}" alt="{{ category.name }}" loading="lazy"></a>{% endif %}
+        <a class="taxonomy-name" href="{{ category.link }}">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/></svg>
+          <span>{{ category.name }}</span><sup>{{ category.count }}</sup>
+        </a>
+        {% if category.description %}<p class="taxonomy-desc">{{ category.description }}</p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}<p class="empty-text">还没有分类。</p>{% endif %}
+  </div>
+</div>
+{% endblock %}
