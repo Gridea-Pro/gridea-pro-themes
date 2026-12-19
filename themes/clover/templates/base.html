@@ -18,7 +18,7 @@
   <script>
     (function () {
       try {
-        var stored = localStorage.getItem('loria-clover-theme');
+        var stored = localStorage.getItem('clover-theme');
         var defaultMode = '{{ theme_config.themeMode|default:"auto" }}';
         var mode;
         if (stored === 'dark' || stored === 'light') { mode = stored; }
@@ -33,7 +33,7 @@
   </script>
 
   {# ---------- 自定义主题色变量（覆盖 :root） ---------- #}
-  <style id="loria-clover-vars">
+  <style id="clover-vars">
     :root {
       --paper: {{ theme_config.paperColor|default:"#faf6ee" }};
       --ink: {{ theme_config.inkColor|default:"#3a2e22" }};
@@ -61,7 +61,7 @@
   {% if theme_config.customCSS %}<style>{{ theme_config.customCSS|safe }}</style>{% endif %}
 
   {# ---------- 主题运行配置（供 JS 读取） ---------- #}
-  <script type="application/json" id="loria-clover-config">{
+  <script type="application/json" id="clover-config">{
     "themeMode": "{{ theme_config.themeMode|default:"auto" }}",
     "showReadingProgress": {% if theme_config.showReadingProgress %}true{% else %}false{% endif %},
     "showBackToTop": {% if theme_config.showBackToTop %}true{% else %}false{% endif %},
@@ -80,26 +80,26 @@
     function fmt(n){return Number(n||0).toLocaleString('zh-CN')}
     function paintSite(v){var el=document.getElementById('umami-site-views');if(!el||!v)return;el.querySelector('[data-umami-pv]').textContent=fmt(v.pageviews);el.querySelector('[data-umami-uv]').textContent=fmt(v.visitors);el.hidden=false;}
     function paintPost(v){var el=document.getElementById('umami-post-views');if(!el||!v)return;el.querySelector('[data-umami-post-pv]').textContent=fmt(v.pageviews);el.hidden=false;}
-    var cachedToken=get('loria-clover-umami-token');
+    var cachedToken=get('clover-umami-token');
     function fetchToken(){
       if(cachedToken&&cachedToken.token&&Date.now()-cachedToken.t<6*3600*1000)return Promise.resolve(cachedToken);
       return fetch(BASE+'/api/share/'+SHARE).then(function(r){return r.ok?r.json():null}).then(function(d){
-        if(!d||!d.token)return null;var v={token:d.token,shareId:d.shareId||SHARE,t:Date.now()};set('loria-clover-umami-token',v);return v;});
+        if(!d||!d.token)return null;var v={token:d.token,shareId:d.shareId||SHARE,t:Date.now()};set('clover-umami-token',v);return v;});
     }
     function stats(tok,path){
       var url=BASE+'/api/websites/'+WID+'/stats?startAt=0&endAt='+Date.now()+(path?'&path='+encodeURIComponent(path):'');
       return fetch(url,{headers:{'x-umami-share-token':tok.token,'x-umami-share-context':tok.shareId}}).then(function(r){
-        if(r.status===401||r.status===403){try{localStorage.removeItem('loria-clover-umami-token')}catch(e){}return null}
+        if(r.status===401||r.status===403){try{localStorage.removeItem('clover-umami-token')}catch(e){}return null}
         return r.ok?r.json():null}).catch(function(){return null});
     }
     var path=location.pathname, wantPost=path.indexOf('/post/')===0;
     var job=fetchToken().then(function(tok){
       if(!tok)return;
-      var jobs=[stats(tok,null).then(function(s){if(s){set('loria-clover-umami-site',{pageviews:s.pageviews,visitors:s.visitors,t:Date.now()});paintSite(s);}})];
-      if(wantPost)jobs.push(stats(tok,path).then(function(s){if(s){set('loria-clover-umami-post:'+path,{pageviews:s.pageviews,t:Date.now()});paintPost(s);}}));
+      var jobs=[stats(tok,null).then(function(s){if(s){set('clover-umami-site',{pageviews:s.pageviews,visitors:s.visitors,t:Date.now()});paintSite(s);}})];
+      if(wantPost)jobs.push(stats(tok,path).then(function(s){if(s){set('clover-umami-post:'+path,{pageviews:s.pageviews,t:Date.now()});paintPost(s);}}));
       return Promise.all(jobs);
     }).catch(function(){});
-    return {paintCached:function(){paintSite(get('loria-clover-umami-site'));paintPost(get('loria-clover-umami-post:'+path));},job:job};
+    return {paintCached:function(){paintSite(get('clover-umami-site'));paintPost(get('clover-umami-post:'+path));},job:job};
   })();
   </script>
   <script defer src="{{ theme_config.umamiBaseUrl }}/script.js" data-website-id="{{ theme_config.umamiWebsiteId }}"></script>

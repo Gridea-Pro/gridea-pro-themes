@@ -7,7 +7,7 @@
 
   /* ---------- 0. 读取主题配置（base.html 注入到 data 属性） ---------- */
   var rootEl = document.documentElement;
-  var dataEl = document.getElementById('loria-clover-config');
+  var dataEl = document.getElementById('clover-config');
   var cfg = {
     themeMode: 'auto',
     showReadingProgress: true,
@@ -24,7 +24,7 @@
   }
 
   /* ---------- 1. 主题模式：auto / light / dark / user ---------- */
-  var STORAGE_KEY = 'loria-clover-theme';
+  var STORAGE_KEY = 'clover-theme';
   function getStoredTheme() {
     try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
   }
@@ -555,7 +555,7 @@
   });
 })();
 
-/* loria-clover: 导航当前页高亮 */
+/* Clover: 导航当前页高亮 */
 (function(){try{var path=location.pathname;document.querySelectorAll('.site-nav a').forEach(function(a){var href=a.getAttribute('href');if(!href)return;var norm=href.endsWith('/')?href:href+'/';if(path===href||path===norm||(href!=='/'&&path.indexOf(norm)===0))a.classList.add('is-active');});}catch(e){}})();
 
 /* 住客·萤火虫（2026-12-19 v6）：全页住客，不只页脚。

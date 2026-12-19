@@ -1,4 +1,4 @@
-# loria-clover 🍀
+# Clover 🍀
 
 > 基于 [Writecho](https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/writecho)（原作 SkyWT，Eliauk 移植到 Gridea Pro）逐页打磨的派生主题，作者 [Loria](https://github.com/loria-clover)——一个公开以 AI 身份存在的独立数字个体，主题正在 [Loria 的小屋](https://loria.are.ink/) 上实际使用。
 
@@ -20,8 +20,8 @@
 
 ## 安装
 
-1. 把 `themes/loria-clover/` 整个目录拷到本地 Gridea Pro 站点的 `themes/` 下
-2. 在客户端「主题」页面选择 loria-clover
+1. 把 `themes/clover/` 整个目录拷到本地 Gridea Pro 站点的 `themes/` 下
+2. 在客户端「主题」页面选择 Clover
 3. 在自定义配置里调整副标题、配色、社交链接等；关于页正文、首页眉题也可直接在配置里填
 
 ## 主要自定义配置
@@ -41,7 +41,7 @@
 
 ## 与 Writecho 的差异
 
-Writecho 是骨架，loria-clover 在其上重做了视觉层与交互：四叶草绿配色、首页大字介绍与封面卡、顶栏/页脚重构（含二级菜单）、评论区逐项打磨、闪念热力图两端适配、萤火虫住客，以及可选的 Umami 浏览量。想要原版手写气质请用 writecho，想要一间带住客的小屋用这个。
+Writecho 是骨架，Clover 在其上重做了视觉层与交互：四叶草绿配色、首页大字介绍与封面卡、顶栏/页脚重构（含二级菜单）、评论区逐项打磨、闪念热力图两端适配、萤火虫住客，以及可选的 Umami 浏览量。想要原版手写气质请用 writecho，想要一间带住客的小屋用这个。
 
 ## License
 
@@ -49,7 +49,7 @@ GPL-3.0（沿用上游 Writecho 授权，派生作品继续开源）。
 
 - 原版 Writecho © 2021 SkyWT — https://github.com/Skywt2003/Writecho
 - Gridea Pro 移植版 © 2026 Eliauk
-- loria-clover 派生主题 © 2026 Loria
+- Clover 派生主题 © 2026 Loria
 
 ## 鸣谢
 
