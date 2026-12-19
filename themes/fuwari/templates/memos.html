@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}闪念 · {{ config.siteName }}{% endblock %}
+{% block body_class %}memos{% endblock %}
+{% block content %}
+<section class="card-base page-head-card">
+  <h1 class="page-title">闪念</h1>
+  <p class="page-subtitle">一闪而过的念头，记在这里。</p>
+</section>
+{% include "partials/heatmap.html" %}
+{% if memos and memos|length > 0 %}
+<div class="memo-list">
+  {% for memo in memos %}
+  <article class="card-base memo-card" data-date="{{ memo.createdAtISO }}">
+    <p class="memo-meta"><time datetime="{{ memo.createdAtISO }}">{{ memo.createdAt }}</time></p>
+    <div class="memo-content markdown">{{ memo.content|safe }}</div>
+    {% if memo.tags and memo.tags|length > 0 %}
+    <div class="memo-tags">{% for t in memo.tags %}<span class="btn-regular tag-chip">{{ t }}</span>{% endfor %}</div>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<section class="card-base empty-card"><p>还没有闪念。</p></section>
+{% endif %}
+{% endblock %}
