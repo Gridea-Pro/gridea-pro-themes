@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}归档 · {{ config.siteName }}{% endblock %}
+{% block content %}
+  <header class="page-header">
+    <h1>归档</h1>
+    <p>按年份串成时间轴，从最近到从前</p>
+    <span class="deco"></span>
+  </header>
+  {% if archives and archives|length > 0 %}
+    <div class="archives">
+      {% for group in archives %}
+        <section class="archive-year">
+          <h2 class="archive-year-title">{{ group.Year }}<span class="archive-year-count">{{ group.Posts|length }} 篇</span></h2>
+          <ul class="archive-list">
+            {% for post in group.Posts %}
+              <li class="archive-item">
+                <span class="archive-item-date">{{ post.dateFormat }}</span>
+                <a class="archive-item-title" href="{{ post.link }}">{{ post.title }}</a>
+                {% if post.tags|length > 0 %}<span class="archive-item-tags">{% for tag in post.tags %}<a href="{{ tag.link }}">#{{ tag.name }}</a>{% endfor %}</span>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endfor %}
+    </div>
+    {% include "partials/pagination.html" %}
+  {% else %}
+    <div class="empty-state"><p>纸面还很白净——尚无归档。</p></div>
+  {% endif %}
+{% endblock %}

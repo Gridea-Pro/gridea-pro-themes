@@ -1,0 +1,53 @@
+<header class="site-header" id="site-header">
+  <div class="container site-header-inner">
+    <a class="site-brand" href="/" rel="home" aria-label="{{ config.siteName }} · 首页">
+      {% if theme_config.headerImage %}
+        <img class="site-brand-image" src="{{ theme_config.headerImage }}" alt="{{ config.siteName }}">
+      {% else %}
+        {% if config.avatar %}<img class="brand-avatar" src="{{ config.avatar }}" alt="">{% endif %}
+        <span class="brand-text">
+          <span class="site-brand-text">{{ config.siteName }}</span>
+          {% if theme_config.siteSubTitle %}<span class="site-subtitle">{{ theme_config.siteSubTitle }}</span>{% endif %}
+        </span>
+      {% endif %}
+    </a>
+
+    <div class="site-header-right">
+      {% if menus and menus|length > 0 %}
+        <div class="nav-panel" id="nav-panel">
+          {% if theme_config.siteSubTitle %}<p class="nav-panel-subtitle">{{ theme_config.siteSubTitle }}</p>{% endif %}
+          <nav class="site-nav" aria-label="主导航">
+            {% for menu in menus %}
+              {% if menu.children and menu.children|length > 0 %}
+              <span class="nav-has-sub"><a href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %} aria-haspopup="true">{{ menu.name }}<span class="nav-caret" aria-hidden="true">▾</span></a><span class="nav-sub">{% for child in menu.children %}<a href="{{ child.link }}"{% if child.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ child.name }}</a>{% endfor %}</span></span>
+              {% else %}
+              <a href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ menu.name }}</a>
+              {% endif %}
+            {% endfor %}
+          </nav>
+        </div>
+      {% endif %}
+
+      <div class="site-controls">
+        {% if theme_config.showSearch %}
+          <button class="ctrl" type="button" data-action="open-search" aria-label="搜索">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+        {% endif %}
+        {% if theme_config.themeMode == "user" or theme_config.themeMode == "auto" %}
+          <button class="ctrl" type="button" data-action="toggle-theme" aria-label="切换深浅模式">
+            <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          </button>
+        {% endif %}
+        {% if menus and menus|length > 0 %}
+          <button class="ctrl menu-toggle" type="button" data-action="toggle-menu" aria-label="打开菜单" aria-expanded="false" aria-controls="nav-panel">
+            <span class="burger-line" aria-hidden="true"></span>
+            <span class="burger-line" aria-hidden="true"></span>
+            <span class="burger-line" aria-hidden="true"></span>
+          </button>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</header>

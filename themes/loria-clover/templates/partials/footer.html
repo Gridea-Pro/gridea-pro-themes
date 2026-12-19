@@ -1,0 +1,51 @@
+<footer class="site-footer">
+  {# 住客·萤火虫：全页活动，滑动时钉在页面原地随页走，停稳后飞回视口内的横线落下（见 main.js） #}
+  {% if theme_config.showFirefly %}<div class="firefly" id="loria-firefly" aria-hidden="true"><svg viewBox="0 0 28 18" focusable="false"><circle class="ff-glow" cx="7" cy="12" r="5.5"/><path class="ff-wing" d="M13 8 Q10 1 3.5 1.8 Q8.5 6 13 8 Z"/><ellipse class="ff-abdomen" cx="8" cy="12" rx="5" ry="3" transform="rotate(-18 8 12)"/><ellipse class="ff-body" cx="15" cy="10" rx="4" ry="3"/><circle class="ff-body" cx="20" cy="9" r="2.4"/><path class="ff-leg" d="M21 7 Q23.5 4.5 25.5 4.2"/><path class="ff-leg" d="M14 12.8 L13 17"/><path class="ff-leg" d="M17 12.8 L18 17"/></svg></div>{% endif %}
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        {% if theme_config.footerImage %}
+          <img class="footer-image" src="{{ theme_config.footerImage }}" alt="">
+        {% endif %}
+        <a class="footer-site-name" href="/">{{ config.siteName }}</a>
+        {% if theme_config.footerSlogan %}
+          <p class="footer-slogan">{{ theme_config.footerSlogan }}</p>
+        {% elif theme_config.siteSubTitle %}
+          <p class="footer-slogan">{{ theme_config.siteSubTitle }}</p>
+        {% endif %}
+      </div>
+      <nav class="footer-social" aria-label="社交链接">
+        {% if theme_config.xUrl %}<a href="{{ theme_config.xUrl }}" target="_blank" rel="noopener noreferrer">X</a>{% endif %}
+        {% if theme_config.githubUrl %}<a href="{{ theme_config.githubUrl }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}
+        <a href="/feed.xml">RSS</a>
+        {% if config.siteEmail %}<a href="mailto:{{ config.siteEmail }}">邮箱</a>{% endif %}
+      </nav>
+    </div>
+
+    {% if menus and menus|length > 0 %}
+      <nav class="footer-nav" aria-label="页脚导航">
+        {% for menu in menus %}
+          {% if menu.children and menu.children|length > 0 %}
+          <details class="footer-has-sub">
+            <summary aria-haspopup="true">{{ menu.name }}<span class="nav-caret" aria-hidden="true">▾</span></summary>
+            <span class="footer-sub">{% for child in menu.children %}<a href="{{ child.link }}"{% if child.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ child.name }}</a>{% endfor %}</span>
+          </details>
+          {% else %}
+          <a href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ menu.name }}</a>
+          {% endif %}
+        {% endfor %}
+      </nav>
+    {% endif %}
+
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        © {{ now|date:"2006" }} <a href="/">{{ config.siteName }}</a>
+        {% if theme_config.footerShowPower %} · Powered by <a href="https://github.com/Gridea-Pro/gridea-pro" target="_blank" rel="noopener noreferrer">Gridea Pro</a> · Theme loria-clover 🍀（based on <a href="https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/writecho" target="_blank" rel="noopener noreferrer">Writecho</a>）{% endif %}
+      </p>
+      {% if theme_config.footerICP %}
+        <p class="footer-icp">{{ theme_config.footerICP }}</p>
+      {% endif %}
+      <p class="footer-views" id="umami-site-views" hidden>总浏览 <span data-umami-pv>-</span> · 访客 <span data-umami-uv>-</span></p><script>window.__umami&&window.__umami.paintCached()</script>
+    </div>
+  </div>
+</footer>

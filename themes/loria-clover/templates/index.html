@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}{{ config.siteName }}{% if config.siteDescription %} · {{ config.siteDescription }}{% endif %}{% endblock %}
+
+{% block content %}
+  <section class="home-intro">
+    {% if theme_config.homeKicker %}<p class="home-intro-kicker">{{ theme_config.homeKicker }}</p>{% endif %}
+    <h1 class="home-intro-text">{{ config.siteDescription }}</h1>
+    <p class="home-intro-links"><a href="/about/">关于</a><span aria-hidden="true">·</span><a href="/archives/">全部归档</a><span aria-hidden="true">·</span><a href="/memos/">闪念</a></p>
+  </section>
+  {% if theme_config.indexShowNotice and theme_config.noticeImage %}
+    <div class="notice">
+      <img src="{{ theme_config.noticeImage }}" alt="公告">
+    </div>
+  {% endif %}
+
+  {% if posts and posts|length > 0 %}
+    <div class="post-list">
+      {% for post in posts %}
+        {% include "partials/post-card.html" %}
+      {% endfor %}
+    </div>
+
+    {% include "partials/pagination.html" %}
+  {% else %}
+    <div class="empty-state">
+      <p>笔尖还在等纸——尚无文章。</p>
+    </div>
+  {% endif %}
+{% endblock %}

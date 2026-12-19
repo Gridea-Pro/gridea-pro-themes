@@ -1,0 +1,187 @@
+{# 评论挂载点：Waline（commentSetting.serverURLs 为服务端地址） #}
+{% if commentSetting and commentSetting.showComment %}
+<section class="post-comments">
+  <h3 class="post-comments-title">留下回声</h3>
+  <div id="waline"></div>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@waline/client@3/dist/waline.css">
+  <script type="module">
+    import { init } from 'https://cdn.jsdelivr.net/npm/@waline/client@3/dist/waline.js';
+    // 点「登录」新开页面到新评论后台（PC/手机一致，不用站内弹窗、不走官方 UI）；
+    // 后台登录后按 Waline 官方机制 postMessage({type:'userInfo',data}) 回传，
+    // 这里写入 WALINE_USER 并刷新，评论区即带管理员身份（博主标识、自动填充）。
+    const ADMIN_ORIGIN = '{{ theme_config.walineAdminUrl }}'.replace(/\/$/, '');
+    const openAdmin = () => {
+      const url = ADMIN_ORIGIN + '/?intent=login&opener=' + encodeURIComponent(window.location.origin) + '&return=' + encodeURIComponent(window.location.href);
+      const win = window.open(url, '_blank');
+      if (!win) window.location.href = url; // 弹窗被拦截时兜底跳转
+    };
+    if (ADMIN_ORIGIN) document.getElementById('waline').addEventListener('click', (e) => {
+      const btn = e.target.closest('button.wl-btn');
+      if (btn && !btn.classList.contains('primary') && /^(登录|Login)$/.test(btn.textContent.trim())) {
+        e.preventDefault();
+        e.stopPropagation();
+        openAdmin();
+      }
+    }, true);
+    // 已登录时点头像/昵称（官方会开 /ui/profile）也改去新后台
+    const _open = window.open.bind(window);
+    window.open = function(url, ...rest) {
+      if (ADMIN_ORIGIN && typeof url === 'string' && url.includes('/ui')) {
+        openAdmin();
+        return null;
+      }
+      return _open(url, ...rest);
+    };
+    window.addEventListener('message', (e) => {
+      if (e.origin !== ADMIN_ORIGIN) return;
+      const msg = e.data;
+      if (!msg || msg.type !== 'userInfo') return;
+      const user = msg.data || {};
+      let prev = {};
+      try { prev = JSON.parse(localStorage.getItem('WALINE_USER') || '{}'); } catch (_) {}
+      if (user.token) {
+        localStorage.setItem('WALINE_USER', JSON.stringify(user));
+        localStorage.setItem('WALINE_USER_META', JSON.stringify({
+          nick: user.display_name || '', mail: user.email || '', link: user.url || '',
+        }));
+        if (prev.token !== user.token) {
+          sessionStorage.setItem('walineLoginSynced', '1');
+          window.location.hash = 'waline';
+          window.location.reload();
+        }
+      } else if (prev.token) {
+        localStorage.removeItem('WALINE_USER');
+        window.location.reload();
+      }
+    });
+    // PWA standalone 里 window.open 没有 opener，postMessage 回传失效；
+    // 后台登录后带 #walineUser=<base64url> 跳回本页，这里读入并立刻清掉地址栏。
+    (() => {
+      const m = window.location.hash.match(/walineUser=([A-Za-z0-9_-]*)/);
+      if (!m) return;
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      if (!m[1]) { localStorage.removeItem('WALINE_USER'); return; }
+      try {
+        const user = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')))));
+        if (user.token) {
+          localStorage.setItem('WALINE_USER', JSON.stringify(user));
+          localStorage.setItem('WALINE_USER_META', JSON.stringify({
+            nick: user.display_name || '', mail: user.email || '', link: user.url || '',
+          }));
+        }
+      } catch (_) {}
+    })();
+    // 补三处 Waline 没有配置项的调整（它会重绘，变化后重新套用）：
+    // 登录后名字后文字「管理后台 / 退出」；回复框 × 换成提交旁「取消」；
+    // 博主编辑/删除/审核收进「···」菜单。
+    const walineBox = document.getElementById('waline');
+    function polish() {
+      walineBox.querySelectorAll('.wl-login-info').forEach((login) => {
+        if (login.querySelector('.wl-login-actions')) return;
+        const acts = document.createElement('span');
+        acts.className = 'wl-login-actions';
+        let user = {};
+        try { user = JSON.parse(localStorage.getItem('WALINE_USER') || '{}'); } catch (_) {}
+        if (ADMIN_ORIGIN && user.type === 'administrator') {
+          const admin = document.createElement('a');
+          admin.href = ADMIN_ORIGIN + '/';
+          admin.target = '_blank';
+          admin.rel = 'noopener';
+          admin.textContent = '管理后台';
+          acts.appendChild(admin);
+        }
+        const out = document.createElement('button');
+        out.type = 'button';
+        out.textContent = '退出';
+        out.addEventListener('click', () => { const b = login.querySelector('.wl-logout-btn'); if (b) b.click(); });
+        acts.appendChild(out);
+        login.appendChild(acts);
+      });
+      walineBox.querySelectorAll('.wl-close').forEach((close) => {
+        const info = close.parentElement.querySelector('.wl-info');
+        if (!info || info.querySelector('.wl-cancel')) return;
+        const cancel = document.createElement('button');
+        cancel.type = 'button';
+        cancel.className = 'wl-btn wl-cancel';
+        cancel.textContent = '取消';
+        cancel.addEventListener('click', () => close.click());
+        info.insertBefore(cancel, info.querySelector('.wl-btn.primary'));
+      });
+      walineBox.querySelectorAll('.wl-comment-actions').forEach((actions) => {
+        const edit = actions.querySelector(':scope > .wl-edit');
+        if (!edit || actions.querySelector(':scope > .wl-more')) return;
+        const card = actions.closest('.wl-card');
+        const more = document.createElement('button');
+        more.type = 'button';
+        more.className = 'wl-more';
+        more.setAttribute('aria-label', '更多操作');
+        more.setAttribute('aria-expanded', 'false');
+        more.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>';
+        const menu = document.createElement('div');
+        menu.className = 'wl-more-menu';
+        menu.setAttribute('role', 'menu');
+        const closeMenu = () => { menu.classList.remove('is-open'); more.setAttribute('aria-expanded', 'false'); };
+        const build = () => {
+          menu.innerHTML = '';
+          [['编辑', ':scope > .wl-edit', ''], ['删除', ':scope > .wl-delete', ' wl-more-item--danger']].forEach(([text, sel, cls]) => {
+            const target = actions.querySelector(sel);
+            if (!target) return;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'wl-more-item' + cls;
+            b.textContent = text;
+            b.addEventListener('click', (e) => { e.stopPropagation(); closeMenu(); target.click(); });
+            menu.appendChild(b);
+          });
+          const status = card && card.querySelectorAll(':scope > .wl-admin-actions .wl-comment-status .wl-btn');
+          if (status && status.length) {
+            const label = document.createElement('p');
+            label.className = 'wl-more-label';
+            label.textContent = '审核';
+            const seg = document.createElement('div');
+            seg.className = 'wl-more-seg';
+            seg.setAttribute('role', 'radiogroup');
+            seg.setAttribute('aria-label', '审核状态');
+            status.forEach((st) => {
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.setAttribute('role', 'radio');
+              b.setAttribute('aria-checked', st.disabled ? 'true' : 'false');
+              b.textContent = st.textContent.trim();
+              b.addEventListener('click', (e) => { e.stopPropagation(); if (st.disabled) return; closeMenu(); st.click(); });
+              seg.appendChild(b);
+            });
+            menu.appendChild(label);
+            menu.appendChild(seg);
+          }
+        };
+        more.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = !menu.classList.contains('is-open');
+          walineBox.querySelectorAll('.wl-more-menu.is-open').forEach((m) => m.classList.remove('is-open'));
+          if (open) { build(); menu.classList.add('is-open'); }
+          more.setAttribute('aria-expanded', String(open));
+        });
+        document.addEventListener('click', closeMenu);
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+        actions.insertBefore(more, actions.querySelector(':scope > .wl-like'));
+        actions.appendChild(menu);
+      });
+    }
+    new MutationObserver(polish).observe(walineBox, { childList: true, subtree: true });
+    init({
+      el: '#waline',
+      serverURL: '{{ commentSetting.serverURLs }}',
+      path: window.location.pathname,
+      lang: 'zh-CN',
+      dark: 'html[data-theme="dark"]',
+      reaction: true,
+      pageview: true,
+      comment: true,
+      requiredMeta: ['nick', 'mail', 'link'],
+      locale: { nick: '昵称', mail: '邮箱', link: '网址' },
+      login: 'enable',
+    });
+  </script>
+</section>
+{% endif %}
