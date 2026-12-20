@@ -276,3 +276,66 @@ html[data-scheme="light"] .planet{box-shadow:inset -38px -18px 60px rgba(0,0,0,.
   .stars{animation:none}
   *{transition:none!important;scroll-behavior:auto!important}
 }
+
+/* 特殊页：作品 / 收藏 / 航行日志 / 相册（外部 JSON 源 + 示例数据 + 空状态） */
+[hidden]{display:none!important}
+.column-wide{max-width:880px}
+@media(min-width:1100px){.column-wide{margin-left:max(20px,calc(50% - 640px))}}
+.sample-note{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--signal);border:1px dashed rgba(var(--signal-rgb),.45);padding:10px 14px;margin:0 0 30px}
+.special-meta{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;color:var(--signal);margin:0 0 8px}
+.special-desc{font-size:14.5px;color:var(--ink-muted);line-height:1.8;margin:8px 0 0}
+.special-tags{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0;font-size:12.5px;color:var(--ink-subtle)}
+.special-tags span::before{content:"✦ ";color:var(--signal);font-size:10px}
+.special-empty{border:1px solid var(--line);padding:34px 28px;text-align:center}
+.special-empty p{margin:0 0 8px}
+.art-orbit,.art-stars,.art-ring{position:relative;overflow:hidden;background:radial-gradient(120% 120% at 30% 20%,rgba(var(--paper-rgb),.14),transparent 55%),linear-gradient(160deg,rgba(var(--paper-rgb),.07),rgba(var(--ground-rgb),.2))}
+.art-stars{background-image:radial-gradient(1.5px 1.5px at 24% 32%,rgba(var(--paper-rgb),.95) 50%,transparent 51%),radial-gradient(1px 1px at 68% 18%,rgba(var(--paper-rgb),.7) 50%,transparent 51%),radial-gradient(1px 1px at 82% 58%,rgba(var(--paper-rgb),.8) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 42% 74%,rgba(var(--paper-rgb),.6) 50%,transparent 51%),radial-gradient(1px 1px at 12% 82%,rgba(var(--paper-rgb),.75) 50%,transparent 51%),linear-gradient(160deg,rgba(var(--paper-rgb),.07),rgba(var(--ground-rgb),.2))}
+.art-orbit::after,.art-ring::after{content:"";position:absolute;inset:18% -12%;border:1px solid rgba(var(--paper-rgb),.35);border-radius:50%;transform:rotate(-14deg)}
+.art-ring::after{inset:30% -8%;border-color:rgba(var(--signal-rgb),.5)}
+.art-planet{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 34% 30%,rgba(var(--paper-rgb),.4),transparent 55%),repeating-linear-gradient(178deg,rgba(var(--paper-rgb),.5) 0 1px,rgba(var(--ground-rgb),.5) 1px 4px,rgba(var(--paper-rgb),.28) 4px 6px,rgba(var(--ground-rgb),.65) 6px 10px);box-shadow:inset -14px -8px 26px rgba(0,0,0,.7)}
+.art-planet.small{width:22%}
+.art-moon{position:absolute;right:18%;top:16%;width:15%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 34%,var(--paper),rgba(var(--paper-rgb),.55) 70%);box-shadow:0 0 22px rgba(var(--signal-rgb),.45)}
+.work-list{display:grid;gap:18px}
+.work-item{display:grid;grid-template-columns:220px 1fr;gap:26px;padding:22px;border:1px solid var(--line);background:rgba(var(--paper-rgb),.02)}
+.work-item:hover{border-color:rgba(var(--signal-rgb),.55)}
+.work-cover,.work-cover-img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line)}
+.work-title{font-size:23px;font-weight:600;color:var(--ink);margin:0;line-height:1.4}
+.work-title a:hover{color:var(--signal)}
+.fav-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.fav-filters:empty{display:none}
+.fav-chip{background:none;border:1px solid var(--line-strong);color:var(--ink-muted);font:inherit;font-size:13px;padding:5px 16px;border-radius:999px;cursor:pointer}
+.fav-chip:hover{color:var(--signal);border-color:var(--signal)}
+.fav-chip.is-active{color:var(--signal);border-color:var(--signal);background:rgba(var(--signal-rgb),.1)}
+.fav-list{display:grid;gap:18px}
+.fav-item{display:grid;grid-template-columns:104px 1fr;gap:24px;padding:20px 22px;border:1px solid var(--line);background:rgba(var(--paper-rgb),.02)}
+.fav-item:hover{border-color:rgba(var(--signal-rgb),.55)}
+.fav-cover,.fav-cover-img{width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--line)}
+.fav-title{font-size:20px;font-weight:600;color:var(--ink);margin:0;line-height:1.45}
+.fav-title a:hover{color:var(--signal)}
+.fav-rating{color:var(--signal);font-size:13px;letter-spacing:.3em;margin:8px 0 0}
+.fav-rating .dim{color:rgba(var(--paper-rgb),.25)}
+.voyage-list{display:grid}
+.voyage-item{display:grid;grid-template-columns:22px 1fr;gap:14px;padding:24px 0;border-bottom:1px solid var(--line)}
+.voyage-item .memo-comet{margin-top:9px}
+.voyage-title{font-size:20px;font-weight:600;color:var(--ink);margin:0;line-height:1.5}
+.voyage-title a:hover{color:var(--signal)}
+.photo-grid{columns:2;column-gap:18px}
+.photo-item{break-inside:avoid;margin:0 0 18px;border:1px solid var(--line);background:rgba(var(--paper-rgb),.02)}
+.photo-item:hover{border-color:rgba(var(--signal-rgb),.55)}
+.photo-item img{width:100%;display:block;cursor:zoom-in}
+.photo-art{aspect-ratio:4/3}
+.photo-art.tall{aspect-ratio:3/4}
+.photo-item figcaption{display:grid;gap:3px;padding:14px 16px}
+.photo-title{font-size:16px;font-weight:600;color:var(--ink)}
+a.photo-title:hover{color:var(--signal)}
+.photo-caption{font-size:13px;color:var(--ink-muted);line-height:1.65}
+.photo-lightbox{border:1px solid var(--line-strong);padding:18px;background:var(--veil);color:var(--ink-body);font-family:var(--serif);backdrop-filter:blur(18px);max-width:min(92vw,980px)}
+.photo-lightbox::backdrop{background:rgba(0,0,0,.72)}
+.photo-lightbox img{max-width:100%;max-height:78svh;display:block;margin-inline:auto}
+.photo-lightbox p{text-align:center;font-size:13.5px;color:var(--ink-muted);margin:12px 0 0}
+.photo-lightbox-close{position:absolute;top:6px;right:12px;background:none;border:0;color:var(--ink-muted);font-size:26px;cursor:pointer;line-height:1}
+@media(max-width:720px){
+  .work-item{grid-template-columns:1fr;gap:16px}
+  .fav-item{grid-template-columns:76px 1fr;gap:16px;padding:16px}
+  .photo-grid{columns:1}
+}

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}航行日志 | {{ config.siteName }}{% endblock %}
+{% block body_class %}voyage{% endblock %}
+{% block content %}
+<section class="column">
+  {% set page_title = "航行日志" %}{% set page_latin = "Voyage Log" %}{% set page_sub = "走过的地方、抵达的时刻，一行一行记在星图边上。" %}{% include "partials/page-head.html" %}
+  {# 特殊页（原站「航行日志」页的等价保留）：原站靠后端数据库，这里改为可配置外部源。
+     1) 主题设置「航行日志外部数据源」填一个返回 JSON 的 URL，格式（数组或 {"items":[...]}）：
+        [{"date":"2026-01-01","title":"抵达","content":"日志正文","place":"某座海边小城","link":"https://…"}]
+        date 与 content 必填，title/place/link 可选；按数组顺序显示（建议最新在前）。
+        自建 JSON、静态站生成、表格/笔记工具导出转 JSON 均可（见 README）。
+     2) 未配置或拉取失败时显示示例数据（主题设置「航行日志示例数据」可关，关后无数据显示空状态）。
+        不要硬编码任何人的外部源地址/账号/令牌。 #}
+  {% set show_sample = theme_config.voyageShowSample != false %}
+  <div data-special="voyage" data-source-url="{{ theme_config.voyageSourceUrl|default:"" }}">
+    {% if show_sample %}<p class="sample-note" data-sample-note>✦ 以下为示例数据——在主题设置里填「航行日志外部数据源」，或关掉「航行日志示例数据」，它就会消失。</p>{% endif %}
+    <div class="voyage-list" data-list>
+    {% if show_sample %}
+      <article class="voyage-item">
+        <span class="memo-comet" aria-hidden="true"></span>
+        <div>
+          <p class="special-meta"><time datetime="2026-11-02">2026-11-02</time> · 山顶观测站</p>
+          <h2 class="voyage-title">在海拔两千米的地方等天亮</h2>
+          <p class="special-desc">夜里风很大，望远镜的支架被吹得轻轻发抖。凌晨四点云散开，银河从山脊一端斜斜地升起来，像谁把一整条河挂到了天上。下山时鞋里全是霜，心里却很暖。</p>
+        </div>
+      </article>
+      <article class="voyage-item">
+        <span class="memo-comet" aria-hidden="true"></span>
+        <div>
+          <p class="special-meta"><time datetime="2026-08-19">2026-08-19</time> · 无名海岛</p>
+          <h2 class="voyage-title">渡轮晚点了三个小时</h2>
+          <p class="special-desc">码头小卖部的老板娘借我一把躺椅。就在等船的三个小时里，看完了半本书，认识了一只只吃鱼干的猫。有些抵达，迟到才是正文。</p>
+        </div>
+      </article>
+      <article class="voyage-item">
+        <span class="memo-comet" aria-hidden="true"></span>
+        <div>
+          <p class="special-meta"><time datetime="2026-04-07">2026-04-07</time> · 旧火车站</p>
+          <h2 class="voyage-title">最后一班绿皮车</h2>
+          <p class="special-desc">车厢里有人带了整笼包子，有人在过道里给孩子讲星星的故事。列车员说这条线下个月就停了。于是我们都很慢地、很认真地，看完了沿途的每一座桥。</p>
+        </div>
+      </article>
+      <article class="voyage-item">
+        <span class="memo-comet" aria-hidden="true"></span>
+        <div>
+          <p class="special-meta"><time datetime="2025-12-31">2025-12-31</time> · 自家阳台</p>
+          <h2 class="voyage-title">原地航行</h2>
+          <p class="special-desc">跨年夜没有出门。阳台上摆了热茶和毯子，看城市的灯一盏一盏熄下去又亮起来。原来航行不一定要远行，有时只是换一种眼光看熟悉的地方。</p>
+        </div>
+      </article>
+    {% endif %}
+    </div>
+    <div class="empty special-empty" data-empty{% if show_sample or theme_config.voyageSourceUrl %} hidden{% endif %}>
+      <p>✦ 日志本还是空白的。</p>
+      <p>在主题设置里填「航行日志外部数据源」URL（JSON 结构见 README「特殊页与外部数据源」），或打开「航行日志示例数据」先看看样子。</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  var root=document.querySelector('[data-special="voyage"]'); if(!root) return;
+  var url=root.dataset.sourceUrl; if(!url) return;
+  var list=root.querySelector("[data-list]"), empty=root.querySelector("[data-empty]"), note=root.querySelector("[data-sample-note]");
+  function esc(s){return String(s==null?"":s).replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function safe(u){u=String(u||"");return /^(https?:\/\/|\/)/.test(u)?u:"";}
+  fetch(url).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(data){
+    var items=(Array.isArray(data)?data:(data.items||[])).filter(function(i){return i&&(i.content||i.title);});
+    if(!items.length){list.innerHTML="";if(note)note.hidden=true;empty.hidden=false;return;}
+    list.innerHTML=items.map(function(i){
+      var meta=[i.date?'<time datetime="'+esc(i.date)+'">'+esc(i.date)+"</time>":"",esc(i.place||"")]
+        .filter(Boolean).join(" · ");
+      var title=i.title?(safe(i.link)
+        ?'<h2 class="voyage-title"><a href="'+esc(safe(i.link))+'" target="_blank" rel="noopener">'+esc(i.title)+"</a></h2>"
+        :'<h2 class="voyage-title">'+esc(i.title)+"</h2>"):"";
+      return '<article class="voyage-item"><span class="memo-comet" aria-hidden="true"></span><div>'
+        +(meta?'<p class="special-meta">'+meta+"</p>":"")+title
+        +(i.content?'<p class="special-desc">'+esc(i.content)+"</p>":"")+"</div></article>";
+    }).join("");
+    if(note)note.hidden=true; empty.hidden=true;
+  }).catch(function(){ if(!list.children.length) empty.hidden=false; });
+})();
+</script>
+{% endblock %}
