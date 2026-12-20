@@ -25,7 +25,7 @@ Sakura（樱花）— 全屏首屏、波浪底边与图文交错卡片的个人�
 
 ## 与原主题的差异
 
-- Halo 的瞬间（moments）映射为 Gridea 闪念 + 热力图；图库 / 作者页 / 独立搜索页在 Gridea 无对应，搜索改为弹层。
+- Halo 的瞬间（moments）映射为 Gridea 闪念 + 热力图；作者页 / 独立搜索页在 Gridea 无对应，搜索改为弹层；图库（photos）特殊页保留为自定义页面，见下节。
 - APlayer 音乐、PJAX、看板娘、一言 API 等外部依赖组件不移植；首屏引言改为可配置文案。
 - 修复的原主题问题：
   - 首屏引言框 `max-width:30%` + `nowrap` 在移动端溢出 → 改为 `min(560px,90vw)` 并允许换行；
@@ -33,3 +33,21 @@ Sakura（樱花）— 全屏首屏、波浪底边与图文交错卡片的个人�
   - 暗色模式 meta 文字对比度不足 → 提亮；
   - 原仓库 APlayer 暗色变量 `--aplayer-list-author-color: eee` 缺 `#`（该组件未移植，仅记录）；
   - 补齐键盘焦点可见样式与 `prefers-reduced-motion`（停波浪/下滑/放大动画）。
+
+## 特殊页与外部数据源
+
+原主题的图库页保留为 Gridea 自定义页面模板 `templates/pages/photos.html`，访问路径 `/photos/`（在菜单里添加该链接即可）。数据两种接法，任选其一：
+
+1. **外部 JSON 源**：主题设置「特殊页 → 图库外部数据源」填一个 URL，接口返回 JSON 数组（或 `{"items": [...]}`）：
+
+   ```json
+   [
+     {"image": "https://example.com/a.jpg", "title": "标题", "link": "https://example.com/"},
+     {"image": "https://example.com/b.jpg", "title": "另一张"}
+   ]
+   ```
+
+   `image` 必填，`title` / `link` 可选。页面加载时 fetch 该源并渲染；源不可达时保留已配置图片或空状态，不报错。
+2. **主题设置逐张添加**：「特殊页 → 图库图片」里添加图片（上传或图床地址）、标题、链接。
+
+两者都空时图库页显示优雅空状态与接法说明。主题不硬编码任何人的外部源地址或账号——换成你自己的图床 / 相册 API / 静态 JSON 即可。音乐、追番、友链墙等其他特殊页可照此模式新增 `templates/pages/<slug>.html` + 一个外部源配置项。
