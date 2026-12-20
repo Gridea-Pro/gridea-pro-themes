@@ -1,0 +1,26 @@
+<article class="post--item">
+  <div class="content">
+    <h2 class="post--title">
+      <a href="{{ post.link }}">{{ post.title }}{% if post.isTop %} <span class="sticky--post">置顶</span>{% endif %}</a>
+    </h2>
+    {% if post.description %}<p class="description">{{ post.description }}</p>{% elif post.abstract %}<div class="description">{{ post.abstract|safe }}</div>{% endif %}
+    <div class="meta">
+      <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+      {% if theme_config.showCategoryInList != false and post.categories and post.categories|length > 0 %}
+      <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+      <span>{% for category in post.categories %}<a href="{{ category.link }}" rel="category tag">{{ category.name }}</a>{% if not forloop.Last %}, {% endif %}{% endfor %}</span>
+      {% endif %}
+      {% if post.stats and post.stats.text %}
+      <span class="meta-reading">{{ post.stats.text }}</span>
+      {% endif %}
+    </div>
+  </div>
+  {% if theme_config.hideHomeCover != true and theme_config.showFeatureImage != false %}
+  {% if post.feature %}
+  <a href="{{ post.link }}" class="cover--link" aria-label="{{ post.title }}"><img src="{{ post.feature }}" class="cover" alt="{{ post.title }}" width="150" height="100" loading="lazy"></a>
+  {% elif theme_config.defaultThumbnail %}
+  <a href="{{ post.link }}" class="cover--link" aria-label="{{ post.title }}"><img src="{{ theme_config.defaultThumbnail }}" class="cover" alt="{{ post.title }}" width="150" height="100" loading="lazy"></a>
+  {% endif %}
+  {% endif %}
+</article>
