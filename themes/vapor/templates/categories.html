@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}分类 | {{ config.siteName }}{% endblock %}
+{% block content %}
+<section class="page-hero"><h1><span class="sparkle" aria-hidden="true">✦</span> 分类</h1><p>把文章分门别类放好。</p></section>
+{% if categories and categories|length > 0 %}
+<div class="category-grid">
+{% for category in categories %}
+<a class="category-card{% if category.cover == "" %} no-cover{% endif %}" href="{{ category.link }}"{% if category.cover %} style="--cover:url('{{ category.cover }}')"{% endif %}>
+  {% if category.cover %}<img src="{{ category.cover }}" alt="{{ category.name }}" loading="lazy">{% endif %}
+  <span class="category-info"><strong>{{ category.name }}</strong><small>{{ category.count }} 篇{% if category.description %} · {{ category.description }}{% endif %}</small></span>
+</a>
+{% endfor %}
+</div>
+{% else %}<p class="empty-state">还没有分类。</p>{% endif %}
+{% endblock %}

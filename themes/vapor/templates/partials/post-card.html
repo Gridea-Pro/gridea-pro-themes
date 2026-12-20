@@ -1,0 +1,17 @@
+<article class="post-card{% if post.feature == "" %} no-cover{% endif %}"{% if post.feature %} style="--cover:url('{{ post.feature }}')"{% endif %}>
+  <div class="card-cover">
+    {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy">{% else %}<span class="card-cover-fallback" aria-hidden="true">✦</span>{% endif %}
+    {% if post.isTop %}<span class="card-pin">置顶</span>{% endif %}
+  </div>
+  <div class="card-body">
+    <h3 class="card-title"><a class="card-link" href="{{ post.link }}">{{ post.title }}</a></h3>
+    <div class="card-meta">
+      <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+      {% if post.categories and post.categories|length > 0 %}
+      <span class="card-dot" aria-hidden="true">·</span>
+      {% for cat in post.categories %}<a class="card-cat" href="{{ cat.link }}">{{ cat.name }}</a>{% if not forloop.Last %}<span aria-hidden="true"> / </span>{% endif %}{% endfor %}
+      {% endif %}
+      {% if post.stats %}<span class="card-dot" aria-hidden="true">·</span><span>{{ post.stats.text }}</span>{% endif %}
+    </div>
+  </div>
+</article>
