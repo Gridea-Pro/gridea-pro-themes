@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}闪念 | {{ config.siteName }}{% endblock %}
+{% block body_class %}memos{% endblock %}
+{% block content %}
+<section class="column">
+  {% set page_title = "闪念" %}{% set page_latin = "Moments" %}{% set page_sub = "樱花落下的速度，是每秒五厘米。" %}{% include "partials/page-head.html" %}
+  {% include "partials/heatmap.html" %}
+  <div class="memo-list">
+  {% for memo in memos %}
+    <article class="memo-item" id="memo-{{ memo.id }}">
+      {% if config.avatar %}<img class="memo-avatar" src="{{ config.avatar }}" alt="">{% endif %}
+      <div class="memo-body">
+        <div class="memo-content">{{ memo.content|safe }}</div>
+        <time datetime="{{ memo.createdAtISO }}">{{ memo.createdAt }}</time>
+      </div>
+    </article>
+  {% empty %}<p class="empty">暂无闪念。</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}
