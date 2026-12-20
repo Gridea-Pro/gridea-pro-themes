@@ -1,0 +1,31 @@
+{% set avatar = theme_config.homeAvatar|default:"" %}
+{% if avatar == "" %}{% set avatar = config.avatar|default:"" %}{% endif %}
+<aside class="aside-content" aria-label="侧边栏">
+  <section class="widget profile-widget">
+    {% if avatar %}<img class="profile-avatar" src="{{ avatar }}" alt="{{ config.siteName }}" width="84" height="84">{% else %}<span class="profile-avatar profile-initial" aria-hidden="true">{{ config.siteName|slice:":1" }}</span>{% endif %}
+    <h2>{{ config.siteName }}</h2>
+    <p>{{ config.siteDescription }}</p>
+    <div class="profile-stats">
+      <span><strong>{{ tags|length }}</strong>标签</span>
+      <span><strong>{{ categories|length }}</strong>分类</span>
+      <span><strong>{{ links|length }}</strong>友链</span>
+    </div>
+    {% include "partials/social.html" %}
+  </section>
+  {% if categories and categories|length > 0 %}
+  <section class="widget">
+    <h2 class="widget-title">分类</h2>
+    <ul class="widget-list">
+      {% for category in categories %}<li><a href="{{ category.link }}">{{ category.name }}<b>{{ category.count }}</b></a></li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {% if tags and tags|length > 0 %}
+  <section class="widget">
+    <h2 class="widget-title">标签</h2>
+    <div class="widget-tags">
+      {% for tag in tags %}<a href="{{ tag.link }}"># {{ tag.name }}<b>{{ tag.count }}</b></a>{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</aside>

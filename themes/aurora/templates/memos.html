@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}闪念 | {{ config.siteName }}{% endblock %}
+{% block content %}
+<nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><span aria-current="page">说说</span></nav>
+<h1 class="page-title">闪念</h1>
+{% include "partials/heatmap.html" %}
+<section class="panel timeline-panel">
+{% if memos and memos|length > 0 %}
+<ul class="timeline">
+  <li class="timeline-item period"><div class="timeline-marker" aria-hidden="true"></div><div class="timeline-content"><h2 class="timeline-title">说说</h2></div></li>
+  {% for memo in memos %}
+  <li class="timeline-item">
+    <div class="timeline-info"><time>{{ memo.createdAt }}</time></div>
+    <div class="timeline-marker" aria-hidden="true"></div>
+    <div class="timeline-content memo-content">
+      <div class="memo-body prose">{{ memo.content|safe }}</div>
+      {% if memo.tags %}<p class="memo-tags">{% for t in memo.tags %}<span>#{{ t }}</span>{% endfor %}</p>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}<p class="empty-state">还没有闪念。</p>{% endif %}
+</section>
+{% endblock %}

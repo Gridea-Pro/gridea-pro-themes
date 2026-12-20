@@ -1,0 +1,21 @@
+{% set avatar = theme_config.homeAvatar|default:"" %}
+{% if avatar == "" %}{% set avatar = config.avatar|default:"" %}{% endif %}
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      {% if avatar %}<img class="footer-avatar" src="{{ avatar }}" alt="" width="64" height="64">{% endif %}
+      <strong>{{ config.siteName }}</strong>
+      {% if theme_config.footerText %}<p>{{ theme_config.footerText }}</p>{% elif theme_config.footerInfo %}<p>{{ theme_config.footerInfo|safe }}</p>{% else %}<p>{{ config.siteDescription }}</p>{% endif %}
+      {% include "partials/social.html" %}
+    </div>
+    <nav class="footer-nav" aria-label="页脚导航">
+      {% for menu in menus %}<a href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener"{% endif %}>{{ menu.name }}</a>{% endfor %}
+      {% if theme_config.feedEnabled %}<a href="/feed.xml">RSS</a>{% endif %}
+    </nav>
+  </div>
+  <div class="footer-meta">
+    <span>© {{ now|date:"2006" }} {{ config.siteName }}</span>
+    <span>Powered by <a href="https://github.com/Gridea-Pro/gridea-pro" target="_blank" rel="noopener">Gridea Pro</a> · Theme <a href="https://github.com/Roozenlz/halo-theme-aurora" target="_blank" rel="noopener">Aurora</a> by Roozen，移植 Loria</span>
+    {% if theme_config.icp %}<span>{{ theme_config.icp }}</span>{% endif %}
+  </div>
+</footer>
