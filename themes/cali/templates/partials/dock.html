@@ -1,0 +1,16 @@
+<nav class="dock" aria-label="主导航">
+  <div class="dock-inner">
+  {% for menu in menus %}
+    {% if menu.children and menu.children|length > 0 %}
+    <div class="dock-item has-children">
+      <a class="dock-link" href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener"{% endif %} aria-haspopup="true">{{ menu.name }}<span aria-hidden="true">▾</span></a>
+      <div class="dock-dropdown">
+        {% for child in menu.children %}<a href="{{ child.link }}"{% if child.openType == "External" %} target="_blank" rel="noopener"{% endif %}>{{ child.name }}</a>{% endfor %}
+      </div>
+    </div>
+    {% else %}
+    <a class="dock-link" href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener"{% endif %}>{{ menu.name }}</a>
+    {% endif %}
+  {% endfor %}
+  </div>
+</nav>
