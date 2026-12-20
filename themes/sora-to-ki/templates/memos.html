@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}碎念 | {{ config.siteName }}{% endblock %}
+{% block body_class %}memos{% endblock %}
+{% block content %}
+<section class="column">
+  {% set page_title = "碎念" %}{% set page_latin = "Moments" %}{% set page_sub = "划过夜空的彗星，一瞬即逝，也值得记下。" %}{% include "partials/page-head.html" %}
+  {% include "partials/heatmap.html" %}
+  <div class="memo-list">
+  {% for memo in memos %}
+    <article class="memo-item" id="memo-{{ memo.id }}">
+      <span class="memo-comet" aria-hidden="true"></span>
+      <div class="memo-body">
+        <div class="memo-content">{{ memo.content|safe }}</div>
+        <time datetime="{{ memo.createdAtISO }}">{{ memo.createdAt }}</time>
+      </div>
+    </article>
+  {% empty %}<p class="empty">暂无碎念。</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}
