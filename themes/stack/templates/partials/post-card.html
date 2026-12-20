@@ -1,0 +1,30 @@
+<article>
+  {% if post.feature and theme_config.showFeatureImage != false %}
+  <div class="article-image">
+    <a href="{{ post.link }}" aria-label="{{ post.title }}"><img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy"></a>
+  </div>
+  {% endif %}
+  <div class="article-details">
+    {% if post.categories and post.categories|length > 0 %}
+    <header class="article-category">
+      {% for category in post.categories %}<a href="{{ category.link }}" rel="category tag">{{ category.name }}</a>{% endfor %}
+    </header>
+    {% endif %}
+    <div class="article-title-wrapper">
+      <h2 class="article-title">{% if post.isTop %}<span class="pin-badge">置顶</span>{% endif %}<a href="{{ post.link }}">{{ post.title }}</a></h2>
+      {% if post.description %}<h3 class="article-subtitle">{{ post.description }}</h3>{% elif post.abstract %}<div class="article-subtitle article-abstract">{{ post.abstract|safe }}</div>{% endif %}
+    </div>
+    <footer class="article-time">
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+      </div>
+      {% if post.stats and post.stats.text %}
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>{{ post.stats.text }}</span>
+      </div>
+      {% endif %}
+    </footer>
+  </div>
+</article>

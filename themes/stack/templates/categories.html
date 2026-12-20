@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}分类 · {{ config.siteName }}{% endblock %}
+{% block body_class %}categories{% endblock %}
+{% block content %}
+<section class="section-card">
+  <div class="section-details">
+    <h1 class="section-term">分类</h1>
+    <p class="section-count">{% if categories %}{{ categories|length }}{% else %}0{% endif %} 个分类</p>
+  </div>
+</section>
+{% if categories and categories|length > 0 %}
+<section class="subsection-list">
+  <div class="article-list--tile">
+    {% for category in categories %}
+    <article{% if category.cover %} class="has-image"{% endif %}>
+      <a href="{{ category.link }}">
+        {% if category.cover %}<div class="article-image"><img src="{{ category.cover }}" alt="{{ category.name }}" loading="lazy"></div>{% endif %}
+        <div class="article-details">
+          <h2 class="article-title">{{ category.name }}</h2>
+          {% if category.description %}<p class="article-subtitle">{{ category.description }}</p>{% endif %}
+          <p class="section-count">{{ category.count }} 篇文章</p>
+        </div>
+      </a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% else %}
+<section class="section-card empty-card"><p class="empty-text">还没有分类。</p></section>
+{% endif %}
+{% endblock %}

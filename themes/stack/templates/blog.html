@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}文章 · {{ config.siteName }}{% endblock %}
+{% block body_class %}home blog{% endblock %}
+{% block content %}
+<section class="section-card">
+  <div class="section-details">
+    <h1 class="section-term">文章</h1>
+    <p class="section-count">{% if site and site.posts %}{{ site.posts|length }}{% else %}0{% endif %} 篇文章</p>
+  </div>
+</section>
+{% if posts and posts|length > 0 %}
+<section class="article-list">
+  {% for post in posts %}{% include "partials/post-card.html" %}{% endfor %}
+</section>
+{% else %}
+<section class="section-card empty-card"><p class="empty-text">还没有文章。</p></section>
+{% endif %}
+{% include "partials/pagination.html" %}
+{% endblock %}

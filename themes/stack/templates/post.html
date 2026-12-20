@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} · {{ config.siteName }}{% endblock %}
+{% block body_class %}article-page{% endblock %}
+{% block content %}
+<article class="main-article">
+  {% if post.feature and theme_config.showFeatureImage != false %}
+  <header class="article-header">
+    <div class="article-image">
+      <img src="{{ post.feature }}" alt="{{ post.title }}">
+    </div>
+  </header>
+  {% endif %}
+  <div class="article-details">
+    {% if post.categories and post.categories|length > 0 %}
+    <header class="article-category">
+      {% for category in post.categories %}<a href="{{ category.link }}" rel="category tag">{{ category.name }}</a>{% endfor %}
+    </header>
+    {% endif %}
+    <div class="article-title-wrapper">
+      <h1 class="article-title">{{ post.title }}</h1>
+      {% if post.description %}<h2 class="article-subtitle">{{ post.description }}</h2>{% endif %}
+    </div>
+    <footer class="article-time">
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+      </div>
+      {% if post.stats and post.stats.text %}
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>{{ post.stats.text }}{% if post.stats.words %} · {{ post.stats.words }} 字{% endif %}</span>
+      </div>
+      {% endif %}
+    </footer>
+  </div>
+
+  {% if theme_config.showToc != false and post.toc %}
+  <details class="post-toc-mobile">
+    <summary>目录</summary>
+    <div class="toc-body">{{ post.toc|safe }}</div>
+  </details>
+  {% endif %}
+
+  <section class="article-content markdown-body">{{ post.content|safe }}</section>
+
+  <footer class="article-footer">
+    {% if post.tags and post.tags|length > 0 %}
+    <section class="article-tags">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"/><circle cx="7.5" cy="7.5" r="1.4"/></svg>
+      {% for tag in post.tags %}<a href="{{ tag.link }}" rel="tag">{{ tag.name }}</a>{% endfor %}
+    </section>
+    {% endif %}
+  </footer>
+</article>
+
+{% if post.prevPost or post.nextPost %}
+<nav class="post-pagination" aria-label="上下篇">
+  {% if post.nextPost %}
+  <a class="post-nav-card" href="{{ post.nextPost.link }}" rel="next">
+    <span class="post-nav-label">上一篇</span>
+    <span class="post-nav-title">{{ post.nextPost.title }}</span>
+  </a>
+  {% else %}<span></span>{% endif %}
+  {% if post.prevPost %}
+  <a class="post-nav-card is-next" href="{{ post.prevPost.link }}" rel="prev">
+    <span class="post-nav-label">下一篇</span>
+    <span class="post-nav-title">{{ post.prevPost.title }}</span>
+  </a>
+  {% endif %}
+</nav>
+{% endif %}
+
+{% if post.relatedPosts and post.relatedPosts|length > 0 %}
+<section class="related-content">
+  <h2 class="section-title">相关文章</h2>
+  <div class="article-list--compact">
+    {% for item in post.relatedPosts %}
+    <article>
+      <a href="{{ item.link }}">
+        <div class="article-details">
+          <h3 class="article-title">{{ item.title }}</h3>
+          <footer class="article-time"><div><time datetime="{{ item.date }}">{{ item.dateFormat }}</time></div></footer>
+        </div>
+        {% if item.feature %}<div class="article-image"><img src="{{ item.feature }}" alt="{{ item.title }}" loading="lazy"></div>{% endif %}
+      </a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% include "partials/comments.html" %}
+{% endblock %}

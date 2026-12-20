@@ -1,0 +1,51 @@
+<aside class="sidebar right-sidebar sticky">
+  {% if post and post.toc and theme_config.showToc != false %}
+  <section class="widget toc-widget">
+    <div class="widget-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>
+    </div>
+    <h2 class="widget-title section-title">目录</h2>
+    <div class="toc-body">{{ post.toc|safe }}</div>
+  </section>
+  {% endif %}
+
+  {% if theme_config.showSearch != false %}
+  <section class="widget search-widget">
+    <form class="search-form" id="widget-search-form" role="search">
+      <label class="visually-hidden" for="widget-search-input">搜索</label>
+      <input id="widget-search-input" type="search" placeholder="搜索…" autocomplete="off">
+      <button type="submit" aria-label="搜索">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+    </form>
+  </section>
+  {% endif %}
+
+  {% if categories and categories|length > 0 and theme_config.showCategoriesWidget != false %}
+  <section class="widget archives">
+    <div class="widget-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5"/></svg>
+    </div>
+    <h2 class="widget-title section-title">分类</h2>
+    <div class="widget-archive--list">
+      {% for category in categories %}
+      <div class="archives-year">
+        <a href="{{ category.link }}"><span class="year">{{ category.name }}</span><span class="count">{{ category.count }}</span></a>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if tags and tags|length > 0 and theme_config.showTagCloud != false %}
+  <section class="widget tagCloud">
+    <div class="widget-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"/><circle cx="7.5" cy="7.5" r="1.4"/></svg>
+    </div>
+    <h2 class="widget-title section-title">标签云</h2>
+    <div class="tagCloud-tags">
+      {% for tag in tags %}<a href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</aside>

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}友情链接 · {{ config.siteName }}{% endblock %}
+{% block body_class %}links{% endblock %}
+{% block content %}
+<section class="section-card">
+  <div class="section-details">
+    <h1 class="section-term">友情链接</h1>
+    <p class="section-count">{% if links %}{{ links|length }}{% else %}0{% endif %} 个朋友</p>
+  </div>
+</section>
+{% if links and links|length > 0 %}
+<section class="link-list">
+  {% for link in links %}
+  <article class="link-card">
+    <a href="{{ link.siteLink }}" target="_blank" rel="noopener">
+      {% if link.avatar %}<img class="link-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy">{% else %}<span class="link-avatar link-avatar-fallback" aria-hidden="true">{{ link.siteName|slice:":1" }}</span>{% endif %}
+      <div class="link-details">
+        <h2 class="link-name">{{ link.siteName }}</h2>
+        {% if link.description %}<p class="link-desc">{{ link.description }}</p>{% endif %}
+      </div>
+    </a>
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<section class="section-card empty-card"><p class="empty-text">还没有友情链接。</p></section>
+{% endif %}
+{% include "partials/comments.html" %}
+{% endblock %}

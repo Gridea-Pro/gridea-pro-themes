@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}标签 · {{ config.siteName }}{% endblock %}
+{% block body_class %}tags{% endblock %}
+{% block content %}
+<section class="section-card">
+  <div class="section-details">
+    <h1 class="section-term">标签</h1>
+    <p class="section-count">{% if tags %}{{ tags|length }}{% else %}0{% endif %} 个标签</p>
+  </div>
+</section>
+{% if tags and tags|length > 0 %}
+<section class="widget tagCloud">
+  <div class="tagCloud-tags">
+    {% for tag in tags %}<a href="{{ tag.link }}">{{ tag.name }} <span class="tag-count">{{ tag.count }}</span></a>{% endfor %}
+  </div>
+</section>
+{% else %}
+<section class="section-card empty-card"><p class="empty-text">还没有标签。</p></section>
+{% endif %}
+{% endblock %}
