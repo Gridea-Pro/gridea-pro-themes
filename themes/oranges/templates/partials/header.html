@@ -1,0 +1,24 @@
+<header class="header">
+  <div class="avatar">
+    {% if theme_config.showLogo != false and config.avatar %}
+    <a href="/" aria-label="{{ config.siteName }}"><img src="{{ config.avatar }}" alt="{{ config.siteName }}" width="100" height="100"></a>
+    {% endif %}
+    <div class="nickname"><a href="/">{{ config.siteName }}</a></div>
+  </div>
+  <nav class="navbar" aria-label="主菜单">
+    <ul id="menu-top">
+      {% for menu in menus %}
+      <li class="nav-item{% if menu.children and menu.children|length > 0 %} has-children{% endif %}">
+        <a href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener"{% endif %}>{{ menu.name }}</a>
+        {% if menu.children and menu.children|length > 0 %}
+        <ul class="sub-menu">
+          {% for child in menu.children %}
+          <li><a href="{{ child.link }}"{% if child.openType == "External" %} target="_blank" rel="noopener"{% endif %}>{{ child.name }}</a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </nav>
+</header>
