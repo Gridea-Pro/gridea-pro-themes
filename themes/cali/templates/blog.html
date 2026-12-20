@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}写作 | {{ config.siteName }}{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1 class="page-eyebrow">写作 <span>Writing</span></h1>
+  <span class="pixel-cluster" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+</header>
+{% if archives and archives|length > 0 %}
+{% for group in archives %}
+<section class="year-section" aria-label="{{ group.Year }} 年文章">
+  <span class="ghost-folio" aria-hidden="true">{{ group.Year }}</span>
+  <h2 class="year-title">{{ group.Year }}</h2>
+  <ul class="focus-list">{% for post in group.Posts %}<li>{% include "partials/post-row.html" %}</li>{% endfor %}</ul>
+</section>
+{% endfor %}
+{% elif posts and posts|length > 0 %}
+<ul class="focus-list">{% for post in posts %}<li>{% include "partials/post-row.html" %}</li>{% endfor %}</ul>
+{% else %}<p class="empty-state">还没有文章。</p>{% endif %}
+{% include "partials/pagination.html" %}
+{% endblock %}

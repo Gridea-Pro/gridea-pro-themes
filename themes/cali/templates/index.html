@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block body_class %}home{% endblock %}
+{% block content %}
+{% set avatar = theme_config.homeAvatar|default:"" %}
+{% if avatar == "" %}{% set avatar = config.avatar|default:"" %}{% endif %}
+<section class="home-hero">
+  <div class="home-intro">
+    <h1 class="home-name">{{ config.siteName }} <span class="pixel-cluster" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></h1>
+    <div class="intro-body">
+      {% if theme_config.introText %}{{ theme_config.introText|safe }}{% else %}<p>{{ config.siteDescription }}</p>{% endif %}
+    </div>
+    {% include "partials/social.html" %}
+  </div>
+  <div class="portrait-wrap">
+    {% if avatar %}<figure class="halftone-portrait"><img src="{{ avatar }}" alt="{{ config.siteName }}" width="240" height="240"><span class="halftone-veil" aria-hidden="true"></span></figure>
+    {% else %}<figure class="halftone-portrait portrait-empty" aria-hidden="true"><span>{{ config.siteName|slice:":1" }}</span><span class="halftone-veil"></span></figure>{% endif %}
+  </div>
+</section>
+
+<nav class="nav-cards" aria-label="站内入口">
+  <a class="nav-card" href="/blog/">
+    <span class="nc-vignette nc-sheets" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="nc-label">写作</span>
+    <span class="nc-sub">{{ posts|length }} 篇文章</span>
+  </a>
+  <a class="nav-card" href="/photos/">
+    <span class="nc-vignette nc-polaroids" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="nc-label">照片</span>
+    <span class="nc-sub">把日子拍下来</span>
+  </a>
+  <a class="nav-card" href="/projects/">
+    <span class="nc-vignette nc-blueprint" aria-hidden="true"><span class="nc-cross"></span></span>
+    <span class="nc-label">项目</span>
+    <span class="nc-sub">做过的东西</span>
+  </a>
+</nav>
+
+
+<section class="home-section" aria-label="经历">
+  {% set section_index = "01" %}{% set section_label = "经历 Experience" %}{% include "partials/section-tag.html" %}
+  <ul class="experience-list">
+    {% for job in theme_config.experienceItems %}
+    <li class="experience-row">
+      <div class="experience-details">
+        {% if job.url %}<a class="experience-company" href="{{ job.url }}" target="_blank" rel="noopener">{{ job.company }} <span aria-hidden="true">↗</span></a>{% else %}<span class="experience-company">{{ job.company }}</span>{% endif %}
+        <span class="experience-role">{{ job.role }}</span>
+      </div>
+      <span class="experience-date">{{ job.period }}</span>
+    </li>
+    {% endfor %}
+    {% if not theme_config.experienceItems or theme_config.experienceItems|length == 0 %}
+    <li class="experience-row"><div class="experience-details"><span class="experience-company">独立工作室</span><span class="experience-role">创始人 &amp; 设计工程师</span></div><span class="experience-date">2021—现在</span></li>
+    <li class="experience-row"><div class="experience-details"><span class="experience-company">互联网公司</span><span class="experience-role">软件工程师</span></div><span class="experience-date">2018—2020</span></li>
+    <li class="experience-row"><div class="experience-details"><span class="experience-company">开源社区</span><span class="experience-role">独立开发者</span></div><span class="experience-date">2014—2016</span></li>
+    {% endif %}
+  </ul>
+</section>
+
+<section class="home-section" aria-label="写作">
+  <div class="section-head">
+    {% set section_index = "02" %}{% set section_label = "写作 Writing" %}{% include "partials/section-tag.html" %}
+    <a class="view-all" href="/blog/">查看全部</a>
+  </div>
+  {% if posts and posts|length > 0 %}
+  <ul class="focus-list">
+    {% for post in posts %}{% if loop.index <= 5 %}<li>{% include "partials/post-row.html" %}</li>{% endif %}{% endfor %}
+  </ul>
+  {% else %}<p class="empty-state">还没有文章。第一篇写出来，这里就会有字了。</p>{% endif %}
+</section>
+
+<section class="home-section" aria-label="循环播放中">
+  {% set section_index = "03" %}{% set section_label = "循环播放中 On rotation" %}{% include "partials/section-tag.html" %}
+  <div class="vinyl-shelf" data-records="{{ theme_config.recordsText|default:"晨光练习曲|阳台乐队&#10;番茄成熟时|青禾&#10;旧书店的雨|年糕三重奏&#10;骑行去玉林|成都夜行&#10;海边来信|远方电台" }}"></div>
+</section>
+
+<section class="home-section" aria-label="珍藏书架">
+  {% set section_index = "04" %}{% set section_label = "珍藏书架 Books I Love" %}{% include "partials/section-tag.html" %}
+  <div class="bookshelf" data-books="{{ theme_config.booksText|default:"网格系统|Josef Müller-Brockmann&#10;设计中的设计|原研哉&#10;小王子|圣埃克苏佩里&#10;活着|余华&#10;山茶文具店|小川糸&#10;平面设计史|Philip Meggs" }}"></div>
+</section>
+{% endblock %}

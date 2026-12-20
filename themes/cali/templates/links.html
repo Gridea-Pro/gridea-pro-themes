@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}友链 | {{ config.siteName }}{% endblock %}
+{% block content %}
+<header class="page-head"><h1 class="page-eyebrow">友链 <span>Links</span></h1><span class="pixel-cluster" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></header>
+<p class="page-introduction">一些值得常去坐坐的站点。</p>
+{% if links and links|length > 0 %}
+<ul class="index-list">
+{% for link in links %}
+<li><a class="index-row link-row" href="{{ link.siteLink }}" target="_blank" rel="noopener">
+  {% if link.avatar %}<img class="link-avatar" src="{{ link.avatar }}" alt="" loading="lazy" width="36" height="36">{% else %}<span class="link-avatar link-initial" aria-hidden="true">{{ link.siteName|slice:":1" }}</span>{% endif %}
+  <span class="category-name">{{ link.siteName }}{% if link.description %}<small>{{ link.description }}</small>{% endif %}</span>
+  <span class="blog-row-leader" aria-hidden="true"></span><span aria-hidden="true">↗</span>
+</a></li>
+{% endfor %}
+</ul>
+{% else %}<p class="empty-state">还没有友链，欢迎交换。</p>{% endif %}
+{% include "partials/comments.html" %}
+{% endblock %}
