@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ theme_config.linksTitle|default:"友情链接" }} | {{ config.siteName }}{% endblock %}
+{% block content %}
+<section class="page-hero"><h1><span class="sparkle" aria-hidden="true">✦</span> {{ theme_config.linksTitle|default:"友情链接" }}</h1><p>{{ theme_config.linksDescription|default:"一些值得常去坐坐的站点。" }}</p></section>
+{% if links and links|length > 0 %}
+<div class="links-grid">
+{% for link in links %}
+<a class="link-card" href="{{ link.siteLink }}" target="_blank" rel="noopener">
+  {% if link.avatar %}<img src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy" width="52" height="52">{% else %}<span class="link-initial" aria-hidden="true">{{ link.siteName|slice:":1" }}</span>{% endif %}
+  <span class="link-info"><strong>{{ link.siteName }}</strong>{% if link.description %}<small>{{ link.description }}</small>{% endif %}</span>
+  <span class="link-arrow" aria-hidden="true">↗</span>
+</a>
+{% endfor %}
+</div>
+{% else %}<p class="empty-state">还没有友链，欢迎交换。</p>{% endif %}
+{% include "partials/comments.html" %}
+{% endblock %}

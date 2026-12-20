@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ theme_config.archiveTitle|default:"归档" }} | {{ config.siteName }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <h1><span class="sparkle" aria-hidden="true">✦</span> {{ theme_config.archiveTitle|default:"归档" }}</h1>
+  <p>{{ theme_config.archiveSlogan|default:"把写过的字按时间排好，慢慢翻。" }}</p>
+  {% if theme_config.feedEnabled %}<a class="pill-link" href="/feed.xml">RSS 订阅</a>{% endif %}
+</section>
+{% if archives and archives|length > 0 %}
+<div class="archive-years">{% for group in archives %}<span class="year-chip">{{ group.Year }} · {{ group.Posts|length }} 篇</span>{% endfor %}</div>
+{% endif %}
+{% if posts and posts|length > 0 %}
+<div class="card-grid cols-2">{% for post in posts %}{% include "partials/post-card.html" %}{% endfor %}</div>
+{% else %}<p class="empty-state">还没有文章可归档。</p>{% endif %}
+{% include "partials/pagination.html" %}
+{% endblock %}

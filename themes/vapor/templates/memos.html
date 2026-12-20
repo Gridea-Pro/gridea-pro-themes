@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}闪念 | {{ config.siteName }}{% endblock %}
+{% block content %}
+<section class="page-hero"><h1><span class="sparkle" aria-hidden="true">✦</span> 闪念</h1><p>一闪而过的想法，先记下来再说。</p></section>
+{% include "partials/heatmap.html" %}
+{% if memos and memos|length > 0 %}
+<div class="memo-list">
+{% for memo in memos %}
+<article class="memo-card">
+  <div class="memo-meta"><time>{{ memo.createdAt }}</time>{% if memo.tags %}{% for t in memo.tags %}<span class="memo-tag">#{{ t }}</span>{% endfor %}{% endif %}</div>
+  <div class="memo-body prose">{{ memo.content|safe }}</div>
+</article>
+{% endfor %}
+</div>
+{% else %}<p class="empty-state">还没有闪念。</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block body_class %}home{% endblock %}
+{% block content %}
+{% set avatar = theme_config.homeAvatar|default:"" %}
+{% if avatar == "" %}{% set avatar = config.avatar|default:"" %}{% endif %}
+<section class="hero">
+  {% if avatar %}<span class="hero-avatar"><img src="{{ avatar }}" alt="{{ config.siteName }}" width="56" height="56"></span>{% else %}<span class="hero-avatar hero-initial" aria-hidden="true">{{ config.siteName|slice:":1" }}</span>{% endif %}
+  <h1 class="hero-title">你好，我是 {{ config.siteName }}。<br>
+  一名 <span class="kw kw-code">&lt;{{ theme_config.keyword1|default:"开发者" }}/&gt;</span>，也是<span class="kw kw-box">{{ theme_config.keyword2|default:"创作者" }}</span>，<br>
+  热爱<span class="kw kw-sparkle"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Zm7 11 .9 3.1L23 17l-3.1.9L19 21l-.9-3.1L15 17l3.1-.9L19 13Z"/></svg>{{ theme_config.keyword3|default:"生活" }}</span>，喜欢交<span class="kw kw-people"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.3c1.7.7 2.7 2.3 3 4.7"/></svg>{{ theme_config.keyword4|default:"朋友" }}</span>。</h1>
+  <p class="hero-slogan">{% if theme_config.homeSlogan %}{{ theme_config.homeSlogan }}{% else %}{{ config.siteDescription }}{% endif %}</p>
+  {% include "partials/social.html" %}
+</section>
+<section class="featured" aria-label="推荐阅读">
+  <div class="section-head">
+    <h2>推荐阅读</h2>
+    <svg class="hand-arrow" viewBox="0 0 72 36" width="72" height="36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6c18 16 38 22 58 18M54 14l9 9-13 3"/></svg>
+    <a class="section-more" href="/blog/">全部文章 →</a>
+  </div>
+  {% if posts and posts|length > 0 %}
+  <div class="card-grid">
+    {% for post in posts %}{% if loop.index <= theme_config.featuredCount|default:9|to_int %}{% include "partials/post-card.html" %}{% endif %}{% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-state">还没有文章。第一篇写出来，这里就会热闹起来。</p>
+  {% endif %}
+  {% include "partials/pagination.html" %}
+</section>
+{% endblock %}

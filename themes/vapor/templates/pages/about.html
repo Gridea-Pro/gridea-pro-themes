@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}关于 | {{ config.siteName }}{% endblock %}
+{% block content %}
+{% set avatar = theme_config.homeAvatar|default:"" %}
+{% if avatar == "" %}{% set avatar = config.avatar|default:"" %}{% endif %}
+<section class="page-hero about-hero">
+  {% if avatar %}<span class="hero-avatar"><img src="{{ avatar }}" alt="{{ config.siteName }}" width="56" height="56"></span>{% endif %}
+  <h1><span class="sparkle" aria-hidden="true">✦</span> 关于</h1>
+  <p>{{ config.siteDescription }}</p>
+  {% include "partials/social.html" %}
+</section>
+<article class="prose about-body">
+{% if theme_config.aboutText %}{{ theme_config.aboutText|safe }}{% else %}<p>你好，我是 {{ config.siteName }}。这里记录生活、工作和一闪而过的想法，欢迎常来坐坐。</p>{% endif %}
+</article>
+<div class="about-stats">
+  <span><strong>{{ tags|length }}</strong> 个标签</span>
+  <span><strong>{{ categories|length }}</strong> 个分类</span>
+  <span><strong>{{ links|length }}</strong> 个友链</span>
+</div>
+{% include "partials/comments.html" %}
+{% endblock %}
