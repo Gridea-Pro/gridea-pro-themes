@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ current_category.name }} | {{ config.siteName }}{% endblock %}
+{% block content %}
+<nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><span aria-current="page">{{ current_category.name }}</span></nav>
+<h1 class="page-title">{{ current_category.name }}</h1>
+<p class="page-desc">{% if current_category.description %}{{ current_category.description }} · {% endif %}共 {{ current_category.count }} 篇文章。</p>
+
+{% if posts and posts|length > 0 %}
+<div class="main-grid">
+  <div>
+    <div class="post-cols">{% for post in posts %}{% include "partials/post-card.html" %}{% endfor %}</div>
+    {% include "partials/pagination.html" %}
+  </div>
+  {% include "partials/aside.html" %}
+</div>
+{% else %}<section class="panel"><p class="empty-state">这里还没有文章。</p></section>{% endif %}
+{% endblock %}

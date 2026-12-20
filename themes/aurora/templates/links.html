@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ theme_config.linksTitle|default:"友情链接" }} | {{ config.siteName }}{% endblock %}
+{% block content %}
+<nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><span aria-current="page">友链</span></nav>
+<div class="links-hero">
+  <div class="links-plate">
+    <div class="links-plate-head">
+      <div>
+        <div class="links-kicker">{{ theme_config.linksTitle|default:"友情链接" }}</div>
+        <p class="links-slogan"><span aria-hidden="true">✦</span> {{ theme_config.linksDescription|default:"与无数博主共同进步" }}</p>
+      </div>
+      <div class="links-actions">
+        <button type="button" class="links-btn ghost" data-random-link>随机访问</button>
+        <a class="links-btn gradient" href="#comments">申请友链</a>
+      </div>
+    </div>
+    {% if links and links|length > 0 %}
+    <div class="links-strip">
+      {% for link in links %}<a class="links-chip" href="{{ link.siteLink }}" target="_blank" rel="noopener">{% if link.avatar %}<img src="{{ link.avatar }}" alt="" width="28" height="28" loading="lazy">{% endif %}{{ link.siteName }}</a>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% if links and links|length > 0 %}
+<div class="links-grid">
+{% for link in links %}
+<a class="link-card" href="{{ link.siteLink }}" target="_blank" rel="noopener">
+  {% if link.avatar %}<img src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy" width="56" height="56">{% else %}<span class="link-initial" aria-hidden="true">{{ link.siteName|slice:":1" }}</span>{% endif %}
+  <span class="link-info"><strong>{{ link.siteName }}</strong>{% if link.description %}<small>{{ link.description }}</small>{% endif %}</span>
+  <span class="link-arrow" aria-hidden="true">↗</span>
+</a>
+{% endfor %}
+</div>
+{% else %}<section class="panel"><p class="empty-state">还没有友链，欢迎交换。</p></section>{% endif %}
+{% include "partials/comments.html" %}
+{% endblock %}

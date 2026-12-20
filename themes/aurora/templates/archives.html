@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ theme_config.archiveTitle|default:"归档" }} | {{ config.siteName }}{% endblock %}
+{% block content %}
+<nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><span aria-current="page">归档</span></nav>
+<h1 class="page-title">{{ theme_config.archiveTitle|default:"归档" }}</h1>
+<section class="panel timeline-panel">
+{% if archives and archives|length > 0 %}
+<ul class="timeline">
+  {% for group in archives %}
+  <li class="timeline-item period"><div class="timeline-marker" aria-hidden="true"></div><div class="timeline-content"><h2 class="timeline-title">{{ group.Year }}</h2></div></li>
+  {% for post in group.Posts %}
+  <li class="timeline-item">
+    <div class="timeline-info"><time datetime="{{ post.date }}">{{ post.dateFormat }}</time></div>
+    <div class="timeline-marker" aria-hidden="true"></div>
+    <div class="timeline-content">
+      <a href="{{ post.link }}"><h3 class="timeline-title">{{ post.title }}</h3></a>
+      {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+  {% endfor %}
+</ul>
+{% elif posts and posts|length > 0 %}
+<ul class="timeline">
+  {% for post in posts %}
+  <li class="timeline-item">
+    <div class="timeline-info"><time datetime="{{ post.date }}">{{ post.dateFormat }}</time></div>
+    <div class="timeline-marker" aria-hidden="true"></div>
+    <div class="timeline-content"><a href="{{ post.link }}"><h3 class="timeline-title">{{ post.title }}</h3></a>{% if post.description %}<p>{{ post.description }}</p>{% endif %}</div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}<p class="empty-state">还没有文章可归档。</p>{% endif %}
+{% include "partials/pagination.html" %}
+</section>
+{% endblock %}

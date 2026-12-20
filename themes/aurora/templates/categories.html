@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}分类 | {{ config.siteName }}{% endblock %}
+{% block content %}
+<nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><span aria-current="page">分类</span></nav>
+<h1 class="page-title">分类</h1>
+{% if categories and categories|length > 0 %}
+<div class="category-grid">
+{% for category in categories %}
+<a class="category-card" href="{{ category.link }}">
+  {% if category.cover %}<img src="{{ category.cover }}" alt="{{ category.name }}" loading="lazy"><span class="thumbnail-screen" aria-hidden="true"></span>{% else %}<span class="thumb-fallback" aria-hidden="true">✦</span>{% endif %}
+  <span class="category-info"><strong>{{ category.name }}</strong><small>{{ category.count }} 篇{% if category.description %} · {{ category.description }}{% endif %}</small></span>
+</a>
+{% endfor %}
+</div>
+{% else %}<section class="panel"><p class="empty-state">还没有分类。</p></section>{% endif %}
+{% endblock %}
