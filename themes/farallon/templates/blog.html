@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}文章 · {{ config.siteName }}{% endblock %}
+{% block body_class %}blog{% endblock %}
+{% block content %}
+<header class="archive-header">
+  <div>
+    <h1>文章</h1>
+    <p class="taxonomy-description">{% if site and site.posts %}{{ site.posts|length }}{% else %}0{% endif %} 篇文章</p>
+  </div>
+</header>
+<main class="site--main">
+  {% if posts and posts|length > 0 %}
+  <div class="posts--list">
+    {% for post in posts %}{% include "partials/post-item.html" %}{% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-text">还没有文章。</p>
+  {% endif %}
+  {% include "partials/pagination.html" %}
+</main>
+{% endblock %}

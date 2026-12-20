@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ current_tag.name }} · {{ config.siteName }}{% endblock %}
+{% block body_class %}tag{% endblock %}
+{% block content %}
+<header class="archive-header">
+  <div>
+    <h1>{{ current_tag.name }}</h1>
+    <p class="taxonomy-description">{{ current_tag.count }} 篇文章</p>
+  </div>
+</header>
+<main class="site--main">
+  {% if posts and posts|length > 0 %}
+  <div class="posts--list">
+    {% for post in posts %}{% include "partials/post-item.html" %}{% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-text">这个标签下还没有文章。</p>
+  {% endif %}
+  {% include "partials/pagination.html" %}
+</main>
+{% endblock %}

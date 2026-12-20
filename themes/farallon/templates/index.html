@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block body_class %}home{% endblock %}
+{% block content %}
+<main class="site--main">
+  {% if theme_config.topbarHtml %}
+  <section class="top--bar"><aside class="widget">{{ theme_config.topbarHtml|safe }}</aside></section>
+  {% elif theme_config.showHomeIntro != false %}
+  <section class="top--bar">
+    <div class="widget-card-content">{{ config.siteName }}</div>
+    {% if config.siteDescription %}<p class="widget-card-description">{{ config.siteDescription }}</p>{% endif %}
+  </section>
+  {% endif %}
+  {% if posts and posts|length > 0 %}
+  <div class="posts--list">
+    {% for post in posts %}{% include "partials/post-item.html" %}{% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-text">还没有文章。</p>
+  {% endif %}
+  {% include "partials/pagination.html" %}
+</main>
+{% endblock %}

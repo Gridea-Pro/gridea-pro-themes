@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}友链 · {{ config.siteName }}{% endblock %}
+{% block body_class %}links{% endblock %}
+{% block content %}
+<main class="site--main">
+  <article class="page--single">
+    <header class="u-textAlignCenter">
+      <h1 class="post--single__title">友链</h1>
+      <p class="link-description">{% if links %}{{ links|length }}{% else %}0{% endif %} 个朋友</p>
+    </header>
+    {% if links and links|length > 0 %}
+    <ul class="link-items">
+      {% for link in links %}
+      <li class="link-item">
+        <a class="link-item-inner" href="{{ link.siteLink }}" target="_blank" rel="noopener"{% if link.description %} title="{{ link.description }}"{% endif %}>
+          {% if link.avatar %}<img class="link-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}" width="48" height="48" loading="lazy">{% else %}<span class="link-avatar avatar-fallback" aria-hidden="true">{{ link.siteName|slice:":1" }}</span>{% endif %}
+          <span class="sitename"><strong>{{ link.siteName }}</strong>{% if link.description %}<span class="link-desc">{{ link.description }}</span>{% endif %}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty-text">还没有友情链接。</p>
+    {% endif %}
+    {% include "partials/comments.html" %}
+  </article>
+</main>
+{% endblock %}

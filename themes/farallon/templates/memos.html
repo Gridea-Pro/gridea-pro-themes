@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}闪念 · {{ config.siteName }}{% endblock %}
+{% block body_class %}memos{% endblock %}
+{% block content %}
+<main class="site--main">
+  <header class="u-textAlignCenter page--header">
+    <h1 class="post--single__title">闪念</h1>
+    <p class="taxonomy-description">{% if memos %}{{ memos|length }}{% else %}0{% endif %} 条闪念</p>
+  </header>
+  {% include "partials/heatmap.html" %}
+  {% if memos and memos|length > 0 %}
+  <div class="posts--list memo-list">
+    {% for memo in memos %}
+    <article class="post--item post--item__status memo-item" data-date="{{ memo.createdAtISO }}">
+      <div class="content">
+        <header>
+          {% if config.avatar %}<img class="avatar" src="{{ config.avatar }}" alt="{{ config.siteName }}" width="36" height="36" loading="lazy">{% else %}<span class="avatar avatar-fallback" aria-hidden="true">{{ config.siteName|slice:":1" }}</span>{% endif %}
+          <span class="memo-author">{{ config.siteName }}</span>
+          <time class="memo-time" datetime="{{ memo.createdAtISO }}">{{ memo.createdAt }}</time>
+        </header>
+        <div class="description memo-content graph">{{ memo.content|safe }}</div>
+        {% if memo.tags and memo.tags|length > 0 %}
+        <div class="tag--list memo-tags">{% for t in memo.tags %}<span class="memo-tag">#{{ t }}</span>{% endfor %}</div>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-text">还没有闪念。</p>
+  {% endif %}
+</main>
+{% endblock %}

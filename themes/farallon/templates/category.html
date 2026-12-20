@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ current_category.name }} · {{ config.siteName }}{% endblock %}
+{% block body_class %}category{% endblock %}
+{% block content %}
+<header class="archive-header">
+  {% if current_category.cover %}<img class="archive-header-image" src="{{ current_category.cover }}" alt="{{ current_category.name }}" width="72" height="72" loading="lazy">{% endif %}
+  <div>
+    <h1>{{ current_category.name }}</h1>
+    {% if current_category.description %}<p class="taxonomy-description">{{ current_category.description }}</p>{% endif %}
+    <p class="taxonomy-description">{{ current_category.count }} 篇文章</p>
+  </div>
+</header>
+<main class="site--main">
+  {% if posts and posts|length > 0 %}
+  <div class="posts--list">
+    {% for post in posts %}{% include "partials/post-item.html" %}{% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-text">这个分类下还没有文章。</p>
+  {% endif %}
+  {% include "partials/pagination.html" %}
+</main>
+{% endblock %}

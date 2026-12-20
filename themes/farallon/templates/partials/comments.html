@@ -1,0 +1,75 @@
+{# 评论：接入 Gridea Pro 标准评论服务（commentSetting），未配置时不渲染空框 #}
+{% if commentSetting and commentSetting.showComment %}
+<section class="post--single__comments" id="comments">
+  <h2 class="comments-title">评论</h2>
+  {% if commentSetting.commentPlatform == "Waline" %}
+  <div id="waline"></div>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@waline/client@3/dist/waline.css">
+  <script type="module">
+    import { init } from 'https://cdn.jsdelivr.net/npm/@waline/client@3/dist/waline.js';
+    init({
+      el: '#waline',
+      serverURL: '{{ commentSetting.serverURLs }}',
+      dark: 'html[data-scheme="dark"]',
+    });
+  </script>
+  {% elif commentSetting.commentPlatform == "Valine" %}
+  <div id="vcomments"></div>
+  <script src="https://cdn.jsdelivr.net/npm/valine@1/dist/Valine.min.js"></script>
+  <script>
+    new Valine({
+      el: '#vcomments',
+      appId: '{{ commentSetting.appId }}',
+      appKey: '{{ commentSetting.appKey }}',
+      serverURLs: '{{ commentSetting.serverURLs }}',
+      placeholder: '在这里输入内容…',
+      avatar: 'mp',
+      pageSize: 10,
+    });
+  </script>
+  {% elif commentSetting.commentPlatform == "gitalk" %}
+  <div id="gitalk-container"></div>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+  <script src="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.js"></script>
+  <script>
+    new Gitalk({
+      clientID: '{{ commentSetting.clientId }}',
+      clientSecret: '{{ commentSetting.clientSecret }}',
+      repo: '{{ commentSetting.repo }}',
+      owner: '{{ commentSetting.owner }}',
+      admin: ['{{ commentSetting.owner }}'],
+      id: location.pathname.substring(0, 49),
+      distractionFreeMode: false,
+    }).render('gitalk-container');
+  </script>
+  {% elif commentSetting.commentPlatform == "disqus" %}
+  <div id="disqus_thread"></div>
+  <script>
+    var disqus_config = function () {
+      this.page.url = location.href;
+      this.page.identifier = location.pathname;
+    };
+    (function () {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://{{ commentSetting.shortname }}.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  {% elif commentSetting.commentPlatform == "giscus" %}
+  <script src="https://giscus.app/client.js"
+    data-repo="{{ commentSetting.repo }}"
+    data-repo-id="{{ commentSetting.repoId }}"
+    data-category="{{ commentSetting.category }}"
+    data-category-id="{{ commentSetting.categoryId }}"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="bottom"
+    data-theme="preferred_color_scheme"
+    data-lang="zh-CN"
+    crossorigin="anonymous" async></script>
+  {% endif %}
+</section>
+{% endif %}

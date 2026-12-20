@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} · {{ config.siteName }}{% endblock %}
+{% block body_class %}single{% endblock %}
+{% block content %}
+<main class="site--main">
+  <article class="post--single">
+    <div class="post--single__meta">
+      <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+      {% if post.categories and post.categories|length > 0 %}
+      <span aria-hidden="true"> / </span>{% for category in post.categories %}<a href="{{ category.link }}" rel="category tag">{{ category.name }}</a>{% if not forloop.Last %}, {% endif %}{% endfor %}
+      {% endif %}
+      {% if post.stats and post.stats.text %}<span aria-hidden="true"> / </span>{{ post.stats.text }}{% if post.stats.words %} · {{ post.stats.words }} 字{% endif %}{% endif %}
+    </div>
+    <h1 class="post--single__title">{{ post.title }}</h1>
+    {% if theme_config.showToc != false and post.toc %}
+    <details class="farallon--toc" open>
+      <summary>文章目录</summary>
+      <div class="toc-body">{{ post.toc|safe }}</div>
+    </details>
+    {% endif %}
+    <div class="post--single__content graph">{{ post.content|safe }}</div>
+    {% if post.updatedAtFormat and post.updatedAtFormat != post.dateFormat %}
+    <p class="post--single__update"><span class="text">更新于</span> <time datetime="{{ post.updatedAt }}">{{ post.updatedAtFormat }}</time></p>
+    {% endif %}
+    {% if theme_config.showCopyLink != false %}
+    <div class="post--share">
+      <button class="share--action" id="copy-link" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.36 5.64a5 5 0 0 0-7.07 0L9.88 7.05 8.46 5.64l1.42-1.42a7 7 0 0 1 9.9 0 7 7 0 0 1 0 9.9l-1.42 1.42-1.41-1.42 1.41-1.41a5 5 0 0 0 0-7.07Zm-2.12 3.53-7.07 7.07-1.41-1.41 7.07-7.07 1.41 1.41ZM4.22 9.88l1.42-1.42 1.41 1.42-1.41 1.41a5 5 0 0 0 7.07 7.07l1.41-1.41 1.42 1.41-1.42 1.42a7 7 0 0 1-9.9 0 7 7 0 0 1 0-9.9Z"/></svg>
+        <span class="text">复制链接</span>
+      </button>
+      <span class="link">{{ config.domain }}{{ post.link }}</span>
+    </div>
+    {% endif %}
+    {% if post.tags and post.tags|length > 0 %}
+    <div class="tag--list">
+      {% for tag in post.tags %}<a href="{{ tag.link }}" rel="tag">{{ tag.name }}</a>{% endfor %}
+    </div>
+    {% endif %}
+    {% if theme_config.showRelated != false and post.relatedPosts and post.relatedPosts|length > 0 %}
+    <h2 class="related-title">相关文章</h2>
+    <div class="post--single__related">
+      {% for item in post.relatedPosts %}
+      <article class="post--single__related__item">
+        <a href="{{ item.link }}">
+          {% if item.feature %}<img class="cover" src="{{ item.feature }}" alt="{{ item.title }}" loading="lazy">{% endif %}
+          <h3 class="post--single__related__item__title">{{ item.title }}</h3>
+          <p class="meta"><time datetime="{{ item.date }}">{{ item.dateFormat }}</time></p>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% include "partials/comments.html" %}
+    {% if post.prevPost or post.nextPost %}
+    <nav class="post-navigation" aria-label="上下篇">
+      <div class="nav-links">
+        {% if post.nextPost %}
+        <div class="nav-previous">
+          <a href="{{ post.nextPost.link }}" rel="next">
+            <span class="meta-nav">上一篇</span>
+            <span class="post-title">{{ post.nextPost.title }}</span>
+          </a>
+        </div>
+        {% endif %}
+        {% if post.prevPost %}
+        <div class="nav-next">
+          <a href="{{ post.prevPost.link }}" rel="prev">
+            <span class="meta-nav">下一篇</span>
+            <span class="post-title">{{ post.prevPost.title }}</span>
+          </a>
+        </div>
+        {% endif %}
+      </div>
+    </nav>
+    {% endif %}
+  </article>
+</main>
+{% endblock %}
