@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block body_class %}home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>{{ theme_config.heroEyebrow|default:"A QUIET PLACE TO WRITE" }}</p>
+    <h1 class="hero-title">{% if theme_config.heroTitle %}{{ theme_config.heroTitle }}{% else %}{{ config.siteName }}{% endif %}</h1>
+    <p class="hero-slogan">{% if theme_config.heroSlogan %}{{ theme_config.heroSlogan }}{% else %}{{ config.siteDescription }}{% endif %}</p>
+    <div class="hero-links">
+      <a class="hero-link primary" href="/blog/">开始阅读 <span aria-hidden="true">→</span></a>
+      <a class="hero-link" href="/about/">关于我</a>
+      {% if theme_config.socialLinks %}{% for s in theme_config.socialLinks %}{% if s.url %}<a class="hero-link" href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name|default:"链接" }} <span aria-hidden="true">↗</span></a>{% endif %}{% endfor %}{% endif %}
+      {% if theme_config.feedEnabled %}<a class="hero-link" href="/feed.xml">RSS</a>{% endif %}
+    </div>
+  </div>
+  <svg class="ridge" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="ridge-back" d="M0 168 L180 128 L360 156 L560 104 L760 142 L960 96 L1160 138 L1330 112 L1440 132 L1440 220 L0 220 Z"/>
+    <path class="ridge-front" d="M0 196 L220 160 L430 188 L660 146 L900 182 L1120 150 L1300 178 L1440 162 L1440 220 L0 220 Z"/>
+    <g class="ridge-figure"><circle cx="905" cy="168" r="2"/><path d="M905 170 L905 178 M905 173 L901.5 176.5 M905 173 L908.5 176 M905 178 L902 184 M905 178 L908 184"/></g>
+  </svg>
+  <a class="scroll-hint" href="#recent" aria-label="向下滚动到最近文章"><span aria-hidden="true"></span></a>
+</section>
+<section class="recent" id="recent" aria-label="最近文章">
+  <div class="section-head">
+    <h2 class="section-title">最近写下 <span>Recent</span></h2>
+    <a class="section-more" href="/blog/">全部文章 →</a>
+  </div>
+  {% if posts and posts|length > 0 %}
+  <div class="post-list">
+    {% for post in posts %}{% if loop.index <= theme_config.homePostCount|default:8|to_int %}{% include "partials/post-row.html" %}{% endif %}{% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-state">还没有文章。第一篇写出来，星尘就会在这里落下。</p>
+  {% endif %}
+  {% include "partials/pagination.html" %}
+</section>
+{% endblock %}
