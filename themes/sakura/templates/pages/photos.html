@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}图库 | {{ config.siteName }}{% endblock %}
+{% block body_class %}photos{% endblock %}
+{% block content %}
+<section class="column">
+  {% set page_title = "图库" %}{% set page_latin = "Photos" %}{% set page_sub = "樱花树下的相册。" %}{% include "partials/page-head.html" %}
+  {# 特殊页外部源示例（原 Halo 主题 photos 图库页的等价保留）：
+     1) 主题设置「图库外部数据源」填一个返回 JSON 数组的 URL，格式：
+        [{"image":"https://example.com/a.jpg","title":"标题","link":"https://example.com/"}]
+        image 必填，title/link 可选；也可返回 {"items":[...]}。
+     2) 或在主题设置「图库图片」里逐张添加（本地/图床地址均可）。
+     两者都空时显示下方空状态。不要硬编码任何人的外部源地址/账号。 #}
+  <div class="photo-grid" data-photo-grid data-source-url="{{ theme_config.gallerySourceUrl|default:"" }}">
+  {% for item in theme_config.galleryItems %}
+    {% if item.image %}
+    <figure class="photo-item">
+      {% if item.link %}<a href="{{ item.link }}" target="_blank" rel="noopener"><img src="{{ item.image }}" alt="{{ item.title }}" loading="lazy"></a>{% else %}<img src="{{ item.image }}" alt="{{ item.title }}" loading="lazy">{% endif %}
+      {% if item.title %}<figcaption>{{ item.title }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+  {% endfor %}
+  </div>
+  <div class="empty photo-empty" data-photo-empty{% if theme_config.galleryItems or theme_config.gallerySourceUrl %} hidden{% endif %}>
+    <p>🌸 图库还是空的。</p>
+    <p>在主题设置里添加「图库图片」，或填「图库外部数据源」URL（返回 JSON 数组，示例结构见 README「特殊页与外部数据源」）。</p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  var grid=document.querySelector("[data-photo-grid]"); if(!grid) return;
+  var url=grid.dataset.sourceUrl; if(!url) return;
+  function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  fetch(url).then(function(r){return r.json();}).then(function(data){
+    var items=Array.isArray(data)?data:(data.items||[]);
+    if(!items.length) return;
+    grid.innerHTML=items.filter(function(i){return i&&i.image;}).map(function(i){
+      var img='<img src="'+esc(i.image)+'" alt="'+esc(i.title)+'" loading="lazy">';
+      var inner=i.link?'<a href="'+esc(i.link)+'" target="_blank" rel="noopener">'+img+'</a>':img;
+      return '<figure class="photo-item">'+inner+(i.title?'<figcaption>'+esc(i.title)+'</figcaption>':'')+'</figure>';
+    }).join("");
+    var empty=document.querySelector("[data-photo-empty]"); if(empty) empty.hidden=true;
+  }).catch(function(){ /* 外部源不可达时保留已配置图片/空状态，不报错刷屏 */ });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}友链 | {{ config.siteName }}{% endblock %}
+{% block body_class %}links{% endblock %}
+{% block content %}
+<section class="column">
+  {% set page_title = "友链" %}{% set page_latin = "Friends" %}{% set page_sub = "樱花树下的朋友们。" %}{% include "partials/page-head.html" %}
+  <div class="links-list">
+  {% for link in links %}
+    <a class="link-item" href="{{ link.siteLink }}" target="_blank" rel="noopener">
+      {% if link.avatar %}<img src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy">{% else %}<span class="link-fallback" aria-hidden="true">🌸</span>{% endif %}
+      <span class="link-text"><span class="link-name">{{ link.siteName }}</span>{% if link.description %}<span class="link-desc">{{ link.description }}</span>{% endif %}</span>
+    </a>
+  {% empty %}<p class="empty">暂无友情链接。</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

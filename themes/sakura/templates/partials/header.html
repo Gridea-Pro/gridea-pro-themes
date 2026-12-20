@@ -1,0 +1,27 @@
+<header class="site-header" data-header>
+  <div class="header-inner">
+    <button type="button" class="nav-toggle" data-nav-toggle aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="site-branding">
+      <a class="site-title" href="/">{% if config.avatar %}<img src="{{ config.avatar }}" alt="{{ config.siteName }}">{% endif %}<span>{{ config.siteName }}</span></a>
+    </div>
+    <nav class="header-menu" aria-label="主导航" data-nav>
+      {% for menu in menus %}
+        {% if menu.children %}
+        <span class="nav-item">
+          <a href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener"{% endif %}>{{ menu.name }}</a>
+          <span class="nav-sub">
+            {% for child in menu.children %}<a href="{{ child.link }}"{% if child.openType == "External" %} target="_blank" rel="noopener"{% endif %}>{{ child.name }}</a>{% endfor %}
+          </span>
+        </span>
+        {% else %}
+        <a href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener"{% endif %}>{{ menu.name }}</a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+    <div class="header-after">
+      {% if theme_config.showSearch %}<button type="button" class="header-btn iconsearch" data-search-open aria-label="搜索（Ctrl+K）">⌕</button>{% endif %}
+      <button type="button" class="header-btn" data-scheme-toggle aria-label="切换深浅模式"><span class="scheme-icon" aria-hidden="true">☾</span></button>
+      {% if config.avatar %}<a class="header-avatar" href="/about/" aria-label="关于"><img src="{{ config.avatar }}" alt=""></a>{% endif %}
+    </div>
+  </div>
+</header>

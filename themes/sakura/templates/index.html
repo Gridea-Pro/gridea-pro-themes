@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block body_class %}home{% endblock %}
+{% block content %}
+<section class="first-screen"{% if theme_config.heroImage %} style="background-image:url('{{ theme_config.heroImage }}')"{% elif theme_config.bannerImage %} style="background-image:url('{{ theme_config.bannerImage }}')"{% endif %}>
+  <div class="first-screen-inner">
+    <h1 class="focus-title">{{ theme_config.heroTitle|default:config.siteName }}</h1>
+    <div class="header-info">
+      <p class="focus-description">“ {{ theme_config.heroQuote|default:config.siteDescription }} ”</p>
+      {% if theme_config.socialLinks %}<p class="focus-socials">{% for s in theme_config.socialLinks %}{% if s.url %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name|default:s.icon }}</a>{% endif %}{% endfor %}</p>{% endif %}
+    </div>
+  </div>
+  <div class="home-wave" aria-hidden="true">
+    <svg class="wave wave-1" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0,64 C360,120 720,0 1080,64 C1440,120 1800,0 2160,64 C2520,120 2880,0 2880,64 L2880,120 L0,120 Z"/></svg>
+    <svg class="wave wave-2" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0,80 C480,20 960,110 1440,70 C1920,30 2400,110 2880,70 L2880,120 L0,120 Z"/></svg>
+  </div>
+  <a class="go-down" href="#discover" aria-label="向下滚动">⌄</a>
+</section>
+<section class="column" id="discover">
+  <h2 class="discover-title"><span aria-hidden="true">🍃</span> 发现</h2>
+  <div class="post-list">
+  {% for post in posts %}{% include "partials/post-card.html" %}{% empty %}<p class="empty">暂无文章，樱花还没开。</p>{% endfor %}
+  </div>
+  {% include "partials/pagination.html" %}
+</section>
+{% endblock %}

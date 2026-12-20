@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} | {{ config.siteName }}{% endblock %}
+{% block body_class %}post-detail{% endblock %}
+{% block content %}
+<article class="column post">
+  <header class="post-head">
+    <p class="post-crumb"><a href="/blog/">博客</a>{% for category in post.categories %} / <a href="{{ category.link }}">{{ category.name }}</a>{% endfor %}</p>
+    <h1 class="post-title">{{ post.title }}</h1>
+    <p class="post-meta"><span class="post-author">{{ config.siteName }}</span> 发布于 <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>{% if post.stats %} · {{ post.stats.text }}{% endif %}</p>
+    {% if post.tags %}<p class="note-tags">{% for tag in post.tags %}<a href="{{ tag.link }}">#{{ tag.name }}</a>{% endfor %}</p>{% endif %}
+  </header>
+  {% if post.feature %}<figure class="post-feature"><img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy"></figure>{% endif %}
+  {% if theme_config.showToc %}<nav class="post-toc" data-toc aria-label="文章目录"></nav>{% endif %}
+  <div class="post-content entry-content">{{ post.content|safe }}</div>
+  <p class="post-actions"><button type="button" class="sharelike-btn" data-copy-link>♥ 复制链接</button></p>
+</article>
+{% if post.prevPost or post.nextPost %}
+<nav class="column post-nav" aria-label="上一篇下一篇">
+  {% if post.prevPost %}<a class="post-nav-prev" href="{{ post.prevPost.link }}"><span>上一篇</span>{{ post.prevPost.title }}</a>{% endif %}
+  {% if post.nextPost %}<a class="post-nav-next" href="{{ post.nextPost.link }}"><span>下一篇</span>{{ post.nextPost.title }}</a>{% endif %}
+</nav>
+{% endif %}
+{% if post.relatedPosts %}
+<section class="column related"><h2>相关文章</h2><ul>{% for item in post.relatedPosts %}<li><a href="{{ item.link }}">{{ item.title }}</a> <time>{{ item.dateFormat }}</time></li>{% endfor %}</ul></section>
+{% endif %}
+{% include "partials/comments.html" %}
+{% endblock %}

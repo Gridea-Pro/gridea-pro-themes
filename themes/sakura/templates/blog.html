@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}博客 | {{ config.siteName }}{% endblock %}
+{% block body_class %}blog{% endblock %}
+{% block content %}
+<section class="column">
+  {% set page_title = "博客" %}{% set page_latin = "Blog" %}{% set page_sub = config.siteDescription %}{% include "partials/page-head.html" %}
+  {% if categories %}<ul class="cat-row">{% for category in categories %}<li><a href="{{ category.link }}">{{ category.name }} <span>{{ category.count }}</span></a></li>{% endfor %}</ul>{% endif %}
+  <div class="post-list">
+  {% for post in posts %}{% include "partials/post-card.html" %}{% empty %}<p class="empty">暂无文章。</p>{% endfor %}
+  </div>
+  {% include "partials/pagination.html" %}
+</section>
+{% endblock %}
