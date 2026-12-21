@@ -4,6 +4,7 @@ import json
 import os
 import re
 import subprocess
+from html import escape
 from pathlib import Path
 
 ROOT = Path("themes")
@@ -22,11 +23,6 @@ def changes(base, tip):
     data = subprocess.check_output(["git", "diff", "--no-renames", "--name-only",
                                     "-z", base, tip, "--", "themes/"])
     return {Path(os.fsdecode(x)) for x in data.split(b"\0") if x}
-
-
-def cell(value):
-    # 官网直接解析 Markdown 表格，避免主题元数据插入 HTML 或额外列。
-    return " ".join(value.split()).translate(str.maketrans("|<>[]*\\`", "｜＜＞［］＊＼｀"))
 
 
 def theme(folder, changed):
@@ -68,14 +64,49 @@ def theme(folder, changed):
     }
 
 
-def row(item):
+def card(item):
     folder = ROOT / item["dir"]
     image = item["preview"].split("@main/", 1)[1]
-    name = cell(item["name"])
-    desc = cell(item["description"])
+    name = escape(item["name"])
+    author = escape(item["author"])
     engine = item["engine"]
-    return (f'| <a href="./{folder}/"><img src="./{image}" width="240" alt="{name} 预览"></a> '
-            f'| [**{name}**](./{folder}/) | {engine} | {desc} |')
+    version = escape(item["version"])
+    return (
+        '<td width="50%" valign="top">\n'
+        f'<a href="./{folder}/"><img src="./{image}" width="420" alt="{name} 主题预览"></a>\n'
+        f'<br><strong><a href="./{folder}/">{name}</a></strong> · <a href="./{image}">大图</a>\n'
+        f'<br><code>{engine}</code> · v{version}<br>{author}\n'
+        '</td>'
+    )
+
+
+def gallery(items):
+    # GitHub 会过滤自定义样式，使用原生表格和锚点，预览图保持原比例。
+    groups = [
+        ("内置主题", [t for t in items if t["builtIn"]]),
+        ("社区主题", [t for t in items if not t["builtIn"]]),
+    ]
+    links = " · ".join(f"[{title} {len(group)}](#{title})" for title, group in groups)
+    lines = [f"**共 {len(items)} 款** · {links} · [官网筛选](https://gridea.pro/themes/)", ""]
+    for title, group in groups:
+        lines.extend([f"### {title}", ""])
+        if not group:
+            lines.extend(["暂无主题。", ""])
+            continue
+        # 分段便于按名称跳转，也避免整张表格因单个主题的长文本撑宽。
+        for start in range(0, len(group), 10):
+            chunk = group[start:start + 10]
+            if len(group) > 10:
+                lines.extend([f'#### {escape(chunk[0]["dir"])} — {escape(chunk[-1]["dir"])}', ""])
+            lines.append("<table>")
+            for i in range(0, len(chunk), 2):
+                lines.append("<tr>")
+                lines.extend(card(item) for item in chunk[i:i + 2])
+                if i + 1 == len(chunk):
+                    lines.append('<td align="center" valign="middle"><a href="https://gridea.pro/themes/">按引擎筛选主题 ↗</a></td>')
+                lines.append("</tr>")
+            lines.extend(["</table>", "", "[回到画廊](#主题画廊)", ""])
+    return "\n".join(lines).rstrip()
 
 
 def main():
@@ -107,12 +138,11 @@ def main():
     print(f"主题检查通过 {len(items)}/{len(folders)}")
     if errors:
         raise SystemExit("\n".join(errors))
-    rows = [row(item) for item in items]
     index = json.dumps(items, ensure_ascii=False, indent=2) + "\n"
     old = README.read_text(encoding="utf8")
     if old.count(BEGIN) != 1 or old.count(END) != 1 or old.index(BEGIN) > old.index(END):
         raise SystemExit("画廊标记异常")
-    table = "\n".join(["| 预览 | 主题 | 引擎 | 说明 |", "|---|---|---|---|", *rows])
+    table = gallery(items)
     new = old.split(BEGIN)[0] + BEGIN + "\n\n" + table + "\n\n" + END + old.split(END)[1]
     if new != old or not INDEX.exists() or INDEX.read_text(encoding="utf8") != index:
         if not args.write:
