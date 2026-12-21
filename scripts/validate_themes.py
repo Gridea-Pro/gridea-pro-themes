@@ -87,7 +87,7 @@ def main():
     changed = changes(*args.diff) if args.diff else (None if args.audit else set())
     if INDEX.is_symlink() or ROOT.is_symlink() or README.is_symlink() or any(p.is_symlink() for p in ROOT.rglob("*")):
         raise SystemExit("主题和画廊不允许使用符号链接")
-    folders = [p for p in ROOT.iterdir() if p.name != ".gitkeep"]
+    folders = [p for p in ROOT.iterdir() if p.name not in {".gitkeep", ".DS_Store"}]
     if not folders or any(not p.is_dir() for p in folders):
         raise SystemExit("themes 下请仅存放主题目录")
     items, errors = [], []
