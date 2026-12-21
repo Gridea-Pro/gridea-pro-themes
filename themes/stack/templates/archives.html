@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}归档 · {{ config.siteName }}{% endblock %}
+{% block body_class %}archive{% endblock %}
+{% block content %}
+<section class="section-card">
+  <div class="section-details">
+    <h1 class="section-term">归档</h1>
+    <p class="section-count">{% if site and site.posts %}{{ site.posts|length }}{% else %}0{% endif %} 篇文章</p>
+  </div>
+</section>
+{% if archives and archives|length > 0 %}
+{% for group in archives %}
+<section class="archive-group">
+  <h2 class="section-title">{{ group.Year }}</h2>
+  <div class="article-list--compact">
+    {% for post in group.Posts %}{% include "partials/small-card.html" %}{% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% else %}
+<section class="section-card empty-card"><p class="empty-text">还没有文章。</p></section>
+{% endif %}
+{% include "partials/pagination.html" %}
+{% endblock %}

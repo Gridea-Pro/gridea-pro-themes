@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}闪念 · {{ config.siteName }}{% endblock %}
+{% block body_class %}memos{% endblock %}
+{% block content %}
+<section class="section-card">
+  <div class="section-details">
+    <h1 class="section-term">闪念</h1>
+    <p class="section-count">{% if memos %}{{ memos|length }}{% else %}0{% endif %} 条闪念</p>
+  </div>
+</section>
+{% include "partials/heatmap.html" %}
+{% if memos and memos|length > 0 %}
+<section class="memo-list">
+  {% for memo in memos %}
+  <article class="memo-item" data-date="{{ memo.createdAtISO }}">
+    <header class="memo-head">
+      {% if config.avatar %}<img class="memo-avatar" src="{{ config.avatar }}" alt="{{ config.siteName }}">{% else %}<span class="memo-avatar memo-avatar-fallback" aria-hidden="true">{{ config.siteName|slice:":1" }}</span>{% endif %}
+      <div class="memo-meta">
+        <span class="memo-author">{{ config.siteName }}</span>
+        <time datetime="{{ memo.createdAtISO }}">{{ memo.createdAt }}</time>
+      </div>
+    </header>
+    <div class="memo-content markdown-body">{{ memo.content|safe }}</div>
+    {% if memo.tags and memo.tags|length > 0 %}
+    <footer class="memo-tags">
+      {% for t in memo.tags %}<span class="memo-tag">#{{ t }}</span>{% endfor %}
+    </footer>
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<section class="section-card empty-card"><p class="empty-text">还没有闪念。</p></section>
+{% endif %}
+{% endblock %}
