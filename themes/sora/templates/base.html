@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-mode="{{ theme_config.defaultColorMode|default:"system" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}{{ config.siteName }}{% endblock %}</title>
+  <link rel="icon" href="/favicon.ico">
+  {% if theme_config.feedEnabled != false %}<link rel="alternate" type="application/rss+xml" title="{{ config.siteName }}" href="/feed.xml">{% endif %}
+  <script>
+    // 首屏前定深浅模式，避免闪烁（原主题无暗色，移植按原配色推导补齐）。
+    (function () {
+      var root = document.documentElement, mode = '';
+      try { mode = localStorage.getItem('sora-color-scheme') || ''; } catch (e) {}
+      if (mode !== 'light' && mode !== 'dark' && mode !== 'auto') {
+        var def = root.dataset.defaultMode;
+        mode = def === 'light' || def === 'dark' ? def : 'auto';
+      }
+      var dark = mode === 'dark' || (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.dataset.scheme = dark ? 'dark' : 'light';
+      root.dataset.themeMode = mode;
+      document.querySelector('meta[name="color-scheme"]').content = mode === 'auto' ? 'light dark' : mode;
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles/main.css">
+  <style>:root{--color-primary:{{ theme_config.primaryColor|default:"#82045b" }};}</style>
+  {% if theme_config.customCSS %}<style>{{ theme_config.customCSS|safe }}</style>{% endif %}
+  {% if theme_config.customHeadHtml %}{{ theme_config.customHeadHtml|safe }}{% endif %}
+</head>
+<body class="{% block body_class %}page{% endblock %}">
+  <a class="skip-link" href="#main">跳到正文</a>
+  {% block header %}{% include "partials/header.html" %}{% endblock %}
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+  {% include "partials/footer.html" %}
+  <div class="buttons">
+    <button class="to-top" id="back-to-top" type="button" aria-label="回到顶部">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>
+    </button>
+  </div>
+  {% include "partials/search-modal.html" %}
+  <script src="/scripts/main.js" defer></script>
+  {% if theme_config.customBodyEndHtml %}{{ theme_config.customBodyEndHtml|safe }}{% endif %}
+</body>
+</html>

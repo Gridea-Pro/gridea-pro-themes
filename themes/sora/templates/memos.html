@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}闪念 · {{ config.siteName }}{% endblock %}
+{% block body_class %}memos{% endblock %}
+{% block content %}
+<div class="narrow-wrap">
+  <h1 class="page-title">闪念</h1>
+  {% include "partials/heatmap.html" %}
+  <div id="moments-filter" class="moments-filter" aria-label="闪念标签筛选" hidden></div>
+  {% if memos and memos|length > 0 %}
+  <div class="moment-list">
+    {% for memo in memos %}
+    <article class="card moment-card" data-date="{{ memo.createdAtISO }}"{% if memo.tags and memo.tags|length > 0 %} data-tags="{{ memo.tags|join:"," }}"{% endif %}>
+      <div class="moment-content">{{ memo.content|safe }}</div>
+      <footer class="moment-meta">
+        {% if memo.tags and memo.tags|length > 0 %}<span class="moment-tags">{% for t in memo.tags %}<span class="card-small">#{{ t }}</span>{% endfor %}</span>{% endif %}
+        <time datetime="{{ memo.createdAtISO }}">{{ memo.createdAt }}</time>
+      </footer>
+    </article>
+    {% endfor %}
+  </div>
+  <p id="moments-filter-empty" class="empty-state" hidden>这个标签下还没有闪念。</p>
+  {% else %}<p class="empty-state">此刻还没有留下闪念。</p>{% endif %}
+</div>
+{% endblock %}

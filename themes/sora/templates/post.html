@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} · {{ config.siteName }}{% endblock %}
+{% block body_class %}post-page{% endblock %}
+{% block content %}
+<article class="article">
+  <div class="article-title">{{ post.title }}</div>
+  <div class="article-meta">
+    <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg> <time id="post-publish-time" datetime="{{ post.date }}">{{ post.dateFormat }}</time></span>
+    {% if post.updatedAtFormat and post.updatedAtFormat != post.dateFormat %}<span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4m-8 9 2 2 4-4"/></svg> <time datetime="{{ post.updatedAt }}">{{ post.updatedAtFormat }}</time></span>{% endif %}
+    {% if post.categories and post.categories|length > 0 %}<span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg> {% for category in post.categories %}<a href="{{ category.link }}">{{ category.name }}</a>{% if not loop.last %} {% endif %}{% endfor %}</span>{% endif %}
+    {% if post.tags and post.tags|length > 0 %}<span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4Z"/><circle cx="7" cy="7" r="1.5"/></svg> {% for tag in post.tags %}<a href="{{ tag.link }}">{{ tag.name }}</a>{% if not loop.last %} {% endif %}{% endfor %}</span>{% endif %}
+    {% if post.stats and post.stats.text %}<span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> {{ post.stats.text }}</span>{% endif %}
+  </div>
+
+  <div class="card post-time-tips" id="post-time-tips" hidden><span id="post-time-tips-span"></span></div>
+
+  {% if theme_config.showToc != false and post.toc %}
+  <details class="article-toc-mobile">
+    <summary>目录</summary>
+    <nav aria-label="文章目录">{{ post.toc|safe }}</nav>
+  </details>
+  {% endif %}
+
+  <section class="article-body-wrap">
+    <div id="post-content" class="article-content">{{ post.content|safe }}</div>
+
+    <div class="card license" id="license">
+      <div class="license-icon" aria-hidden="true">CC</div>
+      <div class="license-title">{{ post.title }}</div>
+      <div class="license-item license-url">{{ config.domain }}{{ post.link }}</div>
+      <div class="license-grid">
+        <div><div class="license-item">作者</div><span>{% if theme_config.copyrightAuthor %}{{ theme_config.copyrightAuthor }}{% else %}{{ config.siteName }}{% endif %}</span></div>
+        <div><div class="license-item">发布于</div><time datetime="{{ post.date }}">{{ post.dateFormat }}</time></div>
+        <div><div class="license-item">更新于</div><time datetime="{{ post.updatedAt }}">{% if post.updatedAtFormat %}{{ post.updatedAtFormat }}{% else %}{{ post.dateFormat }}{% endif %}</time></div>
+        <div><div class="license-item">许可</div><a href="{% if theme_config.licenseLink %}{{ theme_config.licenseLink }}{% else %}https://creativecommons.org/licenses{% endif %}" target="_blank" rel="noopener noreferrer">{% if theme_config.licenseText %}{{ theme_config.licenseText }}{% else %}CC{% endif %}</a></div>
+      </div>
+      {% if post.categories|length > 0 or post.tags|length > 0 %}
+      <div class="license-taxonomy">
+        <span class="license-taxonomy__group">
+          {% for category in post.categories %}<a class="card-small" href="{{ category.link }}">{{ category.name }}</a>{% endfor %}
+        </span>
+        <span class="license-taxonomy__group">
+          {% for tag in post.tags %}<a class="card-small" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}
+        </span>
+      </div>
+      {% endif %}
+    </div>
+
+    {% if theme_config.sponsorWechat or theme_config.sponsorAlipay %}
+    <div class="sponsor">
+      <button class="card-small sponsor-btn" id="sponsor-button" type="button" aria-expanded="false">赏</button>
+      <div class="card sponsor-page" id="sponsor-page" hidden>
+        {% if theme_config.sponsorWechat %}<div><img src="{{ theme_config.sponsorWechat }}" alt="微信赞赏码" width="128"><div class="sponsor-label">微信</div></div>{% endif %}
+        {% if theme_config.sponsorAlipay %}<div><img src="{{ theme_config.sponsorAlipay }}" alt="支付宝赞赏码" width="128"><div class="sponsor-label">支付宝</div></div>{% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if theme_config.showToc != false and post.toc %}
+    <aside class="toc-aside">
+      <nav class="toc" id="toc" aria-label="文章目录">{{ post.toc|safe }}</nav>
+    </aside>
+    {% endif %}
+  </section>
+
+  {% if post.prevPost or post.nextPost %}
+  <nav class="post-nav" aria-label="相邻文章">
+    {% if post.nextPost %}<a class="card-small post-nav__card" href="{{ post.nextPost.link }}" rel="prev"><span class="post-nav__label">← 上一篇</span><span class="post-nav__title">{{ post.nextPost.title }}</span></a>{% else %}<span aria-hidden="true"></span>{% endif %}
+    {% if post.prevPost %}<a class="card-small post-nav__card post-nav__card--next" href="{{ post.prevPost.link }}" rel="next"><span class="post-nav__label">下一篇 →</span><span class="post-nav__title">{{ post.prevPost.title }}</span></a>{% endif %}
+  </nav>
+  {% endif %}
+
+  {% if theme_config.showRelated != false and post.relatedPosts and post.relatedPosts|length > 0 %}
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">相关文章</h2>
+    <div class="related-list">
+      {% for item in post.relatedPosts %}
+      <a class="card-small related-card" href="{{ item.link }}">
+        <span class="related-card__title">{{ item.title }}</span>
+        {% if item.dateFormat %}<time>{{ item.dateFormat }}</time>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% include "partials/comments.html" %}
+</article>
+{% endblock %}
