@@ -1,0 +1,14 @@
+<article class="post-card{% if post.feature and theme_config.showFeatureImage != false %} post-card--cover{% endif %}">
+  {% if post.feature and theme_config.showFeatureImage != false %}
+  <a class="post-card__cover" href="{{ post.link }}" tabindex="-1" aria-hidden="true"><img src="{{ post.feature }}" alt="" loading="lazy" decoding="async"></a>
+  {% endif %}
+  <div class="post-card__body">
+    <h2 class="post-card__title"><a href="{{ post.link }}">{{ post.title }}</a>{% if post.isTop %} <span class="pin-badge">置顶</span>{% endif %}</h2>
+    {% if post.description %}<p class="post-card__excerpt">{{ post.description }}</p>{% endif %}
+    <p class="post-card__meta">
+      <span class="meta-item"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg><time datetime="{{ post.date }}">{{ post.dateFormat }}</time></span>
+      {% if post.categories and post.categories|length > 0 %}<span class="meta-item"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>{% for category in post.categories %}{% if loop.first %}<a href="{{ category.link }}">{{ category.name }}</a>{% endif %}{% endfor %}</span>{% endif %}
+      {% if post.stats and post.stats.text %}<span class="meta-item"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ post.stats.text }}</span>{% endif %}
+    </p>
+  </div>
+</article>

@@ -1,0 +1,39 @@
+{# 右侧小组件：博客统计 / 一言 / 标签 / 技术信息（对应原主题 aside widgets） #}
+<section class="widget" aria-labelledby="widget-stats">
+  <h2 class="widget__title" id="widget-stats">博客统计</h2>
+  <div class="widget__card stats-card">
+    <div class="stat"><span class="stat__label">分类</span><strong>{{ categories|length }}</strong></div>
+    <div class="stat"><span class="stat__label">标签</span><strong>{{ tags|length }}</strong></div>
+    <div class="stat"><span class="stat__label">友链</span><strong>{{ links|length }}</strong></div>
+  </div>
+</section>
+
+{% if theme_config.hitokoto %}
+<section class="widget" aria-labelledby="widget-hitokoto">
+  <h2 class="widget__title" id="widget-hitokoto">一言</h2>
+  <div class="widget__card"><p class="hitokoto">{{ theme_config.hitokoto }}</p></div>
+</section>
+{% endif %}
+
+{% if tags and tags|length > 0 %}
+<section class="widget" aria-labelledby="widget-tags">
+  <h2 class="widget__title" id="widget-tags">标签 <a class="widget__more" href="/tags/" aria-label="全部标签">→</a></h2>
+  <div class="widget__card">
+    <div class="chip-list">
+      {% for tag in tags %}{% if loop.index <= 18 %}<a class="chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="widget" aria-labelledby="widget-tech">
+  <h2 class="widget__title" id="widget-tech">技术信息</h2>
+  <div class="widget__card">
+    <dl class="tech-list">
+      <div><dt>构建平台</dt><dd><a href="https://gridea.dev/" target="_blank" rel="noopener noreferrer">Gridea Pro</a></dd></div>
+      <div><dt>主题</dt><dd><a href="https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/clarity" target="_blank" rel="noopener noreferrer">Clarity</a> by Loria</dd></div>
+      <div><dt>软件协议</dt><dd>GPL-3.0</dd></div>
+      {% if theme_config.feedEnabled != false %}<div><dt>订阅</dt><dd><a href="/feed.xml">RSS</a></dd></div>{% endif %}
+    </dl>
+  </div>
+</section>

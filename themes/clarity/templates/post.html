@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} · {{ config.siteName }}{% endblock %}
+{% block body_class %}post-page{% endblock %}
+{% block progress %}<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>{% endblock %}
+{% block content %}
+<article class="article-card">
+  <header class="article-header">
+    <h1 class="article-title">{{ post.title }}</h1>
+    <p class="article-meta">
+      <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+      {% if post.stats and post.stats.text %} · {{ post.stats.text }}{% endif %}
+      {% if post.categories and post.categories|length > 0 %} · {% for category in post.categories %}<a href="{{ category.link }}">{{ category.name }}</a>{% if not loop.last %} / {% endif %}{% endfor %}{% endif %}
+      {% if post.updatedAtFormat and post.updatedAtFormat != post.dateFormat %} · 更新于 <time datetime="{{ post.updatedAt }}">{{ post.updatedAtFormat }}</time>{% endif %}
+    </p>
+  </header>
+  {% if post.feature %}<figure class="article-cover"><img src="{{ post.feature }}" alt="{{ post.title }}" decoding="async"></figure>{% endif %}
+  {% if theme_config.showToc != false and post.toc %}
+  <details class="article-toc-mobile">
+    <summary>目录</summary>
+    <nav aria-label="文章目录">{{ post.toc|safe }}</nav>
+  </details>
+  {% endif %}
+  <div class="article-content" id="post-content">{{ post.content|safe }}</div>
+  {% if post.tags and post.tags|length > 0 %}
+  <div class="chip-list article-tags">
+    {% for tag in post.tags %}<a class="chip" href="{{ tag.link }}">#{{ tag.name }}</a>{% endfor %}
+  </div>
+  {% endif %}
+</article>
+
+{% if post.prevPost or post.nextPost %}
+<nav class="post-nav" aria-label="相邻文章">
+  {% if post.nextPost %}<a class="post-nav__card" href="{{ post.nextPost.link }}" rel="prev"><span class="post-nav__label">← 上一篇</span><span class="post-nav__title">{{ post.nextPost.title }}</span></a>{% else %}<span aria-hidden="true"></span>{% endif %}
+  {% if post.prevPost %}<a class="post-nav__card post-nav__card--next" href="{{ post.prevPost.link }}" rel="next"><span class="post-nav__label">下一篇 →</span><span class="post-nav__title">{{ post.prevPost.title }}</span></a>{% endif %}
+</nav>
+{% endif %}
+
+{% if theme_config.showRelated != false and post.relatedPosts and post.relatedPosts|length > 0 %}
+<section class="related" aria-labelledby="related-title">
+  <h2 class="widget__title" id="related-title">相关文章</h2>
+  <div class="related-grid">
+    {% for item in post.relatedPosts %}
+    <a class="related-card" href="{{ item.link }}">
+      {% if item.feature %}<img src="{{ item.feature }}" alt="" loading="lazy" decoding="async">{% endif %}
+      <span class="related-card__title">{{ item.title }}</span>
+      {% if item.dateFormat %}<time>{{ item.dateFormat }}</time>{% endif %}
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% include "partials/comments.html" %}
+{% endblock %}
+
+{% block aside %}
+{% if theme_config.showToc != false and post.toc %}
+<section class="widget widget--toc" aria-labelledby="widget-toc">
+  <h2 class="widget__title" id="widget-toc">目录</h2>
+  <div class="widget__card toc-card"><nav aria-label="文章目录">{{ post.toc|safe }}</nav></div>
+</section>
+{% endif %}
+{% include "partials/aside-widgets.html" %}
+{% endblock %}
