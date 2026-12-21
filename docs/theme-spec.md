@@ -189,3 +189,18 @@ themes/<theme-name>/LICENSE
 - 审美 / 代码风格
 
 这些留给人工 review 和用户反馈。
+
+---
+
+## 数学公式（KaTeX）
+
+公式由 **Gridea Pro 引擎在服务端渲染**，主题不需要、也不应该写任何公式渲染代码：
+
+- 写法只支持 `$...$`（行内）和 `$$...$$`（块级），不支持 `\(...\)` / `\[...\]`。
+- `post.content` 与 `post.abstract` 里的公式已经是渲染好的 KaTeX HTML，主题原样输出即可（Jinja2 用 `{{ post.content|safe }}`，EJS 用 `<%- post.content %>`）。
+- **禁止**引入 `katex.js` / `auto-render` / MathJax 在浏览器二次渲染：已渲染的公式没有 `$` 定界符不会被重复处理，但被服务端规则拒绝的 `$ x $`、货币金额、截断的摘要残式会被客户端不一致地再渲染。
+- KaTeX CSS 由引擎在含公式的页面自动注入（与服务端同版本；主题设置里的 KaTeX 开关默认开，只控制 CSS 注入，不控制渲染）。主题可以不带任何 KaTeX 资源；如要自带 CSS 兜底，须放在全站 head（列表摘要、闪念页也有公式），且用带版本号的 CDN 链接，引擎会自动对齐到内嵌版本。
+- 看起来「公式渲染了两遍」通常是缺 KaTeX CSS：KaTeX 输出含 MathML 层与视觉层两份，靠 CSS 隐藏前者。先检查引擎版本（v1.2.1+ 已自动注入）与 KaTeX 开关，而不是给主题加 JS。
+- `v-pre` 与公式无关：它只对在浏览器里挂 Vue 的主题有意义（防止 Vue 编译正文里的 `{{ }}`），普通主题加不加都一样。
+- 做摘录时优先用 `post.description`；对含公式的 `post.abstract` / `post.content` 做 `striptags` 会把公式的源码与文本重复留下。
+- 建议给长公式留横向滚动：`.katex-display { overflow-x: auto; }`。
