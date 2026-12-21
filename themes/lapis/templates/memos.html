@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Moments · {{ config.siteName }}{% endblock %}
+{% block body_class %}memos{% endblock %}
+{% block content %}
+
+<section aria-labelledby="moments-title">
+  <h3 class="section-title" id="moments-title">Moments</h3>
+  {% include "partials/heatmap.html" %}
+  {% if memos and memos|length > 0 %}
+  <ol class="moment-list">
+    {% for memo in memos %}
+    <li class="moment-item" data-date="{{ memo.createdAtISO }}">
+      <time class="moment-time" datetime="{{ memo.createdAtISO }}">{{ memo.createdAt }}</time>
+      <div class="moment-content write">{{ memo.content|safe }}</div>
+      {% if memo.tags and memo.tags|length > 0 %}<div class="moment-tags">{% for t in memo.tags %}<span>#{{ t }}</span>{% endfor %}</div>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}<p class="empty-state">还没有瞬间。</p>{% endif %}
+</section>
+{% endblock %}
