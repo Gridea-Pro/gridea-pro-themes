@@ -16,7 +16,7 @@
 - 💭 **闪念**：日期列 DAY / MONTH / YEAR 三级纵向堆叠，像邮戳
 - 🔗 **友链**：头像 + 名 + 描述 + ↗ 箭头三栏 grid，悬停箭头斜上位移
 - 📝 **文章首段 drop cap**：首字符 3.4em 衬线浮动
-- 💻 highlight.js 代码高亮 · KaTeX 数学公式 · Mermaid 图表（按需启用）
+- 💻 highlight.js 代码高亮 · Mermaid 图表（按需启用）· KaTeX 数学公式（引擎服务端渲染，样式自动注入，无需开启开关）
 - 📱 **响应式**：移动端（<680px）汉堡抽屉导航
 - ♿ 尊重 `prefers-reduced-motion`
 
@@ -65,7 +65,7 @@ Twitter / GitHub / Instagram / LinkedIn / Mastodon / Threads / Bluesky / RSS
 ### 功能
 
 - **启用代码高亮 (highlight.js)**（默认开启）
-- **启用 KaTeX 数学公式**（默认关闭）
+- ~~启用 KaTeX 数学公式~~（已移除：公式改由引擎服务端渲染并自动注入与服务端同版本的 KaTeX CSS；旧开关自带的 0.16.7 样式与服务端版本不一致。引擎的 KaTeX CSS 注入开关请保持开启，关闭时公式会失去样式）
 - **启用 Mermaid 图表**（默认关闭）
 - **首页显示 Featured 标记**（默认开启）
 
