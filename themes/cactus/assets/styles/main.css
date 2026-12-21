@@ -576,11 +576,27 @@ article.post header .meta * { color: var(--fg-mute); font-size: .85rem; }
 
 #header-post .info { font-style: italic; color: var(--fg-mute); }
 
-@media (max-width: 500px) { #header-post { display: none; } }
-@media (max-width: 900px) {
-  #header-post #actions, #header-post #menu-icon, #header-post #toc, #header-post #share { display: none; }
+@media (max-width: 500px) {
+  #header-post { display: none; }
+  /* 移动端由底部栏汉堡按钮展开为浮动面板（单套导航，不再叠加主 header） */
+  #header-post.mobile-open {
+    display: block; top: auto; bottom: 56px; right: 0;
+    padding: .75rem 1rem; background: var(--bg-soft);
+    border-top: 1px solid var(--border-soft); border-left: 1px solid var(--border-soft);
+  }
+  #header-post.mobile-open #menu-icon, #header-post.mobile-open #menu-icon-tablet { display: none; }
+  /* 手机浮层只保留导航：搜索/日夜/分享等操作入口已在底部栏，避免展开后各出现两套 */
+  #header-post #actions, #header-post #share, #header-post #toc { display: none; }
 }
-@media (min-width: 900px) { #header-post #menu-icon-tablet, #header-post #top-icon-tablet { display: none !important; } }
+@media (max-width: 900px) {
+  /* 只隐藏桌面汉堡与目录；#actions（含搜索/日夜/分享）在平板宽度也须可见，
+     分享面板随按钮一起可用，由 hidden 属性控制显隐，不再被断点强制 display:none */
+  #header-post #menu-icon, #header-post #toc { display: none; }
+}
+#header-post #share[hidden] { display: none; }
+/* 901px 起才切到桌面汉堡，避免恰好 900px 时两个菜单按钮同时隐藏 */
+@media (min-width: 901px) { #header-post #menu-icon-tablet, #header-post #top-icon-tablet { display: none !important; } }
+#header-post #menu[hidden] { display: none; }
 
 /* ============================================================
    文章页底部 fixed bar（移动端）#footer-post
@@ -997,9 +1013,9 @@ a:hover { color: var(--link-hover); }
 /* ============================================================
    主题切换按钮的图标切换
 ============================================================ */
-[data-theme="light"] #theme-toggle .ic-moon { display: none; }
-#theme-toggle .ic-sun { display: none; }
-[data-theme="light"] #theme-toggle .ic-sun { display: inline-block; }
+[data-theme="light"] .theme-toggle .ic-moon { display: none; }
+.theme-toggle .ic-sun { display: none; }
+[data-theme="light"] .theme-toggle .ic-sun { display: inline-block; }
 
 /* 搜索 / 主题切换图标颜色统一 */
-.search-trigger:hover, #theme-toggle:hover { color: var(--accent-2); }
+.search-trigger:hover, .theme-toggle:hover { color: var(--accent-2); }

@@ -22,8 +22,8 @@
 
   /* ------ 1. 主题切换 ------ */
   function initThemeToggle() {
-    var btn = $('#theme-toggle');
-    if (!btn) return;
+    // 文章页的切换入口在 #header-post / #footer-post，普通页在主 header，统一按 class 绑定
+    $$('.theme-toggle').forEach(function (btn) {
     btn.addEventListener('click', function (e) {
       e.preventDefault();
       var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
@@ -31,10 +31,34 @@
       document.documentElement.setAttribute('data-theme', next);
       try { localStorage.setItem('cactus-theme', next); } catch (e) {}
     });
+    });
   }
 
   /* ------ 2. 移动端菜单 ------ */
   function initNavToggle() {
+    // 文章页右上汉堡图标：展开/收起 #header-post 的浮动菜单（同步 aria-expanded）
+    $$('[data-role="menu-toggle"]').forEach(function (icon) {
+      icon.addEventListener('click', function (e) {
+        e.preventDefault();
+        var menu = $('#header-post #menu');
+        if (!menu) return;
+        menu.hidden = !menu.hidden;
+        $$('[data-role="menu-toggle"]').forEach(function (i) {
+          i.setAttribute('aria-expanded', String(!menu.hidden));
+        });
+      });
+    });
+    // 移动端底部栏汉堡：展开/收起 #header-post 面板
+    $$('[data-role="mobile-menu-toggle"]').forEach(function (icon) {
+      icon.addEventListener('click', function (e) {
+        e.preventDefault();
+        var panel = $('#header-post');
+        if (!panel) return;
+        var open = panel.classList.toggle('mobile-open');
+        if (open) { var menu = $('#menu', panel); if (menu) menu.hidden = false; }
+        icon.setAttribute('aria-expanded', String(open));
+      });
+    });
     var t = $('#nav-toggle');
     var ul = t && t.closest('#nav') && t.closest('#nav').querySelector('ul');
     if (!t || !ul) return;
