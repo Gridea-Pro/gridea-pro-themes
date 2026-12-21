@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ current_category.name }} · {{ config.siteName }}{% endblock %}
+{% block body_class %}category-page{% endblock %}
+{% block content %}
+<section class="page-hero" aria-labelledby="page-title">
+  <p class="kicker">Category</p>
+  <h1 id="page-title" class="hero-title">{{ current_category.name }}</h1>
+  {% if current_category.description %}<p class="hero-intro">{{ current_category.description }}</p>{% endif %}
+</section>
+<section class="section-block" aria-label="分类文章">
+  {% if posts and posts|length > 0 %}
+  <div class="essay-list">{% for post in posts %}{% include "partials/post-item.html" %}{% endfor %}</div>
+  {% else %}<p class="empty-state">这个分类下还没有文章。</p>{% endif %}
+  {% include "partials/pagination.html" %}
+</section>
+{% endblock %}

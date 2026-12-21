@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}友链 · {{ config.siteName }}{% endblock %}
+{% block body_class %}links{% endblock %}
+{% block content %}
+<section class="page-hero" aria-labelledby="page-title">
+    <p class="kicker">Links</p>
+    <h1 id="page-title" class="hero-title">友链</h1>
+    <p class="hero-intro">值得驻足的好地方。</p>
+  </section>
+<section class="section-block" aria-label="友情链接">
+  {% if links and links|length > 0 %}
+  <div class="section-heading">
+    <h2 class="section-title">邻居们</h2>
+    <span class="section-count">{{ links|length }} links</span>
+  </div>
+  <div class="link-grid">
+    {% for link in links %}
+    <a class="link-card" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer" aria-label="访问 {{ link.siteName }}">
+      <span class="link-card__logo-wrap">
+        <span class="link-card__placeholder" aria-hidden="true">{{ link.siteName|first }}</span>
+        {% if link.avatar %}<img class="link-card__logo" src="{{ link.avatar }}" alt="" loading="lazy" decoding="async" onerror="this.remove()">{% endif %}
+      </span>
+      <span class="link-card__body">
+        <span class="link-card__name">{{ link.siteName }}</span>
+        {% if link.description %}<small class="link-card__desc">{{ link.description }}</small>{% endif %}
+      </span>
+      <svg class="link-card__external" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="link-empty">
+    <p class="kicker">No Links</p>
+    <p>还没有添加链接。</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

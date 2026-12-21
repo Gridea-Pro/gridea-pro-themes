@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}分类 · {{ config.siteName }}{% endblock %}
+{% block body_class %}categories{% endblock %}
+{% block content %}
+<section class="page-hero" aria-labelledby="page-title">
+    <p class="kicker">Categories</p>
+    <h1 id="page-title" class="hero-title">分类</h1>
+    <p class="hero-intro">把相近的文字收在同一个书脊下。</p>
+  </section>
+<section class="section-block" aria-label="分类列表">
+  {% if categories and categories|length > 0 %}
+  <div class="category-grid">
+    {% for category in categories %}
+    <article class="category-card">
+      {% if category.cover %}<a class="category-cover" href="{{ category.link }}" tabindex="-1" aria-hidden="true"><img src="{{ category.cover }}" alt="" loading="lazy" decoding="async"></a>{% endif %}
+      <a class="category-name" href="{{ category.link }}">{{ category.name }}{% if category.count %} <span class="category-count">{{ category.count }} 篇</span>{% endif %}</a>
+      {% if category.description %}<p class="category-desc">{{ category.description }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}<p class="empty-state">暂无分类。</p>{% endif %}
+</section>
+{% endblock %}

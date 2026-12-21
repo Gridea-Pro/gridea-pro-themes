@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}归档 · {{ config.siteName }}{% endblock %}
+{% block body_class %}archives{% endblock %}
+{% block content %}
+<section class="page-hero" aria-labelledby="page-title">
+    <p class="kicker">Archive Codex</p>
+    <h1 id="page-title" class="hero-title">归档</h1>
+    <p class="hero-intro">慢慢回看旧日那些已经写下的片段。</p>
+  </section>
+{% if archives and archives|length > 0 %}
+{% for group in archives %}
+<section class="section-block" aria-labelledby="year-{{ group.Year }}">
+  <div class="section-heading">
+    <h2 id="year-{{ group.Year }}" class="section-title">{{ group.Year }}</h2>
+  </div>
+  <div class="essay-list">
+    {% for post in group.Posts %}{% include "partials/post-item.html" %}{% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% else %}<p class="empty-state">尚无文章。</p>{% endif %}
+{% include "partials/pagination.html" %}
+{% endblock %}
