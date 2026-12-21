@@ -17,7 +17,7 @@
 <td width="50%" valign="top">
 <a href="./themes/flavor-theme/"><img src="./themes/flavor-theme/assets/media/preview.png" width="420" alt="flavor 主题预览"></a>
 <br><strong><a href="./themes/flavor-theme/">flavor</a></strong> · <a href="./themes/flavor-theme/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.1.0<br>Eliauk
+<br><code>Jinja2</code> · v1.1.1<br>Eliauk
 </td>
 <td width="50%" valign="top">
 <a href="./themes/amore/"><img src="./themes/amore/assets/media/preview.png" width="420" alt="Amore 主题预览"></a>
