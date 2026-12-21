@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}文章 · {{ config.siteName }}{% endblock %}
+{% block body_class %}archives{% endblock %}
+{% block content %}
+<section class="archives-page">
+  <header class="page-heading archives-heading">
+    <p>archives</p>
+    <h1>文章</h1>
+    {% if pagination and pagination.totalPosts %}<p class="section-count">共 <strong>{{ pagination.totalPosts }}</strong> 篇</p>{% endif %}
+  </header>
+  {% if archives and archives|length > 0 %}
+  {% for group in archives %}
+  <section class="archive-group">
+    <h2 class="archive-group-year">{{ group.Year }}</h2>
+    <ol class="archive-list">
+      {% for post in group.Posts %}
+      <li class="archive-item">
+        <time class="archive-item-date" datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+        <div class="archive-item-body">
+          <h3 class="archive-item-title">{% if post.isTop %}<span class="post-pinned" title="置顶">顶</span> {% endif %}<a href="{{ post.link }}">{{ post.title }}</a></h3>
+          {% if post.description %}<p class="archive-item-excerpt">{{ post.description }}</p>{% endif %}
+        </div>
+        {% if post.categories and post.categories|length > 0 %}<p class="archive-item-meta">{% for category in post.categories %}<a href="{{ category.link }}">{{ category.name }}</a>{% endfor %}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+  {% else %}<p class="empty-state">尚无文章，静候落笔。</p>{% endif %}
+  {% include "partials/pagination.html" %}
+</section>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block body_class %}home{% endblock %}
+{% block main_class %} site-main-home{% endblock %}
+{% block content %}
+{% if theme_config.heroEnabled != false %}
+<section class="home-hero{% if theme_config.heroBackground %} has-custom-bg{% endif %}"{% if theme_config.heroBackground %} style="--hero-bg:url('{{ theme_config.heroBackground }}')"{% endif %}>
+  {% if not theme_config.heroBackground %}{% include "partials/hero-ink.html" %}{% endif %}
+  <div class="hero-inner">
+    <h1 class="hero-title"><span class="hero-mark"><em>{{ theme_config.heroTitle|default:"归" }}</em><small>{% if theme_config.heroPoem %}{{ theme_config.heroPoem }}{% else %}醉里青山日月亏<br>浮云老<br>照影共执杯{% endif %}</small></span></h1>
+    {% if theme_config.heroSummary %}<p class="hero-summary">{{ theme_config.heroSummary }}</p>{% elif config.siteDescription %}<p class="hero-summary">{{ config.siteDescription }}</p>{% endif %}
+  </div>
+</section>
+{% endif %}
+<div class="home-sections">
+  <section class="home-section home-recent" id="home-posts" aria-labelledby="home-recent-title">
+    <header class="home-section-header">
+      <p class="section-kicker home-section-kicker" id="home-recent-title">最近文章</p>
+      <a class="home-section-more" href="/archives/">全部文章{% if pagination and pagination.totalPosts %} · {{ pagination.totalPosts }} 篇{% endif %}</a>
+    </header>
+    {% if posts and posts|length > 0 %}
+    {% for post in posts %}{% if forloop.First %}
+    <article class="recent-lead{% if not post.feature %} recent-lead-no-cover{% endif %}">
+      {% if post.feature %}<figure class="post-cover recent-lead-cover"><a href="{{ post.link }}" tabindex="-1" aria-hidden="true"><img src="{{ post.feature }}" alt="" decoding="async"></a></figure>{% endif %}
+      <div class="recent-lead-body">
+        <p class="post-meta recent-lead-meta">
+          <span class="post-meta-item"><time datetime="{{ post.date }}">{{ post.dateFormat }}</time></span>
+          {% if post.categories and post.categories|length > 0 %}<span class="post-meta-item post-meta-categories">{% for category in post.categories %}<a class="post-category-link" href="{{ category.link }}">{{ category.name }}</a>{% endfor %}</span>{% endif %}
+          {% if post.tags and post.tags|length > 0 %}<span class="post-meta-tags">{% for tag in post.tags %}<a class="post-tag-badge" href="{{ tag.link }}">#{{ tag.name }}</a>{% endfor %}</span>{% endif %}
+        </p>
+        <h2 class="post-title recent-lead-title">{% if post.isTop %}<span class="post-pinned" title="置顶">顶</span> {% endif %}<a href="{{ post.link }}">{{ post.title }}</a></h2>
+        {% if post.description %}<p class="post-excerpt">{{ post.description }}</p>{% endif %}
+        <a class="home-section-more recent-lead-more" href="{{ post.link }}">阅读全文</a>
+      </div>
+    </article>
+    {% endif %}{% endfor %}
+    {% if posts|length > 1 %}
+    <ol class="recent-list">
+      {% for post in posts %}{% if not forloop.First %}
+      <li class="recent-item">
+        <span class="recent-item-index" aria-hidden="true">{% if forloop.Counter < 10 %}0{% endif %}{{ forloop.Counter }}</span>
+        <div class="recent-item-body">
+          <h3 class="recent-item-title">{% if post.isTop %}<span class="post-pinned" title="置顶">顶</span> {% endif %}<a href="{{ post.link }}">{{ post.title }}</a></h3>
+          <p class="recent-item-meta">
+            <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+            {% if post.categories and post.categories|length > 0 %}{% for category in post.categories %}<a href="{{ category.link }}">{{ category.name }}</a>{% endfor %}{% endif %}
+          </p>
+        </div>
+      </li>
+      {% endif %}{% endfor %}
+    </ol>
+    {% endif %}
+    {% else %}
+    <p class="empty-state">尚无文章，静候落笔。</p>
+    {% endif %}
+    {% include "partials/pagination.html" %}
+  </section>
+</div>
+{% endblock %}
