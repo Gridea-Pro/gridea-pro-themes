@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-mode="{{ theme_config.defaultColorMode|default:"system" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}{{ config.siteName }}{% endblock %}</title>
+  <link rel="icon" href="/favicon.ico">
+  {% if theme_config.feedEnabled != false %}<link rel="alternate" type="application/rss+xml" title="{{ config.siteName }}" href="/feed.xml">{% endif %}
+  <script>
+    (function(){var r=document.documentElement,m='';try{m=localStorage.getItem('hingle-color-scheme')||''}catch(e){}
+    if(m!=='light'&&m!=='dark'&&m!=='auto'){var d=r.dataset.defaultMode;m=d==='light'||d==='dark'?d:'auto'}
+    var dark=m==='dark'||(m==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+    r.dataset.scheme=dark?'dark':'light';r.dataset.themeMode=m;
+    document.querySelector('meta[name="color-scheme"]').content=m==='auto'?'light dark':m;})();
+  </script>
+  <link rel="stylesheet" href="/styles/main.css">
+  <style>:root{--blue:{{ theme_config.accentColor|default:"#6f9fc7" }};}html[data-scheme="dark"]{--blue:#6e8aad;}</style>
+  {% if theme_config.backgroundImage %}<style>body::before{background-image:url("{{ theme_config.backgroundImage }}");}</style>{% endif %}
+  {% if theme_config.customCSS %}<style>{{ theme_config.customCSS|safe }}</style>{% endif %}
+  {% if theme_config.customHeadHtml %}{{ theme_config.customHeadHtml|safe }}{% endif %}
+</head>
+<body class="{% block body_class %}page{% endblock %}">
+  <a class="skip-link" href="#main">跳到正文</a>
+  {% include "partials/header.html" %}
+  <main id="main"><div class="wrap min">
+    {% block content %}{% endblock %}
+  </div></main>
+  {% include "partials/footer.html" %}
+  <div class="buttons">
+    <button class="to-top" id="back-to-top" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></button>
+    {% block toc_button %}{% endblock %}
+  </div>
+  {% include "partials/search-modal.html" %}
+  <script src="/scripts/main.js" defer></script>
+  {% if theme_config.customBodyEndHtml %}{{ theme_config.customBodyEndHtml|safe }}{% endif %}
+</body>
+</html>

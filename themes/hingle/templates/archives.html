@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}归档 · {{ config.siteName }}{% endblock %}
+{% block body_class %}archives{% endblock %}
+{% block content %}
+<section class="page-title"><h2>归档</h2></section>
+{% if archives and archives|length > 0 %}
+{% for group in archives %}
+<section class="post-archive" aria-labelledby="year-{{ group.Year }}">
+  <h2 id="year-{{ group.Year }}">{{ group.Year }}</h2>
+  <ul>
+  {% for post in group.Posts %}<li><span class="date">{{ post.dateFormat }}</span><a href="{{ post.link }}">{{ post.title }}</a></li>{% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% else %}<p class="empty-state">还没有文章，敬请期待。</p>{% endif %}
+{% include "partials/pagination.html" %}
+{% endblock %}
