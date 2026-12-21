@@ -1,0 +1,21 @@
+<header class="snav">
+  <div class="snav-bar">
+    <a class="snav-name" href="/">{{ config.siteName }}</a>
+    <nav class="snav-row" aria-label="主导航">
+      {% for menu in menus %}
+        {% if menu.children %}
+        <span class="nav-item">
+          <a href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener"{% endif %}>{{ menu.name }}</a>
+          <span class="nav-sub">
+            {% for child in menu.children %}<a href="{{ child.link }}"{% if child.openType == "External" %} target="_blank" rel="noopener"{% endif %}>{{ child.name }}</a>{% endfor %}
+          </span>
+        </span>
+        {% else %}
+        <a href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener"{% endif %}>{{ menu.name }}</a>
+        {% endif %}
+      {% endfor %}
+      {% if theme_config.showSearch %}<button type="button" class="snav-btn" data-search-open aria-label="搜索（Ctrl+K）">搜索</button>{% endif %}
+      <button type="button" class="snav-btn scheme-btn" data-scheme-toggle aria-label="切换深浅模式"><span class="scheme-dot" aria-hidden="true"></span></button>
+    </nav>
+  </div>
+</header>

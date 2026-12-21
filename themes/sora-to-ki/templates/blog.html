@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}手记 | {{ config.siteName }}{% endblock %}
+{% block body_class %}blog{% endblock %}
+{% block content %}
+<section class="column">
+  {% set page_title = "手记" %}{% set page_latin = "Notes" %}{% set page_sub = "群星在流转，给每一瞬的好奇留下一道弧线。" %}{% include "partials/page-head.html" %}
+  {% if categories %}<ul class="cat-row">{% for category in categories %}<li><a href="{{ category.link }}">{{ category.name }} <span>{{ category.count }}</span></a></li>{% endfor %}</ul>{% endif %}
+  <div class="note-list">
+  {% for post in posts %}{% include "partials/post-card.html" %}{% empty %}<p class="empty">暂无文章。</p>{% endfor %}
+  </div>
+  {% include "partials/pagination.html" %}
+</section>
+{% endblock %}

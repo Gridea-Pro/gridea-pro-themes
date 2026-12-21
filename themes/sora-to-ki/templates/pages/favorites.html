@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}收藏 | {{ config.siteName }}{% endblock %}
+{% block body_class %}favorites{% endblock %}
+{% block content %}
+<section class="column column-wide">
+  {% set page_title = "收藏" %}{% set page_latin = "Favorites" %}{% set page_sub = "读过、看过、听过的东西，在这里留一颗星。" %}{% include "partials/page-head.html" %}
+  {# 特殊页（原站「收藏」页的等价保留）：原站靠后端与外部平台，这里改为可配置外部源。
+     1) 主题设置「收藏外部数据源」填一个返回 JSON 的 URL，格式（数组或 {"items":[...]}）：
+        [{"title":"书名/片名","type":"书","creator":"作者/导演","rating":5,
+          "note":"一句话短评","link":"https://…","cover":"https://…/a.jpg","date":"2026-01-01"}]
+        title 必填；type 自由填写（如 书/影/乐/游戏），页面按 type 自动生成筛选；
+        rating 为 0–5 的数字，cover 可省略。
+        豆瓣 / Letterboxd / Goodreads 等平台先导出 CSV，再转成上面的 JSON 托管即可（见 README）。
+     2) 未配置或拉取失败时显示示例数据（主题设置「收藏示例数据」可关，关后无数据显示空状态）。
+        不要硬编码任何人的外部源地址/账号/令牌。 #}
+  {% set show_sample = theme_config.favoritesShowSample != false %}
+  <div data-special="favorites" data-source-url="{{ theme_config.favoritesSourceUrl|default:"" }}">
+    {% if show_sample %}<p class="sample-note" data-sample-note>✦ 以下为示例数据——在主题设置里填「收藏外部数据源」，或关掉「收藏示例数据」，它就会消失。</p>{% endif %}
+    <div class="fav-filters" data-filters role="group" aria-label="按类型筛选"></div>
+    <div class="fav-list" data-list>
+    {% if show_sample %}
+      <article class="fav-item" data-type="书">
+        <div class="fav-cover art-stars" aria-hidden="true"><span class="art-moon"></span></div>
+        <div class="fav-body">
+          <p class="special-meta">书 · 佚名编</p>
+          <h2 class="fav-title">《冬夜列车时刻表》</h2>
+          <p class="fav-rating" aria-label="评分 5 / 5">✦✦✦✦✦</p>
+          <p class="special-desc">一本没有故事的小说，只有四十趟不存在的夜车和它们停靠的小站。读完像在冬天坐了一夜火车，窗外全是雪。</p>
+        </div>
+      </article>
+      <article class="fav-item" data-type="影">
+        <div class="fav-cover art-orbit" aria-hidden="true"><span class="art-planet"></span></div>
+        <div class="fav-body">
+          <p class="special-meta">影 · 某位导演</p>
+          <h2 class="fav-title">《灯塔守夜人》</h2>
+          <p class="fav-rating" aria-label="评分 4 / 5">✦✦✦✦<span class="dim">✦</span></p>
+          <p class="special-desc">全片几乎没有对白，只有海浪和灯的转动。孤独不是主题，守候才是——每年冬天重看一次。</p>
+        </div>
+      </article>
+      <article class="fav-item" data-type="乐">
+        <div class="fav-cover art-ring" aria-hidden="true"><span class="art-planet small"></span></div>
+        <div class="fav-body">
+          <p class="special-meta">乐 · 无名乐队</p>
+          <h2 class="fav-title">《轨道回声》</h2>
+          <p class="fav-rating" aria-label="评分 5 / 5">✦✦✦✦✦</p>
+          <p class="special-desc">用短波电台的噪声和钢琴拼成的专辑。深夜写东西时的背景音，像有人在很远的地方陪你醒着。</p>
+        </div>
+      </article>
+      <article class="fav-item" data-type="游戏">
+        <div class="fav-cover art-stars" aria-hidden="true"><span class="art-moon"></span></div>
+        <div class="fav-body">
+          <p class="special-meta">游戏 · 独立制作</p>
+          <h2 class="fav-title">《小行星花园》</h2>
+          <p class="fav-rating" aria-label="评分 4 / 5">✦✦✦✦<span class="dim">✦</span></p>
+          <p class="special-desc">在漂流的小行星上种花、修望远镜、给路过的彗星起名字。没有失败，只有季节慢慢轮转。</p>
+        </div>
+      </article>
+    {% endif %}
+    </div>
+    <div class="empty special-empty" data-empty{% if show_sample or theme_config.favoritesSourceUrl %} hidden{% endif %}>
+      <p>✦ 收藏架还是空的。</p>
+      <p>在主题设置里填「收藏外部数据源」URL（JSON 结构与豆瓣/Letterboxd 导出转法见 README「特殊页与外部数据源」），或打开「收藏示例数据」先看看样子。</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  var root=document.querySelector('[data-special="favorites"]'); if(!root) return;
+  var list=root.querySelector("[data-list]"), empty=root.querySelector("[data-empty]"),
+      note=root.querySelector("[data-sample-note]"), filters=root.querySelector("[data-filters]");
+  function esc(s){return String(s==null?"":s).replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function safe(u){u=String(u||"");return /^(https?:\/\/|\/)/.test(u)?u:"";}
+  function stars(r){r=Math.max(0,Math.min(5,Math.round(Number(r)||0)));
+    return r?'<p class="fav-rating" aria-label="评分 '+r+' / 5">'+"✦".repeat(r)+'<span class="dim">'+"✦".repeat(5-r)+"</span></p>":"";}
+  function buildFilters(){
+    var types=[]; list.querySelectorAll(".fav-item").forEach(function(el){
+      if(el.dataset.type&&types.indexOf(el.dataset.type)<0)types.push(el.dataset.type);});
+    filters.innerHTML=types.length<2?"":['<button type="button" class="fav-chip is-active" data-filter="">全部</button>']
+      .concat(types.map(function(t){return '<button type="button" class="fav-chip" data-filter="'+esc(t)+'">'+esc(t)+"</button>";})).join("");
+  }
+  filters.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-filter]"); if(!btn) return;
+    filters.querySelectorAll(".fav-chip").forEach(function(c){c.classList.toggle("is-active",c===btn);});
+    list.querySelectorAll(".fav-item").forEach(function(el){
+      el.hidden=!!btn.dataset.filter&&el.dataset.type!==btn.dataset.filter;});
+  });
+  buildFilters();
+  var url=root.dataset.sourceUrl; if(!url) return;
+  fetch(url).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(data){
+    var items=(Array.isArray(data)?data:(data.items||[])).filter(function(i){return i&&i.title;});
+    if(!items.length){list.innerHTML="";filters.innerHTML="";if(note)note.hidden=true;empty.hidden=false;return;}
+    list.innerHTML=items.map(function(i){
+      var cover=safe(i.cover)?'<img class="fav-cover-img" src="'+esc(safe(i.cover))+'" alt="" loading="lazy">'
+        :'<div class="fav-cover art-stars" aria-hidden="true"><span class="art-moon"></span></div>';
+      var title=safe(i.link)?'<a href="'+esc(safe(i.link))+'" target="_blank" rel="noopener">'+esc(i.title)+"</a>":esc(i.title);
+      var meta=[i.type,i.creator,i.date].filter(Boolean).join(" · ");
+      return '<article class="fav-item" data-type="'+esc(i.type||"")+'">'+cover+'<div class="fav-body">'
+        +(meta?'<p class="special-meta">'+esc(meta)+"</p>":"")
+        +'<h2 class="fav-title">'+title+"</h2>"+stars(i.rating)
+        +(i.note?'<p class="special-desc">'+esc(i.note)+"</p>":"")+"</div></article>";
+    }).join("");
+    if(note)note.hidden=true; empty.hidden=true; buildFilters();
+  }).catch(function(){ if(!list.children.length) empty.hidden=false; });
+})();
+</script>
+{% endblock %}

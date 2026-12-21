@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}相册 | {{ config.siteName }}{% endblock %}
+{% block body_class %}photos{% endblock %}
+{% block content %}
+<section class="column column-wide">
+  {% set page_title = "相册" %}{% set page_latin = "Photos" %}{% set page_sub = "把夜空切成小块，一块一块收好。" %}{% include "partials/page-head.html" %}
+  {# 特殊页（原站「相册」页的等价保留）：原站靠后端与图床，这里改为可配置外部源。
+     1) 主题设置「相册外部数据源」填一个返回 JSON 的 URL，格式（数组或 {"items":[...]}）：
+        [{"image":"https://…/a.jpg","title":"标题","caption":"一句说明","date":"2026-01-01","link":"https://…"}]
+        image 必填，其余可选；点图放大（有 link 时点标题跳转）。
+        也可直接填 GitHub 仓库 Contents API：
+        https://api.github.com/repos/<你>/<仓库>/contents/<图片目录>
+        （download_url/name 会自动映射，只取常见图片后缀）。
+     2) 未配置或拉取失败时显示示例数据（纯 CSS 星图占位，主题设置「相册示例数据」可关，
+        关后无数据显示空状态）。不要硬编码任何人的外部源地址/账号/令牌。 #}
+  {% set show_sample = theme_config.photosShowSample != false %}
+  <div data-special="photos" data-source-url="{{ theme_config.photosSourceUrl|default:"" }}">
+    {% if show_sample %}<p class="sample-note" data-sample-note>✦ 以下为示例数据（星图占位）——在主题设置里填「相册外部数据源」，或关掉「相册示例数据」，它就会消失。</p>{% endif %}
+    <div class="photo-grid" data-list>
+    {% if show_sample %}
+      <figure class="photo-item">
+        <div class="photo-art art-orbit" aria-hidden="true"><span class="art-planet"></span></div>
+        <figcaption><span class="photo-title">土星环，想象图</span><span class="photo-caption">没去过，只能先画下来。等哪天望远镜够大了，再换成真的。</span></figcaption>
+      </figure>
+      <figure class="photo-item">
+        <div class="photo-art art-stars" aria-hidden="true"><span class="art-moon"></span></div>
+        <figcaption><span class="photo-title">阳台上的月亮</span><span class="photo-caption">每个月总有几天，它会准时出现在晾衣杆的左边。</span></figcaption>
+      </figure>
+      <figure class="photo-item">
+        <div class="photo-art art-ring" aria-hidden="true"><span class="art-planet small"></span></div>
+        <figcaption><span class="photo-title">彗星路过小镇</span><span class="photo-caption">全镇的人都站在屋顶上，没人说话，只有快门声。</span></figcaption>
+      </figure>
+      <figure class="photo-item">
+        <div class="photo-art art-stars tall" aria-hidden="true"><span class="art-moon"></span></div>
+        <figcaption><span class="photo-title">银河与晾衣绳</span><span class="photo-caption">乡下老家的夏天，星星低得像伸手就能摘，衬衫在夜风里轻轻晃。</span></figcaption>
+      </figure>
+      <figure class="photo-item">
+        <div class="photo-art art-orbit tall" aria-hidden="true"><span class="art-planet small"></span></div>
+        <figcaption><span class="photo-title">轨道上的清晨</span><span class="photo-caption">据说在空间站，一天能看十六次日出。这里先借一张想象的。</span></figcaption>
+      </figure>
+      <figure class="photo-item">
+        <div class="photo-art art-ring" aria-hidden="true"><span class="art-planet"></span></div>
+        <figcaption><span class="photo-title">黑纸上的白墨</span><span class="photo-caption">相册的第一页，留给这片夜本身。</span></figcaption>
+      </figure>
+    {% endif %}
+    </div>
+    <div class="empty special-empty" data-empty{% if show_sample or theme_config.photosSourceUrl %} hidden{% endif %}>
+      <p>✦ 相册还是空的。</p>
+      <p>在主题设置里填「相册外部数据源」URL（JSON 结构与图床/GitHub 接法见 README「特殊页与外部数据源」），或打开「相册示例数据」先看看样子。</p>
+    </div>
+  </div>
+  <dialog class="photo-lightbox" data-lightbox aria-label="照片放大">
+    <button type="button" class="photo-lightbox-close" data-lightbox-close aria-label="关闭">×</button>
+    <img data-lightbox-img alt="">
+    <p data-lightbox-caption></p>
+  </dialog>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  var root=document.querySelector('[data-special="photos"]'); if(!root) return;
+  var list=root.querySelector("[data-list]"), empty=root.querySelector("[data-empty]"), note=root.querySelector("[data-sample-note]");
+  var box=document.querySelector("[data-lightbox]");
+  function esc(s){return String(s==null?"":s).replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function safe(u){u=String(u||"");return /^(https?:\/\/|\/)/.test(u)?u:"";}
+  list.addEventListener("click",function(e){
+    var img=e.target.closest("img[data-full]"); if(!img||!box||!box.showModal) return;
+    box.querySelector("[data-lightbox-img]").src=img.dataset.full;
+    box.querySelector("[data-lightbox-img]").alt=img.alt||"";
+    box.querySelector("[data-lightbox-caption]").textContent=img.dataset.caption||img.alt||"";
+    box.showModal();
+  });
+  if(box){
+    box.querySelector("[data-lightbox-close]").addEventListener("click",function(){box.close();});
+    box.addEventListener("click",function(e){if(e.target===box)box.close();});
+  }
+  var url=root.dataset.sourceUrl; if(!url) return;
+  function norm(i){
+    if(!i) return null;
+    if(i.download_url&&i.name)
+      return /\.(jpe?g|png|gif|webp|avif)$/i.test(i.name)
+        ?{image:i.download_url,title:i.name.replace(/\.[^.]+$/,"")}:null;
+    return i.image?i:null;
+  }
+  fetch(url).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(data){
+    var items=(Array.isArray(data)?data:(data.items||[])).map(norm)
+      .filter(function(i){return i&&safe(i.image);});
+    if(!items.length){list.innerHTML="";if(note)note.hidden=true;empty.hidden=false;return;}
+    list.innerHTML=items.map(function(i){
+      var cap=[i.caption,i.date].filter(Boolean).join(" · ");
+      var title=i.title?(safe(i.link)
+        ?'<a class="photo-title" href="'+esc(safe(i.link))+'" target="_blank" rel="noopener">'+esc(i.title)+"</a>"
+        :'<span class="photo-title">'+esc(i.title)+"</span>"):"";
+      return '<figure class="photo-item"><img src="'+esc(safe(i.image))+'" data-full="'+esc(safe(i.image))
+        +'" data-caption="'+esc(cap||i.title||"")+'" alt="'+esc(i.title||"")+'" loading="lazy">'
+        +((title||cap)?"<figcaption>"+title+(cap?'<span class="photo-caption">'+esc(cap)+"</span>":"")+"</figcaption>":"")
+        +"</figure>";
+    }).join("");
+    if(note)note.hidden=true; empty.hidden=true;
+  }).catch(function(){ if(!list.children.length) empty.hidden=false; });
+})();
+</script>
+{% endblock %}

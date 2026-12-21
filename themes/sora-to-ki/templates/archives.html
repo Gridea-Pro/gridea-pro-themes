@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}归档 | {{ config.siteName }}{% endblock %}
+{% block body_class %}archives{% endblock %}
+{% block content %}
+<section class="column">
+  {% set page_title = "归档" %}{% set page_latin = "Archives" %}{% set page_sub = "按年份收拢的星轨。" %}{% include "partials/page-head.html" %}
+  {% for group in archives %}
+  <section class="archive-year">
+    <h2 class="archive-year-num">{{ group.Year }}</h2>
+    <div class="note-list">{% for post in group.Posts %}{% include "partials/post-card.html" %}{% endfor %}</div>
+  </section>
+  {% empty %}<p class="empty">暂无归档。</p>{% endfor %}
+  {% include "partials/pagination.html" %}
+</section>
+{% endblock %}
