@@ -58,6 +58,10 @@ themes/
     └── LICENSE                            ← 推荐（作者自选，未放默认 MIT）
 ```
 
+新增主题或修改主题信息后，在仓库根目录运行 `python3 scripts/validate_themes.py --write`，将生成的 README 和 `themes.json` 与主题一起提交。主题目录是唯一数据源，CI 会检查索引与画廊是否同步。新增或替换预览图须为 1200×800、小于 500 KiB。安装 Pillow 后可用 `python3 scripts/validate_themes.py --diff origin/main HEAD` 检查已提交改动。
+
+日常维护、敏感改动及人工复核流程见[维护约定](MAINTAINERS.md)。原作者长期失联且存在争议时，由管理员决定。
+
 > **预览图路径固定为 `assets/media/preview.<ext>`**，Gridea Pro 应用内「主题选择器」和本仓库画廊都从这里读取。支持 `.png` / `.jpg` / `.jpeg` / `.webp`。
 
 详细字段请看 [docs/theme-spec.md](./docs/theme-spec.md)。
@@ -169,7 +173,7 @@ themes/your-theme-name/LICENSE
 | 1. 自动校验 | GitHub Actions 检查必需文件齐全、`config.json` 合法 | CI |
 | 2. 人工初看 | 维护者本地下载、运行、看看效果 | 维护者 |
 | 3. 反馈 | 有问题贴评论，有建议也贴评论（非必改） | 维护者 |
-| 4. 合并 | 通过后合并到 `main`，画廊自动更新 | 维护者 |
+| 4. 合并 | 确认画廊与主题一致后合并到 `main` | 维护者 |
 
 **我们不会因为下列原因拒绝 PR**：
 
