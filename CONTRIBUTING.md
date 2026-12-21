@@ -58,7 +58,7 @@ themes/
     └── LICENSE                            ← 推荐（作者自选，未放默认 MIT）
 ```
 
-新增主题或修改主题信息后，在仓库根目录运行 `python3 scripts/validate_themes.py --write`，将生成的 README 与主题一起提交。CI 会检查画廊是否同步。新增或替换预览图须为 1200×800、小于 500 KiB。安装 Pillow 后可用 `python3 scripts/validate_themes.py --diff origin/main HEAD` 检查已提交改动。
+新增主题或修改主题信息后，在仓库根目录运行 `python3 scripts/validate_themes.py --write`，将生成的 README 和 `themes.json` 与主题一起提交。主题目录是唯一数据源，CI 会检查索引与画廊是否同步。新增或替换预览图须为 1200×800、小于 500 KiB。安装 Pillow 后可用 `python3 scripts/validate_themes.py --diff origin/main HEAD` 检查已提交改动。
 
 日常维护、敏感改动及人工复核流程见[维护约定](MAINTAINERS.md)。原作者长期失联且存在争议时，由管理员决定。
 

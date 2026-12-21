@@ -7,6 +7,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path("themes")
+INDEX = Path("themes.json")
 README = Path("README.md")
 BEGIN, END = ("<!-- GALLERY:BEGIN -->", "<!-- GALLERY:END -->")
 BUILTIN = "flavor-theme amore amore-jinja2 fly inotes notes simple".split()
@@ -28,7 +29,7 @@ def cell(value):
     return " ".join(value.split()).translate(str.maketrans("|<>[]*\\`", "｜＜＞［］＊＼｀"))
 
 
-def row(folder, changed):
+def theme(folder, changed):
     slug = folder.name
     if slug != "Chirpy-Gridea" and not re.fullmatch("[a-z0-9][a-z0-9-]{0,29}", slug):
         raise ValueError("目录名须为小写英文、数字和连字符，最多 30 个字符")
@@ -58,43 +59,61 @@ def row(folder, changed):
             if preview.size != (1200, 800) or preview.format != FORMATS[image.suffix[1:]]:
                 raise ValueError("预览图应为 1200×800 且格式与扩展名一致")
             preview.load()
-    name = cell(config["name"])
-    desc = cell(config["description"])
+    return {
+        "dir": slug, "name": config["name"], "engine": engine,
+        "description": config["description"], "version": config["version"],
+        "author": config["author"], "builtIn": slug in BUILTIN,
+        "preview": f"https://cdn.jsdelivr.net/gh/Gridea-Pro/gridea-pro-themes@main/{image}",
+        "url": f"https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/{slug}",
+    }
+
+
+def row(item):
+    folder = ROOT / item["dir"]
+    image = item["preview"].split("@main/", 1)[1]
+    name = cell(item["name"])
+    desc = cell(item["description"])
+    engine = item["engine"]
     return (f'| <a href="./{folder}/"><img src="./{image}" width="240" alt="{name} 预览"></a> '
             f'| [**{name}**](./{folder}/) | {engine} | {desc} |')
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--write", action="store_true", help="更新 README 画廊")
+    parser.add_argument("--write", action="store_true", help="更新主题索引与画廊")
     parser.add_argument("--diff", nargs=2, metavar=("BASE", "TIP"))
     parser.add_argument("--audit", action="store_true", help="同时检查全部历史预览图")
     args = parser.parse_args()
     changed = changes(*args.diff) if args.diff else (None if args.audit else set())
-    if ROOT.is_symlink() or README.is_symlink() or any(p.is_symlink() for p in ROOT.rglob("*")):
+    if INDEX.is_symlink() or ROOT.is_symlink() or README.is_symlink() or any(p.is_symlink() for p in ROOT.rglob("*")):
         raise SystemExit("主题和画廊不允许使用符号链接")
     folders = [p for p in ROOT.iterdir() if p.name != ".gitkeep"]
     if not folders or any(not p.is_dir() for p in folders):
         raise SystemExit("themes 下请仅存放主题目录")
-    rows, errors = [], []
+    items, errors = [], []
+
     def order(p):
         return (BUILTIN.index(p.name) if p.name in BUILTIN else len(BUILTIN), p.name.lower())
+
     for folder in sorted(folders, key=order):
         try:
-            rows.append(row(folder, changed))
+            items.append(theme(folder, changed))
         except (OSError, ValueError, SyntaxError) as error:
             errors.append(f"{folder!r} {error!r}")
-    print(f"主题检查通过 {len(rows)}/{len(folders)}")
+    print(f"主题检查通过 {len(items)}/{len(folders)}")
     if errors:
         raise SystemExit("\n".join(errors))
+    rows = [row(item) for item in items]
+    index = json.dumps(items, ensure_ascii=False, indent=2) + "\n"
     old = README.read_text(encoding="utf8")
     if old.count(BEGIN) != 1 or old.count(END) != 1 or old.index(BEGIN) > old.index(END):
         raise SystemExit("画廊标记异常")
     table = "\n".join(["| 预览 | 主题 | 引擎 | 说明 |", "|---|---|---|---|", *rows])
     new = old.split(BEGIN)[0] + BEGIN + "\n\n" + table + "\n\n" + END + old.split(END)[1]
-    if new != old:
+    if new != old or not INDEX.exists() or INDEX.read_text(encoding="utf8") != index:
         if not args.write:
-            raise SystemExit("请运行 python3 scripts/validate_themes.py --write 并提交 README.md")
+            raise SystemExit("请运行 python3 scripts/validate_themes.py --write 并提交 README.md 和 themes.json")
+        INDEX.write_text(index, encoding="utf8")
         README.write_text(new, encoding="utf8")
 
 

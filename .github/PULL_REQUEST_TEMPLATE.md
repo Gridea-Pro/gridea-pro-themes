@@ -64,4 +64,4 @@
 看到这一行说明你认真读了模板，谢谢 ❤️
 -->
 
-- [ ] 已运行 `python3 scripts/validate_themes.py --write` 并提交画廊变动（如有）
+- [ ] 已运行 `python3 scripts/validate_themes.py --write` 并提交主题索引和画廊变动（如有）
