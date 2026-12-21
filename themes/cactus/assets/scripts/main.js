@@ -35,14 +35,6 @@
 
   /* ------ 2. 移动端菜单 ------ */
   function initNavToggle() {
-    // 文章页右上汉堡图标：展开/收起 #header-post 的浮动菜单
-    $$('[data-role="menu-toggle"]').forEach(function (icon) {
-      icon.addEventListener('click', function (e) {
-        e.preventDefault();
-        var menu = $('#header-post #menu');
-        if (menu) menu.hidden = !menu.hidden;
-      });
-    });
     var t = $('#nav-toggle');
     var ul = t && t.closest('#nav') && t.closest('#nav').querySelector('ul');
     if (!t || !ul) return;
