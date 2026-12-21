@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="{{ theme_config.language|default:"zh-CN" }}" data-layout="{{ theme_config.layoutDirection|default:"right" }}" data-font="{{ theme_config.fontStyle|default:"sans" }}" data-default-mode="{{ theme_config.defaultColorMode|default:"system" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}{{ config.siteName }}{% endblock %}</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="alternate" type="application/rss+xml" title="{{ config.siteName }}" href="/feed.xml">
+  <script>
+    // 首屏前定深浅模式，避免闪烁。auto / light / dark，存 localStorage；无记录时用主题默认配色。
+    (function () {
+      var root = document.documentElement;
+      var mode = '';
+      try { mode = localStorage.getItem('retypeset-color-scheme') || ''; } catch (e) {}
+      if (mode !== 'light' && mode !== 'dark' && mode !== 'auto') {
+        var def = root.dataset.defaultMode;
+        mode = def === 'light' || def === 'dark' ? def : 'auto';
+      }
+      var dark = mode === 'dark' || (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.dataset.scheme = dark ? 'dark' : 'light';
+      root.dataset.themeMode = mode;
+      document.querySelector('meta[name="color-scheme"]').content = mode === 'auto' ? 'light dark' : mode;
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles/main.css">
+  {% if theme_config.customCSS %}<style>{{ theme_config.customCSS|safe }}</style>{% endif %}
+  {% if theme_config.customHeadHtml %}{{ theme_config.customHeadHtml|safe }}{% endif %}
+</head>
+<body class="{% block body_class %}page{% endblock %}">
+  <div class="content-wrapper">
+    {% include "partials/header.html" %}
+    {% include "partials/navbar.html" %}
+    {% block content %}{% endblock %}
+    {% include "partials/footer.html" %}
+  </div>
+  <div class="tool-buttons">
+    <button id="scroll-top-button" type="button" aria-label="回到顶部" title="回到顶部">
+      <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M13 7.828V20h-2V7.828l-5.364 5.364-1.414-1.414L12 4l7.778 7.778-1.414 1.414L13 7.828Z"/></svg>
+    </button>
+    {% if theme_config.showSearch != false %}
+    <button id="search-button" type="button" aria-label="搜索" title="搜索（Ctrl+K）">
+      <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M18.031 16.617 22.314 20.9l-1.414 1.414-4.283-4.283A8.96 8.96 0 0 1 11 20c-4.968 0-9-4.032-9-9s4.032-9 9-9 9 4.032 9 9a8.96 8.96 0 0 1-1.969 5.617ZM16.025 15.875A6.98 6.98 0 0 0 18 11c0-3.868-3.133-7-7-7-3.868 0-7 3.132-7 7 0 3.867 3.132 7 7 7a6.98 6.98 0 0 0 4.875-1.975l.15-.15Z"/></svg>
+    </button>
+    {% endif %}
+    <button id="theme-toggle-button" type="button" aria-label="切换深浅模式" title="深浅模式：跟随系统">
+      <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 18C8.686 18 6 15.314 6 12s2.686-6 6-6 6 2.686 6 6-2.686 6-6 6Zm0-2c2.206 0 4-1.794 4-4s-1.794-4-4-4-4 1.794-4 4 1.794 4 4 4ZM11 1h2v3h-2V1Zm0 19h2v3h-2v-3ZM3.515 4.929 4.929 3.515l2.122 2.121-1.414 1.415L3.515 4.929Zm13.435 13.435 1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121ZM19.071 3.515l1.414 1.414-2.121 2.122-1.414-1.414 2.121-2.122ZM5.636 16.95l1.415 1.414-2.122 2.121-1.414-1.414 2.121-2.121ZM23 11v2h-3v-2h3ZM4 11v2H1v-2h3Z"/></svg>
+    </button>
+  </div>
+  {% include "partials/search-modal.html" %}
+  <script src="/scripts/main.js" defer></script>
+  {% block scripts %}{% endblock %}
+  {% if theme_config.customBodyEndHtml %}{{ theme_config.customBodyEndHtml|safe }}{% endif %}
+</body>
+</html>
