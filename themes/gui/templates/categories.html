@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}分类 · {{ config.siteName }}{% endblock %}
+{% block body_class %}categories{% endblock %}
+{% block content %}
+<section class="list-page">
+  <header class="page-heading"><p>categories</p><h1>分类</h1></header>
+  {% if categories and categories|length > 0 %}
+  <ul class="category-list">
+    {% for category in categories %}
+    <li class="category-item">
+      {% if category.cover %}<a class="category-cover" href="{{ category.link }}" tabindex="-1" aria-hidden="true"><img src="{{ category.cover }}" alt="" loading="lazy"></a>{% endif %}
+      <div>
+        <a class="category" href="{{ category.link }}">{{ category.name }}{% if category.count %} ({{ category.count }}){% endif %}</a>
+        {% if category.description %}<p class="category-desc">{{ category.description }}</p>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="empty-state">暂无分类。</p>{% endif %}
+</section>
+{% endblock %}

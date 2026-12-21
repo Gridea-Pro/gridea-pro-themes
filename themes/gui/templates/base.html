@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-mode="{{ theme_config.defaultColorMode|default:"system" }}"{% if theme_config.accentColor or theme_config.paperColor %} style="{% if theme_config.accentColor %}--accent:{{ theme_config.accentColor }};{% endif %}{% if theme_config.paperColor %}--paper-light:{{ theme_config.paperColor }};{% endif %}"{% endif %}>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}{{ config.siteName }}{% endblock %}</title>
+  <link rel="icon" href="/favicon.ico">
+  {% if theme_config.feedEnabled != false %}<link rel="alternate" type="application/rss+xml" title="{{ config.siteName }}" href="/feed.xml">{% endif %}
+  <script>
+    // 首屏前定深浅模式，避免闪烁。auto / light / dark，存 localStorage；无记录时用主题默认配色。
+    (function () {
+      var root = document.documentElement;
+      var mode = '';
+      try { mode = localStorage.getItem('gui-color-scheme') || ''; } catch (e) {}
+      if (mode !== 'light' && mode !== 'dark' && mode !== 'auto') {
+        var def = root.dataset.defaultMode;
+        mode = def === 'light' || def === 'dark' ? def : 'auto';
+      }
+      var dark = mode === 'dark' || (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.dataset.scheme = dark ? 'dark' : 'light';
+      root.dataset.themeMode = mode;
+      document.querySelector('meta[name="color-scheme"]').content = mode === 'auto' ? 'light dark' : mode;
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles/main.css">
+  {% if theme_config.customCSS %}<style>{{ theme_config.customCSS|safe }}</style>{% endif %}
+  {% if theme_config.customHeadHtml %}{{ theme_config.customHeadHtml|safe }}{% endif %}
+</head>
+<body class="{% block body_class %}page{% endblock %}">
+  {% block progress %}{% endblock %}
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-title" href="/">{{ config.siteName }}</a>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="站点导航">
+          <ul id="menu-top">
+            {% if menus and menus|length > 0 %}
+            {% for menu in menus %}
+            <li class="nav-item">
+              <a href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener"{% endif %}>{{ menu.name }}</a>
+              {% if menu.children and menu.children|length > 0 %}
+              <ul class="sub-menu">
+                {% for child in menu.children %}
+                <li><a href="{{ child.link }}"{% if child.openType == "External" %} target="_blank" rel="noopener"{% endif %}>{{ child.name }}</a></li>
+                {% endfor %}
+              </ul>
+              {% endif %}
+            </li>
+            {% endfor %}
+            {% else %}
+            <li class="nav-item"><a href="/">首页</a></li>
+            <li class="nav-item"><a href="/archives/">文章</a></li>
+            <li class="nav-item"><a href="/memos/">瞬间</a></li>
+            <li class="nav-item"><a href="/photos/">图库</a></li>
+            <li class="nav-item"><a href="/links/">友链</a></li>
+            <li class="nav-item"><a href="/about/">关于</a></li>
+            {% endif %}
+          </ul>
+        </nav>
+        <div class="header-tools">
+          {% if theme_config.showSearch != false %}
+          <button id="search-button" class="tool-button" type="button" aria-label="搜索" title="搜索（Ctrl+K）">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          </button>
+          {% endif %}
+          <button id="theme-toggle-button" class="tool-button" type="button" aria-label="深浅模式：跟随系统，点击切换" title="深浅模式：跟随系统（点击切换）">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="site-main{% block main_class %}{% endblock %}">
+    <div class="container">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+  {% include "partials/footer.html" %}
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="回到顶部" hidden><span aria-hidden="true">↑</span></button>
+  {% include "partials/search-modal.html" %}
+  <script src="/scripts/main.js" defer></script>
+  {% block scripts %}{% endblock %}
+  {% if theme_config.customBodyEndHtml %}{{ theme_config.customBodyEndHtml|safe }}{% endif %}
+</body>
+</html>
