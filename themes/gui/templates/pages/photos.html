@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}图库 · {{ config.siteName }}{% endblock %}
+{% block body_class %}photos{% endblock %}
+{% block content %}
+{# 特殊页（原 Halo 主题 photos 图库页的等价保留，依赖 Halo 图库插件数据）：
+   1) 主题设置「图库外部数据源」填返回 JSON 的 URL：数组或 {"items":[...]}，
+      每项 {"image":"必填","title":"可选","link":"可选","group":"可选分组名"}。
+      也可接自建图床/相册 API，只要响应结构如上（跨域需对方允许 CORS）。
+   2) 或在主题设置「图库图片」逐张添加，分组名相同归为一组。
+   3) 两者都空且「图库示例数据」开启时显示带标注的示例图；关闭则显示空状态。
+   不要硬编码任何人的外部源地址/账号/密钥。 #}
+<section class="photos-page">
+  <header class="page-heading"><p>photos</p><h1>图库</h1></header>
+  <div id="photo-groups" data-source-url="{{ theme_config.gallerySourceUrl|default:"" }}" data-show-sample="{% if theme_config.galleryShowSample != false %}1{% else %}0{% endif %}">
+    {% if theme_config.galleryItems and theme_config.galleryItems|length > 0 %}
+    <ul class="photo-grid" data-configured-photos>
+      {% for item in theme_config.galleryItems %}{% if item.image %}
+      <li class="photo-item" data-group="{{ item.group|default:"" }}">
+        <a class="photo-link" href="{{ item.link|default:item.image }}" target="_blank" rel="noopener noreferrer">
+          <img src="{{ item.image }}" alt="{{ item.title }}" loading="lazy" decoding="async">
+          {% if item.title %}<span class="photo-caption"><strong>{{ item.title }}</strong></span>{% endif %}
+        </a>
+      </li>
+      {% endif %}{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+  <p class="empty-state" id="photo-empty" hidden>还没有图片。在主题设置里添加「图库图片」，或填「图库外部数据源」URL（结构见 README「特殊页与外部数据源」）。</p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  var root = document.getElementById('photo-groups');
+  if (!root) return;
+  var empty = document.getElementById('photo-empty');
+  function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function renderGroups(items) {
+    var groups = {}, order = [];
+    items.filter(function (i) { return i && i.image; }).forEach(function (i) {
+      var g = i.group || '图库';
+      if (!groups[g]) { groups[g] = []; order.push(g); }
+      groups[g].push(i);
+    });
+    if (!order.length) { if (empty) empty.hidden = false; return; }
+    root.innerHTML = order.map(function (g) {
+      var lis = groups[g].map(function (i) {
+        return '<li class="photo-item"><a class="photo-link" href="' + esc(i.link || i.image) + '" target="_blank" rel="noopener noreferrer">' +
+          '<img src="' + esc(i.image) + '" alt="' + esc(i.title) + '" loading="lazy" decoding="async">' +
+          (i.title ? '<span class="photo-caption"><strong>' + esc(i.title) + (i.sample ? '（示例）' : '') + '</strong>' + (i.description ? '<small>' + esc(i.description) + '</small>' : '') + '</span>' : '') +
+          '</a></li>';
+      }).join('');
+      return '<section class="photo-group"><header class="photo-group-header"><div><p class="photo-group-count">' + groups[g].length + ' photos</p><h2>' + esc(g) + '</h2></div></header><ul class="photo-grid">' + lis + '</ul></section>';
+    }).join('');
+    if (empty) empty.hidden = true;
+  }
+  var configured = root.querySelectorAll('[data-configured-photos] .photo-item');
+  var url = root.dataset.sourceUrl;
+  if (url) {
+    fetch(url).then(function (r) { return r.json(); }).then(function (data) {
+      renderGroups(Array.isArray(data) ? data : (data.items || []));
+    }).catch(function () {
+      if (!configured.length && empty) empty.hidden = false;
+    });
+  } else if (configured.length) {
+    var items = Array.prototype.map.call(configured, function (li) {
+      var a = li.querySelector('a'), img = li.querySelector('img'), cap = li.querySelector('.photo-caption strong');
+      return { image: img ? img.getAttribute('src') : '', title: cap ? cap.textContent : '', link: a ? a.getAttribute('href') : '', group: li.dataset.group || '' };
+    });
+    renderGroups(items);
+  } else if (root.dataset.showSample === '1') {
+    var sampleImg = function (c1, c2, sun) {
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650">' +
+        '<rect width="900" height="650" fill="' + c1 + '"/>' +
+        '<circle cx="680" cy="150" r="52" fill="' + sun + '" opacity="0.85"/>' +
+        '<path d="M0 470C150 380 240 280 360 260c90-15 150 70 240 105 110 43 200-60 300-85v370H0Z" fill="' + c2 + '" opacity="0.45"/>' +
+        '<path d="M0 540c170-70 280-150 420-160 120-9 210 70 320 95 60 14 110-10 160-30v205H0Z" fill="' + c2 + '" opacity="0.7"/>' +
+        '</svg>';
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    };
+    renderGroups([
+      { image: sampleImg('#e9e4d8', '#5d594f', '#d33f4f'), title: '远山', description: '示例数据，正式使用请在主题设置关闭', group: '山水', sample: true },
+      { image: sampleImg('#e4e7e2', '#4c5a55', '#d33f4f'), title: '临水', group: '山水', sample: true },
+      { image: sampleImg('#f0e6e2', '#6b4a4a', '#d33f4f'), title: '梅影', group: '山水', sample: true },
+      { image: sampleImg('#e8e2d5', '#514e47', '#c98a3d'), title: '归舟', group: '山水', sample: true },
+      { image: sampleImg('#faf8f2', '#8a8172', '#d33f4f'), title: '宣纸', group: '日常', sample: true },
+      { image: sampleImg('#eee7da', '#6f695d', '#c98a3d'), title: '茶烟', group: '日常', sample: true }
+    ]);
+  } else if (empty) {
+    empty.hidden = false;
+  }
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,16 @@
+<li class="post-item{% if not post.feature %} post-item-no-cover{% endif %}">
+  <p class="post-index" aria-hidden="true">{% if forloop.Counter < 10 %}0{% endif %}{{ forloop.Counter }}</p>
+  <div class="post-body">
+    <h3 class="post-title">{% if post.isTop %}<span class="post-pinned" title="置顶">顶</span> {% endif %}<a href="{{ post.link }}">{{ post.title }}</a></h3>
+    <p class="post-meta">
+      <span class="post-meta-item"><time datetime="{{ post.date }}">{{ post.dateFormat }}</time></span>
+      {% if post.categories and post.categories|length > 0 %}<span class="post-meta-item post-meta-categories">{% for category in post.categories %}<a class="post-category-link" href="{{ category.link }}">{{ category.name }}</a>{% endfor %}</span>{% endif %}
+      {% if post.tags and post.tags|length > 0 %}<span class="post-meta-tags">{% for tag in post.tags %}<a class="post-tag-badge" href="{{ tag.link }}">#{{ tag.name }}</a>{% endfor %}</span>{% endif %}
+    </p>
+    {% if post.description %}<p class="post-excerpt">{{ post.description }}</p>{% endif %}
+    <a class="post-more" href="{{ post.link }}">阅读全文</a>
+  </div>
+  {% if post.feature %}
+  <figure class="post-cover"><a href="{{ post.link }}" tabindex="-1" aria-hidden="true"><img src="{{ post.feature }}" alt="" loading="lazy" decoding="async"></a></figure>
+  {% endif %}
+</li>
