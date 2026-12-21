@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}链接 · {{ config.siteName }}{% endblock %}
+{% block body_class %}links{% endblock %}
+{% block content %}
+<section class="page-title"><h2>链接</h2></section>
+{% if links and links|length > 0 %}
+<div class="links-grid">
+  {% for link in links %}
+  <a class="link-friend" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer" title="{{ link.description }}">
+    {% if link.avatar %}<img src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy" decoding="async" width="80" height="80">{% else %}<span class="link-friend__fallback" aria-hidden="true">{{ link.siteName|truncatechars:1 }}</span>{% endif %}
+    <h4>{{ link.siteName }}</h4>
+    {% if link.description %}<p>{{ link.description }}</p>{% endif %}
+  </a>
+  {% endfor %}
+</div>
+{% else %}<p class="empty-state">还没有友链。</p>{% endif %}
+{% include "partials/comments.html" %}
+{% endblock %}

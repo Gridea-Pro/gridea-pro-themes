@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}关于 · {{ config.siteName }}{% endblock %}
+{% block body_class %}about{% endblock %}
+{% block content %}
+<section class="page-title"><h2>关于</h2></section>
+<article class="page-content article-content">
+  {% if theme_config.aboutText %}{{ theme_config.aboutText|safe }}{% elif config.siteDescription %}<p>{{ config.siteDescription }}</p>{% else %}<p>这里还没有写介绍。</p>{% endif %}
+</article>
+{% if theme_config.authorText or config.avatar %}
+<section class="post-author">
+  <figure class="author-avatar">{% if config.avatar %}<img src="{{ config.avatar }}" alt="{{ config.siteName }}" width="80" height="80" loading="lazy">{% else %}<span class="author-fallback" aria-hidden="true">{{ config.siteName|truncatechars:1 }}</span>{% endif %}</figure>
+  <div class="author-info"><h4>{{ config.siteName }}</h4>{% if theme_config.authorText %}<p>{{ theme_config.authorText|safe }}</p>{% endif %}</div>
+</section>
+{% endif %}
+{% include "partials/comments.html" %}
+{% endblock %}

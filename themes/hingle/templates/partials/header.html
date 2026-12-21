@@ -1,0 +1,15 @@
+<header class="site-header">
+  <div class="head-title"><h4>{{ config.siteName }}</h4></div>
+  <div class="head-action">
+    <button class="toggle-btn" id="menu-toggle" type="button" aria-label="展开菜单" aria-expanded="false" aria-controls="menu-main"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="light-btn" type="button" data-scheme-toggle aria-label="切换夜间模式" title="切换夜间模式"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3Z"/></svg></button>
+    {% if theme_config.showSearch != false %}<button class="search-btn" type="button" data-search-open aria-label="搜索"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>{% endif %}
+  </div>
+  <nav class="head-menu" id="menu-main" aria-label="主要导航">
+    {% if menus and menus|length > 0 %}
+    {% for menu in menus %}{% if menu.children and menu.children|length > 0 %}<span class="has-child"><a href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ menu.name }}</a><span class="sub-menu">{% for child in menu.children %}<a href="{{ child.link }}"{% if child.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ child.name }}</a>{% endfor %}</span></span>{% else %}<a href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ menu.name }}</a>{% endif %}{% endfor %}
+    {% else %}
+    <a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/memos/">闪念</a><a href="/links/">链接</a><a href="/photos/">相册</a><a href="/about/">关于</a>
+    {% endif %}
+  </nav>
+</header>
