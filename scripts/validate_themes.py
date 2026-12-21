@@ -87,7 +87,11 @@ def main():
     changed = changes(*args.diff) if args.diff else (None if args.audit else set())
     if INDEX.is_symlink() or ROOT.is_symlink() or README.is_symlink() or any(p.is_symlink() for p in ROOT.rglob("*")):
         raise SystemExit("主题和画廊不允许使用符号链接")
-    folders = [p for p in ROOT.iterdir() if p.name not in {".gitkeep", ".DS_Store"}]
+    # 本地可存放被 Git 忽略的原始主题，已跟踪和待提交的新主题都应参与生成。
+    files = subprocess.check_output(["git", "ls-files", "--cached", "--others",
+                                     "--exclude-standard", "-z", "--", "themes/"])
+    names = {os.fsdecode(path).split("/")[1] for path in files.split(b"\0") if path}
+    folders = [ROOT / name for name in names if name != ".gitkeep"]
     if not folders or any(not p.is_dir() for p in folders):
         raise SystemExit("themes 下请仅存放主题目录")
     items, errors = [], []
