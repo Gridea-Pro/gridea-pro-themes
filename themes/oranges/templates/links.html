@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}友链 · {{ config.siteName }}{% endblock %}
+{% block body_class %}links{% endblock %}
+{% block content %}
+<main class="container friend-index">
+  <div class="content-title"><h1>友情链接</h1></div>
+  {% if links and links|length > 0 %}
+  <ul class="friend-list">
+    {% for link in links %}
+    <li class="friend-list-item">
+      {% if link.avatar %}<img class="friend-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}" width="32" height="32" loading="lazy">{% endif %}
+      <a class="nickname" href="{{ link.siteLink }}" target="_blank" rel="noopener">{{ link.siteName }}</a>
+      {% if link.description %}<span class="friend-desc">{{ link.description }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty-text">还没有友情链接。</p>
+  {% endif %}
+  {% include "partials/comments.html" %}
+</main>
+{% endblock %}

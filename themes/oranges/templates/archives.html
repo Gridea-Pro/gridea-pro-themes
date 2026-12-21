@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}归档 · {{ config.siteName }}{% endblock %}
+{% block body_class %}archives{% endblock %}
+{% block content %}
+<main class="container archives">
+  {% if archives and archives|length > 0 %}
+  <div class="post-list">
+    {% for group in archives %}
+    <div class="content-title"><h2>{{ group.Year }}</h2></div>
+    {% for post in group.Posts %}
+    <article class="post-item">
+      <time class="time-m-d" datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+      <h3 class="title"><a href="{{ post.link }}">{{ post.title }}</a></h3>
+    </article>
+    {% endfor %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-text">还没有文章。</p>
+  {% endif %}
+  {% include "partials/pagination.html" %}
+</main>
+{% endblock %}
