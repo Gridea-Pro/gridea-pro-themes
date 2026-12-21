@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Archives · {{ config.siteName }}{% endblock %}
+{% block body_class %}archives{% endblock %}
+{% block content %}
+
+<section aria-labelledby="archives-title">
+  <h3 class="section-title" id="archives-title">Archives</h3>
+  {% if archives and archives|length > 0 %}
+  <div class="write">
+  {% for group in archives %}
+    <h2>{{ group.Year }}</h2>
+    <ul class="archive-list">
+      {% for post in group.Posts %}
+      <li><a href="{{ post.link }}">{{ post.title }}</a><time datetime="{{ post.date }}">{{ post.dateFormat }}</time></li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+  </div>
+  {% else %}<p class="empty-state">尚无文章。</p>{% endif %}
+  {% include "partials/pagination.html" %}
+</section>
+{% endblock %}
