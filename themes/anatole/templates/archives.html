@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}归档 · {{ config.siteName }}{% endblock %}
+{% block body_class %}archives{% endblock %}
+{% block content %}
+{% set heading_title = "归档" %}
+{% set heading_subtitle = "" %}
+{% include "partials/page-heading.html" %}
+<div class="archive animated fadeInDown">
+  {% if archives and archives|length > 0 %}
+  <div class="list-with-title">
+    {% for group in archives %}
+    <div class="listing-title">{{ group.Year }}</div>
+    <ul class="listing">
+      {% for post in group.Posts %}
+      <li class="listing-post">
+        <a href="{{ post.link }}" title="{{ post.title }}">{{ post.title }}</a>
+        <span class="post-time"><time datetime="{{ post.date }}">{{ post.date|slice:":10" }}</time></span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="post empty-post"><p>还没有文章。</p></div>
+  {% endif %}
+</div>
+{% include "partials/pagination.html" %}
+{% endblock %}

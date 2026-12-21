@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ current_category.name }} · {{ config.siteName }}{% endblock %}
+{% block content %}
+{% set heading_title = current_category.name %}
+{% set heading_subtitle = current_category.count %}
+{% include "partials/page-heading.html" %}
+{% if current_category.description %}<div class="post category-desc"><p>{{ current_category.description }}</p></div>{% endif %}
+<div class="post-list">
+  {% for post in posts %}{% include "partials/post-card.html" %}{% empty %}
+  <div class="post empty-post"><p>这个分类下还没有文章。</p></div>
+  {% endfor %}
+</div>
+{% include "partials/pagination.html" %}
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} · {{ config.siteName }}{% endblock %}
+{% block body_class %}post-detail{% endblock %}
+{% block content %}
+<div class="page-heading animated fadeInDown">
+  <div class="page-heading-inner">
+    <h1>{{ post.title }}</h1>
+  </div>
+  <div class="post-info post-info-head">
+    <div class="meta"><div class="info">
+      <span class="meta-item"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 16H5V10h14Z"/></svg><time datetime="{{ post.date }}">{{ post.dateFormat }}</time></span>
+      {% if post.stats.words > 0 %}<span class="meta-item">{{ post.stats.words }} 字 · {{ post.stats.text }}</span>{% endif %}
+      {% if post.categories and post.categories|length > 0 %}
+      <span class="meta-item"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/></svg>{% for category in post.categories %}<a href="{{ category.link }}">{{ category.name }}</a>{% endfor %}</span>
+      {% endif %}
+      {% if post.tags and post.tags|length > 0 %}
+      <span class="meta-item"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M21.4 11.6 12.4 2.6A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7c0 .5.2 1 .6 1.4l9 9a2 2 0 0 0 2.8 0l7-7a2 2 0 0 0 0-2.8ZM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8Z"/></svg>{% for tag in post.tags %}<a href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</span>
+      {% endif %}
+    </div></div>
+  </div>
+</div>
+
+<div class="post-page">
+  <article class="post animated fadeInDown">
+    {% if post.feature and theme_config.showFeatureImage != false %}
+    <div class="post-cover"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>
+    {% endif %}
+    {% if theme_config.showToc != false and post.toc %}
+    <details class="post-toc" open>
+      <summary>目录</summary>
+      <div class="post-toc-body">{{ post.toc|safe }}</div>
+    </details>
+    {% endif %}
+    <div class="post-content markdown-body">{{ post.content|safe }}</div>
+  </article>
+
+  {% if post.prevPost or post.nextPost %}
+  <nav class="pagination post-pagination" aria-label="上下篇">
+    {% if post.nextPost %}
+    <a class="btn" href="{{ post.nextPost.link }}" rel="next" title="{{ post.nextPost.title }}">上一篇</a>
+    {% else %}<span></span>{% endif %}
+    {% if post.prevPost %}
+    <a class="btn" href="{{ post.prevPost.link }}" rel="prev" title="{{ post.prevPost.title }}">下一篇</a>
+    {% endif %}
+  </nav>
+  {% endif %}
+
+  {% if post.relatedPosts and post.relatedPosts|length > 0 %}
+  <section class="related">
+    <h2>推荐阅读</h2>
+    <ul class="related-list">
+      {% for item in post.relatedPosts %}
+      <li><a href="{{ item.link }}">{{ item.title }}</a><time>{{ item.dateFormat }}</time></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% include "partials/comments.html" %}
+</div>
+{% endblock %}
