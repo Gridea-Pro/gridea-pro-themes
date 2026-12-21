@@ -103,3 +103,8 @@ Clawd 小螃蟹的代码以 MIT 开源，但除「看书」「举牌」两套原
 ---
 
 *由 [gridea-pro-themes](https://github.com/Gridea-Pro/gridea-pro-themes) 仓库初始化脚本生成。作者可自行修改此 README。*
+
+## 关于页与 RSS
+
+- **关于页**：新建一篇文章，URL（文件名）填全小写 `about`（标题可以叫「关于」），建议打开「不在列表显示」；菜单里「关于」的链接应为 `/post/about`。注意 URL 大小写：填成 `About` 时本地预览（Windows 不分大小写）看似正常，同步到 GitHub Pages（路径大小写敏感）后会 404。
+- **RSS**：订阅地址是 `/feed.xml`（旧版 Gridea 的 `atom.xml` 不再生成）。需在「主题 → 个性化」里打开「生成 RSS」开关并保存，重新发布后 output 根目录会出现 `feed.xml`；开关关闭时页脚不显示 RSS 图标。
