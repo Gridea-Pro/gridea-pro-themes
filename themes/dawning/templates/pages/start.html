@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}从这里开始 | {{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="container page">
+  <header class="page-head"><h1>从这里开始</h1><p class="page-dek" data-start-dek>第一次来，可以先从这几篇读起。成系列的文章列在后面，每个系列都按阅读顺序排好了。</p></header>
+  {% if posts and posts|length > 0 %}
+  <div class="wf" data-wf data-start-list data-start-slugs="{{ theme_config.startSlugs }}">
+    <div class="wf-head" aria-hidden="true"><div class="c-time"><div class="ruler" data-ruler><span style="--at:0%">0</span><span style="--at:25%">5</span><span style="--at:50%">10</span><span style="--at:75%">15</span><span style="--at:100%">20<span class="unit">min</span></span></div></div></div>
+    <ol class="wf-rows">{% for post in posts %}{% include "partials/post-row.html" %}{% endfor %}</ol>
+  </div>
+  {% else %}<p class="empty">还没有发布文章。</p>{% endif %}
+  {% if categories and categories|length > 0 %}
+  <section class="series-index" aria-labelledby="series-title">
+    <div class="section-head"><h2 id="series-title">系列</h2></div>
+    <ul class="series-list">
+      {% for cat in categories %}<li><a class="series-name" href="{{ cat.link }}">{{ cat.name }}</a><a class="cat-link" href="{{ cat.link }}" data-category="{{ cat.slug }}"><span class="sw" aria-hidden="true"></span>{{ cat.name }}</a><span class="series-count">{{ cat.count }} 篇</span></li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

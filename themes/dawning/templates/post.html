@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} | {{ config.siteName }}{% endblock %}
+{% block body_class %}post-page{% endblock %}
+{% block main_class %}container article-layout{% if theme_config.showToc == false %} no-rail{% endif %}{% endblock %}
+{% block content %}
+<article class="sheet" aria-labelledby="post-title" data-seal="{{ theme_config.sealText|default:"缉熙" }}" data-category="{% if post.categories %}{{ post.categories.0.slug }}{% endif %}" data-minutes="{% if post.stats %}{{ post.stats.minutes }}{% else %}1{% endif %}">
+  <header class="post-head opener">
+    {% if post.categories %}<p class="post-cat"><span class="sr-only">栏目：</span>{% for cat in post.categories %}<a class="cat-link" href="{{ cat.link }}" data-category="{{ cat.slug }}"><span class="sw" aria-hidden="true"></span>{{ cat.name }}</a>{% endfor %}</p>{% endif %}
+    <h1 id="post-title">{{ post.title }}</h1>
+    {% if post.description %}<p class="dek">{{ post.description }}</p>{% endif %}
+    <div class="post-span">
+      <div class="chain" data-chain aria-hidden="true"></div>
+      <span class="chain-total num"><span class="sr-only">阅读时长：</span>{% if post.stats %}{{ post.stats.minutes }}{% else %}1{% endif %} min</span>
+    </div>
+    <dl class="attrs">
+      <div><dt>发布</dt><dd><time datetime="{{ post.date }}">{{ post.date|slice:":10" }}</time></dd></div>
+      {% if post.updatedAt and post.updatedAt != post.date %}<div><dt>更新</dt><dd><time datetime="{{ post.updatedAt }}">{{ post.updatedAt|slice:":10" }}</time></dd></div>{% endif %}
+      {% if post.stats %}<div><dt>字数</dt><dd><span class="num">{{ post.stats.words }}</span></dd></div>{% endif %}
+      {% if post.tags and post.tags|length > 0 %}<div><dt>标签</dt><dd><ul class="tags">{% for tag in post.tags %}<li><a class="tag" href="{{ tag.link }}"><span class="sw" aria-hidden="true"></span>{{ tag.name }}</a></li>{% endfor %}</ul></dd></div>{% endif %}
+    </dl>
+  </header>
+  {% if theme_config.showToc != false %}
+  <details class="toc-compact" data-toc-compact hidden>
+    <summary><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>目录<span class="count" data-toc-count></span></summary>
+    <div class="toc-body"><nav aria-label="目录" data-toc-nav></nav></div>
+  </details>
+  {% endif %}
+  {% if post.feature and theme_config.showFeatureImage != false %}<figure class="figure post-cover"><div class="figure-body"><img src="{{ post.feature }}" alt="{{ post.title }}"></div></figure>{% endif %}
+  <div class="prose numbered" data-prose>{{ post.content|safe }}</div>
+  {% if post.relatedPosts and post.relatedPosts|length > 0 %}
+  <section class="backlinks" aria-labelledby="related-title">
+    <h2 id="related-title" class="backlinks-head">相关文章<span class="count">{{ post.relatedPosts|length }} 篇</span></h2>
+    <ul class="backlink-list">
+      {% for item in post.relatedPosts %}<li class="backlink"><a href="{{ item.link }}">{{ item.title }}</a><span class="post-nav-meta"><time>{{ item.dateFormat }}</time></span></li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {% if post.prevPost or post.nextPost %}
+  <nav class="post-nav" aria-label="上一篇下一篇">
+    {% if post.nextPost %}<div class="post-nav-item" data-nav-minutes data-link="{{ post.nextPost.link }}"><span class="k">上一篇</span><a href="{{ post.nextPost.link }}" rel="prev">{{ post.nextPost.title }}</a><span class="post-nav-meta"><time>{{ post.nextPost.dateFormat }}</time><span class="minibar" aria-hidden="true"></span><span class="num" data-nav-dur></span></span></div>{% endif %}
+    {% if post.prevPost %}<div class="post-nav-item post-nav-next" data-nav-minutes data-link="{{ post.prevPost.link }}"><span class="k">下一篇</span><a href="{{ post.prevPost.link }}" rel="next">{{ post.prevPost.title }}</a><span class="post-nav-meta"><time>{{ post.prevPost.dateFormat }}</time><span class="minibar" aria-hidden="true"></span><span class="num" data-nav-dur></span></span></div>{% endif %}
+  </nav>
+  {% endif %}
+  {% include "partials/comments.html" %}
+</article>
+{% if theme_config.showToc != false %}
+<div class="rail" data-rail hidden>
+  <nav class="toc" aria-labelledby="toc-title">
+    <div class="toc-head"><h2 id="toc-title">目录</h2><span class="count" data-toc-count></span></div>
+    <div data-toc-nav></div>
+  </nav>
+</div>
+{% endif %}
+{% endblock %}

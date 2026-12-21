@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}系列 | {{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="container page">
+  <header class="page-head"><p class="page-kicker">系列</p><h1>系列</h1><p class="page-dek">成系列的文章按栏目列在这里，点进栏目按阅读顺序读。</p></header>
+  {% if categories and categories|length > 0 %}
+  <ul class="series-list">
+    {% for cat in categories %}<li><a class="series-name" href="{{ cat.link }}">{{ cat.name }}</a>{% if cat.description %}<span class="link-desc">{{ cat.description }}</span>{% endif %}<span class="series-count">{{ cat.count }} 篇</span></li>{% endfor %}
+  </ul>
+  {% else %}<p class="empty">还没有系列。</p>{% endif %}
+  {% if posts and posts|length > 0 %}<section class="series-index"><div class="section-head"><h2>全部文章</h2></div>{% include "partials/post-list.html" %}</section>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ current_category.name }} | {{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="container page">
+  <header class="page-head">
+    <p class="page-kicker">栏目</p>
+    <h1 data-category="{{ current_category.slug }}"><span class="sw sw-lg" aria-hidden="true"></span>{{ current_category.name }}</h1>
+    <p class="page-dek" data-list-dek>{% if current_category.description %}{{ current_category.description }}。{% endif %}共 {{ current_category.count }} 篇，线段表示阅读时长。</p>
+  </header>
+  {% if posts and posts|length > 0 %}{% include "partials/post-list.html" %}{% else %}<p class="empty">写好后放在这里。</p>{% endif %}
+  {% include "partials/pagination.html" %}
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}友情链接 | {{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="container page">
+  <header class="page-head"><h1>友情链接</h1><p class="page-dek">{{ theme_config.linksDescription|default:"一些值得常去坐坐的站点。" }}</p></header>
+  {% if links and links|length > 0 %}
+  <ul class="series-list link-list-rows">
+  {% for link in links %}
+    <li>
+      {% if link.avatar %}<img class="link-avatar" src="{{ link.avatar }}" alt="" loading="lazy" width="36" height="36">{% endif %}
+      <a class="series-name" href="{{ link.siteLink }}" target="_blank" rel="noopener">{{ link.siteName }}</a>
+      {% if link.description %}<span class="link-desc">{{ link.description }}</span>{% endif %}
+      <span class="series-count num">{{ link.siteLink }}</span>
+    </li>
+  {% endfor %}
+  </ul>
+  {% else %}<p class="empty">还没有友链，欢迎交换。</p>{% endif %}
+  {% include "partials/comments.html" %}
+</div>
+{% endblock %}

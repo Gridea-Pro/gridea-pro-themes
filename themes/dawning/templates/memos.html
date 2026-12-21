@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}闪念 | {{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="container page">
+  <header class="page-head"><h1>闪念</h1><p class="page-dek">一闪而过的想法，先记下来。虚线是还没写完的。</p></header>
+  {% include "partials/heatmap.html" %}
+  {% if memos and memos|length > 0 %}
+  <div class="wf memo-wf" data-wf>
+    <ol class="wf-rows">
+    {% for memo in memos %}
+      <li class="wf-row memo-row">
+        <time class="c-date" datetime="{{ memo.createdAtISO }}">{{ memo.createdAt }}</time>
+        <div class="c-post"><div class="memo-body prose">{{ memo.content|safe }}</div>
+        {% if memo.tags %}<ul class="tags">{% for t in memo.tags %}<li><span class="tag"><span class="sw" aria-hidden="true"></span>{{ t }}</span></li>{% endfor %}</ul>{% endif %}</div>
+        <div class="c-time"><div class="span-row"><span class="bar memo-bar" aria-hidden="true"></span></div></div>
+      </li>
+    {% endfor %}
+    </ol>
+  </div>
+  {% else %}<p class="empty">还没有闪念。</p>{% endif %}
+</div>
+{% endblock %}
