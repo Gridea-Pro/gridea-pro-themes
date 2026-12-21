@@ -161,7 +161,7 @@
 <td width="50%" valign="top">
 <a href="./themes/gazette/"><img src="./themes/gazette/assets/media/preview.png" width="420" alt="Gazette 主题预览"></a>
 <br><strong><a href="./themes/gazette/">Gazette</a></strong> · <a href="./themes/gazette/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.0<br>Eliauk
+<br><code>Jinja2</code> · v1.0.1<br>Eliauk
 </td>
 <td width="50%" valign="top">
 <a href="./themes/gridea-pro-theme-phantom/"><img src="./themes/gridea-pro-theme-phantom/assets/media/preview.png" width="420" alt="gridea-pro-theme-phantom 主题预览"></a>
@@ -288,7 +288,7 @@
 <td width="50%" valign="top">
 <a href="./themes/paper/"><img src="./themes/paper/assets/media/preview.png" width="420" alt="Paper 主题预览"></a>
 <br><strong><a href="./themes/paper/">Paper</a></strong> · <a href="./themes/paper/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.0<br>Eliauk
+<br><code>Jinja2</code> · v1.0.1<br>Eliauk
 </td>
 </tr>
 <tr>
