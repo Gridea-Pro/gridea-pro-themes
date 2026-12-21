@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block body_class %}home{% endblock %}
+{% block content %}
+{% set heading_title = "首页" %}
+{% set heading_en = "Home." %}
+{% include "partials/heading.html" %}
+
+{% if theme_config.recommendMode == "regular" and posts and posts|length > 0 %}
+<div class="top">
+  <div class="regular">
+    {% for post in posts %}
+    {% if loop.index <= 3 %}
+    <div class="regular-box">
+      <a href="{{ post.link }}">
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy">{% elif theme_config.defaultCover %}<img src="{{ theme_config.defaultCover }}" alt="{{ post.title }}" loading="lazy">{% else %}<span class="cover-fallback" aria-hidden="true">{{ post.title|slice:":1" }}</span>{% endif %}
+        <div class="regular-post-info"><h2>{{ post.title }}</h2></div>
+      </a>
+      {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+    </div>
+    {% endif %}
+    {% endfor %}
+  </div>
+</div>
+{% elif theme_config.recommendMode == "swiper" and posts and posts|length > 0 %}
+<div class="top">
+  <div class="swiper" id="recommend-swiper">
+    <div class="swiper-track">
+      {% for post in posts %}
+      {% if loop.index <= 5 %}
+      <div class="swiper-slide">
+        <a href="{{ post.link }}">
+          {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy">{% elif theme_config.defaultCover %}<img src="{{ theme_config.defaultCover }}" alt="{{ post.title }}" loading="lazy">{% else %}<span class="cover-fallback" aria-hidden="true">{{ post.title|slice:":1" }}</span>{% endif %}
+          <div class="swiper-post-info"><h2>{{ post.title }}</h2></div>
+        </a>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+    <button class="swiper-btn swiper-prev" type="button" aria-label="上一张">‹</button>
+    <button class="swiper-btn swiper-next" type="button" aria-label="下一张">›</button>
+    <div class="swiper-dots" aria-hidden="true"></div>
+  </div>
+</div>
+{% endif %}
+
+<div class="bottom">
+  <div class="recommend-bar">
+    <ul>
+      <li><a class="active"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg>最新发布</a></li>
+    </ul>
+  </div>
+  <div class="post-part active">
+    {% if posts and posts|length > 0 %}
+    <ul>
+      {% for post in posts %}{% include "partials/post-card.html" %}{% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty-text">还没有文章。</p>
+    {% endif %}
+  </div>
+  {% include "partials/pagination.html" %}
+</div>
+{% endblock %}

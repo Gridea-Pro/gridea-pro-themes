@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ current_category.name }} · {{ config.siteName }}{% endblock %}
+{% block body_class %}category{% endblock %}
+{% block content %}
+{% set heading_title = "分类" %}
+{% set heading_en = "Categories." %}
+{% include "partials/heading.html" %}
+<div class="categories">
+  <ul>
+    {% for category in categories %}<li class="cat-item"><a href="{{ category.link }}"{% if category.slug == current_category.slug %} class="active" aria-current="page"{% endif %}>{{ category.name }}</a></li>{% endfor %}
+  </ul>
+</div>
+{% if current_category.description %}<p class="category-desc">{{ current_category.description }}</p>{% endif %}
+<div class="cate-box">
+  {% if posts and posts|length > 0 %}
+  <ul>
+    {% for post in posts %}{% include "partials/small-card.html" %}{% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty-text">这个分类下还没有文章。</p>
+  {% endif %}
+</div>
+{% include "partials/pagination.html" %}
+{% endblock %}

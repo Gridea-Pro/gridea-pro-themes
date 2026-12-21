@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}标签 · {{ config.siteName }}{% endblock %}
+{% block body_class %}tag{% endblock %}
+{% block content %}
+{% set heading_title = "标签" %}
+{% set heading_en = "Tags." %}
+{% include "partials/heading.html" %}
+{% if tags and tags|length > 0 %}
+<div class="tag-bar">
+  <ul>
+    {% for tag in tags %}<li><a href="{{ tag.link }}">{{ tag.name }}</a></li>{% endfor %}
+  </ul>
+</div>
+<div class="taxonomy-grid">
+  {% for tag in tags %}
+  <a class="taxonomy-card" href="{{ tag.link }}">
+    <span class="taxonomy-name">#{{ tag.name }}</span>
+    <span class="taxonomy-count">{{ tag.count }} 篇</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<p class="empty-text">还没有标签。</p>
+{% endif %}
+{% endblock %}

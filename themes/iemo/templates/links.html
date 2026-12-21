@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}友人帐 · {{ config.siteName }}{% endblock %}
+{% block body_class %}link{% endblock %}
+{% block content %}
+{% set heading_title = "友人帐" %}
+{% set heading_en = "Links." %}
+{% include "partials/heading.html" %}
+{% if links and links|length > 0 %}
+<div class="link-box">
+  <ul>
+    {% for link in links %}
+    <li>
+      <a href="{{ link.siteLink }}" target="_blank" rel="noopener">
+        <div class="left">
+          {% if link.avatar %}<img src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy">{% else %}<span class="link-avatar-fallback" aria-hidden="true">{{ link.siteName|slice:":1" }}</span>{% endif %}
+        </div>
+        <div class="right">
+          <h3>{{ link.siteName }}</h3>
+          {% if link.description %}<p title="{{ link.description }}">{{ link.description }}</p>{% endif %}
+        </div>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% else %}
+<p class="empty-text">还没有友情链接。</p>
+{% endif %}
+<div class="page-comments">
+  {% include "partials/comments.html" %}
+</div>
+{% endblock %}
