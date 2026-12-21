@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}归档 | {{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="container page">
+  <header class="page-head"><h1>归档</h1><p class="page-dek" data-list-dek>全部文章，按时间倒序排列，附阅读时长。</p></header>
+  {% if archives and archives|length > 0 %}
+  {% for group in archives %}
+  <section class="year" aria-labelledby="y{{ group.Year }}">
+    <div class="section-head"><h2 id="y{{ group.Year }}">{{ group.Year }}</h2><p class="legend">{{ group.Posts|length }} 篇</p></div>
+    <div class="wf" data-wf>
+      <div class="wf-head" aria-hidden="true"><div class="c-time"><div class="ruler" data-ruler><span style="--at:0%">0</span><span style="--at:25%">5</span><span style="--at:50%">10</span><span style="--at:75%">15</span><span style="--at:100%">20<span class="unit">min</span></span></div></div></div>
+      <ol class="wf-rows">{% for post in group.Posts %}{% include "partials/post-row.html" %}{% endfor %}</ol>
+    </div>
+  </section>
+  {% endfor %}
+  {% elif posts and posts|length > 0 %}{% include "partials/post-list.html" %}
+  {% else %}<p class="empty">还没有发布文章。</p>{% endif %}
+  {% include "partials/pagination.html" %}
+</div>
+{% endblock %}

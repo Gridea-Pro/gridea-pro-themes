@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}标签 | {{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="container page">
+  <header class="page-head"><h1>标签</h1><p class="page-dek">{{ tags|length }} 个标签。线段表示每个标签下的文章数，颜色表示栏目颜料。</p></header>
+  {% if tags and tags|length > 0 %}
+  <div class="wf tagwf" data-wf>
+    <div class="wf-head" aria-hidden="true"><div class="c-time"><div class="ruler" data-ruler><span style="--at:0%">0</span><span style="--at:50%">10</span><span style="--at:100%">20<span class="unit">篇</span></span></div></div></div>
+    <ul class="wf-rows">
+    {% for tag in tags %}
+      <li class="wf-row" data-tag-index="{{ loop.index }}" data-minutes="{{ tag.count }}">
+        <div class="c-post"><a class="tag-name" href="{{ tag.link }}">{{ tag.name }}</a></div>
+        <span class="c-count">{{ tag.count }} 篇</span>
+        <div class="c-time"><div class="span-row"><span class="bar" aria-hidden="true"></span><span class="dur"><span class="sr-only">文章数：</span>{{ tag.count }} 篇</span></div></div>
+      </li>
+    {% endfor %}
+    </ul>
+  </div>
+  {% else %}<p class="empty">还没有标签。</p>{% endif %}
+</div>
+{% endblock %}

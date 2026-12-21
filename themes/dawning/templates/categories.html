@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}栏目 | {{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="container page">
+  <header class="page-head"><h1>栏目</h1><p class="page-dek">文章分栏目放好，颜色是每个栏目的颜料。</p></header>
+  {% if categories and categories|length > 0 %}
+  <div class="wf tagwf" data-wf>
+    <div class="wf-head" aria-hidden="true"><div class="c-time"><div class="ruler" data-ruler><span style="--at:0%">0</span><span style="--at:50%">10</span><span style="--at:100%">20<span class="unit">min</span></span></div></div></div>
+    <ul class="wf-rows">
+    {% for cat in categories %}
+      <li class="wf-row" data-category="{{ cat.slug }}" data-minutes="{{ cat.count }}">
+        <div class="c-post"><a class="tag-name" href="{{ cat.link }}"><span class="sw sw-lg" aria-hidden="true"></span>{{ cat.name }}</a>{% if cat.description %}<p class="post-desc">{{ cat.description }}</p>{% endif %}</div>
+        <span class="c-count">{{ cat.count }} 篇</span>
+        <div class="c-time"><div class="span-row"><span class="bar" aria-hidden="true"></span><span class="dur">{{ cat.count }} 篇</span></div></div>
+      </li>
+    {% endfor %}
+    </ul>
+  </div>
+  {% else %}<p class="empty">还没有栏目。</p>{% endif %}
+</div>
+{% endblock %}

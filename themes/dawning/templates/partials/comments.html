@@ -1,0 +1,32 @@
+{% if commentSetting.showComment and commentSetting.commentPlatform %}
+<section class="comments" id="comments" aria-label="评论">
+  <h2 class="comments-head">评论</h2>
+  <div id="dawning-comments" data-platform="{{ commentSetting.commentPlatform }}"></div>
+  <script>
+  (function(){
+    var el=document.getElementById("dawning-comments"); if(!el) return;
+    var platform=(el.dataset.platform||"").toLowerCase();
+    var dark=document.documentElement.dataset.theme==="dark";
+    function load(src,cb){var s=document.createElement("script");s.src=src;s.async=true;s.onload=cb;document.body.appendChild(s);}
+    if(platform==="waline" && "{{ commentSetting.serverURLs }}"){
+      var css=document.createElement("link");css.rel="stylesheet";css.href="https://unpkg.com/@waline/client@v3/dist/waline.css";document.head.appendChild(css);
+      load("https://unpkg.com/@waline/client@v3/dist/waline.js",function(){ if(window.Waline) Waline.init({el:"#dawning-comments",serverURL:"{{ commentSetting.serverURLs }}",dark:dark?"html[data-theme='dark']":false,path:location.pathname}); });
+    } else if(platform==="valine" && "{{ commentSetting.appId }}"){
+      load("https://unpkg.com/valine@1.5.1/dist/Valine.min.js",function(){ if(window.Valine) new Valine({el:"#dawning-comments",appId:"{{ commentSetting.appId }}",appKey:"{{ commentSetting.appKey }}",path:location.pathname}); });
+    } else if(platform==="gitalk" && "{{ commentSetting.repo }}"){
+      var gcss=document.createElement("link");gcss.rel="stylesheet";gcss.href="https://unpkg.com/gitalk@1.8.0/dist/gitalk.css";document.head.appendChild(gcss);
+      load("https://unpkg.com/gitalk@1.8.0/dist/gitalk.min.js",function(){ if(window.Gitalk) new Gitalk({clientID:"{{ commentSetting.clientId }}",clientSecret:"{{ commentSetting.clientSecret }}",repo:"{{ commentSetting.repo }}",owner:"{{ commentSetting.owner }}",admin:["{{ commentSetting.owner }}"],id:location.pathname}).render("dawning-comments"); });
+    } else if(platform==="disqus" && "{{ commentSetting.shortname }}"){
+      window.disqus_config=function(){this.page.url=location.href;this.page.identifier=location.pathname;};
+      load("https://{{ commentSetting.shortname }}.disqus.com/embed.js",function(){});
+    } else if(platform==="giscus" && "{{ commentSetting.repo }}"){
+      var s=document.createElement("script");s.src="https://giscus.app/client.js";s.async=true;s.crossOrigin="anonymous";
+      s.setAttribute("data-repo","{{ commentSetting.repo }}");s.setAttribute("data-repo-id","{{ commentSetting.repoId }}");
+      s.setAttribute("data-category","{{ commentSetting.category }}");s.setAttribute("data-category-id","{{ commentSetting.categoryId }}");
+      s.setAttribute("data-mapping","pathname");s.setAttribute("data-theme",dark?"dark":"light");s.setAttribute("data-lang","zh-CN");
+      el.appendChild(s);
+    }
+  })();
+  </script>
+</section>
+{% endif %}
