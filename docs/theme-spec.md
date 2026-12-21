@@ -200,7 +200,7 @@ themes/<theme-name>/LICENSE
 - `post.content` 与 `post.abstract` 里的公式已经是渲染好的 KaTeX HTML，主题原样输出即可（Jinja2 用 `{{ post.content|safe }}`，EJS 用 `<%- post.content %>`）。
 - **禁止**引入 `katex.js` / `auto-render` / MathJax 在浏览器二次渲染：已渲染的公式没有 `$` 定界符不会被重复处理，但被服务端规则拒绝的 `$ x $`、货币金额、截断的摘要残式会被客户端不一致地再渲染。
 - KaTeX CSS 由引擎在含公式的页面自动注入，与服务端渲染同版本；主题设置里的 KaTeX 开关（默认开）只控制这份 CSS 注入，不控制渲染，**请保持开启**。
-- **主题不要自带 KaTeX CSS 兜底**：引擎不会改写或「自动对齐」主题模板里写死的带版本号 CDN 链接——实测引擎关闭 CSS 自动注入、主题自带旧版链接时，页面原样输出旧版样式，与服务端版本不一致。需要公式样式时开启引擎注入即可，不要在主题里加 `enableMath` 之类的兜底开关。
+- **主题不要自带 KaTeX CSS 兜底**：含公式的页面开启 KaTeX CSS 自动注入时，引擎会对齐可识别的带版本号 KaTeX 样式链接。关闭注入时不做替换。主题应交由引擎提供样式，避免自行固定旧版本，不要在主题里加 `enableMath` 之类的兜底开关。
 - 看起来「公式渲染了两遍」通常是缺 KaTeX CSS：KaTeX 输出含 MathML 层与视觉层两份，靠 CSS 隐藏前者。先检查引擎版本（v1.2.1+ 已自动注入）与 KaTeX 开关，而不是给主题加 JS。
 - `v-pre` 与公式无关：它只对在浏览器里挂 Vue 的主题有意义（防止 Vue 编译正文里的 `{{ }}`），普通主题加不加都一样。
 - 做摘录时优先用 `post.description`；对含公式的 `post.abstract` / `post.content` 做 `striptags` 会把公式的源码与文本重复留下。
