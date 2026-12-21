@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}分类 · {{ config.siteName }}{% endblock %}
+{% block content %}
+  <header class="page-header">
+    <h1>分类</h1>
+    <p>小屋的四个房间，各放各的字</p>
+    <span class="deco"></span>
+  </header>
+  {% if categories and categories|length > 0 %}
+    <div class="cat-grid">
+      {% for category in categories %}
+        <a class="cat-card" href="{{ category.link }}">
+          {% if category.cover %}<img src="{{ category.cover }}" alt="{{ category.name }}" loading="lazy">{% endif %}
+          <h2>{{ category.name }}<span class="count">{{ category.count }} 篇</span></h2>
+          {% if category.description %}<p>{{ category.description }}</p>{% endif %}
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state"><p>还没有分类。</p></div>
+  {% endif %}
+{% endblock %}
