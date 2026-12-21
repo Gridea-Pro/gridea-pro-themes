@@ -99,7 +99,7 @@
 <td width="50%" valign="top">
 <a href="./themes/cactus/"><img src="./themes/cactus/assets/media/preview.png" width="420" alt="Cactus 主题预览"></a>
 <br><strong><a href="./themes/cactus/">Cactus</a></strong> · <a href="./themes/cactus/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.0<br>Eliauk
+<br><code>Jinja2</code> · v1.0.1<br>Eliauk
 </td>
 </tr>
 <tr>
