@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}归档 | {{ config.siteName }}{% endblock %}
+{% block content %}
+<section class="page-hero"><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Archives</p><h1>归档</h1><p>{{ theme_config.archiveSlogan|default:"写过的字按时间排好，像星图一样慢慢看。" }}</p>
+{% if theme_config.feedEnabled %}<p class="hero-links"><a class="hero-link" href="/feed.xml">RSS 订阅</a></p>{% endif %}</section>
+{% if archives and archives|length > 0 %}
+{% for group in archives %}
+<section class="archive-year" aria-label="{{ group.Year }} 年">
+  <h2 class="archive-year-title">{{ group.Year }}<span>{{ group.Posts|length }} 篇</span></h2>
+  <ul class="archive-list">
+    {% for post in group.Posts %}<li><time datetime="{{ post.date }}">{{ post.date|slice:"5:10" }}</time><a href="{{ post.link }}">{{ post.title }}</a>{% if post.isTop %}<span class="top-mark" aria-label="置顶">✦</span>{% endif %}</li>{% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% elif posts and posts|length > 0 %}
+<div class="post-list">{% for post in posts %}{% include "partials/post-row.html" %}{% endfor %}</div>
+{% else %}<p class="empty-state">还没有文章可归档。</p>{% endif %}
+{% include "partials/pagination.html" %}
+{% endblock %}
