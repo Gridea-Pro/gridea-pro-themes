@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ current_category.name }} · {{ config.siteName }}{% endblock %}
+{% block content %}
+<section class="card-base page-head-card">
+  <p class="page-kicker">分类</p>
+  <h1 class="page-title">{{ current_category.name }}</h1>
+  {% if current_category.description %}<p class="page-subtitle">{{ current_category.description }}</p>{% endif %}
+  <p class="page-subtitle">共 {{ current_category.count }} 篇文章</p>
+</section>
+<div class="post-list">
+  {% for post in posts %}{% include "partials/post-card.html" %}{% empty %}
+  <section class="card-base empty-card"><p>这个分类下还没有文章。</p></section>
+  {% endfor %}
+</div>
+{% include "partials/pagination.html" %}
+{% endblock %}

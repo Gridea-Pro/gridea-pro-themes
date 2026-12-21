@@ -1,0 +1,61 @@
+<aside id="sidebar">
+  <section class="card-base widget profile-card">
+    <a class="profile-avatar" href="/about/" aria-label="关于">
+      {% if config.avatar %}<img src="{{ config.avatar }}" alt="{{ config.siteName }}">{% else %}<span class="profile-avatar-fallback">{{ config.siteName|slice:":1" }}</span>{% endif %}
+    </a>
+    <h2 class="profile-name">{{ theme_config.profileName|default:config.siteName }}</h2>
+    <div class="profile-bar" aria-hidden="true"></div>
+    {% if theme_config.profileBio or config.siteDescription %}
+    <p class="profile-bio">{{ theme_config.profileBio|default:config.siteDescription }}</p>
+    {% endif %}
+    {% if theme_config.socialGithub or theme_config.socialX or theme_config.socialEmail %}
+    <div class="profile-socials">
+      {% if theme_config.socialGithub %}
+      <a class="btn-regular social-btn" href="{{ theme_config.socialGithub }}" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.93c.58.1.79-.25.79-.55v-2.17c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 1.28.41.36.78 1.06 0 2.14v3.17c0 .31.21.66.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+      </a>
+      {% endif %}
+      {% if theme_config.socialX %}
+      <a class="btn-regular social-btn" href="{{ theme_config.socialX }}" target="_blank" rel="noopener" aria-label="X">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.77 7.74L23.2 22h-6.24l-4.89-6.4L6.47 22H3.34l7.24-8.28L2.8 2h6.4l4.42 5.85zm-1.1 18h1.73L7.28 3.9H5.42Z"/></svg>
+      </a>
+      {% endif %}
+      {% if theme_config.socialEmail %}
+      <a class="btn-regular social-btn" href="mailto:{{ theme_config.socialEmail }}" aria-label="邮箱">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm2 .5V19h16V5.5l-8 6Z"/></svg>
+      </a>
+      {% endif %}
+      <a class="btn-regular social-btn" href="/feed.xml" aria-label="RSS">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83c0-8.59-6.97-15.56-15.56-15.56Zm0 5.66v2.83a6.9 6.9 0 0 1 6.9 6.9h2.83A9.73 9.73 0 0 0 4 10.1ZM6.18 15.64a2.18 2.18 0 1 0 0 4.36 2.18 2.18 0 0 0 0-4.36Z"/></svg>
+      </a>
+    </div>
+    {% endif %}
+  </section>
+
+  {% if categories and categories|length > 0 %}
+  <section class="card-base widget">
+    <h2 class="widget-title">分类</h2>
+    <ul class="category-list">
+      {% for category in categories %}
+      <li>
+        <a class="btn-plain category-link" href="{{ category.link }}">
+          <span class="category-name">{{ category.name }}</span>
+          <span class="btn-regular count-badge">{{ category.count }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if tags and tags|length > 0 %}
+  <section class="card-base widget">
+    <h2 class="widget-title">标签</h2>
+    <div class="tag-cloud">
+      {% for tag in tags %}
+      <a class="btn-regular tag-chip" href="{{ tag.link }}">{{ tag.name }}</a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</aside>

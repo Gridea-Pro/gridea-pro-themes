@@ -1,0 +1,48 @@
+<article class="card-base post-card{% if post.feature %} has-cover{% else %} no-cover{% endif %}">
+  <div class="post-card-body">
+    <a class="post-card-title" href="{{ post.link }}">
+      {% if post.isTop %}<span class="pin-badge">置顶</span>{% endif %}{{ post.title }}<span class="title-chevron" aria-hidden="true">›</span>
+    </a>
+    <div class="post-meta">
+      <span class="meta-item">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 16H5V10h14Z"/></svg>
+        <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+      </span>
+      {% if post.categories and post.categories|length > 0 %}
+      <span class="meta-divider" aria-hidden="true">|</span>
+      <span class="meta-item">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/></svg>
+        {% for category in post.categories %}<a href="{{ category.link }}">{{ category.name }}</a>{% if not forloop.Last %}<span class="meta-sep">/</span>{% endif %}{% endfor %}
+      </span>
+      {% endif %}
+      {% if post.tags and post.tags|length > 0 %}
+      <span class="meta-divider meta-tags-divider" aria-hidden="true">|</span>
+      <span class="meta-item meta-tags">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.4 11.6 12.4 2.6A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7c0 .5.2 1 .6 1.4l9 9a2 2 0 0 0 2.8 0l7-7a2 2 0 0 0 0-2.8ZM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8Z"/></svg>
+        {% for tag in post.tags %}<a href="{{ tag.link }}">{{ tag.name }}</a>{% if not forloop.Last %}<span class="meta-sep">/</span>{% endif %}{% endfor %}
+      </span>
+      {% endif %}
+    </div>
+    {% if post.description %}
+    <p class="post-card-excerpt">{{ post.description }}</p>
+    {% elif post.abstract %}
+    <div class="post-card-excerpt">{{ post.abstract|safe }}</div>
+    {% endif %}
+    {% if post.stats.words > 0 %}
+    <div class="post-card-stats">
+      <span>{{ post.stats.words }} 字</span>
+      <span aria-hidden="true">|</span>
+      <span>{{ post.stats.text }}</span>
+    </div>
+    {% endif %}
+  </div>
+  {% if post.feature %}
+  <a class="post-card-cover" href="{{ post.link }}" aria-label="{{ post.title }}">
+    <img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy">
+    <span class="cover-chevron" aria-hidden="true">›</span>
+  </a>
+  {% else %}
+  <a class="btn-regular post-card-enter" href="{{ post.link }}" aria-label="阅读《{{ post.title }}》"><span aria-hidden="true">›</span></a>
+  {% endif %}
+</article>
+<div class="post-card-divider" aria-hidden="true"></div>

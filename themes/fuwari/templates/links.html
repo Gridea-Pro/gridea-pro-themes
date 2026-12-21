@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}友情链接 · {{ config.siteName }}{% endblock %}
+{% block content %}
+<section class="card-base page-card">
+  <h1 class="page-title">友情链接</h1>
+  {% if links and links|length > 0 %}
+  <div class="links-grid">
+    {% for link in links %}
+    <a class="btn-card link-card" href="{{ link.siteLink }}" target="_blank" rel="noopener">
+      {% if link.avatar %}<img class="link-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy">{% else %}<span class="link-avatar link-avatar-fallback">{{ link.siteName|slice:":1" }}</span>{% endif %}
+      <span class="link-body">
+        <span class="link-name">{{ link.siteName }}</span>
+        {% if link.description %}<span class="link-desc">{{ link.description }}</span>{% endif %}
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}<p class="empty-text">还没有友情链接。</p>{% endif %}
+</section>
+{% include "partials/comments.html" %}
+{% endblock %}

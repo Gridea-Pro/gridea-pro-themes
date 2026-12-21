@@ -1,0 +1,66 @@
+<header id="navbar" class="card-base">
+  <a class="nav-home btn-plain" href="/" aria-label="{{ config.siteName }}">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+    <span>{{ config.siteName }}</span>
+  </a>
+
+  <nav class="nav-links" aria-label="主导航">
+    {% for menu in menus %}
+      {% if menu.children and menu.children|length > 0 %}
+      <div class="nav-item has-children">
+        <a class="btn-plain nav-link" href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener"{% endif %}>{{ menu.name }}<span class="nav-caret" aria-hidden="true">▾</span></a>
+        <div class="nav-dropdown card-base">
+          {% for child in menu.children %}
+          <a class="btn-plain nav-dropdown-link" href="{{ child.link }}"{% if child.openType == "External" %} target="_blank" rel="noopener"{% endif %}>{{ child.name }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      {% else %}
+      <a class="btn-plain nav-link" href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener"{% endif %}>{{ menu.name }}</a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+
+  <div class="nav-actions">
+    {% if theme_config.showSearch != false %}
+    <button id="search-btn" class="btn-plain icon-btn" type="button" aria-label="搜索" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14"/></svg>
+    </button>
+    {% endif %}
+    {% if not theme_config.hueFixed %}
+    <button id="hue-btn" class="btn-plain icon-btn" type="button" aria-label="显示设置" aria-haspopup="true" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.2 0-1.1.9-2 2-2H17a4 4 0 0 0 4-4c0-4.4-4-7.5-9-7.5Zm-4.5 9A1.5 1.5 0 1 1 9 10.5 1.5 1.5 0 0 1 7.5 12Zm3-4A1.5 1.5 0 1 1 12 6.5 1.5 1.5 0 0 1 10.5 8Zm5 0A1.5 1.5 0 1 1 17 6.5 1.5 1.5 0 0 1 15.5 8Zm1 5A1.5 1.5 0 1 1 18 11.5 1.5 1.5 0 0 1 16.5 13Z"/></svg>
+    </button>
+    {% endif %}
+    <button id="theme-btn" class="btn-plain icon-btn" type="button" aria-label="切换深浅模式">
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10Zm0-15 1 2.5h-2Zm0 20-1-2.5h2ZM2 12l2.5-1v2Zm20 0-2.5 1v-2ZM4.9 4.9l2.4 1.2-1.4 1.4Zm14.2 14.2-2.4-1.2 1.4-1.4ZM19.1 4.9l-1.2 2.4-1.4-1.4ZM4.9 19.1l1.2-2.4 1.4 1.4Z"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+      <svg class="icon-auto" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2v16a8 8 0 0 1 0-16Z"/></svg>
+    </button>
+    <button id="menu-btn" class="btn-plain icon-btn menu-btn" type="button" aria-label="菜单" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+    </button>
+  </div>
+
+  {% if not theme_config.hueFixed %}
+  <div id="hue-panel" class="float-panel card-base" hidden>
+    <div class="hue-panel-head">
+      <span>主题色</span>
+      <span id="hue-value" class="hue-value">{{ theme_config.hue|default:"250" }}</span>
+      <button id="hue-reset" class="btn-regular hue-reset" type="button" aria-label="重置色相">↺</button>
+    </div>
+    <input id="hue-slider" type="range" min="0" max="360" step="1" value="{{ theme_config.hue|default:"250" }}" aria-label="主题色相">
+  </div>
+  {% endif %}
+
+  <nav id="mobile-menu" class="float-panel card-base" aria-label="移动端导航" hidden>
+    {% for menu in menus %}
+    <a class="btn-plain mobile-menu-link" href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener"{% endif %}>{{ menu.name }}</a>
+    {% if menu.children %}
+      {% for child in menu.children %}
+      <a class="btn-plain mobile-menu-link is-child" href="{{ child.link }}"{% if child.openType == "External" %} target="_blank" rel="noopener"{% endif %}>{{ child.name }}</a>
+      {% endfor %}
+    {% endif %}
+    {% endfor %}
+  </nav>
+</header>

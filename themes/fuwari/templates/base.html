@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="{{ theme_config.language|default:"zh-CN" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ config.siteName }}{% endblock %}</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="alternate" type="application/rss+xml" title="{{ config.siteName }}" href="/feed.xml">
+  <script>
+    // 首屏前定主题与色相，避免闪烁。模式：auto / light / dark，存 localStorage。
+    (function () {
+      var root = document.documentElement;
+      var mode = 'auto';
+      try { mode = localStorage.getItem('fuwari-theme') || 'auto'; } catch (e) {}
+      var dark = mode === 'dark' || (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.classList.toggle('dark', dark);
+      root.dataset.themeMode = mode;
+      var hue = {{ theme_config.hue|default:"250"|to_int }};
+      {% if not theme_config.hueFixed %}
+      try { var saved = parseInt(localStorage.getItem('fuwari-hue'), 10); if (!isNaN(saved)) hue = saved; } catch (e) {}
+      {% endif %}
+      root.style.setProperty('--hue', hue);
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles/main.css">
+  {% if theme_config.customCSS %}<style>{{ theme_config.customCSS|safe }}</style>{% endif %}
+  {% if theme_config.customHeadHtml %}{{ theme_config.customHeadHtml|safe }}{% endif %}
+</head>
+<body class="{% block body_class %}page{% endblock %}">
+  <div id="top-row">
+    {% include "partials/header.html" %}
+  </div>
+
+  {% if theme_config.bannerEnable != false %}
+  <div id="banner-wrapper" aria-hidden="true">
+    {% if theme_config.bannerImage %}
+    <img id="banner" src="{{ theme_config.bannerImage }}" alt="">
+    {% else %}
+    <div id="banner" class="banner-gradient"></div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <div id="main-panel-wrapper"{% if theme_config.bannerEnable == false %} class="no-banner"{% endif %}>
+    <div class="main-panel">
+      {% if theme_config.bannerEnable != false and theme_config.bannerCreditText %}
+      <a id="banner-credit" href="{{ theme_config.bannerCreditUrl|default:"#" }}" target="_blank" rel="noopener">
+        <span aria-hidden="true">©</span><span>{{ theme_config.bannerCreditText }}</span>
+      </a>
+      {% endif %}
+      <div id="main-grid">
+        {% include "partials/sidebar.html" %}
+        <main id="content">
+          {% block content %}{% endblock %}
+          <div class="footer-desktop">{% include "partials/footer.html" %}</div>
+        </main>
+        <div class="footer-mobile">{% include "partials/footer.html" %}</div>
+      </div>
+      <button id="back-to-top" class="btn-card" type="button" aria-label="回到顶部" hidden>
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 5.5 5.5 12l1.4 1.4L11 9.3V19h2V9.3l4.1 4.1L18.5 12z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  {% include "partials/search-modal.html" %}
+  <script src="/scripts/main.js" defer></script>
+  {% block scripts %}{% endblock %}
+  {% if theme_config.customBodyEndHtml %}{{ theme_config.customBodyEndHtml|safe }}{% endif %}
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}归档 · {{ config.siteName }}{% endblock %}
+{% block body_class %}archives{% endblock %}
+{% block content %}
+<section class="card-base page-card">
+  <h1 class="page-title">归档</h1>
+  {% if archives and archives|length > 0 %}
+    {% for group in archives %}
+    <div class="archive-year">
+      <div class="archive-year-head">
+        <h2>{{ group.Year }}</h2>
+        <span class="archive-count">{{ group.Posts|length }} 篇</span>
+      </div>
+      <ul class="archive-list">
+        {% for post in group.Posts %}
+        <li>
+          <a class="btn-plain archive-link" href="{{ post.link }}">
+            <time datetime="{{ post.date }}">{{ post.date|slice:"5:10" }}</time>
+            <span class="archive-dot" aria-hidden="true"></span>
+            <span class="archive-post-title">{{ post.title }}</span>
+            {% if post.tags and post.tags|length > 0 %}<span class="archive-tags">{% for tag in post.tags %}#{{ tag.name }} {% endfor %}</span>{% endif %}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p class="empty-text">还没有文章。</p>
+  {% endif %}
+</section>
+{% include "partials/pagination.html" %}
+{% endblock %}
