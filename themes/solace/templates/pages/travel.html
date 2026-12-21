@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}旅行手帐 | {{ config.siteName }}{% endblock %}
+{% block body_class %}travel{% endblock %}
+{% block content %}
+<section class="page-hero"><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Travel Notes</p><h1>旅行手帐</h1><p>去过的地方、走过的路，收进一本慢慢翻的手帐。</p></section>
+<div class="special-grid" id="travel-grid" data-source-url="{{ theme_config.travelSourceUrl|default:"" }}" data-show-sample="{% if theme_config.travelShowSample != false %}1{% else %}0{% endif %}"></div>
+<p class="empty-state" id="travel-empty" hidden>还没有内容。在主题设置里填外部 JSON 数据源，或开启示例数据预览版式（字段结构见 README）。</p>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){var root=document.getElementById("travel-grid"),empty=document.getElementById("travel-empty");if(!root)return;
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function art(i){var hues=[["#f3e7d3","#b7c0a3","#e8b06a"],["#efe3d8","#c9a68a","#d98f5f"],["#e8ecdf","#8a9a72","#e5c07a"]][i%3];var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600"><rect width="900" height="600" fill="'+hues[0]+'"/><circle cx="660" cy="150" r="58" fill="'+hues[2]+'" opacity=".85"/><path d="M0 430C170 340 270 240 400 228c92-9 150 72 245 104 102 35 180-44 255-74v342H0Z" fill="'+hues[1]+'" opacity=".7"/></svg>';return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)}
+function render(items){items=(items||[]).filter(function(i){return i&&i.title});if(!items.length){empty.hidden=false;return}
+root.innerHTML=items.map(function(i,idx){var img=i.image||art(idx);var inner='<div class="frame-mat"><img src="'+esc(img)+'" alt="'+esc(i.title)+'" loading="lazy"></div><div class="special-body">'+(i.date?'<time>'+esc(i.date)+'</time>':"")+'<strong>'+esc(i.title)+(i.sample?"（示例）":"")+'</strong>'+(i.description?"<span>"+esc(i.description)+"</span>":"")+'</div>';return i.link?'<a class="special-card" href="'+esc(i.link)+'" target="_blank" rel="noopener">'+inner+"</a>":'<article class="special-card">'+inner+"</article>"}).join("")}
+var samples=[{title:"山间的清晨",date:"示例",description:"雾还没散，路边的小店刚开门。",sample:true},{title:"海边散步",date:"示例",description:"风把下午吹得很慢。",sample:true},{title:"老城巷子",date:"示例",description:"转角遇到一家旧书店。",sample:true}];
+if(root.dataset.sourceUrl){fetch(root.dataset.sourceUrl).then(function(r){return r.json()}).then(function(d){render(Array.isArray(d)?d:(d.items||[]))}).catch(function(){render(root.dataset.showSample==="1"?samples:[])})}
+else render(root.dataset.showSample==="1"?samples:[]);
+})();
+</script>
+{% endblock %}

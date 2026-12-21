@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block body_class %}home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>{{ theme_config.heroEyebrow|default:"SOLACE & LIGHT" }}</p>
+    <h1 class="hero-title">{% if theme_config.heroTitle %}{{ theme_config.heroTitle }}{% else %}{{ config.siteName }}{% endif %}</h1>
+    <p class="hero-slogan">{% if theme_config.heroSlogan %}{{ theme_config.heroSlogan }}{% else %}{{ config.siteDescription }}{% endif %}</p>
+    <div class="hero-links">
+      <a class="hero-link primary" href="/blog/">开始阅读 <span aria-hidden="true">→</span></a>
+      <a class="hero-link" href="/travel/">旅行手帐</a>
+      <a class="hero-link" href="/apps/">创意应用</a>
+      {% if theme_config.feedEnabled %}<a class="hero-link" href="/feed.xml">RSS</a>{% endif %}
+    </div>
+  </div>
+  <figure class="gallery-frame" aria-label="首页画框">
+    <div class="frame-mat">
+      {% if posts and posts|length > 0 and posts.0.feature %}<img src="{{ posts.0.feature }}" alt="{{ posts.0.title }}">{% else %}
+      <svg viewBox="0 0 900 600" role="img" aria-label="柔和大地色山丘与晨光的原创插画"><rect width="900" height="600" fill="#f3e7d3"/><circle cx="660" cy="150" r="62" fill="#e8b06a" opacity=".85"/><path d="M0 420C160 330 260 230 390 215c95-11 155 75 250 108 105 37 185-48 260-78v355H0Z" fill="#b7c0a3" opacity=".65"/><path d="M0 500c170-65 285-140 425-148 118-7 205 68 315 92 58 13 108-8 160-28v184H0Z" fill="#8a9a72" opacity=".8"/><path d="M120 470c60-55 120-80 190-78" stroke="#fff8ec" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/></svg>
+      {% endif %}
+    </div>
+    <figcaption>{% if posts and posts|length > 0 %}<a href="{{ posts.0.link }}">{{ posts.0.title }}</a>{% else %}宁静与光 · 把日子挂在墙上慢慢看{% endif %}</figcaption>
+  </figure>
+</section>
+<section class="entry-cards" aria-label="特色入口">
+  <a class="entry-card" href="/travel/"><span class="entry-kicker">Travel Notes</span><strong>旅行手帐</strong><span>去过的地方、走过的路，收进一本慢慢翻的手帐。</span></a>
+  <a class="entry-card" href="/apps/"><span class="entry-kicker">Little Apps</span><strong>创意应用</strong><span>做过的小工具与小实验，放在画廊边的小展台上。</span></a>
+</section>
+<section class="recent" id="recent" aria-label="最近文章">
+  <div class="section-head"><h2 class="section-title">最近写下 <span>Recent</span></h2><a class="section-more" href="/blog/">全部文章 →</a></div>
+  {% if posts and posts|length > 0 %}
+  <div class="post-grid">
+    {% for post in posts %}{% if loop.index <= theme_config.homePostCount|default:8|to_int %}{% include "partials/post-row.html" %}{% endif %}{% endfor %}
+  </div>
+  {% else %}<p class="empty-state">还没有文章。第一篇写出来，晨光就会落在这面墙上。</p>{% endif %}
+  {% include "partials/pagination.html" %}
+</section>
+{% endblock %}
