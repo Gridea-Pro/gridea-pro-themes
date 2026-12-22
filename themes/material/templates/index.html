@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName }}{% endblock %}
+{% block body_class %}home{% endblock %}
+{% block content %}
+<div class="amos-main-setion">
+  <div class="material-index amos-main">
+    <div class="index-top-row">
+      <div class="mdl-card daily-pic index-top-block">
+        <div class="mdl-card__media daily-pic-media"{% if theme_config.dailyPic %} style="background-image:url({{ theme_config.dailyPic }})"{% endif %}>
+          <p class="index-top-block-slogan"><a href="{{ theme_config.dailyLink|default:"/about/" }}" aria-label="每日一图">👀</a></p>
+          {% if theme_config.dailySlogan %}<p class="daily-slogan">{{ theme_config.dailySlogan }}</p>{% endif %}
+        </div>
+      </div>
+      <div class="mdl-card something-else index-top-block">
+        {% if theme_config.showSearch != false %}
+        <button class="search-fab" type="button" data-search-open aria-label="站内搜索">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8L20 21.5 21.5 20zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+        </button>
+        {% endif %}
+        <div class="something-else-logo">
+          {% if theme_config.logoImage %}<img src="{{ theme_config.logoImage }}" alt="{{ config.siteName }} logo">{% else %}<span class="material-logo" aria-hidden="true"><svg viewBox="0 0 120 72" width="120" height="72"><rect x="6" y="10" width="30" height="52" rx="6" fill="#31353A"/><rect x="45" y="10" width="30" height="24" rx="6" fill="#EA1E63"/><rect x="45" y="42" width="30" height="20" rx="6" fill="#9aa5b1"/><rect x="84" y="10" width="30" height="52" rx="6" fill="#31353A" opacity=".72"/></svg></span>{% endif %}
+        </div>
+        <div class="mdl-card__supporting-text meta meta--fill">
+          <strong>{{ config.siteName }}</strong>
+          <span class="meta-actions">
+            <a href="/tags/" aria-label="标签"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4 6h7v7H4zm9 0h7v7h-7zM4 15h7v5H4zm9 0h7v5h-7z"/></svg></a>
+            <button type="button" data-theme-toggle aria-label="切换深色模式"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.5 0-1-.1-1.4A7 7 0 0 1 12 3z"/></svg></button>
+          </span>
+        </div>
+      </div>
+    </div>
+    {% if posts and posts|length > 0 %}
+      {% for post in posts %}{% include "partials/post-card.html" %}{% endfor %}
+    {% else %}
+      <div class="mdl-card empty-card"><p class="empty-state">还没有文章，敬请期待。</p></div>
+    {% endif %}
+    {% include "partials/pagination.html" %}
+  </div>
+  {% include "partials/aside.html" %}
+</div>
+{% endblock %}

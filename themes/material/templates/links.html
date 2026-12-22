@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}友情链接 · {{ config.siteName }}{% endblock %}
+{% block body_class %}links{% endblock %}
+{% block content %}
+<div class="material-index single-col">
+  <div class="mdl-card page-head-card"><h1>友情链接</h1><p>朋友们的站点{% if links %} · 共 {{ links|length }} 个{% endif %}</p></div>
+  {% if links and links|length > 0 %}
+  <div class="links-grid">
+    {% for link in links %}
+    <a class="mdl-card link-card" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
+      {% if link.avatar %}<img src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy">{% else %}<span class="avatar-fallback link-fallback" aria-hidden="true">{{ link.siteName|slice:":1" }}</span>{% endif %}
+      <span class="link-body"><strong>{{ link.siteName }}</strong>{% if link.description %}<span>{{ link.description }}</span>{% endif %}</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}<div class="mdl-card empty-card"><p class="empty-state">还没有友情链接。</p></div>{% endif %}
+  {% include "partials/comments.html" %}
+</div>
+{% endblock %}

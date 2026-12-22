@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-mode="{{ theme_config.defaultColorMode|default:"system" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}{{ config.siteName }}{% endblock %}</title>
+  <link rel="icon" href="/favicon.ico">
+  {% if theme_config.feedEnabled != false %}<link rel="alternate" type="application/rss+xml" title="{{ config.siteName }}" href="/feed.xml">{% endif %}
+  <script>
+    (function(){var r=document.documentElement,m='';try{m=localStorage.getItem('material-color-scheme')||''}catch(e){}
+    if(m!=='light'&&m!=='dark'&&m!=='auto'){var d=r.dataset.defaultMode;m=d==='light'||d==='dark'?d:'auto'}
+    var dark=m==='dark'||(m==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+    r.dataset.scheme=dark?'dark':'light';r.dataset.themeMode=m;
+    document.querySelector('meta[name="color-scheme"]').content=m==='auto'?'light dark':m;})();
+  </script>
+  <link rel="stylesheet" href="/styles/main.css">
+  {% if theme_config.themeColor %}<style>:root{--theme-color:{{ theme_config.themeColor }};--hyperlink-color:{{ theme_config.hyperlinkColor|default:theme_config.themeColor }}}</style>{% endif %}
+  {% if theme_config.customCSS %}<style>{{ theme_config.customCSS|safe }}</style>{% endif %}
+  {% if theme_config.customHeadHtml %}{{ theme_config.customHeadHtml|safe }}{% endif %}
+</head>
+<body id="scheme-Paradox" class="{% block body_class %}page{% endblock %}">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="material-layout">
+    <button class="MD-burger-icon sidebar-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="sidebar"><span class="MD-burger-layer"></span></button>
+    <main class="material-layout__content" id="main">
+      {% block content %}{% endblock %}
+      {% include "partials/footer.html" %}
+    </main>
+    {% include "partials/header.html" %}
+    <button id="back-to-top" class="toTop-wrap" type="button" aria-label="回到顶部">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 5l7 7-1.4 1.4L13 8.8V19h-2V8.8l-4.6 4.6L5 12z"/></svg>
+    </button>
+  </div>
+  {% include "partials/search-modal.html" %}
+  <script src="/scripts/main.js" defer></script>
+  {% if theme_config.customBodyEndHtml %}{{ theme_config.customBodyEndHtml|safe }}{% endif %}
+</body>
+</html>
