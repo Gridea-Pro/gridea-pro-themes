@@ -1,0 +1,4519 @@
+/* ============================================================
+ * Self-hosted webfonts — T3
+ * Noto Serif SC (400 / 600) + LXGW WenKai Lite
+ * Each weight split into unicode-range segments for lazy loading:
+ *   - latin (ASCII, extended punctuation, fullwidth forms)
+ *   - cjk-common (high-frequency CJK Unified Ideographs + arrows)
+ *   - cjk-ext (CJK Extension A/B + supplementary planes)
+ * Each range must only claim code points the file actually contains, otherwise
+ * the browser skips the whole family for that character and renders it in the
+ * fallback face (visible font mixing).
+ * Files live at /static/fonts/, served from /fonts/ at runtime.
+ * Noto Serif SC is render-critical for the theme identity. Use `block`
+ * so first paint does not expose a fallback-font layout that later turns
+ * into the webfont layout. Decorative LXGW faces stay `optional` below so
+ * non-critical metadata never delays the main reading surface.
+ * ============================================================ */
+
+/* ---------- Noto Serif SC 400 — Latin ---------- */
+@font-face {
+  font-family: "Noto Serif SC";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/noto-serif-sc-400-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2212, U+2215, U+FEFF, U+FFFD, U+FF00-FFEF;
+}
+
+/* ---------- Noto Serif SC 400 — CJK common (high-frequency) ---------- */
+@font-face {
+  font-family: "Noto Serif SC";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/noto-serif-sc-400-cjk-common.woff2") format("woff2");
+  unicode-range:
+    U+2190-2193, U+3000-303F, U+3041-309F, U+30A0-30FF, U+FF00-FFEF,
+    U+4E00-9FFF;
+}
+
+/* M2: 400-width CJK-extension face removed — the shipped woff2 was corrupt (brotli decode failed); Ext-A at 400 falls back to the system serif. */
+
+/* ---------- Noto Serif SC 600 — Latin ---------- */
+@font-face {
+  font-family: "Noto Serif SC";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/noto-serif-sc-600-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2212, U+2215, U+FEFF, U+FFFD, U+FF00-FFEF;
+}
+
+/* ---------- Noto Serif SC 600 — CJK common ---------- */
+@font-face {
+  font-family: "Noto Serif SC";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/noto-serif-sc-600-cjk-common.woff2") format("woff2");
+  unicode-range:
+    U+2190-2193, U+3000-303F, U+3041-309F, U+30A0-30FF, U+FF00-FFEF,
+    U+4E00-9FFF;
+}
+
+
+/* ---------- LXGW WenKai Lite — Latin (single weight) ---------- */
+@font-face {
+  font-family: "LXGW WenKai Lite";
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url("../fonts/lxgw-wenkai-lite-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+20AC, U+2122, U+FEFF, U+FFFD, U+FF00-FFEF;
+}
+
+/* ---------- LXGW WenKai Lite — CJK common ---------- */
+@font-face {
+  font-family: "LXGW WenKai Lite";
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url("../fonts/lxgw-wenkai-lite-cjk-common.woff2") format("woff2");
+  unicode-range:
+    U+2190-2193, U+3000-303F, U+3041-309F, U+30A0-30FF, U+FF00-FFEF,
+    U+4E00-9FFF;
+}
+
+
+/* Inkstone for Gridea Pro — ported by Loria from BerBai/inkstone (MIT). Original CSS files concatenated in upstream main.css order; Tailwind @theme/@layer flattened to plain CSS (modern syntax, same look). */
+
+/* ===== variable.css ===== */
+/* ============================================================
+ * Design tokens — T3
+ * Tailwind v4 @theme block: variables auto-exposed as CSS custom
+ * properties AND as utility classes (e.g. --color-accent →
+ * `bg-accent` / `text-accent` / `border-accent`).
+ *
+ * Sources: Inkstone visual signatures + CN baseline.
+ * ============================================================ */
+
+
+
+:root {
+  /* ============================================================
+   * Color
+   * ============================================================ */
+  --color-bg:            #fffefc;   /* warm white */
+  --color-bg-soft:       #faf8f3;   /* sidebar / callout-soft */
+  --color-bg-sunken:     #f5f4ef;   /* code block / callout-info */
+  --color-fg:            #292524;   /* primary text */
+  --color-fg-muted:      #57534e;   /* meta / secondary */
+  --color-fg-subtle:     #78716c;   /* timestamps / placeholders */
+  --color-border:        #e7e5e4;   /* default rule */
+  --color-border-strong: #d6d3d1;   /* hover / focus */
+  --color-accent:        #b91c1c;   /* 朱砂红 — link hover, tag, focus ring */
+  --color-accent-soft:   #fef2f2;   /* tag bg, callout-warn bg */
+  --color-link:          #292524;   /* default = fg, dashed underline */
+
+  /* dark mode tokens (S2: wired below to canonical names via
+   * @media (prefers-color-scheme) and :root[data-theme]) */
+  --color-bg-dark:            #1c1917;
+  --color-bg-soft-dark:       #292524;
+  --color-bg-sunken-dark:     #0f0e0c;
+  --color-fg-dark:            #f5f5f4;
+  --color-fg-muted-dark:      #a8a29e;
+  --color-fg-subtle-dark:     #78716c;
+  --color-border-dark:        #44403c;
+  --color-border-strong-dark: #57534e;
+  --color-accent-dark:        #f87171;
+  --color-accent-soft-dark:   #450a0a;
+
+  /* ============================================================
+   * Typography — font stacks
+   * ============================================================ */
+  --font-serif:
+    "Noto Serif SC", "Songti SC", "STSong", Georgia,
+    "Times New Roman", serif;
+  --font-deco:
+    "LXGW WenKai Lite", "Kaiti SC", KaiTi, "STKaiti", serif;
+  --font-mono:
+    "JetBrains Mono", "SF Mono", "Menlo", "Consolas",
+    "Liberation Mono", monospace;
+  --font-system:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+
+  /* size scale */
+  --text-xs:   0.75rem;   /* 12px — meta, footnote */
+  --text-sm:   0.875rem;  /* 14px — caption, sidebar */
+  --text-base: 1rem;      /* 16px — body */
+  --text-lg:   1.125rem;  /* 18px — lead paragraph */
+  --text-xl:   1.25rem;   /* 20px — h4 */
+  --text-2xl:  1.5rem;    /* 24px — h3 */
+  --text-3xl:  1.875rem;  /* 30px — h2 */
+  --text-4xl:  2.25rem;   /* 36px — h1 (post title) */
+
+  /* line height */
+  --leading-tight:  1.2;
+  --leading-snug:   1.4;
+  --leading-normal: 1.7;   /* prose body — readable CJK */
+  --leading-loose:  1.9;
+
+  /* letter spacing (CJK 不加 tracking，仅 latin heading) */
+  --tracking-tight:  -0.01em;
+  --tracking-normal: 0;
+  --tracking-wide:   0.02em;
+
+  /* ============================================================
+   * Space (4px grid, named by multiplier)
+   * ============================================================ */
+  --space-1:   0.25rem;   /* 4 */
+  --space-2:   0.5rem;    /* 8 */
+  --space-3:   0.75rem;   /* 12 */
+  --space-4:   1rem;      /* 16 */
+  --space-5:   1.25rem;   /* 20 */
+  --space-6:   1.5rem;    /* 24 */
+  --space-8:   2rem;      /* 32 */
+  --space-12:  3rem;      /* 48 */
+  --space-16:  4rem;      /* 64 */
+
+  /* ============================================================
+   * Layout (shell dims — implemented by T5)
+   * ============================================================ */
+  --shell-max:   1100px;  /* full container max-width */
+  --sidebar-w:   220px;   /* left rail */
+  --content-max: 900px;   /* prose max-width */
+  --shell-pad:   3rem;    /* 48px outer padding */
+  --shell-gap:   3rem;    /* 48px sidebar↔content gap */
+
+  /* ============================================================
+   * Right TOC — Notion-style hover panel (05-03-c2)
+   * Viewport-fixed; does NOT affect .shell grid.
+   * Bar widths encode heading depth (H2 widest → H4 narrowest).
+   * ============================================================ */
+  --toc-panel-w: 240px;
+  --toc-bar-h2:  24px;
+  --toc-bar-h3:  16px;
+  --toc-bar-h4:  10px;
+
+  /* ============================================================
+   * Radius (signature scale: 4 / 6 / 8 / 10 / 12 / 14 / 18 / 999)
+   * ============================================================ */
+  --radius-1:    4px;
+  --radius-2:    6px;
+  --radius-3:    8px;
+  --radius-4:    10px;
+  --radius-5:    12px;
+  --radius-6:    14px;
+  --radius-7:    18px;
+  --radius-pill: 999px;
+
+  /* ============================================================
+   * Shadow — restrained, used only for lightbox/modal layers
+   * ============================================================ */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.04);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.06);
+
+  /* ============================================================
+   * Motion
+   * ============================================================ */
+  --ease-out:        cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:         cubic-bezier(0.4, 0, 1, 1);
+  --ease-inout:      cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast:   150ms;
+  --duration-normal: 250ms;
+  --duration-slow:   400ms;
+}
+
+/* ============================================================
+ * Theme wiring — S2
+ *
+ * Strategy: canonical token names (--color-bg, --color-fg, …) hold
+ * the *light* values inside @theme. Below we remap them to the
+ * dark-suffixed values when (a) the system prefers dark, OR (b) the
+ * user has explicitly toggled [data-theme=dark] on <html>.
+ *
+ * [data-theme] is set by assets/js/theme.js on toggle and persisted to
+ * localStorage["theme"]; the inline bootstrap in head.html hydrates it
+ * before first paint to avoid FOUC. Once the user picks a theme, it
+ * sticks across reloads / tabs until they pick the other one (system
+ * preference is consulted only on first visit).
+ * Specificity: :root[data-theme=…] (0,1,1) beats both :root inside
+ * @theme and :root inside the media query (both 0,0,1), so explicit
+ * override wins regardless of source order.
+ * ============================================================ */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg:            var(--color-bg-dark);
+    --color-bg-soft:       var(--color-bg-soft-dark);
+    --color-bg-sunken:     var(--color-bg-sunken-dark);
+    --color-fg:            var(--color-fg-dark);
+    --color-fg-muted:      var(--color-fg-muted-dark);
+    --color-fg-subtle:     var(--color-fg-subtle-dark);
+    --color-border:        var(--color-border-dark);
+    --color-border-strong: var(--color-border-strong-dark);
+    --color-accent:        var(--color-accent-dark);
+    --color-accent-soft:   var(--color-accent-soft-dark);
+    --color-link:          var(--color-fg-dark);
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-bg:            var(--color-bg-dark);
+  --color-bg-soft:       var(--color-bg-soft-dark);
+  --color-bg-sunken:     var(--color-bg-sunken-dark);
+  --color-fg:            var(--color-fg-dark);
+  --color-fg-muted:      var(--color-fg-muted-dark);
+  --color-fg-subtle:     var(--color-fg-subtle-dark);
+  --color-border:        var(--color-border-dark);
+  --color-border-strong: var(--color-border-strong-dark);
+  --color-accent:        var(--color-accent-dark);
+  --color-accent-soft:   var(--color-accent-soft-dark);
+  --color-link:          var(--color-fg-dark);
+}
+
+:root[data-theme="light"] {
+  --color-bg:            #fffefc;
+  --color-bg-soft:       #faf8f3;
+  --color-bg-sunken:     #f5f4ef;
+  --color-fg:            #292524;
+  --color-fg-muted:      #57534e;
+  --color-fg-subtle:     #78716c;
+  --color-border:        #e7e5e4;
+  --color-border-strong: #d6d3d1;
+  --color-accent:        #b91c1c;
+  --color-accent-soft:   #fef2f2;
+  --color-link:          #292524;
+}
+
+
+/* ===== base.css ===== */
+/* ============================================================
+ * Base layer — T4
+ * Reset + body baseline + global typography.
+ * Wrapped in @layer base so Tailwind utilities always win.
+ *
+ * Visual signatures:
+ *   - links: 1px dashed border-bottom → solid + 朱砂红 on hover
+ *   - headings: Noto Serif SC 600 with tight leading
+ *   - body: serif, leading 1.7, warm-white bg
+ *   - selection: 朱砂红 highlight
+ *   - focus-visible: 2px 朱砂红 outline
+ * ============================================================ */
+
+/* layer base flattened */
+  /* ---------- Reset (cherry-pick) ---------- */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; tab-size: 4; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  img, picture, video, canvas, svg { display: block; max-width: 100%; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+
+  /* ---------- Body baseline ---------- */
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-serif);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ---------- Selection (朱砂红 highlight) ---------- */
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  /* ---------- Focus visible ---------- */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-1);
+  }
+
+  /* ---------- Skip link (a11y) ---------- */
+  .skip-link {
+    position: absolute;
+    top: -100px;
+    left: var(--space-4);
+    background: var(--color-fg);
+    color: var(--color-bg);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-2);
+    z-index: 100;
+    text-decoration: none;
+    border-bottom: none;
+    transition: top var(--duration-fast) var(--ease-out);
+  }
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    top: var(--space-4);
+  }
+
+  /* ---------- Headings ---------- */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    line-height: var(--leading-tight);
+    margin: 0 0 var(--space-4);
+    color: var(--color-fg);
+    text-wrap: balance;
+  }
+  h1 { font-size: var(--text-4xl); }
+  h2 { font-size: var(--text-2xl); margin-top: var(--space-12); }
+  h3 { font-size: var(--text-xl);  margin-top: var(--space-8); }
+  h4 { font-size: var(--text-lg);  margin-top: var(--space-6); }
+  h5 { font-size: var(--text-base); margin-top: var(--space-6); }
+  h6 { font-size: var(--text-sm);   margin-top: var(--space-6); color: var(--color-fg-muted); }
+
+  /* ---------- Paragraphs ---------- */
+  p {
+    margin: 0 0 var(--space-4);
+    line-height: var(--leading-normal);
+    text-wrap: pretty;
+  }
+
+  /* ---------- Links — dashed-underline signature ---------- */
+  a {
+    color: var(--color-link);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--color-border-strong);
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      color        var(--duration-fast) var(--ease-out);
+  }
+  a:hover {
+    color: var(--color-accent);
+    border-bottom-style: solid;
+    border-bottom-color: var(--color-accent);
+  }
+  a:visited { color: var(--color-fg-muted); }
+  a:visited:hover { color: var(--color-accent); }
+
+  /* ---------- Lists ---------- */
+  ul, ol {
+    margin: 0 0 var(--space-4);
+    padding-left: var(--space-8);
+    line-height: var(--leading-normal);
+  }
+  ul { list-style-type: disc; }
+  ol { list-style-type: decimal; }
+  li + li { margin-top: var(--space-1); }
+  li > ul, li > ol { margin-top: var(--space-1); margin-bottom: 0; }
+
+  /* ---------- Blockquote ---------- */
+  blockquote {
+    margin: var(--space-6) 0;
+    padding: var(--space-2) var(--space-6);
+    border-left: 3px solid var(--color-border-strong);
+    color: var(--color-fg-muted);
+    font-style: italic;
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+
+  /* ---------- Inline code & code blocks ---------- */
+  code, kbd, samp, pre {
+    font-family: var(--font-mono);
+    font-size: 0.95em;
+  }
+  :not(pre) > code {
+    background: var(--color-bg-soft);
+    padding: 0.1em 0.4em;
+    border-radius: var(--radius-2);
+    border: 1px solid var(--color-border);
+    font-size: 0.9em;
+  }
+  pre {
+    background: var(--color-bg-soft);
+    padding: var(--space-4);
+    border-radius: var(--radius-3);
+    border: 1px solid var(--color-border);
+    overflow-x: auto;
+    line-height: var(--leading-snug);
+    margin: var(--space-6) 0;
+  }
+  pre code {
+    background: none;
+    padding: 0;
+    border: none;
+    font-size: inherit;
+  }
+
+  kbd {
+    background: var(--color-bg-soft);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-1);
+    padding: 0.05em 0.4em;
+    font-size: 0.85em;
+    box-shadow: 0 1px 0 var(--color-border-strong);
+  }
+
+  /* ---------- HR ---------- */
+  hr {
+    border: 0;
+    border-top: 1px solid var(--color-border);
+    margin: var(--space-12) 0;
+  }
+
+  /* ---------- Tables ---------- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: var(--space-6) 0;
+    font-size: var(--text-sm);
+  }
+  th, td {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+  }
+  th {
+    font-weight: 600;
+    color: var(--color-fg-muted);
+    border-bottom-width: 2px;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  /* ---------- Misc inline elements ---------- */
+  strong, b { font-weight: 600; }
+  em, i    { font-style: italic; }
+  small    { font-size: var(--text-sm); color: var(--color-fg-muted); }
+  mark {
+    background: var(--color-accent-soft);
+    color: var(--color-fg);
+    padding: 0.05em 0.25em;
+    border-radius: var(--radius-1);
+  }
+  abbr[title] {
+    text-decoration: underline dotted;
+    cursor: help;
+  }
+
+  /* ---------- Figure / figcaption ---------- */
+  figure { margin: var(--space-6) 0; }
+  figcaption {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-fg-muted);
+    text-align: center;
+  }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+
+/* ===== shell.css ===== */
+/* ============================================================
+ * Shell + Sidebar — T5
+ * Two-column layout: sticky sidebar + flowing content,
+ * collapses to single-column under 768px.
+ *
+ * Layout tokens come from variable.css:
+ *   --shell-max 1100 / --sidebar-w 220 / --content-max 900
+ *   --shell-pad 48   / --shell-gap 48
+ * ============================================================ */
+
+/* 05-05-fix-sidebar-layout-shift: reserve the vertical scrollbar gutter
+ * at the root so `.shell` (centered with `margin: 0 auto`) lands on the
+ * same pixel column whether or not the current page overflows the
+ * viewport. Without this, short pages (e.g. /tags/, sparse home) render
+ * with no scrollbar while long pages (/posts/, single articles) render
+ * with one, and the centered shell — including the sidebar — jumps
+ * horizontally by ~half-scrollbar-width when navigating between them.
+ *
+ * `stable` is preferred over `overflow-y: scroll` because overlay-
+ * scrollbar platforms (mobile Safari, default macOS) don't trigger the
+ * shift in the first place, and `stable` correctly reserves nothing on
+ * them — no empty scrollbar track on short pages. */
+html {
+  scrollbar-gutter: stable;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  gap: var(--shell-gap);
+  max-width: var(--shell-max);
+  margin: 0 auto;
+  padding: var(--shell-pad);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* 05-05-toc-sidebar-yield: when a TOC is rendered, bump the shell's
+ * right padding by 16px so the article column never sits flush against
+ * the TOC bar at the right edge. The TOC itself (`position: fixed;
+ * right: 0; width: 48px`) lives inside the standard --shell-pad gutter,
+ * so without this rule content text would touch the TOC at narrow
+ * viewports. Scoped to .has-toc bodies so non-TOC pages keep their
+ * symmetric padding.
+ *
+ * Gated to ≥1024px because toc.css hides the panel on mobile — the
+ * extra gutter would otherwise just steal width from a column that
+ * has no TOC to dodge. */
+@media (min-width: 1024px) {
+  body.has-toc .shell {
+    padding-right: calc(var(--shell-pad) + 16px);
+  }
+}
+
+/* ============================================================
+ * Sidebar
+ * ============================================================ */
+.sidebar {
+  position: sticky;
+  top: var(--shell-pad);
+  height: max-content;
+  min-height: calc(100vh - 2 * var(--shell-pad));
+  min-height: calc(100dvh - 2 * var(--shell-pad));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-right: var(--space-8);
+  border-right: 1px solid var(--color-border);
+}
+
+.sidebar-brand {
+  text-align: right;
+}
+
+.sidebar-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  margin: 0 0 var(--space-3);
+  color: var(--color-fg);
+}
+.sidebar-title a {
+  border-bottom: none;
+  color: inherit;
+}
+.sidebar-title a:hover {
+  color: var(--color-accent);
+  border-bottom: none;
+}
+
+.sidebar-tagline {
+  font-style: italic;
+  color: var(--color-fg-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+  margin: 0 0 var(--space-3);
+}
+
+/* ---------- Sidebar nav ---------- */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+.sidebar-nav a {
+  border-bottom: none;
+  padding: var(--space-1) 0;
+  color: var(--color-fg-muted);
+  font-size: var(--text-sm);
+  transition:
+    color     var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+/* Bullet suffix after every nav item — each link reads "随笔 ·".
+ * Subtle color so the bullet doesn't compete with the active-state
+ * weight bump. */
+.sidebar-nav a::after {
+  content: " ·";
+  color: var(--color-fg-subtle);
+}
+.sidebar-nav a:hover {
+  color: var(--color-accent);
+  border-bottom: none;
+  transform: translateX(2px);
+}
+.sidebar-nav a.active {
+  color: var(--color-fg);
+  font-weight: 600;
+}
+
+/* ---------- Sidebar actions (T10 wires JS) ----------
+ * Flat SVG glyphs, no surrounding chip. Hover swaps color only.
+ */
+.sidebar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  margin-top: auto;
+  padding-top: var(--space-6);
+}
+.sidebar-actions button,
+.sidebar-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--color-fg-muted);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+.sidebar-actions a {
+  /* Override base.css <a> dashed border */
+  border-bottom: none;
+}
+.sidebar-actions button:hover,
+.sidebar-actions a:hover,
+.sidebar-actions button:focus-visible,
+.sidebar-actions a:focus-visible {
+  color: var(--color-accent);
+  outline: none;
+}
+.sidebar-actions svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* The character toggle uses aria-pressed as its visible on/off state. */
+.sidebar-actions [data-action="little-guy"][aria-pressed="false"] {
+  color: var(--color-fg-subtle);
+}
+
+.sidebar-actions [data-action="little-guy"][aria-pressed="false"]:hover,
+.sidebar-actions [data-action="little-guy"][aria-pressed="false"]:focus-visible {
+  color: var(--color-accent);
+}
+
+/* Language switcher lives inside .sidebar-actions and now renders as an icon
+ * link, so it inherits sizing from `.sidebar-actions svg` and color/hover
+ * from `.sidebar-actions a`. We only need to neutralize inline-link metrics
+ * so the SVG sits flush with the icon-button siblings. */
+.language-switcher {
+  display: inline-flex;
+  align-items: center;
+}
+.language-switcher__link {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+/* Theme toggle icon swap — mirrors variable.css theme strategy.
+ * Default (light): show moon (click → dark).
+ * System dark / [data-theme=dark]: show sun (click → light).
+ * Specificity ordering matches variable.css: :root[data-theme=…] (0,1,1)
+ * beats the prefers-color-scheme media query (0,0,1), so explicit override
+ * always wins regardless of system preference. */
+.theme-icon {
+  display: none;
+  line-height: 0;
+}
+.theme-icon--moon {
+  display: inline-flex;
+}
+@media (prefers-color-scheme: dark) {
+  .theme-icon--moon { display: none; }
+  .theme-icon--sun  { display: inline-flex; }
+}
+:root[data-theme="dark"] .theme-icon--moon { display: none; }
+:root[data-theme="dark"] .theme-icon--sun  { display: inline-flex; }
+:root[data-theme="light"] .theme-icon--moon { display: inline-flex; }
+:root[data-theme="light"] .theme-icon--sun  { display: none; }
+
+/* Reading-mode toggle is article-only — `immersive-page` styles
+ * (sidebar collapse, single-column shell, reader-exit affordance)
+ * only apply on body.article-page. Hide the button elsewhere to
+ * avoid a UX dead-end with no exit affordance. JS guards too. */
+body:not(.article-page) #reading-mode-toggle {
+  display: none;
+}
+
+/* ---------- Overflow menu (narrow-viewport only) ----------
+ * Wide-viewport sidebar already shows secondary items inline (vertical
+ * column has plenty of room), so the <details> overflow affordance is
+ * suppressed here. Narrow block below re-enables it.
+ */
+.sidebar-nav-more {
+  display: none;
+}
+
+/* ============================================================
+ * Content column
+ * ============================================================ */
+.content {
+  max-width: var(--content-max);
+  min-width: 0;
+  position: relative;
+}
+
+/* ============================================================
+ * Font gate skeleton
+ *
+ * On cold production visits the critical CJK serif can arrive after the
+ * browser has enough HTML/CSS to paint. Rather than exposing fallback text
+ * and then switching to the theme font, the early head bootstrap adds
+ * `html.fonts-pending`; font-gate.js removes it when Noto Serif SC is ready
+ * or after a short timeout. The shell remains visible while only local text
+ * regions are replaced by stable app-style placeholders.
+ * ============================================================ */
+html.fonts-pending .sidebar > *,
+html.fonts-pending .content > * {
+  opacity: 0;
+}
+
+html.fonts-pending .sidebar::after,
+html.fonts-pending .content::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: var(--radius-2);
+}
+
+html.fonts-pending .sidebar::after {
+  top: 0;
+  right: var(--space-8);
+  width: min(150px, calc(100% - var(--space-8)));
+  height: 230px;
+  background:
+    linear-gradient(var(--color-bg-soft), var(--color-bg-soft)) right 0 / 130px 34px no-repeat,
+    linear-gradient(var(--color-bg-soft), var(--color-bg-soft)) right 52px / 150px 16px no-repeat,
+    linear-gradient(var(--color-bg-soft), var(--color-bg-soft)) right 96px / 76px 14px no-repeat,
+    linear-gradient(var(--color-bg-soft), var(--color-bg-soft)) right 128px / 92px 14px no-repeat,
+    linear-gradient(var(--color-bg-soft), var(--color-bg-soft)) right 160px / 68px 14px no-repeat;
+}
+
+html.fonts-pending .content::before {
+  top: 0;
+  left: 0;
+  width: min(100%, 720px);
+  height: min(58vh, 520px);
+  background:
+    linear-gradient(var(--color-bg-soft), var(--color-bg-soft)) 0 0 / 68% 42px no-repeat,
+    linear-gradient(var(--color-bg-soft), var(--color-bg-soft)) 0 68px / 52% 18px no-repeat,
+    linear-gradient(var(--color-bg-soft), var(--color-bg-soft)) 0 128px / 96% 15px no-repeat,
+    linear-gradient(var(--color-bg-soft), var(--color-bg-soft)) 0 158px / 88% 15px no-repeat,
+    linear-gradient(var(--color-bg-soft), var(--color-bg-soft)) 0 188px / 92% 15px no-repeat,
+    linear-gradient(var(--color-bg-soft), var(--color-bg-soft)) 0 238px / 34% 22px no-repeat,
+    linear-gradient(var(--color-bg-soft), var(--color-bg-soft)) 0 292px / 94% 15px no-repeat,
+    linear-gradient(var(--color-bg-soft), var(--color-bg-soft)) 0 322px / 82% 15px no-repeat,
+    linear-gradient(var(--color-bg-soft), var(--color-bg-soft)) 0 352px / 90% 15px no-repeat;
+}
+
+@media (max-width: 1023px) {
+  html.fonts-pending .sidebar {
+    position: relative;
+  }
+
+  html.fonts-pending .sidebar::after {
+    left: 0;
+    right: auto;
+    width: min(100%, 360px);
+    height: 88px;
+    background:
+      linear-gradient(var(--color-bg-soft), var(--color-bg-soft)) 0 0 / 128px 28px no-repeat,
+      linear-gradient(var(--color-bg-soft), var(--color-bg-soft)) 0 48px / 82% 14px no-repeat;
+  }
+}
+
+/* ============================================================
+ * Footer
+ * ============================================================ */
+.footer {
+  margin-top: var(--space-16);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  color: var(--color-fg-subtle);
+  text-align: center;
+}
+.footer a {
+  color: var(--color-fg-muted);
+}
+
+/* ============================================================
+ * Narrow viewport (≤ 1023px): two-row top bar
+ *
+ *   Row 1: [ brand ]                              [ icons ]
+ *   Row 2: [ nav · nav · nav · 更多 ▾ ]
+ *
+ * Splitting brand+icons from nav onto separate rows gives the
+ * title room to breathe at 320–375px and lets nav items left-
+ * align under the brand instead of fighting both ends for space.
+ *
+ * Tagline is hidden. Secondary nav items (menu params:
+ * priority=secondary) still collapse into a <details> overflow
+ * menu so unusually long menus don't overflow row 2.
+ *
+ * Breakpoint history (05-05-toc-sidebar-yield): the cutoff was 768px,
+ * which left a "dead zone" between 769–1280 where the sidebar stayed
+ * as a sticky left rail but the TOC was hidden by toc.css. We lifted
+ * the cutoff to 1023 so the sidebar yields to the top-bar layout at
+ * narrower widths — TOC > sidebar in layout priority. At viewport
+ * ≥ 1024 the 2-col rail + TOC layout still has ~640px content width;
+ * below that, content needs the full row.
+ * ============================================================ */
+@media (max-width: 1023px) {
+  .shell {
+    grid-template-columns: 1fr;
+    /* Pin sidebar row to content-size, let content absorb remaining 100vh.
+     * Without this, align-content defaults to stretch and splits the leftover
+     * height equally between both auto rows — the sidebar row grows past its
+     * top-bar contents and leaves a tall blank gap before the article. */
+    grid-template-rows: auto 1fr;
+    padding: var(--space-6);
+    gap: var(--space-8);
+  }
+  .sidebar {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    /* Vertical row-gap is tighter than horizontal column-gap so row 2
+     * sits close beneath row 1 without feeling like a separate strip. */
+    row-gap: var(--space-3);
+    column-gap: var(--space-3);
+    min-height: 0;
+    padding: 0 0 var(--space-4);
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .sidebar-brand {
+    text-align: left;
+    flex-shrink: 0;
+  }
+  .sidebar-title {
+    font-size: var(--text-xl);
+    margin: 0;
+  }
+  .sidebar-tagline {
+    display: none;
+  }
+
+  .sidebar-nav {
+    /* `order: 1` + `flex: 0 0 100%` pushes nav to its own row beneath
+     * brand+actions despite source order being brand → nav → actions. */
+    order: 1;
+    flex: 0 0 100%;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-4);
+    justify-content: center;
+    min-width: 0;
+    /* Allow horizontal scroll if a long menu overflows; scrollbar hidden
+     * for visual cleanliness, swipe still works on touch devices. */
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .sidebar-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .sidebar-nav a {
+    white-space: nowrap;
+  }
+  /* Drop the trailing " ·" bullet in horizontal mode — items already read
+   * left-to-right and the bullet pushes the row wider for no benefit. */
+  .sidebar-nav a::after {
+    content: none;
+  }
+  /* Secondary items are surfaced via <details> "更多 ▾" instead of inline. */
+  .sidebar-nav .nav-secondary {
+    display: none;
+  }
+
+  /* Overflow menu — native <details>, zero-JS. */
+  .sidebar-nav-more {
+    display: inline-block;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .sidebar-nav-more > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: var(--space-1) 0;
+    color: var(--color-fg-muted);
+    font-size: var(--text-sm);
+    white-space: nowrap;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+  .sidebar-nav-more > summary::-webkit-details-marker {
+    display: none;
+  }
+  .sidebar-nav-more > summary::after {
+    content: " ▾";
+    color: var(--color-fg-subtle);
+  }
+  .sidebar-nav-more > summary:hover {
+    color: var(--color-accent);
+  }
+  .sidebar-nav-more[open] > summary {
+    color: var(--color-fg);
+  }
+  .sidebar-nav-more-list {
+    position: absolute;
+    top: calc(100% + var(--space-2));
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 7rem;
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    z-index: 10;
+  }
+  .sidebar-nav-more-list a {
+    border-bottom: none;
+    color: var(--color-fg-muted);
+    font-size: var(--text-sm);
+    white-space: nowrap;
+  }
+  .sidebar-nav-more-list a:hover,
+  .sidebar-nav-more-list a.active {
+    color: var(--color-fg);
+  }
+
+  .sidebar-actions {
+    margin-top: 0;
+    padding-top: 0;
+    flex-shrink: 0;
+    /* Push to right edge of row 1 — nav has been bumped to its own row,
+     * so the only row-1 siblings are brand (left) and actions (right). */
+    margin-left: auto;
+    /* Wide-mode 16px gap is fine here now that actions own row 1 alone
+     * with brand, but tighten slightly for sub-360px viewports. */
+    gap: var(--space-3);
+  }
+}
+
+
+/* ===== posts.css ===== */
+/* ============================================================
+ * Posts list + single — T6
+ * Year-grouped timeline list + clean single
+ * with meta line + prev/next at the foot.
+ * ============================================================ */
+
+/* ---------- List page header ---------- */
+/* `.posts-header` (and the duplicate `.page-desc` rule) was
+ * removed in 05-04-e6 — posts/list.html now uses the shared
+ * `.page-header.page-header--listing` from lists.css. The
+ * canonical `.page-desc` rule lives in page.css. */
+
+/* ---------- Year-grouped timeline ---------- */
+.posts-year {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--color-fg-subtle);
+  margin: var(--space-12) 0 var(--space-4);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-wide);
+}
+.posts-list-year {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.posts-item {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+  align-items: baseline;
+}
+.posts-item time {
+  color: var(--color-fg-subtle);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-sm);
+}
+.posts-item a {
+  border-bottom: none;
+  color: var(--color-fg);
+}
+.posts-item a:hover {
+  color: var(--color-accent);
+  border-bottom: 1px solid var(--color-accent);
+}
+
+/* ---------- Single article header — 05-04-e3 ---------- */
+/* The article single layout uses `.article-header` (with reader-exit
+ * anchor) instead of the old `.post-header`. The .page-title
+ * class is shared with leaf pages (page.css) so the rule there
+ * still applies; we only override sizing for article context. */
+.article-header {
+  position: relative;
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+.article-header .page-title {
+  font-size: var(--text-4xl);
+  margin: 0 0 var(--space-3);
+  line-height: var(--leading-tight);
+}
+
+/* icon-button: ghost circular button used by reader-exit, theme
+ * toggle, etc. Kept here (not components.css) until consolidated. */
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  color: var(--color-fg-muted);
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+.icon-button:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+.icon-button .icon,
+.icon-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* reader-exit: anchored top-right of article-header. Hidden by
+ * default; visible when body.immersive-page (driven by 05-04-e11
+ * JS that toggles the class on click / ESC). */
+.reader-exit {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: none;
+}
+
+body.immersive-page .reader-exit {
+  display: inline-flex;
+}
+
+/* Immersive mode: hide sidebar, single-column shell, give the
+ * content area room to breathe. Re-entering requires page reload. */
+body.immersive-page .sidebar {
+  display: none;
+}
+
+body.immersive-page .shell {
+  grid-template-columns: 1fr;
+  max-width: var(--content-max);
+}
+
+/* ---------- Prose body ---------- */
+/* Prose typography moved to assets/css/prose.css (see 05-04-e1) so
+ * that single-page content (about / cv / archive) can opt into the
+ * same Markdown styling. */
+
+/* ---------- Meta-line — 05-04-e2 ---------- */
+/* Inline metadata row shared with lists.css `.meta-line`.
+ * Used by single article header AND list-item cards. The `·`
+ * separator is generated by the second-and-after item's ::before. */
+.meta-line {
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-3);
+  font-family: var(--font-deco);
+  font-size: 13px;
+  color: var(--color-fg-subtle);
+}
+.meta-line--items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.meta-line__item {
+  display: inline-flex;
+  align-items: center;
+}
+.meta-line__item--tags {
+  flex-wrap: wrap;
+  gap: 0.25em 0.55em;
+}
+.meta-line__item + .meta-line__item::before {
+  content: "·";
+  margin: 0 0.45em;
+  color: var(--color-fg-subtle);
+}
+.meta-line .tag {
+  color: var(--color-accent);
+  border-bottom: none;
+}
+.meta-line .tag:hover {
+  border-bottom: 1px solid var(--color-accent);
+}
+.meta-line time {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 640px) {
+  .meta-line__item--desktop-meta {
+    display: none;
+  }
+}
+
+/* ---------- Prev / Next nav — 05-04-e4 ---------- */
+/* Article-layout `.prev-next`. Two-column
+ * flex with empty-side placeholder for symmetry. */
+.prev-next {
+  margin-top: var(--space-12);
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: nowrap;
+}
+.prev-next__item {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.prev-next__link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius-4);
+  border: 1px solid var(--color-border);
+  color: var(--color-fg);
+  background: transparent;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
+}
+.prev-next__link:hover {
+  color: var(--color-fg);
+  border-color: var(--color-border);
+  background: var(--color-bg-soft);
+}
+@supports (color: color-mix(in srgb, black 50%, white)) {
+  .prev-next__link:hover {
+    border-color: color-mix(in srgb, var(--color-border) 85%, var(--color-fg-muted) 15%);
+  }
+}
+.prev-next__link--next {
+  text-align: right;
+  align-items: flex-end;
+}
+.prev-next__label {
+  font-size: 12px;
+  color: var(--color-fg-subtle);
+}
+.prev-next__title {
+  display: block;
+  font-size: 13px;
+  color: var(--color-fg-muted);
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.prev-next__placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 48px;
+}
+
+/* ---------- Home recent block ---------- */
+.home-intro {
+  margin-bottom: var(--space-12);
+}
+.home-recent h2 {
+  margin-top: var(--space-12);
+  font-size: var(--text-xl);
+  color: var(--color-fg-subtle);
+  letter-spacing: var(--tracking-wide);
+}
+.home-recent .posts-list-year {
+  margin-top: var(--space-4);
+}
+.home-recent-more {
+  margin-top: var(--space-6);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 640px) {
+  /* prev-next stays two-column on mobile to preserve the symmetric
+   * layout; titles truncate via text-overflow ellipsis. No layout
+   * collapse. */
+}
+
+
+/* ===== prose.css ===== */
+/* ============================================================
+ * Prose — extracted in 05-04-e1.
+ *
+ * Lives independently from posts.css so that single-page
+ * content (about / cv / archive / future memo) can opt into
+ * the same Markdown typography without inheriting list/header
+ * conventions from the posts route.
+ *
+ * Token mapping (from earlier component vars to canonical names):
+ *   --text             → --color-fg
+ *   --muted            → --color-fg-muted
+ *   --border           → --color-border
+ *   --code-content-bg  → --color-bg-sunken
+ *   --code-border      → --color-border
+ *   --panel            → --color-bg-soft
+ *   --quote-pad        → var(--space-6)  (1.5rem)
+ *
+ * Pixel sizes (26 / 18 / 16 px etc.) are preserved as-is to
+ * keep visual parity with the prose heading hierarchy inside the
+ * .prose scope (does not affect base.css global headings).
+ * Not wrapped in @layer so Tailwind utilities still win.
+ * ============================================================ */
+
+.prose {
+  font-size: 15px;
+  color: var(--color-fg);
+  line-height: var(--leading-normal);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.prose img {
+  max-width: 75%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .prose img {
+    max-width: 92%;
+  }
+}
+
+@media (max-width: 640px) {
+  .prose img {
+    max-width: 100%;
+  }
+}
+
+.prose h1 {
+  font-size: 26px;
+  margin: 0 0 12px;
+}
+
+.prose h2 {
+  font-size: 18px;
+  margin: 42px 0 12px;
+}
+
+.prose h3 {
+  font-size: 16px;
+  margin: 28px 0 10px;
+}
+
+.prose p {
+  margin: 12px 0;
+}
+
+.prose blockquote {
+  margin: 1.2rem 0;
+  padding: 0.75rem var(--space-6);
+  background-color: var(--color-bg-sunken);
+  border-left: 3px solid var(--color-border);
+  color: var(--color-fg-muted);
+  font-size: 0.95em;
+}
+
+.prose blockquote p {
+  margin: 0;
+}
+
+.prose blockquote.pullquote {
+  position: relative;
+  border-left: 0;
+  border-right: 0;
+  overflow: visible;
+  background-color: var(--color-bg-sunken);
+  color: var(--color-fg);
+  font-size: 1.1em;
+  font-weight: 500;
+  font-style: normal;
+  padding: 1rem 1.6rem 0.5rem 1.8rem;
+  box-shadow: 0 1px 2px var(--color-border);
+}
+
+@media (max-width: 900px) {
+  .prose blockquote {
+    padding: 0.65rem var(--space-6);
+  }
+
+  .prose blockquote.pullquote {
+    padding: 0.9rem 1.35rem 0.5rem 1.55rem;
+  }
+}
+
+@supports (background: color-mix(in oklab, black, white)) {
+  .prose blockquote.pullquote {
+    background-color: color-mix(in oklab, var(--color-bg-sunken) 88%, var(--color-border));
+    box-shadow: 0 2px 6px color-mix(in oklab, var(--color-border) 70%, transparent);
+  }
+}
+
+.prose blockquote.pullquote::before {
+  content: "\201C";
+  position: absolute;
+  left: 0;
+  top: -1.1rem;
+  font-family: Georgia, "Times New Roman", "Noto Serif SC", serif;
+  font-size: 6.6rem;
+  line-height: 1;
+  color: var(--color-border);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+  transform: translateX(-0.6rem);
+}
+
+.prose blockquote.pullquote > * {
+  position: relative;
+  z-index: 1;
+}
+
+.prose blockquote.pullquote cite {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.9em;
+  font-style: normal;
+  color: var(--color-fg-muted);
+  text-align: right;
+}
+
+.prose code {
+  font-size: 0.9em;
+  background: var(--color-bg-sunken);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.prose pre {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-sunken);
+  max-width: 100%;
+}
+
+.prose pre code {
+  font-size: 0.92em;
+  background: transparent;
+  padding: 0;
+  border: none;
+}
+
+.prose ul.gallery {
+  margin: 1.2rem 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 900px) {
+  .prose ul.gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .prose ul.gallery.cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .prose ul.gallery.cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.prose ul.gallery > li {
+  margin: 0;
+}
+
+.prose ul.gallery figure {
+  margin: 0;
+}
+
+.prose ul.gallery figcaption {
+  line-height: 1.4;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 22px;
+}
+
+.prose li {
+  margin: 6px 0;
+}
+
+.prose a {
+  border-bottom-color: currentColor;
+}
+
+.prose table {
+  /* `display: block` makes the table itself behave like a scrollable
+   * block container so cell intrinsic widths (long headers, nowrap
+   * content) cannot stretch the page. Cells still lay out as a table
+   * inside — block here only governs the table's outer box.
+   * Without this, `width:100%` + `table-layout:auto` is not a hard
+   * constraint: when content forces columns wider than the parent,
+   * the table overflows and pushes the document horizontally. At
+   * desktop widths where the table fits, the rule is a no-op (no
+   * scrollbar appears). */
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+  margin: 1.35rem 0;
+  max-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-bg-sunken);
+  table-layout: auto;
+}
+
+.prose thead th {
+  font-weight: 600;
+  color: var(--color-fg);
+  background: var(--color-bg-soft);
+  white-space: nowrap;
+}
+
+.prose th,
+.prose td {
+  padding: 0.7rem 0.95rem;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+  text-align: left;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.prose th:not(:last-child),
+.prose td:not(:last-child) {
+  border-right: 1px solid var(--color-border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose th[align='center'],
+.prose td[align='center'] {
+  text-align: center;
+}
+
+.prose th[align='right'],
+.prose td[align='right'] {
+  text-align: right;
+}
+
+@supports (background: color-mix(in oklab, black, white)) {
+  .prose table {
+    box-shadow: 0 1px 2px color-mix(in oklab, var(--color-border) 82%, transparent);
+  }
+
+  .prose thead th {
+    background: color-mix(in oklab, var(--color-bg-soft) 78%, var(--color-bg-sunken));
+  }
+
+  .prose tbody tr:nth-child(even) td {
+    background: color-mix(in oklab, var(--color-bg-soft) 32%, var(--color-bg-sunken));
+  }
+}
+
+@media (max-width: 640px) {
+  .prose th,
+  .prose td {
+    padding: 0.6rem 0.8rem;
+  }
+}
+
+/* ============================================================
+ * Figure (markdown image) — 05-04-e7
+ * Lives inside .prose so leaf
+ * pages without prose typography keep default figure handling.
+ * The render-image hook wraps every block image in
+ *   <figure class="figure"><a data-lightbox><img></a><figcaption>
+ * so both element and class selectors target the same node.
+ * ============================================================ */
+
+.prose figure.figure,
+.prose figure {
+  margin: 18px 0;
+}
+
+.prose figure > a,
+.prose figure.figure > a {
+  display: block;
+  border-bottom: none;
+}
+
+.prose figure > :is(img, picture),
+.prose figure.figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: var(--radius-3);
+  border: 1px solid var(--color-border);
+}
+
+@media (max-width: 900px) {
+  .prose figure > :is(img, picture),
+  .prose figure.figure img {
+    max-width: 92%;
+  }
+}
+
+.prose figure > figcaption,
+.prose figure .figure-caption {
+  margin: 6px auto 0;
+  text-align: center;
+  font-size: 0.9em;
+  max-width: min(100%, 32rem);
+  font-family: var(--font-deco);
+  color: var(--color-fg-muted);
+}
+
+.prose figure .figure-caption-alt {
+  color: var(--color-fg-subtle);
+  font-style: italic;
+}
+
+@media (max-width: 900px) {
+  .prose figure > figcaption,
+  .prose figure .figure-caption {
+    font-size: 0.85em;
+  }
+}
+
+/* ============================================================
+ * Code-block + copy button — 05-04-e9
+ * `.code-block` wrapper is injected by code-copy.js around every
+ * `.prose pre`. The copy button shows on hover (or focus) at the
+ * top-right corner. is-copied state turns the icon accent red.
+ * ============================================================ */
+
+.prose .code-block {
+  position: relative;
+  margin: 1.5em 0;
+}
+
+.prose .code-block > pre {
+  margin: 0;
+}
+
+.code-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2);
+  background: var(--color-bg);
+  color: var(--color-fg-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.prose .code-block:hover .code-copy,
+.code-copy:focus-visible {
+  opacity: 1;
+}
+
+.code-copy:hover {
+  color: var(--color-fg);
+  border-color: var(--color-border-strong);
+}
+
+.code-copy:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.code-copy.is-copied {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+  opacity: 1;
+}
+
+.code-copy svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.code-copy .icon-check {
+  display: none;
+}
+
+.code-copy.is-copied .icon-copy {
+  display: none;
+}
+
+.code-copy.is-copied .icon-check {
+  display: block;
+}
+
+/* ============================================================
+ * Code-block fold — 05-08
+ * `.is-foldable` is added by code-copy.js to wrappers whose <pre>
+ * exceeds FOLD_THRESHOLD (400px). The wrapper clamps height,
+ * paints a gradient veil at the bottom, and parks an "expand"
+ * button on top of the veil. Toggling .is-expanded removes both.
+ * ============================================================ */
+
+.prose .code-block.is-foldable > pre {
+  max-height: 400px;
+  overflow: hidden;
+}
+
+.prose .code-block.is-foldable::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 96px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--color-bg-sunken)
+  );
+  pointer-events: none;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.prose .code-block.is-foldable.is-expanded > pre {
+  max-height: none;
+}
+
+.prose .code-block.is-foldable.is-expanded::after {
+  display: none;
+}
+
+.code-fold {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  padding: 4px 14px;
+  font-size: 12px;
+  font-family: var(--font-deco);
+  color: var(--color-fg-muted);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  z-index: 1;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
+}
+
+.code-fold:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.code-fold:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.prose .code-block.is-expanded .code-fold {
+  bottom: auto;
+  top: 8px;
+  left: auto;
+  right: 44px;
+  transform: none;
+}
+
+
+/* ===== lists.css ===== */
+/* ============================================================
+ * Lists — 05-04-e5
+ * Provides the `.list` flex column + `.list-item--link` cards
+ * used by /posts and (later) /archive listings.
+
+ * Token mapping (from earlier component vars to canonical names):
+ *   --text             → --color-fg
+ *   --muted            → --color-fg-muted
+ *   --border           → --color-border
+ *   --faint            → --color-fg-subtle
+ *   --code-header-bg   → --color-bg-soft   (hover background)
+ *   --card-pad         → var(--space-4)    (16px)
+ *
+ * `.meta-line` styles live in posts.css (added by 05-04-e2);
+ * archive-row variants and tag-search panel are intentionally
+ * deferred to 05-04-e6.
+ * ============================================================ */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: var(--space-4);
+}
+
+.list-item {
+  padding: 18px 0;
+}
+
+.list-item--link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: none;
+  border-radius: var(--radius-6);
+  padding: var(--space-4);
+  transition:
+    background var(--duration-fast) var(--ease-out);
+}
+
+.list-item--link:hover,
+.list-item--link:focus-visible {
+  background: var(--color-bg-soft);
+  border-bottom-color: transparent;
+  outline: 2px solid transparent;
+}
+
+.list-item--link:focus-visible {
+  outline-color: var(--color-accent);
+  outline-offset: 2px;
+}
+
+.list-item__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.list-item__heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.list-item__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-fg);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.list-item--link:hover .list-item__title,
+.list-item--link:focus-visible .list-item__title {
+  color: var(--color-accent);
+}
+
+.list-item__excerpt {
+  margin: 10px 0 0;
+  color: var(--color-fg-muted);
+  font-size: 15px;
+  line-height: 1.6;
+  font-family: var(--font-deco);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+/* Tighter meta-line spacing inside a card. */
+.list-item .meta-line {
+  margin-top: 12px;
+  margin-bottom: 0;
+  padding-top: 0;
+}
+
+/* ---------- Badge ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 7px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: var(--color-fg-muted);
+  background: var(--color-bg-soft);
+  position: relative;
+  top: 1px;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 900px) {
+  .list-item {
+    padding: 16px 0;
+  }
+
+  .list-item__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+/* ============================================================
+ * Page header (listing variant) — 05-04-e6
+ * Provides `.page-header` + `.page-heading` + `.page-actions` +
+ * `.page-subtitle` + `.icon-link`. Scoped to
+ * `.page-header--listing` so leaf pages (about / cv) using bare
+ * `.page-header` keep their current block layout (page.css).
+ * ============================================================ */
+
+.page-header--listing {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.page-header--listing .page-heading {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.page-header--listing .page-title {
+  margin: 0;
+}
+
+.page-header--listing .page-actions {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  align-self: baseline;
+}
+
+.page-header--listing .page-subtitle {
+  margin: 0;
+  color: var(--color-fg-muted);
+  font-family: var(--font-deco);
+  font-size: 14px;
+  font-weight: normal;
+}
+
+/* icon-link: ghost icon anchor used in page-actions (e.g. RSS).
+ * Distinct from .icon-button (in posts.css) which is a circular
+ * outlined button for reader-exit / theme toggle. */
+.page-header--listing .icon-link {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-3);
+  background: transparent;
+  color: var(--color-fg-muted);
+  border-bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
+}
+
+.page-header--listing .icon-link:hover,
+.page-header--listing .icon-link:focus-visible {
+  color: var(--color-fg);
+  background: var(--color-bg-soft);
+  border-bottom: 0;
+}
+
+.page-header--listing .icon-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.page-header--listing .icon-link svg,
+.page-header--listing .icon-link .icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+/* Stack the page-header into a column only on true phone-portrait widths.
+ * Above 640px the content area is wide enough to keep heading + RSS inline
+ * — at 700–900px the column layout left a thin "Posts / 4 posts / RSS"
+ * stack on the left with vast empty space to the right. */
+@media (max-width: 640px) {
+  .page-header--listing .page-heading {
+    /* Wrap title + count to a new line if the row gets tight, but keep
+     * the heading and RSS on the same flex row (no full column stack). */
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+}
+
+/* ============================================================
+ * Pagination — 05-04-e6
+ * `.pagination__inner` flex with prev / next links.
+ * `--next` pushes to the right via margin-left:auto.
+ * ============================================================ */
+
+.pagination {
+  margin-top: var(--space-6);
+  padding-top: var(--space-3);
+}
+
+.pagination__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.pagination__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-5);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-sunken);
+  color: var(--color-fg);
+  font-family: var(--font-deco);
+  font-size: 13px;
+  border-bottom: 1px solid var(--color-border);
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.pagination__link:hover,
+.pagination__link:focus-visible {
+  background: var(--color-bg-soft);
+  border-bottom-color: transparent;
+  outline: 2px solid transparent;
+}
+
+.pagination__link:focus-visible {
+  outline-color: var(--color-accent);
+  outline-offset: 2px;
+}
+
+.pagination__link--next {
+  margin-left: auto;
+}
+
+
+/* ===== page.css ===== */
+/* ============================================================
+ * Page header — T7
+ * Layout for single-page content (about / cv) — leaf pages that
+ * are not posts. Clean left-aligned title +
+ * italic description + bottom rule.
+ *
+ * T6 ships its own .post-header for posts/single.html (with meta
+ * line, prev/next, tags, reading-time). Keeping the two parallel
+ * but separate avoids cross-leaks when a posts-specific tweak is
+ * not wanted on about/cv.
+ * ============================================================ */
+
+.page-header {
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.page-title {
+  font-size: var(--text-3xl);
+  margin: 0 0 var(--space-2);
+}
+
+.page-desc {
+  margin: 0;
+  font-style: italic;
+  color: var(--color-fg-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+}
+
+
+/* ===== taxonomy.css ===== */
+/* ============================================================
+ * Taxonomy + archive — T8
+ * /tags/ tag cloud, /tags/<term>/ reuses posts list,
+ * /archive/ adds inline mini-tags into the existing item grid.
+ * ============================================================ */
+
+/* ---------- /tags/ index — tag cloud ---------- */
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.tag-cloud .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  color: var(--color-fg-muted);
+  /* override base.css dotted underline on links */
+  border-bottom: 1px solid var(--color-border);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+.tag-cloud .tag:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+.tag-count {
+  font-size: var(--text-xs);
+  color: var(--color-fg-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- /tags/<term>/ — back link ---------- */
+.back-link {
+  font-size: var(--text-sm);
+  color: var(--color-fg-muted);
+  border-bottom: 1px dashed var(--color-border-strong);
+}
+.back-link:hover {
+  color: var(--color-accent);
+}
+
+/* ---------- /archive/ — tags wrap under title inside .posts-item ----------
+ * .posts-item base grid is `4rem 1fr`. Tags share column 2 with the title
+ * but get pushed to a new grid row via `grid-column: 2`, so the title is
+ * never compressed by long tag lists. (Pre-05-08 the archive used a 3-col
+ * grid on desktop and only wrapped on mobile; that crowded the title and
+ * was retired.)
+ */
+.posts-item-tags {
+  grid-column: 2;
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-fg-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+}
+.tag-mini {
+  color: var(--color-fg-subtle);
+  border-bottom: none;
+}
+.tag-mini:hover {
+  color: var(--color-accent);
+}
+
+
+/* ===== components.css ===== */
+/* ============================================================
+ * Components — T9
+ * Callout / Pullquote / Figure / external-link mark.
+ * Targets are produced by:
+ *   shortcodes/callout.html, shortcodes/pullquote.html,
+ *   _default/_markup/render-image.html, _default/_markup/render-link.html
+ * ============================================================ */
+
+/* layer components flattened */
+  /* === Callout =============================================== */
+  .callout {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    margin: var(--space-6) 0;
+    border-radius: var(--radius-3);
+    border-left: 3px solid var(--color-border-strong);
+    background: var(--color-bg-soft);
+  }
+  .callout-icon {
+    color: var(--color-fg-muted);
+    /* Match icon's optical center to title's first-line center.
+     * Title line-height = --leading-normal (1.7) × 15px = 25.5px,
+     * so its optical center sits ~12.75px from the top of the line
+     * box. Icon SVG is 20px; with no top padding the visual center
+     * is at 10px. (25.5 - 20) / 2 ≈ 2.75px puts it at 12.75px. */
+    padding-top: 0.175rem;
+  }
+  .callout-icon svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+
+  .callout-note    { border-left-color: var(--color-fg-muted); }
+
+  /* tip / warn backgrounds are tinted overlays on top of the soft
+   * surface token so they adapt to dark mode automatically. Without
+   * this, hardcoded #f0f7f0 / #fff8e1 fights --color-fg in dark mode
+   * and renders near-invisible text. note / danger already use
+   * mode-aware tokens. */
+  .callout-tip     { border-left-color: #3a7d3a; background: color-mix(in srgb, #3a7d3a 12%, var(--color-bg-soft)); }
+  .callout-tip   .callout-icon { color: #3a7d3a; }
+
+  .callout-warn    { border-left-color: #b8860b; background: color-mix(in srgb, #b8860b 12%, var(--color-bg-soft)); }
+  .callout-warn  .callout-icon { color: #b8860b; }
+
+  .callout-danger  { border-left-color: var(--color-accent); background: var(--color-accent-soft); }
+  .callout-danger .callout-icon { color: var(--color-accent); }
+
+  /* === Pullquote ============================================ */
+  /* Pullquote styles moved to prose.css (see 05-04-e1/e8) as
+   * `.prose blockquote.pullquote`. The shortcode now outputs
+   * <blockquote class="pullquote"> + <cite> directly, matching
+   * the prose pullquote pattern. */
+
+  /* === Figure (markdown image) ============================== */
+  /* Figure styles moved to prose.css (see 05-04-e7) so they
+   * scope to .prose context. */
+
+  /* === External link arrow ================================== */
+  .external-mark {
+    display: inline-block;
+    margin-left: 0.15em;
+    font-size: 0.85em;
+    color: var(--color-fg-subtle);
+    vertical-align: super;
+    line-height: 0;
+  }
+
+  /* === WeChat QR popover ==================================== */
+  /* Inline OA name with a QR popover that reveals on hover (desktop)
+   * or focus (touch tap, since the wrapper carries tabindex="0").
+   * Token-driven, no JS. Source: shortcodes/wechat-qr.html */
+  .wechat-qr {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    cursor: pointer;
+    outline: none;
+  }
+  .wechat-qr-name {
+    border-bottom: 1px dashed var(--color-border-strong);
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+  }
+  .wechat-qr:hover .wechat-qr-name,
+  .wechat-qr:focus-visible .wechat-qr-name {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+  }
+  .wechat-qr-popover {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + var(--space-2));
+    transform: translateX(-50%) translateY(4px) scale(0.96);
+    transform-origin: bottom center;
+    width: 256px;            /* 240 img + 2 × var(--space-2) padding */
+    padding: var(--space-2);
+    background: var(--color-bg-soft);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-3);
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out),
+      visibility var(--duration-fast);
+    z-index: 20;
+    text-align: center;
+  }
+  .wechat-qr-popover img {
+    display: block;
+    width: 240px;
+    height: 240px;
+    /* Defeat `.prose img { max-width: 75% }` which would otherwise
+     * cap the QR to 75% of the popover, shrinking it again. Same
+     * for the auto margin which is harmless but redundant here. */
+    max-width: none;
+    margin: 0;
+    border-radius: var(--radius-2);
+    /* Keep QR on white so scanners read it cleanly even when the
+     * popover surface goes dark in dark-mode. */
+    background: #fff;
+  }
+  .wechat-qr-caption {
+    display: block;
+    margin-top: var(--space-1);
+    font-size: var(--text-xs);
+    color: var(--color-fg-muted);
+  }
+  .wechat-qr-popover::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--color-border-strong);
+  }
+  .wechat-qr:hover .wechat-qr-popover,
+  .wechat-qr:focus-within .wechat-qr-popover {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+  /* Mobile: anchor the popover to the trigger's right edge so a centered
+   * 256px panel cannot push the document wider than the viewport
+   * (WCAG 2.2 1.4.10 reflow). Desktop keeps the centered layout. */
+  @media (max-width: 640px) {
+    .wechat-qr-popover {
+      left: auto;
+      right: 0;
+      transform: translateY(4px) scale(0.96);
+      transform-origin: bottom right;
+    }
+    .wechat-qr:hover .wechat-qr-popover,
+    .wechat-qr:focus-within .wechat-qr-popover {
+      transform: translateY(0) scale(1);
+    }
+    .wechat-qr-popover::after { left: auto; right: 1rem; transform: none; }
+  }
+}
+
+/* Callout title margins live OUTSIDE @layer components on purpose.
+ * `.prose p { margin: 12px 0 }` in prose.css is unlayered (so Tailwind
+ * utilities can win), and unlayered rules beat any layered rule
+ * regardless of specificity. Without this escape, the title `<p>`
+ * picks up a 12px top margin and visually drops below the icon. */
+.callout-title {
+  font-weight: 600;
+  margin: 0 0 var(--space-1);
+}
+.callout-body > p:first-child { margin-top: 0; }
+.callout-body > p:last-child  { margin-bottom: 0; }
+
+
+/* ===== syntax.css ===== */
+/* ============================================================
+ * syntax.css — Chroma syntax highlighting (GitHub light + dark)
+ *
+ * Generated from `hugo gen chromastyles --style=github` and
+ * `--style=github-dark`, then scoped to match the site theme
+ * mechanism in variable.css:
+ *   - default: light
+ *   - @media (prefers-color-scheme: dark) on :root:not([data-theme="light"]): dark
+ *   - :root[data-theme="dark"]: dark (explicit override)
+ *
+ * Background-color rules are stripped — .prose pre already sets
+ * background to var(--color-bg-sunken) and we want syntax colors
+ * to layer on top of the site palette, not GitHub's grey.
+ *
+ * Deliberate divergence from upstream `chroma --style=github`:
+ *   - .err: dropped `background-color:#82071e` (kept only `color:#82071e`)
+ *     so partial code snippets (e.g. ```json with non-JSON head) don't
+ *     render a glaring red block in light mode. Mirrors dark's
+ *     color-only `.err`.
+ *   - .w: changed from `#fff` (clashed with --color-bg-sunken) to a
+ *     low-contrast neutral so whitespace is visible-but-quiet.
+ *   - Backfilled .ne / .l / .ld / .py / .gr / .gh / .gp / .gs / .gu / .gt
+ *     in the light block — these exist in `github-dark` but were absent
+ *     from `github`, leaving the light theme silently un-styled for those
+ *     tokens. Color values reuse the GitHub light palette already in this
+ *     file (no new hex codes introduced). Do NOT silently revert these by
+ *     re-running `hugo gen chromastyles` over this file.
+ *   - Symmetric backfill: 5 light-only tokens (.p / .na / .nx / .nb / .bp)
+ *     backfilled with container color #e6edf3 in BOTH dark blocks — `github`
+ *     light defines these (mostly #1f2328 dark gray) but `github-dark` does
+ *     not, so the light rules leaked into dark mode and rendered punctuation
+ *     / attributes / etc. nearly invisible on the dark background. .ge made
+ *     self-complete with explicit `color:#e6edf3` + retained italic (cascade
+ *     was already covering it via specificity, but the explicit color is
+ *     safer for future maintenance). .go deliberately kept at #8b949e per
+ *     `chroma --style=github-dark` upstream's REPL-output dimming convention
+ *     (visual hierarchy with .c comment grey). Do NOT silently revert these
+ *     either.
+ * ============================================================ */
+
+/* ---------- Light (default) ---------- */
+/* PreWrapper */ .chroma { -webkit-text-size-adjust:none }
+/* Error */ .chroma .err { color:#82071e }
+/* LineLink */ .chroma .lnlinks { outline:none;text-decoration:none;color:inherit }
+/* LineTableTD */ .chroma .lntd { vertical-align:top;padding:0;margin:0;border:0; }
+/* LineTable */ .chroma .lntable { border-spacing:0;padding:0;margin:0;border:0; }
+/* LineHighlight */ .chroma .hl { background-color:#dedede }
+/* LineNumbersTable */ .chroma .lnt { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f }
+/* LineNumbers */ .chroma .ln { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f }
+/* Line */ .chroma .line { display:flex; }
+/* Keyword */ .chroma .k { color:#cf222e }
+/* KeywordConstant */ .chroma .kc { color:#cf222e }
+/* KeywordDeclaration */ .chroma .kd { color:#cf222e }
+/* KeywordNamespace */ .chroma .kn { color:#cf222e }
+/* KeywordPseudo */ .chroma .kp { color:#cf222e }
+/* KeywordReserved */ .chroma .kr { color:#cf222e }
+/* KeywordType */ .chroma .kt { color:#cf222e }
+/* NameAttribute */ .chroma .na { color:#1f2328 }
+/* NameClass */ .chroma .nc { color:#1f2328 }
+/* NameConstant */ .chroma .no { color:#0550ae }
+/* NameDecorator */ .chroma .nd { color:#0550ae }
+/* NameEntity */ .chroma .ni { color:#6639ba }
+/* NameException */ .chroma .ne { color:#cf222e;font-weight:bold }
+/* NameLabel */ .chroma .nl { color:#900;font-weight:bold }
+/* NameNamespace */ .chroma .nn { color:#24292e }
+/* NameProperty */ .chroma .py { color:#0550ae }
+/* NameOther */ .chroma .nx { color:#1f2328 }
+/* NameTag */ .chroma .nt { color:#0550ae }
+/* NameBuiltin */ .chroma .nb { color:#6639ba }
+/* NameBuiltinPseudo */ .chroma .bp { color:#6a737d }
+/* NameVariable */ .chroma .nv { color:#953800 }
+/* NameVariableClass */ .chroma .vc { color:#953800 }
+/* NameVariableGlobal */ .chroma .vg { color:#953800 }
+/* NameVariableInstance */ .chroma .vi { color:#953800 }
+/* NameVariableMagic */ .chroma .vm { color:#953800 }
+/* NameFunction */ .chroma .nf { color:#6639ba }
+/* NameFunctionMagic */ .chroma .fm { color:#6639ba }
+/* Literal */ .chroma .l { color:#0a3069 }
+/* LiteralDate */ .chroma .ld { color:#0550ae }
+/* LiteralString */ .chroma .s { color:#0a3069 }
+/* LiteralStringAffix */ .chroma .sa { color:#0a3069 }
+/* LiteralStringBacktick */ .chroma .sb { color:#0a3069 }
+/* LiteralStringChar */ .chroma .sc { color:#0a3069 }
+/* LiteralStringDelimiter */ .chroma .dl { color:#0a3069 }
+/* LiteralStringDoc */ .chroma .sd { color:#0a3069 }
+/* LiteralStringDouble */ .chroma .s2 { color:#0a3069 }
+/* LiteralStringEscape */ .chroma .se { color:#0a3069 }
+/* LiteralStringHeredoc */ .chroma .sh { color:#0a3069 }
+/* LiteralStringInterpol */ .chroma .si { color:#0a3069 }
+/* LiteralStringOther */ .chroma .sx { color:#0a3069 }
+/* LiteralStringRegex */ .chroma .sr { color:#0a3069 }
+/* LiteralStringSingle */ .chroma .s1 { color:#0a3069 }
+/* LiteralStringSymbol */ .chroma .ss { color:#032f62 }
+/* LiteralNumber */ .chroma .m { color:#0550ae }
+/* LiteralNumberBin */ .chroma .mb { color:#0550ae }
+/* LiteralNumberFloat */ .chroma .mf { color:#0550ae }
+/* LiteralNumberHex */ .chroma .mh { color:#0550ae }
+/* LiteralNumberInteger */ .chroma .mi { color:#0550ae }
+/* LiteralNumberIntegerLong */ .chroma .il { color:#0550ae }
+/* LiteralNumberOct */ .chroma .mo { color:#0550ae }
+/* Operator */ .chroma .o { color:#0550ae }
+/* OperatorWord */ .chroma .ow { color:#0550ae }
+/* Punctuation */ .chroma .p { color:#1f2328 }
+/* Comment */ .chroma .c { color:#57606a }
+/* CommentHashbang */ .chroma .ch { color:#57606a }
+/* CommentMultiline */ .chroma .cm { color:#57606a }
+/* CommentSingle */ .chroma .c1 { color:#57606a }
+/* CommentSpecial */ .chroma .cs { color:#57606a }
+/* CommentPreproc */ .chroma .cp { color:#57606a }
+/* CommentPreprocFile */ .chroma .cpf { color:#57606a }
+/* GenericDeleted */ .chroma .gd { color:#82071e;background-color:#ffebe9 }
+/* GenericEmph */ .chroma .ge { color:#1f2328 }
+/* GenericError */ .chroma .gr { color:#82071e }
+/* GenericHeading */ .chroma .gh { color:#0550ae;font-weight:bold }
+/* GenericInserted */ .chroma .gi { color:#116329;background-color:#dafbe1 }
+/* GenericOutput */ .chroma .go { color:#1f2328 }
+/* GenericPrompt */ .chroma .gp { color:#57606a }
+/* GenericStrong */ .chroma .gs { font-weight:bold }
+/* GenericSubheading */ .chroma .gu { color:#0550ae }
+/* GenericTraceback */ .chroma .gt { color:#cf222e }
+/* GenericUnderline */ .chroma .gl { text-decoration:underline }
+/* TextWhitespace */ .chroma .w { color:#d6d3d1 }
+
+/* ---------- Dark (system preference, unless [data-theme="light"]) ---------- */
+@media (prefers-color-scheme: dark) {
+  /* PreWrapper */ :root:not([data-theme="light"]) .chroma { color:#e6edf3;-webkit-text-size-adjust:none }
+  /* Error */ :root:not([data-theme="light"]) .chroma .err { color:#f85149 }
+  /* LineLink */ :root:not([data-theme="light"]) .chroma .lnlinks { outline:none;text-decoration:none;color:inherit }
+  /* LineTableTD */ :root:not([data-theme="light"]) .chroma .lntd { vertical-align:top;padding:0;margin:0;border:0; }
+  /* LineTable */ :root:not([data-theme="light"]) .chroma .lntable { border-spacing:0;padding:0;margin:0;border:0; }
+  /* LineHighlight */ :root:not([data-theme="light"]) .chroma .hl { background-color:#6e7681 }
+  /* LineNumbersTable */ :root:not([data-theme="light"]) .chroma .lnt { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#737679 }
+  /* LineNumbers */ :root:not([data-theme="light"]) .chroma .ln { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#6e7681 }
+  /* Line */ :root:not([data-theme="light"]) .chroma .line { display:flex; }
+  /* Keyword */ :root:not([data-theme="light"]) .chroma .k { color:#ff7b72 }
+  /* KeywordConstant */ :root:not([data-theme="light"]) .chroma .kc { color:#79c0ff }
+  /* KeywordDeclaration */ :root:not([data-theme="light"]) .chroma .kd { color:#ff7b72 }
+  /* KeywordNamespace */ :root:not([data-theme="light"]) .chroma .kn { color:#ff7b72 }
+  /* KeywordPseudo */ :root:not([data-theme="light"]) .chroma .kp { color:#79c0ff }
+  /* KeywordReserved */ :root:not([data-theme="light"]) .chroma .kr { color:#ff7b72 }
+  /* KeywordType */ :root:not([data-theme="light"]) .chroma .kt { color:#ff7b72 }
+  /* NameAttribute */ :root:not([data-theme="light"]) .chroma .na { color:#e6edf3 }
+  /* NameClass */ :root:not([data-theme="light"]) .chroma .nc { color:#f0883e;font-weight:bold }
+  /* NameConstant */ :root:not([data-theme="light"]) .chroma .no { color:#79c0ff;font-weight:bold }
+  /* NameDecorator */ :root:not([data-theme="light"]) .chroma .nd { color:#d2a8ff;font-weight:bold }
+  /* NameEntity */ :root:not([data-theme="light"]) .chroma .ni { color:#ffa657 }
+  /* NameException */ :root:not([data-theme="light"]) .chroma .ne { color:#f0883e;font-weight:bold }
+  /* NameLabel */ :root:not([data-theme="light"]) .chroma .nl { color:#79c0ff;font-weight:bold }
+  /* NameNamespace */ :root:not([data-theme="light"]) .chroma .nn { color:#ff7b72 }
+  /* NameProperty */ :root:not([data-theme="light"]) .chroma .py { color:#79c0ff }
+  /* NameOther */ :root:not([data-theme="light"]) .chroma .nx { color:#e6edf3 }
+  /* NameTag */ :root:not([data-theme="light"]) .chroma .nt { color:#7ee787 }
+  /* NameBuiltin */ :root:not([data-theme="light"]) .chroma .nb { color:#e6edf3 }
+  /* NameBuiltinPseudo */ :root:not([data-theme="light"]) .chroma .bp { color:#e6edf3 }
+  /* NameVariable */ :root:not([data-theme="light"]) .chroma .nv { color:#79c0ff }
+  /* NameVariableClass */ :root:not([data-theme="light"]) .chroma .vc { color:#79c0ff }
+  /* NameVariableGlobal */ :root:not([data-theme="light"]) .chroma .vg { color:#79c0ff }
+  /* NameVariableInstance */ :root:not([data-theme="light"]) .chroma .vi { color:#79c0ff }
+  /* NameVariableMagic */ :root:not([data-theme="light"]) .chroma .vm { color:#79c0ff }
+  /* NameFunction */ :root:not([data-theme="light"]) .chroma .nf { color:#d2a8ff;font-weight:bold }
+  /* NameFunctionMagic */ :root:not([data-theme="light"]) .chroma .fm { color:#d2a8ff;font-weight:bold }
+  /* Literal */ :root:not([data-theme="light"]) .chroma .l { color:#a5d6ff }
+  /* LiteralDate */ :root:not([data-theme="light"]) .chroma .ld { color:#79c0ff }
+  /* LiteralString */ :root:not([data-theme="light"]) .chroma .s { color:#a5d6ff }
+  /* LiteralStringAffix */ :root:not([data-theme="light"]) .chroma .sa { color:#79c0ff }
+  /* LiteralStringBacktick */ :root:not([data-theme="light"]) .chroma .sb { color:#a5d6ff }
+  /* LiteralStringChar */ :root:not([data-theme="light"]) .chroma .sc { color:#a5d6ff }
+  /* LiteralStringDelimiter */ :root:not([data-theme="light"]) .chroma .dl { color:#79c0ff }
+  /* LiteralStringDoc */ :root:not([data-theme="light"]) .chroma .sd { color:#a5d6ff }
+  /* LiteralStringDouble */ :root:not([data-theme="light"]) .chroma .s2 { color:#a5d6ff }
+  /* LiteralStringEscape */ :root:not([data-theme="light"]) .chroma .se { color:#79c0ff }
+  /* LiteralStringHeredoc */ :root:not([data-theme="light"]) .chroma .sh { color:#79c0ff }
+  /* LiteralStringInterpol */ :root:not([data-theme="light"]) .chroma .si { color:#a5d6ff }
+  /* LiteralStringOther */ :root:not([data-theme="light"]) .chroma .sx { color:#a5d6ff }
+  /* LiteralStringRegex */ :root:not([data-theme="light"]) .chroma .sr { color:#79c0ff }
+  /* LiteralStringSingle */ :root:not([data-theme="light"]) .chroma .s1 { color:#a5d6ff }
+  /* LiteralStringSymbol */ :root:not([data-theme="light"]) .chroma .ss { color:#a5d6ff }
+  /* LiteralNumber */ :root:not([data-theme="light"]) .chroma .m { color:#a5d6ff }
+  /* LiteralNumberBin */ :root:not([data-theme="light"]) .chroma .mb { color:#a5d6ff }
+  /* LiteralNumberFloat */ :root:not([data-theme="light"]) .chroma .mf { color:#a5d6ff }
+  /* LiteralNumberHex */ :root:not([data-theme="light"]) .chroma .mh { color:#a5d6ff }
+  /* LiteralNumberInteger */ :root:not([data-theme="light"]) .chroma .mi { color:#a5d6ff }
+  /* LiteralNumberIntegerLong */ :root:not([data-theme="light"]) .chroma .il { color:#a5d6ff }
+  /* LiteralNumberOct */ :root:not([data-theme="light"]) .chroma .mo { color:#a5d6ff }
+  /* Operator */ :root:not([data-theme="light"]) .chroma .o { color:#ff7b72;font-weight:bold }
+  /* OperatorWord */ :root:not([data-theme="light"]) .chroma .ow { color:#ff7b72;font-weight:bold }
+  /* Punctuation */ :root:not([data-theme="light"]) .chroma .p { color:#e6edf3 }
+  /* Comment */ :root:not([data-theme="light"]) .chroma .c { color:#8b949e;font-style:italic }
+  /* CommentHashbang */ :root:not([data-theme="light"]) .chroma .ch { color:#8b949e;font-style:italic }
+  /* CommentMultiline */ :root:not([data-theme="light"]) .chroma .cm { color:#8b949e;font-style:italic }
+  /* CommentSingle */ :root:not([data-theme="light"]) .chroma .c1 { color:#8b949e;font-style:italic }
+  /* CommentSpecial */ :root:not([data-theme="light"]) .chroma .cs { color:#8b949e;font-weight:bold;font-style:italic }
+  /* CommentPreproc */ :root:not([data-theme="light"]) .chroma .cp { color:#8b949e;font-weight:bold;font-style:italic }
+  /* CommentPreprocFile */ :root:not([data-theme="light"]) .chroma .cpf { color:#8b949e;font-weight:bold;font-style:italic }
+  /* GenericDeleted */ :root:not([data-theme="light"]) .chroma .gd { color:#ffa198;background-color:#490202 }
+  /* GenericEmph */ :root:not([data-theme="light"]) .chroma .ge { color:#e6edf3;font-style:italic }
+  /* GenericError */ :root:not([data-theme="light"]) .chroma .gr { color:#ffa198 }
+  /* GenericHeading */ :root:not([data-theme="light"]) .chroma .gh { color:#79c0ff;font-weight:bold }
+  /* GenericInserted */ :root:not([data-theme="light"]) .chroma .gi { color:#56d364;background-color:#0f5323 }
+  /* GenericOutput */ :root:not([data-theme="light"]) .chroma .go { color:#8b949e }
+  /* GenericPrompt */ :root:not([data-theme="light"]) .chroma .gp { color:#8b949e }
+  /* GenericStrong */ :root:not([data-theme="light"]) .chroma .gs { font-weight:bold }
+  /* GenericSubheading */ :root:not([data-theme="light"]) .chroma .gu { color:#79c0ff }
+  /* GenericTraceback */ :root:not([data-theme="light"]) .chroma .gt { color:#ff7b72 }
+  /* GenericUnderline */ :root:not([data-theme="light"]) .chroma .gl { text-decoration:underline }
+  /* TextWhitespace */ :root:not([data-theme="light"]) .chroma .w { color:#6e7681 }
+}
+
+/* ---------- Dark (explicit toggle) ---------- */
+/* PreWrapper */ :root[data-theme="dark"] .chroma { color:#e6edf3;-webkit-text-size-adjust:none }
+/* Error */ :root[data-theme="dark"] .chroma .err { color:#f85149 }
+/* LineLink */ :root[data-theme="dark"] .chroma .lnlinks { outline:none;text-decoration:none;color:inherit }
+/* LineTableTD */ :root[data-theme="dark"] .chroma .lntd { vertical-align:top;padding:0;margin:0;border:0; }
+/* LineTable */ :root[data-theme="dark"] .chroma .lntable { border-spacing:0;padding:0;margin:0;border:0; }
+/* LineHighlight */ :root[data-theme="dark"] .chroma .hl { background-color:#6e7681 }
+/* LineNumbersTable */ :root[data-theme="dark"] .chroma .lnt { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#737679 }
+/* LineNumbers */ :root[data-theme="dark"] .chroma .ln { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#6e7681 }
+/* Line */ :root[data-theme="dark"] .chroma .line { display:flex; }
+/* Keyword */ :root[data-theme="dark"] .chroma .k { color:#ff7b72 }
+/* KeywordConstant */ :root[data-theme="dark"] .chroma .kc { color:#79c0ff }
+/* KeywordDeclaration */ :root[data-theme="dark"] .chroma .kd { color:#ff7b72 }
+/* KeywordNamespace */ :root[data-theme="dark"] .chroma .kn { color:#ff7b72 }
+/* KeywordPseudo */ :root[data-theme="dark"] .chroma .kp { color:#79c0ff }
+/* KeywordReserved */ :root[data-theme="dark"] .chroma .kr { color:#ff7b72 }
+/* KeywordType */ :root[data-theme="dark"] .chroma .kt { color:#ff7b72 }
+/* NameAttribute */ :root[data-theme="dark"] .chroma .na { color:#e6edf3 }
+/* NameClass */ :root[data-theme="dark"] .chroma .nc { color:#f0883e;font-weight:bold }
+/* NameConstant */ :root[data-theme="dark"] .chroma .no { color:#79c0ff;font-weight:bold }
+/* NameDecorator */ :root[data-theme="dark"] .chroma .nd { color:#d2a8ff;font-weight:bold }
+/* NameEntity */ :root[data-theme="dark"] .chroma .ni { color:#ffa657 }
+/* NameException */ :root[data-theme="dark"] .chroma .ne { color:#f0883e;font-weight:bold }
+/* NameLabel */ :root[data-theme="dark"] .chroma .nl { color:#79c0ff;font-weight:bold }
+/* NameNamespace */ :root[data-theme="dark"] .chroma .nn { color:#ff7b72 }
+/* NameProperty */ :root[data-theme="dark"] .chroma .py { color:#79c0ff }
+/* NameOther */ :root[data-theme="dark"] .chroma .nx { color:#e6edf3 }
+/* NameTag */ :root[data-theme="dark"] .chroma .nt { color:#7ee787 }
+/* NameBuiltin */ :root[data-theme="dark"] .chroma .nb { color:#e6edf3 }
+/* NameBuiltinPseudo */ :root[data-theme="dark"] .chroma .bp { color:#e6edf3 }
+/* NameVariable */ :root[data-theme="dark"] .chroma .nv { color:#79c0ff }
+/* NameVariableClass */ :root[data-theme="dark"] .chroma .vc { color:#79c0ff }
+/* NameVariableGlobal */ :root[data-theme="dark"] .chroma .vg { color:#79c0ff }
+/* NameVariableInstance */ :root[data-theme="dark"] .chroma .vi { color:#79c0ff }
+/* NameVariableMagic */ :root[data-theme="dark"] .chroma .vm { color:#79c0ff }
+/* NameFunction */ :root[data-theme="dark"] .chroma .nf { color:#d2a8ff;font-weight:bold }
+/* NameFunctionMagic */ :root[data-theme="dark"] .chroma .fm { color:#d2a8ff;font-weight:bold }
+/* Literal */ :root[data-theme="dark"] .chroma .l { color:#a5d6ff }
+/* LiteralDate */ :root[data-theme="dark"] .chroma .ld { color:#79c0ff }
+/* LiteralString */ :root[data-theme="dark"] .chroma .s { color:#a5d6ff }
+/* LiteralStringAffix */ :root[data-theme="dark"] .chroma .sa { color:#79c0ff }
+/* LiteralStringBacktick */ :root[data-theme="dark"] .chroma .sb { color:#a5d6ff }
+/* LiteralStringChar */ :root[data-theme="dark"] .chroma .sc { color:#a5d6ff }
+/* LiteralStringDelimiter */ :root[data-theme="dark"] .chroma .dl { color:#79c0ff }
+/* LiteralStringDoc */ :root[data-theme="dark"] .chroma .sd { color:#a5d6ff }
+/* LiteralStringDouble */ :root[data-theme="dark"] .chroma .s2 { color:#a5d6ff }
+/* LiteralStringEscape */ :root[data-theme="dark"] .chroma .se { color:#79c0ff }
+/* LiteralStringHeredoc */ :root[data-theme="dark"] .chroma .sh { color:#79c0ff }
+/* LiteralStringInterpol */ :root[data-theme="dark"] .chroma .si { color:#a5d6ff }
+/* LiteralStringOther */ :root[data-theme="dark"] .chroma .sx { color:#a5d6ff }
+/* LiteralStringRegex */ :root[data-theme="dark"] .chroma .sr { color:#79c0ff }
+/* LiteralStringSingle */ :root[data-theme="dark"] .chroma .s1 { color:#a5d6ff }
+/* LiteralStringSymbol */ :root[data-theme="dark"] .chroma .ss { color:#a5d6ff }
+/* LiteralNumber */ :root[data-theme="dark"] .chroma .m { color:#a5d6ff }
+/* LiteralNumberBin */ :root[data-theme="dark"] .chroma .mb { color:#a5d6ff }
+/* LiteralNumberFloat */ :root[data-theme="dark"] .chroma .mf { color:#a5d6ff }
+/* LiteralNumberHex */ :root[data-theme="dark"] .chroma .mh { color:#a5d6ff }
+/* LiteralNumberInteger */ :root[data-theme="dark"] .chroma .mi { color:#a5d6ff }
+/* LiteralNumberIntegerLong */ :root[data-theme="dark"] .chroma .il { color:#a5d6ff }
+/* LiteralNumberOct */ :root[data-theme="dark"] .chroma .mo { color:#a5d6ff }
+/* Operator */ :root[data-theme="dark"] .chroma .o { color:#ff7b72;font-weight:bold }
+/* OperatorWord */ :root[data-theme="dark"] .chroma .ow { color:#ff7b72;font-weight:bold }
+/* Punctuation */ :root[data-theme="dark"] .chroma .p { color:#e6edf3 }
+/* Comment */ :root[data-theme="dark"] .chroma .c { color:#8b949e;font-style:italic }
+/* CommentHashbang */ :root[data-theme="dark"] .chroma .ch { color:#8b949e;font-style:italic }
+/* CommentMultiline */ :root[data-theme="dark"] .chroma .cm { color:#8b949e;font-style:italic }
+/* CommentSingle */ :root[data-theme="dark"] .chroma .c1 { color:#8b949e;font-style:italic }
+/* CommentSpecial */ :root[data-theme="dark"] .chroma .cs { color:#8b949e;font-weight:bold;font-style:italic }
+/* CommentPreproc */ :root[data-theme="dark"] .chroma .cp { color:#8b949e;font-weight:bold;font-style:italic }
+/* CommentPreprocFile */ :root[data-theme="dark"] .chroma .cpf { color:#8b949e;font-weight:bold;font-style:italic }
+/* GenericDeleted */ :root[data-theme="dark"] .chroma .gd { color:#ffa198;background-color:#490202 }
+/* GenericEmph */ :root[data-theme="dark"] .chroma .ge { color:#e6edf3;font-style:italic }
+/* GenericError */ :root[data-theme="dark"] .chroma .gr { color:#ffa198 }
+/* GenericHeading */ :root[data-theme="dark"] .chroma .gh { color:#79c0ff;font-weight:bold }
+/* GenericInserted */ :root[data-theme="dark"] .chroma .gi { color:#56d364;background-color:#0f5323 }
+/* GenericOutput */ :root[data-theme="dark"] .chroma .go { color:#8b949e }
+/* GenericPrompt */ :root[data-theme="dark"] .chroma .gp { color:#8b949e }
+/* GenericStrong */ :root[data-theme="dark"] .chroma .gs { font-weight:bold }
+/* GenericSubheading */ :root[data-theme="dark"] .chroma .gu { color:#79c0ff }
+/* GenericTraceback */ :root[data-theme="dark"] .chroma .gt { color:#ff7b72 }
+/* GenericUnderline */ :root[data-theme="dark"] .chroma .gl { text-decoration:underline }
+/* TextWhitespace */ :root[data-theme="dark"] .chroma .w { color:#6e7681 }
+
+
+/* ===== toc.css ===== */
+/* ============================================================
+ * Right TOC — Notion-style hover panel (05-03-c2)
+ *
+ * Viewport-fixed at right edge, vertically centered. Default state
+ * shows a thin bar stack — width encodes heading depth. Hovering or
+ * focusing inside the panel widens it and reveals labeled links.
+ * Active section (set by toc.js) is highlighted.
+ *
+ * Layout philosophy: TOC does NOT participate in the .shell grid.
+ * Parent PRD's old "3-col grid + --shell-max bump" was superseded —
+ * this is a floating panel only. See task 05-03-c2-right-toc-module.
+ *
+ * Visibility:
+ *   post has ≥ 2 headings, viewport ≥ 1024px     → visible
+ *   viewport ≤ 1023px                            → hidden (mobile reclaim)
+ *   body.immersive-page (reading mode)           → hidden
+ *   posts with < 2 headings                      → not rendered (partial bail)
+ *
+ * Mobile rationale: on touch viewports the right-edge bar stack
+ * costs ~17% of horizontal real estate (48px panel + 16px shell
+ * gutter on a 375px screen) for a hover-driven affordance that
+ * doesn't translate to touch — taps fall through to the anchor and
+ * never expand the panel. We yield it on mobile and rely on
+ * top-to-bottom reading; desktop ≥1024px keeps the Notion-style
+ * right-edge interaction.
+ * ============================================================ */
+
+.toc {
+  /* Viewport-fixed, right edge, vertically centered. */
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  z-index: 40;             /* above content; below modals/lightbox */
+
+  /* Layout: a tight vertical stack of bars/links. The *expanded*
+   * panel width is `--toc-panel-w`; collapsed width is just enough
+   * for the longest bar (--toc-bar-h2) plus right padding. */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;   /* bars hug the right edge */
+  gap: var(--space-2);     /* 8px between bars */
+
+  width: calc(var(--toc-bar-h2) + var(--space-6)); /* 24 + 24 = 48px collapsed */
+  max-height: calc(100vh - 2 * var(--space-6));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-3) var(--space-4);          /* 12px 16px */
+
+  /* Background hidden in collapsed state; appears on expand. */
+  background: transparent;
+  border-radius: var(--radius-3) 0 0 var(--radius-3);
+  box-shadow: none;
+
+  /* Smooth expand. Reduced-motion override below. */
+  transition:
+    width var(--duration-normal) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-normal) var(--ease-out),
+    padding var(--duration-normal) var(--ease-out);
+}
+
+.toc-link {
+  /* The clickable wrapper for one heading.
+   * Collapsed: only the .toc-bar inside is visible.
+   * Expanded: .toc-label slides in to the left of the bar. */
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;  /* bar hugs the right; label expands left */
+  gap: var(--space-3);
+
+  width: 100%;
+  min-height: 16px;            /* generous click target across depths */
+
+  text-decoration: none;
+  color: var(--color-fg-muted);
+  font-family: var(--font-system);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+
+  /* Outline reset — re-enabled on focus-visible. */
+  outline: none;
+}
+
+.toc-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-1);
+}
+
+/* ----- Bar (collapsed-state visual) ----- */
+.toc-bar {
+  flex: 0 0 auto;
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-fg-muted);
+  opacity: 0.45;
+
+  transition:
+    width var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+.toc-link[data-depth="2"] .toc-bar { width: var(--toc-bar-h2); }
+.toc-link[data-depth="3"] .toc-bar { width: var(--toc-bar-h3); }
+.toc-link[data-depth="4"] .toc-bar { width: var(--toc-bar-h4); }
+
+/* ----- Label (expanded-state visual) ----- */
+.toc-label {
+  /* Hidden by default; revealed on hover/focus-within of `.toc`. */
+  flex: 1 1 auto;
+  min-width: 0;            /* allow truncation */
+
+  opacity: 0;
+  transform: translateX(8px);
+  pointer-events: none;    /* don't intercept hover until expanded */
+
+  /* Single-line truncation — long Chinese titles otherwise wrap. */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  /* Indent by depth so hierarchy reads visually. */
+  text-align: left;
+
+  transition:
+    opacity var(--duration-normal) var(--ease-out),
+    transform var(--duration-normal) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.toc-link[data-depth="3"] .toc-label { padding-left: 14px; }
+.toc-link[data-depth="4"] .toc-label { padding-left: 28px; }
+
+/* ----- Hover / focus state — expand the panel ----- */
+.toc:hover,
+.toc:focus-within {
+  width: var(--toc-panel-w);
+  background: var(--color-bg-soft);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-4) var(--space-5);
+}
+
+.toc:hover .toc-link,
+.toc:focus-within .toc-link {
+  justify-content: flex-start;  /* label leads, bar trails */
+}
+
+.toc:hover .toc-bar,
+.toc:focus-within .toc-bar {
+  /* Bars become subtle ticks — depth is now encoded in label indent. */
+  opacity: 0.25;
+}
+
+.toc:hover .toc-label,
+.toc:focus-within .toc-label {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+/* ----- Hover affordance for individual links inside expanded panel ----- */
+.toc:hover .toc-link:hover .toc-label,
+.toc:focus-within .toc-link:hover .toc-label,
+.toc:focus-within .toc-link:focus-visible .toc-label {
+  color: var(--color-fg);
+}
+
+/* ----- Active state — set by toc.js IntersectionObserver ----- */
+.toc-link.is-active .toc-bar {
+  background: var(--color-accent);
+  opacity: 1;
+  /* +2px width signal; absolute pixels (not depth-relative) keep the
+   * "currently here" cue strong even on H4. */
+  width: calc(var(--toc-bar-h2) + 2px);
+}
+.toc-link.is-active[data-depth="3"] .toc-bar { width: calc(var(--toc-bar-h3) + 2px); }
+.toc-link.is-active[data-depth="4"] .toc-bar { width: calc(var(--toc-bar-h4) + 2px); }
+
+.toc-link.is-active .toc-label {
+  color: var(--color-fg);
+  font-weight: 500;
+}
+
+/* ----- Hide on immersive mode (user-opt-in reading mode) ----- */
+body.immersive-page .toc { display: none; }
+
+/* ----- Hide on narrow viewports (touch / mobile) -----
+ * Restores full content width on ≤1023px. See file header for why
+ * the right-edge panel doesn't earn its keep on touch. */
+@media (max-width: 1023px) {
+  .toc { display: none; }
+}
+
+/* ----- Reduced-motion: instant transitions ----- */
+@media (prefers-reduced-motion: reduce) {
+  .toc,
+  .toc-bar,
+  .toc-label {
+    transition: none;
+  }
+}
+
+
+/* ===== interactive.css ===== */
+/* T10/S2: lightbox interactive styles. (Legacy `:root.reading-mode`
+ * system retired — reader-mode is now driven by `body.immersive-page`
+ * via immersive.js + posts.css. See posts.css `body.immersive-page`
+ * rules and assets/js/immersive.js for the surviving implementation.) */
+
+/* === Lightbox === */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 0.85);
+  padding: var(--space-8);
+}
+.lightbox-overlay.is-open {
+  display: flex;
+  flex-direction: column;
+}
+.lightbox-img {
+  max-width: 90vw;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: var(--radius-3);
+}
+.lightbox-caption {
+  color: rgb(255 255 255 / 0.7);
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  text-align: center;
+  max-width: 90vw;
+}
+.lightbox-overlay button {
+  position: absolute;
+  background: transparent;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  color: white;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox-overlay button:hover { background: rgb(255 255 255 / 0.15); }
+.lightbox-overlay button:disabled { opacity: 0.3; cursor: default; }
+.lightbox-close { top: var(--space-6); right: var(--space-6); }
+.lightbox-prev  { top: 50%; left: var(--space-6); transform: translateY(-50%); }
+.lightbox-next  { top: 50%; right: var(--space-6); transform: translateY(-50%); }
+
+
+/* ===== search.css ===== */
+/* 05-06-s2: ⌘K search modal.
+ *
+ * Layout: viewport-fixed overlay with centered panel. Mobile (≤640px)
+ * widens panel to full screen. Tokens: reuse shell color/radius/space —
+ * no new tokens. Backdrop uses semi-opaque fg-muted for both themes
+ * since accent-soft would tint warm in light, cold in dark. */
+
+.search-modal[hidden] {
+  display: none;
+}
+
+.search-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgb(0 0 0 / 0.4);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: clamp(var(--space-8), 12vh, var(--space-16));
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+  /* Smooth open/close — paired with .is-open below. */
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.search-modal.is-open {
+  opacity: 1;
+}
+
+.search-modal__panel {
+  width: 100%;
+  max-width: 640px;
+  max-height: min(70vh, 560px);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-5);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.search-modal__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.search-modal__icon {
+  display: inline-flex;
+  color: var(--color-fg-subtle);
+}
+.search-modal__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.search-input {
+  flex: 1 1 auto;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-fg);
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+  padding: var(--space-2) 0;
+}
+.search-input::placeholder {
+  color: var(--color-fg-subtle);
+}
+/* Hide the native search clear (X) button — we have our own close button. */
+.search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--color-fg-muted);
+  cursor: pointer;
+  padding: var(--space-1);
+  border-radius: var(--radius-2);
+  transition: color var(--duration-fast) var(--ease-out),
+              background-color var(--duration-fast) var(--ease-out);
+}
+.search-close:hover,
+.search-close:focus-visible {
+  color: var(--color-accent);
+  background: var(--color-bg-soft);
+  outline: none;
+}
+.search-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.search-results {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: var(--space-2);
+  /* Keep an empty list layout-neutral so the panel collapses to header
+   * + footer when no query is typed. */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.search-results:empty {
+  padding: 0;
+}
+
+.search-result {
+  display: block;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-3);
+  text-decoration: none;
+  color: var(--color-fg);
+  border-bottom: none;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.search-result:hover,
+.search-result.is-active {
+  background: var(--color-bg-soft);
+  color: var(--color-fg);
+}
+.search-result__title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+  margin-bottom: var(--space-1);
+}
+.search-result__excerpt {
+  font-size: var(--text-sm);
+  color: var(--color-fg-muted);
+  line-height: var(--leading-snug);
+  /* Pagefind emits <mark> around hits — accent it via design tokens
+   * instead of the browser default yellow which clashes with the
+   *朱砂红 palette. */
+}
+.search-result__excerpt mark {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  padding: 0 0.15em;
+  border-radius: var(--radius-1);
+}
+
+/* Recent searches (empty-query state). Rendered into .search-results
+ * by JS; matches result-list visual rhythm but uses muted colors so
+ * it reads as ambient context, not a primary action. */
+.search-recent {
+  padding: var(--space-2) var(--space-2) var(--space-3);
+}
+.search-recent__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--color-fg-subtle);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+.search-recent__clear {
+  background: transparent;
+  border: none;
+  color: var(--color-fg-subtle);
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+.search-recent__clear:hover,
+.search-recent__clear:focus-visible {
+  color: var(--color-accent);
+  outline: none;
+}
+.search-recent__list {
+  display: flex;
+  flex-direction: column;
+}
+.search-recent__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background: transparent;
+  border: none;
+  color: var(--color-fg-muted);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  border-radius: var(--radius-3);
+  transition: background-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out);
+}
+.search-recent__item:hover,
+.search-recent__item:focus-visible {
+  background: var(--color-bg-soft);
+  color: var(--color-fg);
+  outline: none;
+}
+.search-recent__icon {
+  color: var(--color-fg-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+.search-recent__text {
+  font-family: var(--font-serif);
+  font-size: var(--text-sm);
+}
+
+/* Empty states: no-history hint and no-results message share the same
+ * centered layout with title (optional) + hint copy. */
+.search-empty {
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+  color: var(--color-fg-subtle);
+}
+.search-empty__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  color: var(--color-fg-muted);
+  margin-bottom: var(--space-2);
+}
+.search-empty__hint {
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+.search-modal__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-xs);
+  color: var(--color-fg-subtle);
+  background: var(--color-bg-soft);
+}
+.search-kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.search-kbd kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.2em;
+  padding: 0 0.35em;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-1);
+  background: var(--color-bg);
+  color: var(--color-fg-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+/* ≤640px: full-bleed sheet so the soft keyboard never crowds the input. */
+@media (max-width: 640px) {
+  .search-modal {
+    padding: 0;
+  }
+  .search-modal__panel {
+    max-width: 100%;
+    max-height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+    border: none;
+  }
+  .search-modal__footer {
+    /* Wrap on narrow screens so kbd hints don't overflow horizontally. */
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+}
+
+
+/* ===== shortcodes/markmap.css ===== */
+/* ============================================================
+ * Markmap — dark-mode legibility
+ *
+ * markmap-view renders an <svg> whose nodes are <foreignObject>
+ * wrappers around real HTML (the node label, links, inline code,
+ * tables, etc). foreignObject content inherits CSS `color` like
+ * normal HTML, so we can theme the text via our --color-*
+ * tokens — and because tokens are remapped at :root on theme
+ * toggle, this also follows the runtime `themechange` broadcast
+ * without needing a JS rerender hook.
+ *
+ * Known limitation (still): the branch <path> strokes are coloured
+ * inline at render time from a d3 categorical palette by
+ * markmap-view, so they do NOT flip on toggle. The categorical
+ * palette is saturated enough to remain legible on either bg, so
+ * we leave it alone.
+ * ============================================================ */
+
+.markmap-container {
+  color: var(--color-fg);
+}
+
+/* foreignObject body — labels, paragraphs, list items, etc. */
+.markmap-foreign,
+.markmap-foreign div,
+.markmap-foreign p,
+.markmap-foreign span,
+.markmap-foreign li,
+.markmap-foreign strong,
+.markmap-foreign em {
+  color: var(--color-fg);
+}
+
+.markmap-foreign a {
+  color: var(--color-link);
+  text-decoration-color: var(--color-border-strong);
+}
+.markmap-foreign a:hover {
+  color: var(--color-accent);
+}
+
+.markmap-foreign code,
+.markmap-foreign pre {
+  background: var(--color-bg-sunken);
+  color: var(--color-fg);
+}
+
+.markmap-foreign mark {
+  background: var(--color-accent-soft);
+  color: var(--color-fg);
+}
+
+.markmap-foreign del {
+  color: var(--color-fg-subtle);
+}
+
+.markmap-foreign table,
+.markmap-foreign th,
+.markmap-foreign td {
+  border-color: var(--color-border);
+}
+
+/* markmap-toolbar (if shown via mm-toolbar) */
+.mm-toolbar {
+  color: var(--color-fg);
+  background: var(--color-bg-soft);
+  border-color: var(--color-border);
+}
+.mm-toolbar-brand,
+.mm-toolbar-item {
+  color: var(--color-fg);
+}
+
+
+/* ===== release.css ===== */
+/* T12: print stylesheet — strip chrome, simplify content for paper. */
+
+@media print {
+  .sidebar,
+  .sidebar-actions,
+  .skip-link,
+  .prev-next,
+  .footer,
+  .lightbox-overlay {
+    display: none !important;
+  }
+
+  .shell {
+    display: block;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .content {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  body {
+    background: white;
+    color: black;
+    font-family: "Noto Serif SC", Georgia, serif;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  a {
+    color: black;
+    text-decoration: none;
+    border-bottom: 1px solid black !important;
+  }
+
+  /* Show full URL after external links so paper readers can follow them. */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    color: #555;
+    border-bottom: none;
+  }
+
+  pre,
+  code {
+    background: #f5f5f5 !important;
+    border: 1px solid #ddd;
+    color: black;
+  }
+
+  pre {
+    page-break-inside: avoid;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+
+  figure img,
+  .shortcode-figure img {
+    max-width: 100%;
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    page-break-after: avoid;
+  }
+
+  blockquote,
+  .callout,
+  .pullquote {
+    page-break-inside: avoid;
+  }
+}
+
+/* T12: 404 page — vermilion 4-0-4 numerals + friendly nav. */
+
+.page-404 {
+  text-align: center;
+  padding: var(--space-16) 0;
+}
+
+.page-404-num {
+  font-family: var(--font-deco);
+  font-size: 8rem;
+  line-height: 1;
+  color: var(--color-accent);
+  opacity: 0.4;
+  margin-bottom: var(--space-6);
+}
+
+.page-404 h1 {
+  margin-bottom: var(--space-4);
+}
+
+.page-404 ul {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+  list-style: none;
+  padding: 0;
+}
+
+
+/* ===== shortcode admonition.css ===== */
+:root {
+  --color-shortcode-admonition-foreground: #444444;
+  --color-shortcode-admonition-background: #f5f5f5;
+
+  --icon-admonition-icon-note: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-paperclip" viewBox="0 0 24 24"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></svg>');
+  --icon-admonition-icon-abstract: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-notebook-text" viewBox="0 0 24 24"><path d="M2 6h4m-4 4h4m-4 4h4m-4 4h4"/><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9.5 8h5m-5 4H16m-6.5 4H14"/></svg>');
+  --icon-admonition-icon-info: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>');
+  --icon-admonition-icon-tip: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>');
+  --icon-admonition-icon-success: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>');
+  --icon-admonition-icon-question: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-question-mark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3m.08 4h.01"/></svg>');
+  --icon-admonition-icon-warning: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4m0 4h.01"/></svg>');
+  --icon-admonition-icon-failure: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-octagon-alert" viewBox="0 0 24 24"><path d="M12 16h.01M12 8v4m3.312-10a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z"/></svg>');
+  --icon-admonition-icon-danger: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>');
+  --icon-admonition-icon-bug: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-bug" viewBox="0 0 24 24"><path d="M12 20v-9m2-4a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4zm.12-3.12L16 2"/><path d="M21 21a4 4 0 0 0-3.81-4M21 5a4 4 0 0 1-3.55 3.97M22 13h-4M3 21a4 4 0 0 1 3.81-4M3 5a4 4 0 0 0 3.55 3.97M6 13H2M8 2l1.88 1.88M9 7.13V6a3 3 0 1 1 6 0v1.13"/></svg>');
+  --icon-admonition-icon-example: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2M6.453 15h11.094M8.5 2h7"/></svg>');
+  --icon-admonition-icon-quote: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-message-square-quote" viewBox="0 0 24 24"><path d="M14 14a2 2 0 0 0 2-2V8h-2"/><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M8 14a2 2 0 0 0 2-2V8H8"/></svg>');
+
+  --spacing-shortcode-admonition-border: 0.2em;
+  --spacing-shortcode-admonition-title-icon-size: 1.2em;
+  --spacing-shortcode-admonition-title-icon-margin-x: 0.5em;
+  --spacing-shortcode-admonition-title-icon-margin-y: 0.5em;
+  --spacing-shortcode-admonition-summary-margin-x: 0.5em;
+  --spacing-shortcode-admonition-margin-x: 1em;
+  --spacing-shortcode-admonition-margin-y: 0.6em;
+  --spacing-shortcode-admonition-padding-x: 1em;
+  --spacing-shortcode-admonition-padding-y: 0.4em;
+  --spacing-shortcode-admonition-line-height: 1.75rem;
+}
+
+/* Theme wiring — mirror assets/css/variable.css contract:
+ * (1) :root holds light defaults
+ * (2) @media (prefers-color-scheme: dark) :root → system-pref dark
+ * (3) :root[data-theme="dark"] → user explicit dark
+ * (4) :root[data-theme="light"] → user explicit light (overrides media)
+ * Earlier `.dark { … }` selector was dead code: nothing on the page
+ * carries that class. Theme toggle flips <html data-theme>.
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-shortcode-admonition-foreground: #cccccc;
+    --color-shortcode-admonition-background: #383838;
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-shortcode-admonition-foreground: #cccccc;
+  --color-shortcode-admonition-background: #383838;
+}
+
+:root[data-theme="light"] {
+  --color-shortcode-admonition-foreground: #444444;
+  --color-shortcode-admonition-background: #f5f5f5;
+}
+
+.shortcode-admonition {
+  border-radius: 0.25rem;
+  border-width: 0;
+  border-left-width: var(--spacing-shortcode-admonition-border);
+  display: flow-root;
+  padding: 0 var(--spacing-shortcode-admonition-padding-x);
+  page-break-inside: avoid;
+
+  code:not([class]),
+  .highlight {
+    background-color: var(--color-highlight-background-2) !important;
+  }
+}
+
+.shortcode-admonition,
+.shortcode-admonition details {
+  margin-bottom: var(--spacing-p-margin-y);
+  margin-top: var(--spacing-p-margin-y);
+}
+
+.shortcode-admonition > * {
+  box-sizing: border-box;
+}
+
+.shortcode-admonition > .tabbed-set:only-child {
+  margin-top: 0;
+}
+
+.shortcode-admonition-title {
+  display: flex;
+  border: none;
+  font-weight: 700;
+  margin: 0 0;
+  position: relative;
+  padding-bottom: var(--spacing-shortcode-admonition-padding-y);
+  padding-top: var(--spacing-shortcode-admonition-padding-y);
+  padding-left: calc(
+    var(--spacing-shortcode-admonition-border) +
+      var(--spacing-shortcode-admonition-title-icon-size)
+  );
+  padding-right: var(--spacing-shortcode-admonition-padding-x);
+  border-left-width: var(--spacing-shortcode-admonition-border);
+  border-top-left-radius: 0.1em;
+}
+
+.shortcode-admonition .shortcode-admonition-title {
+  padding-left: calc(
+    var(--spacing-shortcode-admonition-title-icon-size) +
+      var(--spacing-shortcode-admonition-margin-x) +
+      var(--spacing-shortcode-admonition-title-icon-margin-x)
+  );
+  padding-right: var(--spacing-shortcode-admonition-margin-x);
+  margin: 0 calc(var(--spacing-shortcode-admonition-margin-x) * -1);
+}
+
+.shortcode-admonition-no-icon .shortcode-admonition-title {
+  padding-left: var(--spacing-shortcode-admonition-margin-x);
+}
+
+.shortcode-admonition summary.shortcode-admonition-title {
+  padding-left: calc(
+    var(--spacing-shortcode-admonition-title-icon-size) +
+      var(--spacing-shortcode-admonition-margin-x) +
+      var(--spacing-shortcode-admonition-title-icon-margin-x)
+  );
+  padding-right: var(--spacing-shortcode-admonition-summary-margin-x);
+  margin: 0 calc(var(--spacing-shortcode-admonition-summary-margin-x) * -2) auto
+    calc(var(--spacing-shortcode-admonition-margin-x) * -1);
+}
+
+.shortcode-admonition-no-icon summary.shortcode-admonition-title {
+  padding-left: var(--spacing-shortcode-admonition-margin-x);
+}
+
+.shortcode-admonition-title:last-child {
+  margin-bottom: 0;
+}
+
+.shortcode-admonition-title:before {
+  content: "";
+  line-height: var(--spacing-shortcode-admonition-line-height);
+  left: var(--spacing-shortcode-admonition-margin-x);
+  top: calc(
+    var(--spacing-shortcode-admonition-padding-y) +
+      (
+        var(--spacing-shortcode-admonition-line-height) -
+          var(--spacing-shortcode-admonition-title-icon-size)
+      ) /
+      2
+  );
+  width: var(--spacing-shortcode-admonition-title-icon-size);
+  height: var(--spacing-shortcode-admonition-title-icon-size);
+  -webkit-mask-image: var(--icon-admonition-icon-note);
+  mask-image: var(--icon-admonition-icon-note);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  position: absolute;
+}
+
+.shortcode-admonition-content {
+  margin: var(--spacing-shortcode-admonition-margin-y) auto;
+}
+
+.shortcode-admonition-no-icon .shortcode-admonition-title::before {
+  display: none;
+}
+
+.shortcode-admonition-content > :first-child {
+  margin-top: var(--spacing-shortcode-admonition-margin-y) !important;
+}
+
+.shortcode-admonition-content > :last-child {
+  margin-bottom: var(--spacing-shortcode-admonition-margin-y) !important;
+}
+
+/* colors */
+.shortcode-admonition {
+  border-color: #448aff;
+  color: var(--color-shortcode-admonition-foreground);
+  background-color: var(--color-shortcode-admonition-background);
+}
+
+.shortcode-admonition-title {
+  background-color: #448aff1a;
+}
+
+.shortcode-admonition-title:before {
+  background-color: #448aff;
+}
+
+.shortcode-admonition.shortcode-admonition-note {
+  border-color: #448aff;
+}
+
+.shortcode-admonition-note > .shortcode-admonition-title {
+  background-color: #448aff1a;
+}
+
+.shortcode-admonition-note > .shortcode-admonition-title:before {
+  background-color: #448aff;
+  -webkit-mask-image: var(--icon-admonition-icon-note);
+  mask-image: var(--icon-admonition-icon-note);
+}
+
+.shortcode-admonition-note > .shortcode-admonition-title:after {
+  color: #448aff;
+}
+
+.shortcode-admonition.shortcode-admonition-abstract {
+  border-color: #00b0ff;
+}
+
+.shortcode-admonition-abstract > .shortcode-admonition-title {
+  background-color: #00b0ff1a;
+}
+
+.shortcode-admonition-abstract > .shortcode-admonition-title:before {
+  background-color: #00b0ff;
+  -webkit-mask-image: var(--icon-admonition-icon-abstract);
+  mask-image: var(--icon-admonition-icon-abstract);
+}
+
+.shortcode-admonition-abstract > .shortcode-admonition-title:after {
+  color: #00b0ff;
+}
+
+.shortcode-admonition.shortcode-admonition-info {
+  border-color: #00b8d4;
+}
+
+.shortcode-admonition-info > .shortcode-admonition-title {
+  background-color: #00b8d41a;
+}
+
+.shortcode-admonition-info > .shortcode-admonition-title:before {
+  background-color: #00b8d4;
+  -webkit-mask-image: var(--icon-admonition-icon-info);
+  mask-image: var(--icon-admonition-icon-info);
+}
+
+.shortcode-admonition-info > .shortcode-admonition-title:after {
+  color: #00b8d4;
+}
+
+.shortcode-admonition.shortcode-admonition-tip {
+  border-color: #00bfa5;
+}
+
+.shortcode-admonition-tip > .shortcode-admonition-title {
+  background-color: #00bfa51a;
+}
+
+.shortcode-admonition-tip > .shortcode-admonition-title:before {
+  background-color: #00bfa5;
+  -webkit-mask-image: var(--icon-admonition-icon-tip);
+  mask-image: var(--icon-admonition-icon-tip);
+}
+
+.shortcode-admonition-tip > .shortcode-admonition-title:after {
+  color: #00bfa5;
+}
+
+.shortcode-admonition.shortcode-admonition-success {
+  border-color: #00c853;
+}
+
+.shortcode-admonition-success > .shortcode-admonition-title {
+  background-color: #00c8531a;
+}
+
+.shortcode-admonition-success > .shortcode-admonition-title:before {
+  background-color: #00c853;
+  -webkit-mask-image: var(--icon-admonition-icon-success);
+  mask-image: var(--icon-admonition-icon-success);
+}
+
+.shortcode-admonition-success > .shortcode-admonition-title:after {
+  color: #00c853;
+}
+
+.shortcode-admonition.shortcode-admonition-question {
+  border-color: #64dd17;
+}
+
+.shortcode-admonition-question > .shortcode-admonition-title {
+  background-color: #64dd171a;
+}
+
+.shortcode-admonition-question > .shortcode-admonition-title:before {
+  background-color: #64dd17;
+  -webkit-mask-image: var(--icon-admonition-icon-question);
+  mask-image: var(--icon-admonition-icon-question);
+}
+
+.shortcode-admonition-question > .shortcode-admonition-title:after {
+  color: #64dd17;
+}
+
+.shortcode-admonition.shortcode-admonition-warning {
+  border-color: #ff9100;
+}
+
+.shortcode-admonition-warning > .shortcode-admonition-title {
+  background-color: #ff91001a;
+}
+
+.shortcode-admonition-warning > .shortcode-admonition-title:before {
+  background-color: #ff9100;
+  -webkit-mask-image: var(--icon-admonition-icon-warning);
+  mask-image: var(--icon-admonition-icon-warning);
+}
+
+.shortcode-admonition-warning > .shortcode-admonition-title:after {
+  color: #ff9100;
+}
+
+.shortcode-admonition.shortcode-admonition-failure {
+  border-color: #ff5252;
+}
+
+.shortcode-admonition-failure > .shortcode-admonition-title {
+  background-color: #ff52521a;
+}
+
+.shortcode-admonition-failure > .shortcode-admonition-title:before {
+  background-color: #ff5252;
+  -webkit-mask-image: var(--icon-admonition-icon-failure);
+  mask-image: var(--icon-admonition-icon-failure);
+}
+
+.shortcode-admonition-failure > .shortcode-admonition-title:after {
+  color: #ff5252;
+}
+
+.shortcode-admonition.shortcode-admonition-danger {
+  border-color: #ff1744;
+}
+
+.shortcode-admonition-danger > .shortcode-admonition-title {
+  background-color: #ff17441a;
+}
+
+.shortcode-admonition-danger > .shortcode-admonition-title:before {
+  background-color: #ff1744;
+  -webkit-mask-image: var(--icon-admonition-icon-danger);
+  mask-image: var(--icon-admonition-icon-danger);
+}
+
+.shortcode-admonition-danger > .shortcode-admonition-title:after {
+  color: #ff1744;
+}
+
+.shortcode-admonition.shortcode-admonition-bug {
+  border-color: #f50057;
+}
+
+.shortcode-admonition-bug > .shortcode-admonition-title {
+  background-color: #f500571a;
+}
+
+.shortcode-admonition-bug > .shortcode-admonition-title:before {
+  background-color: #f50057;
+  -webkit-mask-image: var(--icon-admonition-icon-bug);
+  mask-image: var(--icon-admonition-icon-bug);
+}
+
+.shortcode-admonition-bug > .shortcode-admonition-title:after {
+  color: #f50057;
+}
+
+.shortcode-admonition.shortcode-admonition-example {
+  border-color: #7c4dff;
+}
+
+.shortcode-admonition-example > .shortcode-admonition-title {
+  background-color: #7c4dff1a;
+}
+
+.shortcode-admonition-example > .shortcode-admonition-title:before {
+  background-color: #7c4dff;
+  -webkit-mask-image: var(--icon-admonition-icon-example);
+  mask-image: var(--icon-admonition-icon-example);
+}
+
+.shortcode-admonition-example > .shortcode-admonition-title:after {
+  color: #7c4dff;
+}
+
+.shortcode-admonition.shortcode-admonition-quote {
+  border-color: #9e9e9e;
+}
+
+.shortcode-admonition-quote > .shortcode-admonition-title {
+  background-color: #9e9e9e1a;
+}
+
+.shortcode-admonition-quote > .shortcode-admonition-title:before {
+  background-color: #9e9e9e;
+  -webkit-mask-image: var(--icon-admonition-icon-quote);
+  mask-image: var(--icon-admonition-icon-quote);
+}
+
+.shortcode-admonition-quote > .shortcode-admonition-title:after {
+  color: #9e9e9e;
+}
+
+
+/* ===== shortcode antv.css ===== */
+.antv-container {
+  margin-top: var(--spacing-p-margin-y);
+  margin-bottom: var(--spacing-p-margin-y);
+}
+
+.antv-container figcaption {
+  text-align: center;
+}
+
+
+/* ===== shortcode button.css ===== */
+/* T11c: minimal CSS for shortcode-button + shortcode-copy-to-clipboard.
+   Ported from _archive/shortcode-css/shortcode.css (which was tailwind-@apply
+   form). Rewritten as plain CSS using Inkstone token vars. */
+
+.shortcode-button,
+.shortcode-copy-to-clipboard {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: 2rem;
+  gap: 0.25rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2, 0.375rem);
+  background-color: var(--color-bg-soft);
+  background-clip: padding-box;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-fg);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.shortcode-button:hover,
+.shortcode-copy-to-clipboard:hover {
+  background-color: var(--color-bg-elevated, var(--color-bg-soft));
+  border-color: var(--color-fg-muted);
+}
+
+
+/* ===== shortcode douban-card.css ===== */
+:root {
+  --color-shortcode-douban-card-background: #f5f5f5;
+  --color-shortcode-douban-card-tag-foreground: #999999;
+  --color-shortcode-douban-card-green: #42be57;
+
+  --color-shortcode-douban-card-stars-fill: #ffb02e;
+  --color-shortcode-douban-card-stars-empty: rgb(0 0 0 / 0.18);
+}
+
+/* Theme wiring — see admonition.css for the full contract rationale.
+ * Earlier `.dark { … }` selector was dead code. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-shortcode-douban-card-background: #383838;
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-shortcode-douban-card-background: #383838;
+}
+
+:root[data-theme="light"] {
+  --color-shortcode-douban-card-background: #f5f5f5;
+}
+
+.shortcode-douban-card {
+  max-height: 12.6em;
+  margin: 1em auto;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  background: var(--color-shortcode-douban-card-background);
+  border-radius: 0.25rem;
+}
+
+.shortcode-douban-card a {
+  text-decoration: none;
+  border: none;
+}
+
+.shortcode-douban-card--middle {
+  width: auto;
+  padding: 1em;
+}
+
+.shortcode-douban-card--title {
+  font-size: 18px;
+  font-weight: bold;
+  max-height: 1.8em;
+  overflow: hidden;
+}
+
+.shortcode-douban-card--tags {
+  font-size: 14px;
+  max-height: 1.8em;
+  line-height: 1.8em;
+  color: var(--color-shortcode-douban-card-tag-foreground);
+  display: -webkit-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+.shortcode-douban-card--summary {
+  font-size: 14px;
+  line-height: 1.6em;
+  max-height: 6.4em;
+  display: -webkit-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+
+.shortcode-douban-card--right {
+  min-width: 160px;
+  max-width: 160px;
+}
+
+.shortcode-douban-card--right img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  border-top-right-radius: 0.2rem;
+  border-bottom-right-radius: 0.2rem;
+}
+
+.shortcode-douban-card--stars-rating {
+  display: flex;
+  font-size: 0.9em;
+  height: 1.6em;
+  line-height: 1.2em;
+  overflow: hidden;
+  margin: 0.2em 0;
+}
+
+.shortcode-douban-card--logo-dou {
+  color: #fff;
+  text-align: center;
+  background-color: var(--color-shortcode-douban-card-green);
+  border: 1.5px solid var(--color-shortcode-douban-card-green);
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+  padding: 2px 3px;
+}
+
+.shortcode-douban-card--logo-rating {
+  color: var(--color-shortcode-douban-card-green);
+  width: 66px;
+  border-top: 1.5px solid var(--color-shortcode-douban-card-green);
+  border-right: 1.5px solid var(--color-shortcode-douban-card-green);
+  border-bottom: 1.5px solid var(--color-shortcode-douban-card-green);
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+  padding: 2px 3px;
+}
+
+.shortcode-douban-card--stars {
+  display: inline-block;
+  width: 75px;
+  height: 15px !important;
+  background: linear-gradient(
+    90deg,
+    var(--color-shortcode-douban-card-stars-fill) var(--douban-rating-pct, 0%),
+    var(--color-shortcode-douban-card-stars-empty) var(--douban-rating-pct, 0%)
+  );
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'/></svg>");
+          mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'/></svg>");
+  -webkit-mask-repeat: repeat-x;
+          mask-repeat: repeat-x;
+  -webkit-mask-size: 15px 15px;
+          mask-size: 15px 15px;
+  background-position: center center;
+  overflow: hidden;
+  margin-left: 0.6em;
+  margin-top: 0.2em;
+  text-align: center;
+}
+
+.shortcode-douban-card--rating {
+  font-weight: bold;
+  margin-left: 0.6em;
+  padding-top: 3px;
+}
+
+
+/* ===== shortcode flex.css ===== */
+.shortcode-flex {
+  display: flex;
+
+  @media (width < 40rem) {
+    display: block;
+  }
+}
+
+
+/* ===== shortcode gallery.css ===== */
+.shortcode-gallery {
+  line-height: 1.2em;
+}
+
+
+/* ===== shortcode image-compare.css ===== */
+/* image-compare-viewer mounts its own absolutely-positioned img layout.
+   `.prose img` (specificity 0,1,1) would otherwise override `.icv__img`
+   (0,1,0) and break the slider — reset the inherited prose constraints
+   for everything inside the viewer. */
+.shortcode-image-compare-container {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.shortcode-image-compare img {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+
+/* ===== shortcode pseudocode.css ===== */
+.ps-root {
+  font-family: var(--font-math);
+  font-size: 1em;
+  font-weight: normal;
+}
+
+.ps-root .ps-algorithm {
+  margin: 0.8em 0;
+  border-top: 1px solid var(--color-block-border);
+  border-bottom: 1px solid var(--color-block-border);
+}
+
+.ps-root .MathJax_CHTML, .ps-root .MathJax {
+  text-indent: 0;
+  font-size: 1em !important;
+}
+
+.ps-root .ps-line {
+  margin: 0;
+  padding: 0;
+  line-height: 1.5rem !important;
+}
+
+.ps-root .ps-funcname {
+  font-weight: normal;
+  font-variant: small-caps;
+  font-style: normal;
+  text-transform: none;
+}
+
+.ps-root .ps-keyword {
+  font-weight: bold;
+  font-variant: normal;
+  font-style: normal;
+  text-transform: none;
+}
+
+.ps-root .ps-comment {
+  font-weight: normal;
+  font-variant: normal;
+  font-style: normal;
+  text-transform: none;
+}
+
+.ps-root .ps-algorithm.with-caption > .ps-line,
+.ps-root .ps-algorithm.with-caption > .ps-line > .ps-keyword {
+  font-family: var(--font-sans);
+  font-weight: normal;
+}
+
+.ps-root .ps-algorithm.with-caption > .ps-line,
+.ps-root .ps-algorithmic > .ps-block {
+  padding-top: 0.1em;
+  padding-bottom: 0.1em;
+}
+
+.ps-root .ps-algorithm.with-caption > .ps-line:first-child {
+  border-bottom: 1px solid var(--color-block-border);
+}
+
+.ps-root .ps-algorithmic {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* line number support */
+.ps-root .ps-linenum {
+  font-size: 0.8em;
+  line-height: 1em;
+  width: 1.6em;
+  text-align: right;
+  display: inline-block;
+  position: relative;
+  padding-right: 0.3em;
+}
+
+.ps-root .ps-algorithmic.with-linenum .ps-line.ps-code {
+  text-indent: -1.6em;
+}
+
+.ps-root .ps-algorithmic.with-linenum .ps-line.ps-code > span {
+  text-indent: 0em;
+}
+
+/* scope lines support */
+.ps-root .ps-algorithmic.with-scopelines div.ps-block {
+  border-left-style: solid;
+  border-left-width: 0.1em;
+  padding-left: 0.6em;
+}
+
+.ps-root .ps-algorithmic.with-scopelines > div.ps-block {
+  border-left: none;
+}
+
+
+/* ===== shortcode rating.css ===== */
+/* shortcode-rating — 通用星级评分
+ * Single <span> with mask-image (5-pointed star SVG, repeat-x) over a
+ * linear-gradient fill. The mask gives the star outlines; the gradient
+ * paints the % fraction in --color-shortcode-rating-fill and the rest
+ * in --color-shortcode-rating-empty. Width scales with --rating-max
+ * so a max=10 rating is exactly twice as wide as max=5 at the same
+ * font size.
+ *
+ * Theme wiring — see admonition.css for the full contract rationale.
+ * Three layers (system pref + explicit dark + explicit light) so the
+ * empty-star tint stays readable on both backgrounds.
+ */
+
+:root {
+  --color-shortcode-rating-fill: #daa520;
+  --color-shortcode-rating-empty: rgb(0 0 0 / 0.15);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-shortcode-rating-empty: rgb(255 255 255 / 0.15);
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-shortcode-rating-empty: rgb(255 255 255 / 0.15);
+}
+
+:root[data-theme="light"] {
+  --color-shortcode-rating-empty: rgb(0 0 0 / 0.15);
+}
+
+.shortcode-rating {
+  display: inline-block;
+  width: calc(var(--rating-max) * 1em);
+  height: 1em;
+  vertical-align: -0.15em;
+  background: linear-gradient(
+    90deg,
+    var(--color-shortcode-rating-fill) var(--rating-pct),
+    var(--color-shortcode-rating-empty) var(--rating-pct)
+  );
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'/></svg>");
+          mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'/></svg>");
+  -webkit-mask-repeat: repeat-x;
+          mask-repeat: repeat-x;
+  -webkit-mask-size: 1em 100%;
+          mask-size: 1em 100%;
+}
+
+
+/* ===== shortcode song.css ===== */
+:root {
+  --color-shortcode-song-background: #eeeeee;
+}
+
+/* Theme wiring — see admonition.css for the full contract rationale.
+ * Earlier `.dark { … }` selector was dead code. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-shortcode-song-background: #383838;
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-shortcode-song-background: #383838;
+}
+
+:root[data-theme="light"] {
+  --color-shortcode-song-background: #eeeeee;
+}
+
+.aplayer {
+  margin: 1em auto !important;
+  border-radius: 0.25rem !important;
+  background: var(--color-shortcode-song-background) !important;
+  box-shadow: none !important;
+}
+
+.aplayer .aplayer-lrc:before {
+  display: none !important;
+}
+
+.aplayer .aplayer-lrc:after {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, var(--color-shortcode-song-background) 100%) !important;
+}
+
+
+/* ===== shortcode swiper.css ===== */
+:root {
+  --color-shortcode-swiper-navigation-background: #888888;
+  --color-shortcode-swiper-pagination-background: #dddddd;
+  --color-shortcode-swiper-pagination-active-background: #888888;
+  --color-shortcode-swiper-scrollbar-foreground: #eeeeee;
+  --color-shortcode-swiper-scrollbar-background: #eeeeee;
+  --color-shortcode-swiper-scrollbar-drag-foreground: #888888;
+  --color-shortcode-swiper-scrollbar-drag-background: #888888;
+
+  --icon-shortcode-swiper-navigation-prev: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm10.5 10V4a.5.5 0 0 0-.832-.374l-4.5 4a.5.5 0 0 0 0 .748l4.5 4A.5.5 0 0 0 10.5 12"/></svg>');
+  --icon-shortcode-swiper-navigation-next: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm5.5 10a.5.5 0 0 0 .832.374l4.5-4a.5.5 0 0 0 0-.748l-4.5-4A.5.5 0 0 0 5.5 4z"/></svg>');
+
+  --swiper-controls-height: 2em;
+  --swiper-navigation-sides-offset: 0;
+  --swiper-scrollbar-sides-offset: 3em;
+  --swiper-scrollbar-size: 2em;
+}
+
+/* Theme wiring — see admonition.css for the full contract rationale.
+ * Earlier `.dark { … }` selector was dead code. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-shortcode-swiper-navigation-background: #cccccc;
+    --color-shortcode-swiper-pagination-background: #444444;
+    --color-shortcode-swiper-pagination-active-background: #cccccc;
+    --color-shortcode-swiper-scrollbar-foreground: #eeeeee;
+    --color-shortcode-swiper-scrollbar-background: #444444;
+    --color-shortcode-swiper-scrollbar-drag-foreground: #cccccc;
+    --color-shortcode-swiper-scrollbar-drag-background: #cccccc;
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-shortcode-swiper-navigation-background: #cccccc;
+  --color-shortcode-swiper-pagination-background: #444444;
+  --color-shortcode-swiper-pagination-active-background: #cccccc;
+  --color-shortcode-swiper-scrollbar-foreground: #eeeeee;
+  --color-shortcode-swiper-scrollbar-background: #444444;
+  --color-shortcode-swiper-scrollbar-drag-foreground: #cccccc;
+  --color-shortcode-swiper-scrollbar-drag-background: #cccccc;
+}
+
+:root[data-theme="light"] {
+  --color-shortcode-swiper-navigation-background: #888888;
+  --color-shortcode-swiper-pagination-background: #dddddd;
+  --color-shortcode-swiper-pagination-active-background: #888888;
+  --color-shortcode-swiper-scrollbar-foreground: #eeeeee;
+  --color-shortcode-swiper-scrollbar-background: #eeeeee;
+  --color-shortcode-swiper-scrollbar-drag-foreground: #888888;
+  --color-shortcode-swiper-scrollbar-drag-background: #888888;
+}
+
+.swiper-controls {
+  position: relative !important;
+  height: var(--swiper-controls-height);
+  margin-top: 1em;
+}
+
+.swiper-pagination,
+.swiper-navigation-prev,
+.swiper-navigation-next {
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  height: var(--swiper-controls-height) !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+  margin-top: 0 !important;
+  top: 0 !important;
+}
+
+.swiper-pagination,
+.swiper-scrollbar {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.swiper-scrollbar {
+  top: calc(var(--swiper-controls-height) / 2 - var(--swiper-scrollbar-size) / 2) !important;
+}
+
+.swiper-navigation-prev,
+.swiper-navigation-next {
+  width: var(--swiper-controls-height);
+  height: var(--swiper-controls-height);
+}
+
+.swiper-navigation-prev::after,
+.swiper-navigation-next::after {
+  content: "";
+  display: block;
+  font-size: 100%;
+  width: var(--swiper-controls-height);
+  height: var(--swiper-controls-height);
+  background-color: var(--color-shortcode-swiper-navigation-background);
+  opacity: 1;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.swiper-button-disabled {
+  opacity: 0.3 !important;
+}
+
+.swiper-navigation-icon {
+  display: none;
+}
+
+.swiper-navigation-prev::after {
+  -webkit-mask-image: var(--icon-shortcode-swiper-navigation-prev);
+  mask-image: var(--icon-shortcode-swiper-navigation-prev);
+}
+
+.swiper-navigation-next::after {
+  -webkit-mask-image: var(--icon-shortcode-swiper-navigation-next);
+  mask-image: var(--icon-shortcode-swiper-navigation-next);
+}
+
+.swiper-pagination-bullet {
+  background-color: var(--color-shortcode-swiper-pagination-background);
+  opacity: 1;
+}
+
+.swiper-pagination-bullet-active {
+  background-color: var(--color-shortcode-swiper-pagination-active-background);
+  opacity: 1;
+}
+
+.swiper-scrollbar {
+  color: var(--color-shortcode-swiper-scrollbar-foreground);
+  background-color: var(--color-shortcode-swiper-scrollbar-background);
+  opacity: 1;
+}
+
+.swiper-scrollbar-drag {
+  color: var(--color-shortcode-swiper-scrollbar-drag-foreground);
+  background-color: var(--color-shortcode-swiper-scrollbar-drag-background);
+  opacity: 1;
+}
+
+.swiper-slide-image {
+  display: flex;
+}
+
+
+/* ===== shortcode tab.css ===== */
+:root {
+  --color-shortcode-tab-label-bottom: #444444;
+  --color-shortcode-tab-labels-bottom: #dddddd;
+}
+
+/* Theme wiring — see admonition.css for the full contract rationale.
+ * Earlier `.dark { … }` selector was dead code. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-shortcode-tab-label-bottom: #cccccc;
+    --color-shortcode-tab-labels-bottom: #444444;
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-shortcode-tab-label-bottom: #cccccc;
+  --color-shortcode-tab-labels-bottom: #444444;
+}
+
+:root[data-theme="light"] {
+  --color-shortcode-tab-label-bottom: #444444;
+  --color-shortcode-tab-labels-bottom: #dddddd;
+}
+
+.shortcode-tab {
+  margin: 1em auto;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.shortcode-tab input {
+  height: 0;
+  width: 0;
+  overflow: hidden;
+  opacity: 0;
+  position: absolute;
+}
+
+.shortcode-tab input[type=radio]+label {
+  cursor: pointer;
+  display: inline-block;
+  padding: 0.5em 1em;
+  border-bottom: 2px transparent;
+  transition: border-color 0.5s ease-out;
+  color: color-mix(in srgb, currentColor 50%, transparent);
+  font-weight: bold;
+}
+
+.shortcode-tab input[type=radio]:checked+label {
+  border-bottom: 2px solid var(--color-shortcode-tab-label-bottom);
+  color: var(--body-foreground);
+}
+
+.shortcode-tab input[type=radio]:checked+label+.shortcode-tab-item {
+  display: block;
+}
+
+.shortcode-tab .shortcode-tab-item {
+  order: 999;
+  width: 100%;
+  display: none
+}
+
+/* ===== Gridea additions (same design language) ===== */
+:root{color-scheme:light dark}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="light"]{color-scheme:light}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--color-bg-soft);color:var(--color-fg);padding:8px 14px;z-index:200;border-radius:0 0 8px 0}
+.skip-link:focus{left:0}
+.empty-state{color:var(--color-fg-muted);font-family:var(--font-deco);padding:24px 0}
+.content{min-width:0}
+.article-comments{margin-top:48px;border-top:1px solid var(--color-border);padding-top:24px}
+.comments-title{font-size:18px;margin-bottom:16px}
+.related{margin-top:40px}
+.related ul{list-style:none;padding:0}
+.related li{padding:6px 0;border-bottom:1px dashed var(--color-border)}
+.related time{color:var(--color-fg-subtle);font-family:var(--font-deco);font-size:13px;margin-left:8px}
+/* memos + heatmap in inkstone language */
+.heatmap{margin:8px 0 32px}
+.heatmap-title{font-family:var(--font-deco);color:var(--color-fg-muted);font-size:14px;margin-bottom:10px}
+.heatmap-title-mobile{display:none}
+.heatmap-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,10px);gap:3px;overflow-x:auto;padding-bottom:6px}
+.heatmap-cell{width:10px;height:10px;border-radius:2px;background:var(--color-bg-sunken);display:inline-block}
+.heatmap-cell[data-level="1"]{background:color-mix(in srgb,var(--color-accent) 25%,var(--color-bg))}
+.heatmap-cell[data-level="2"]{background:color-mix(in srgb,var(--color-accent) 50%,var(--color-bg))}
+.heatmap-cell[data-level="3"]{background:color-mix(in srgb,var(--color-accent) 75%,var(--color-bg))}
+.heatmap-cell[data-level="4"]{background:var(--color-accent)}
+.heatmap-bars{display:none;align-items:flex-end;gap:6px;height:72px}
+.heatmap-bar{flex:1;background:color-mix(in srgb,var(--color-accent) 65%,var(--color-bg));border-radius:3px 3px 0 0;min-height:4px}
+.heatmap-legend{display:flex;gap:4px;align-items:center;color:var(--color-fg-subtle);font-size:12px;margin-top:6px}
+@media(max-width:600px){.heatmap-grid,.heatmap-legend,.heatmap-title-pc{display:none}.heatmap-bars{display:flex}.heatmap-title-mobile{display:inline}}
+.moments-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.moments-filter button{border:1px solid var(--color-border);background:transparent;color:var(--color-fg-muted);border-radius:999px;padding:3px 12px;cursor:pointer;font-family:var(--font-deco)}
+.moments-filter button.is-active{color:var(--color-accent);border-color:var(--color-accent)}
+.moment-card{border-bottom:1px dashed var(--color-border);padding:18px 0}
+.moment-card .post-meta,.moment-meta{font-family:var(--font-deco);color:var(--color-fg-subtle);font-size:13px;margin-bottom:6px}
+.moment-content{font-size:15px;line-height:1.7}
+.moment-content img{max-width:100%;border-radius:8px}
+/* links */
+.links-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:20px}
+.link-card{display:flex;gap:12px;align-items:center;border:1px solid var(--color-border);border-radius:14px;padding:14px;text-decoration:none;color:var(--color-fg)}
+.link-card:hover{background:var(--color-bg-soft);border-color:var(--color-border-strong)}
+.link-card img,.link-fallback{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+.link-fallback{display:flex;align-items:center;justify-content:center;background:var(--color-accent-soft);color:var(--color-accent);font-size:18px}
+.link-card .link-name{font-weight:600}
+.link-card .link-desc{color:var(--color-fg-muted);font-size:13px;font-family:var(--font-deco);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* categories */
+.cat-list{list-style:none;padding:0}
+.cat-list li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--color-border)}
+.cat-count{color:var(--color-fg-subtle);font-family:var(--font-deco);font-variant-numeric:tabular-nums}
+/* special pages */
+.special-note{color:var(--color-fg-subtle);font-family:var(--font-deco);font-size:13px;margin-top:16px}
+.sample-badge{display:inline-block;border:1px solid var(--color-accent);color:var(--color-accent);border-radius:999px;padding:0 8px;font-size:12px;font-family:var(--font-deco);margin-left:8px}
+.guy-controls{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0;align-items:center}
+.guy-controls button,.guy-controls select{border:1px solid var(--color-border);background:var(--color-bg-soft);color:var(--color-fg);border-radius:8px;padding:6px 14px;cursor:pointer;font-family:var(--font-deco)}
+.guy-controls button:hover{border-color:var(--color-accent);color:var(--color-accent)}
+.guy-status{font-family:var(--font-deco);color:var(--color-fg-muted);font-size:14px}
+.skin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:16px 0}
+.skin-grid button{text-align:left;border:1px solid var(--color-border);background:transparent;color:var(--color-fg);border-radius:10px;padding:10px 12px;cursor:pointer}
+.skin-grid button:hover{border-color:var(--color-accent)}
+.skin-grid .skin-date{display:block;color:var(--color-fg-subtle);font-size:12px;font-family:var(--font-deco)}
+/* hljs mapping to chroma palette */
+.hljs-keyword,.hljs-selector-tag,.hljs-doctag{color:#cf222e}
+.hljs-string,.hljs-regexp{color:#0a3069}
+.hljs-number,.hljs-literal{color:#0550ae}
+.hljs-title,.hljs-title.function_{color:#6639ba}
+.hljs-comment{color:#6e7781;font-style:italic}
+.hljs-attr,.hljs-attribute,.hljs-variable{color:#953800}
+html[data-theme="dark"] .hljs-keyword{color:#ff7b72}
+html[data-theme="dark"] .hljs-string{color:#a5d6ff}
+html[data-theme="dark"] .hljs-number{color:#79c0ff}
+html[data-theme="dark"] .hljs-title{color:#d2a8ff}
+html[data-theme="dark"] .hljs-comment{color:#8b949e}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hljs-keyword{color:#ff7b72}:root:not([data-theme="light"]) .hljs-string{color:#a5d6ff}:root:not([data-theme="light"]) .hljs-number{color:#79c0ff}:root:not([data-theme="light"]) .hljs-title{color:#d2a8ff}:root:not([data-theme="light"]) .hljs-comment{color:#8b949e}}
+/* zh quote: no synthetic italic (upstream inconsistency fix) */
+:lang(zh-CN) .prose blockquote,:lang(zh-CN) .prose em{font-style:normal}
+.post-cover{margin:0 0 24px}
+.post-cover img{width:100%;border-radius:12px;border:1px solid var(--color-border)}
+.list-item__cover{width:96px;height:72px;object-fit:cover;border-radius:8px;float:right;margin-left:16px}
+@media(max-width:640px){.list-item__cover{width:72px;height:54px}}
+
+.code-block.is-collapsed pre{max-height:96px;overflow:hidden}
+.code-block{position:relative}
+.code-expand-btn{display:block;margin:8px auto 0;border:1px solid var(--color-border);background:var(--color-bg-soft);color:var(--color-fg-muted);border-radius:999px;padding:2px 16px;font-family:var(--font-deco);font-size:12px;cursor:pointer}
+.search-recent-head{display:flex;justify-content:space-between;padding:12px 16px;color:var(--color-fg-subtle);font-family:var(--font-deco);font-size:13px}
+.search-recent-clear{background:none;border:0;color:var(--color-accent);cursor:pointer}
+.search-recent-item{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 16px;color:var(--color-fg);cursor:pointer}
+.search-recent-item:hover{background:var(--color-bg-soft)}
+.search-empty{padding:24px 16px;color:var(--color-fg-muted);text-align:center}
+.search-result{display:block;padding:12px 16px;text-decoration:none}
+.search-result__title{display:block;font-weight:600;color:var(--color-fg)}
+.search-result__excerpt{display:block;color:var(--color-fg-muted);font-size:13px;margin-top:2px}
+.shortcode-tabs input[type="radio"]{position:absolute;opacity:0}
+.shortcode-tabs label{display:inline-block;padding:6px 16px;border:1px solid var(--color-border);border-bottom:0;border-radius:8px 8px 0 0;cursor:pointer;font-family:var(--font-deco);color:var(--color-fg-muted)}
+.shortcode-tabs input:checked+label{color:var(--color-accent);background:var(--color-bg-soft)}
+.shortcode-tab-panel{border:1px solid var(--color-border);padding:16px;border-radius:0 8px 8px 8px}
+.shortcode-image-compare{position:relative;overflow:hidden;border-radius:8px}
+.shortcode-image-compare img{display:block;width:100%}
+.shortcode-image-compare [data-compare-after]{position:absolute;inset:0;height:100%;object-fit:cover}
+.shortcode-image-compare input[type="range"]{position:absolute;left:0;right:0;bottom:10px;width:90%;margin:0 auto;display:block;accent-color:var(--color-accent)}

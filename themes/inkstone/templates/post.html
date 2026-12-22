@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} · {{ config.siteName }}{% endblock %}
+{% block body_class %}article-page{% if theme_config.showToc != false and post.toc %} has-toc{% endif %}{% endblock %}
+{% block content %}{% set en = theme_config.uiLanguage == "en" %}
+<article>
+  <header class="article-header reader-exit-anchor">
+    <h1 class="page-title">{{ post.title }}</h1>
+    <button id="reader-exit" class="icon-button reader-exit" type="button" aria-label="{% if en %}Exit reading{% else %}退出阅读{% endif %}" title="{% if en %}Exit reading{% else %}退出阅读{% endif %}" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <p class="meta-line meta-line--items">
+      <span class="meta-line__item"><time datetime="{{ post.date }}">{{ post.dateFormat }}</time></span>
+      {% if post.tags and post.tags|length > 0 %}<span class="meta-line__item meta-line__item--tags">{% for tag in post.tags %}<a href="{{ tag.link }}">#{{ tag.name }}</a> {% endfor %}</span>{% endif %}
+      {% if post.stats %}<span class="meta-line__item meta-word-count">{% if post.stats.words %}{% if en %}{{ post.stats.words }} words{% else %}共 {{ post.stats.words }} 字{% endif %}{% endif %}</span>
+      <span class="meta-line__item">{% if post.stats.minutes %}{% if en %}{{ post.stats.minutes }} min read{% else %}约 {{ post.stats.minutes }} 分钟{% endif %}{% elif post.stats.text %}{{ post.stats.text }}{% endif %}</span>{% endif %}
+    </p>
+  </header>
+  {% if theme_config.showCover and post.feature %}<figure class="post-cover"><img src="{{ post.feature }}" alt=""></figure>{% endif %}
+  <div class="prose">{{ post.content|safe }}</div>
+</article>
+<nav class="prev-next" aria-label="{% if en %}Previous/next post{% else %}上一篇/下一篇{% endif %}">
+  {% if post.nextPost %}<a class="prev-next__link" href="{{ post.nextPost.link }}" rel="prev"><span class="prev-next__label">{% if en %}Previous{% else %}上一篇{% endif %}</span><span class="prev-next__title">{{ post.nextPost.title }}</span></a>{% else %}<span class="prev-next__placeholder"></span>{% endif %}
+  {% if post.prevPost %}<a class="prev-next__link prev-next__link--next" href="{{ post.prevPost.link }}" rel="next"><span class="prev-next__label">{% if en %}Next{% else %}下一篇{% endif %}</span><span class="prev-next__title">{{ post.prevPost.title }}</span></a>{% else %}<span class="prev-next__placeholder"></span>{% endif %}
+</nav>
+{% if theme_config.showRelated != false and post.relatedPosts and post.relatedPosts|length > 0 %}
+<section class="related"><h2>{% if en %}Related{% else %}相关文章{% endif %}</h2><ul>{% for item in post.relatedPosts %}<li><a href="{{ item.link }}">{{ item.title }}</a>{% if item.dateFormat %}<time>{{ item.dateFormat }}</time>{% endif %}</li>{% endfor %}</ul></section>
+{% endif %}
+{% include "partials/comments.html" %}
+{% if theme_config.showToc != false and post.toc %}<nav class="toc" id="inkstone-toc" aria-label="{% if en %}Table of contents{% else %}目录{% endif %}" hidden></nav><div id="toc-source" hidden>{{ post.toc|safe }}</div>{% endif %}
+{% endblock %}

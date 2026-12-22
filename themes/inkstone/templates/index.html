@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName }}{% endblock %}
+{% block body_class %}home{% endblock %}
+{% block content %}{% set en = theme_config.uiLanguage == "en" %}
+<div class="home-intro prose">
+  <h1>{{ config.siteName }}</h1>
+  {% if theme_config.tagline %}<p class="page-desc">{{ theme_config.tagline }}</p>{% elif config.siteDescription %}<p class="page-desc">{{ config.siteDescription }}</p>{% endif %}
+  {% if theme_config.homeIntro %}{{ theme_config.homeIntro|safe }}{% endif %}
+</div>
+{% if posts and posts|length > 0 %}
+<section class="home-recent">
+  <h2>{% if en %}Recent{% else %}最近{% endif %}</h2>
+  <ul class="posts-list-year">
+    {% for post in posts %}{% if loop.index <= 5 %}
+    <li class="posts-item"><time datetime="{{ post.date }}">{{ post.dateFormat }}</time><a href="{{ post.link }}">{{ post.title }}</a></li>
+    {% endif %}{% endfor %}
+  </ul>
+  <p class="home-recent-more"><a href="/post/">{% if en %}View all →{% else %}查看全部 →{% endif %}</a></p>
+</section>
+{% else %}<p class="empty-state">{% if en %}No posts yet.{% else %}还没有文章，敬请期待。{% endif %}</p>{% endif %}
+{% endblock %}

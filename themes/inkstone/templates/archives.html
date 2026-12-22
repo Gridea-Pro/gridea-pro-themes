@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}归档 · {{ config.siteName }}{% endblock %}
+{% block body_class %}archive{% endblock %}
+{% block content %}{% set en = theme_config.uiLanguage == "en" %}
+<header class="page-header"><div class="page-heading"><h1 class="page-title">{% if en %}Archive{% else %}归档{% endif %}</h1></div></header>
+{% if archives and archives|length > 0 %}
+{% for group in archives %}
+<section><h2 class="posts-year">{{ group.Year }} <span class="tag-count">· {{ group.Posts|length }} {% if en %}posts{% else %}篇{% endif %}</span></h2>
+<ul class="posts-list-year">{% for post in group.Posts %}<li class="posts-item"><time datetime="{{ post.date }}">{{ post.dateFormat }}</time><a href="{{ post.link }}">{{ post.title }}</a>{% if post.tags and post.tags|length > 0 %}<span class="posts-item-tags">{% for tag in post.tags %}#{{ tag.name }} {% endfor %}</span>{% endif %}</li>{% endfor %}</ul></section>
+{% endfor %}
+{% else %}<p class="empty-state">{% if en %}No posts yet.{% else %}还没有文章。{% endif %}</p>{% endif %}
+{% include "partials/pagination.html" %}
+{% endblock %}

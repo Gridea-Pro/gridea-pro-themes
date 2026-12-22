@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}文章 · {{ config.siteName }}{% endblock %}
+{% block body_class %}posts-list{% endblock %}
+{% block content %}{% set en = theme_config.uiLanguage == "en" %}
+<header class="page-header page-header--listing">
+  <div class="page-heading"><h1 class="page-title">{% if en %}Posts{% else %}文章{% endif %}</h1>
+  <p class="page-subtitle">{% if pagination %}{% if en %}Page {{ pagination.currentPage }} of {{ pagination.totalPages }}{% else %}第 {{ pagination.currentPage }} / {{ pagination.totalPages }} 页{% endif %}{% endif %}</p></div>
+  {% if theme_config.feedEnabled != false %}<div class="page-actions"><a class="icon-link" href="/feed.xml" aria-label="RSS" title="{% if en %}Subscribe via RSS{% else %}订阅 RSS{% endif %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg></a></div>{% endif %}
+</header>
+<div class="list">
+{% if posts and posts|length > 0 %}{% for post in posts %}{% include "partials/post-card.html" %}{% endfor %}
+{% else %}<p class="empty-state">{% if en %}No posts yet.{% else %}还没有文章。{% endif %}</p>{% endif %}
+</div>
+{% include "partials/pagination.html" %}
+{% endblock %}

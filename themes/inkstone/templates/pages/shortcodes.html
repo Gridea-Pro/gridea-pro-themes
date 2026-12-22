@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}短代码 · {{ config.siteName }}{% endblock %}
+{% block body_class %}article-page{% endblock %}
+{% block content %}
+<header class="page-header"><div class="page-heading"><h1 class="page-title">短代码参考</h1>
+<p class="page-desc">原主题 27 个 Hugo shortcode 在 Gridea 中的等价写法：HTML 片段、data-* 增强与外部 JSON 数据源。完整映射见主题 README。</p></div></header>
+<div class="prose">
+<h2>提示块 callout / admonition</h2>
+<div class="callout callout-note"><p class="callout-title">注意</p><p>这是一条 note 提示。把 class 换成 callout-tip / callout-warn / callout-danger 即切换类型。</p></div>
+<div class="shortcode-admonition shortcode-admonition-tip"><p class="shortcode-admonition-title">提示</p><div class="shortcode-admonition-content"><p>admonition 共 12 类：note、abstract、info、tip、success、question、warning、failure、danger、bug、example、quote。</p></div></div>
+<h2>页签 tab</h2>
+<div class="shortcode-tabs" data-tabs>
+  <input type="radio" name="demo-tab" id="demo-tab-1" checked><label for="demo-tab-1">第一页</label>
+  <input type="radio" name="demo-tab" id="demo-tab-2"><label for="demo-tab-2">第二页</label>
+  <div class="shortcode-tab-panel" data-tab-panel="demo-tab-1"><p>页签一的内容，纯 CSS 切换。</p></div>
+  <div class="shortcode-tab-panel" data-tab-panel="demo-tab-2"><p>页签二的内容。</p></div>
+</div>
+<h2>折叠 details</h2>
+<details><summary>点开看看</summary><p>原生 details 元素，主题已备样式。</p></details>
+<h2>大引言 pullquote</h2>
+<blockquote class="pullquote"><p>装饰不抢字，节日感收进正文排版里。</p><cite>— Inkstone</cite></blockquote>
+<h2>评分 rating</h2>
+<p><span class="shortcode-rating" style="--rating-pct:80%" role="img" aria-label="4 分(满分 5)"></span></p>
+<h2>按钮 button 与复制 copy</h2>
+<p><a class="shortcode-button" href="/post/">看文章</a> <button type="button" class="shortcode-copy" data-copy-text="https://loria.are.ink/">复制链接</button></p>
+<h2>图片对比 image-compare</h2>
+<div class="shortcode-image-compare" data-compare>
+  <img data-compare-before src="https://picsum.photos/seed/inkstone-a/800/450" alt="对比前">
+  <img data-compare-after src="https://picsum.photos/seed/inkstone-b/800/450" alt="对比后">
+</div>
+<h2>公式与图表</h2>
+<p>行内公式 $E = mc^2$ 与代码块 mermaid / markmap 会在检测到内容时按需加载渲染（见 README 的 data-* 约定）。</p>
+<pre><code class="language-mermaid">graph TD; A[砚] --&gt; B[墨]; B --&gt; C[字];</code></pre>
+<h2>外部数据源</h2>
+<p>gallery / swiper 等 JSON 驱动组件：在主题设置「特殊页」填写数据源 URL（结构见 README），未配置时显示示例数据或空状态。</p>
+<div id="special-gallery" data-special="gallery" data-source="{{ theme_config.galleryDataUrl }}" data-sample="{% if theme_config.specialShowSample != false %}1{% else %}0{% endif %}" aria-live="polite"><p class="empty-state">加载中…</p></div>
+</div>
+{% endblock %}

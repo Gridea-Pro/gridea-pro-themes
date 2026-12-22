@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}友链 · {{ config.siteName }}{% endblock %}
+{% block content %}{% set en = theme_config.uiLanguage == "en" %}
+<header class="page-header"><div class="page-heading"><h1 class="page-title">{% if en %}Links{% else %}友链{% endif %}</h1></div></header>
+{% if links and links|length > 0 %}<div class="links-grid">{% for link in links %}
+<a class="link-card" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
+  {% if link.avatar %}<img src="{{ link.avatar }}" alt="" loading="lazy">{% else %}<span class="link-fallback" aria-hidden="true">{{ link.siteName|truncatechars:1 }}</span>{% endif %}
+  <span><span class="link-name">{{ link.siteName }}</span>{% if link.description %}<span class="link-desc">{{ link.description }}</span>{% endif %}</span>
+</a>{% endfor %}</div>
+{% else %}<p class="empty-state">{% if en %}No links yet.{% else %}还没有友链。{% endif %}</p>{% endif %}
+{% include "partials/comments.html" %}
+{% endblock %}
