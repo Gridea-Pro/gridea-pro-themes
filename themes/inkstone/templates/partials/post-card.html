@@ -1,0 +1,10 @@
+{% set en = theme_config.uiLanguage == "en" %}
+<a class="list-item list-item--link" href="{{ post.link }}" data-entry-item>
+  {% if theme_config.showCover and post.feature %}<img class="list-item__cover" src="{{ post.feature }}" alt="" loading="lazy">{% endif %}
+  <div class="list-item__row"><div class="list-item__heading">
+    <span class="badge">{% if post.categories and post.categories|length > 0 %}{% for c in post.categories %}{% if loop.first %}{{ c.name }}{% endif %}{% endfor %}{% elif en %}Essay{% else %}随笔{% endif %}</span>
+    <h2 class="list-item__title">{{ post.title }}{% if post.isTop %} <span class="badge">{% if en %}Pinned{% else %}置顶{% endif %}</span>{% endif %}</h2>
+  </div></div>
+  {% if post.description %}<p class="list-item__excerpt">{{ post.description }}</p>{% endif %}
+  <p class="meta-line meta-line--items"><span class="meta-line__item"><time datetime="{{ post.date }}">{{ post.dateFormat }}</time></span>{% if post.stats and post.stats.text %}<span class="meta-line__item">{{ post.stats.text }}</span>{% endif %}{% if post.tags and post.tags|length > 0 %}<span class="meta-line__item meta-line__item--tags">{% for tag in post.tags %}#{{ tag.name }} {% endfor %}</span>{% endif %}</p>
+</a>

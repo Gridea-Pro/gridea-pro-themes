@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}闪念 · {{ config.siteName }}{% endblock %}
+{% block body_class %}memos{% endblock %}
+{% block content %}{% set en = theme_config.uiLanguage == "en" %}
+<header class="page-header"><div class="page-heading"><h1 class="page-title">{% if en %}Memos{% else %}闪念{% endif %}</h1></div></header>
+{% include "partials/heatmap.html" %}
+<div id="moments-filter" class="moments-filter" aria-label="{% if en %}Memo tag filter{% else %}闪念标签筛选{% endif %}" hidden></div>
+<section>
+{% if memos and memos|length > 0 %}{% for memo in memos %}
+<div class="moment-card" data-date="{{ memo.createdAtISO }}"{% if memo.tags and memo.tags|length > 0 %} data-tags="{{ memo.tags|join:"," }}"{% endif %}>
+  <div class="moment-meta"><time datetime="{{ memo.createdAtISO }}">{{ memo.createdAt }}</time>{% if memo.tags and memo.tags|length > 0 %} {% for t in memo.tags %}#{{ t }} {% endfor %}{% endif %}</div>
+  <div class="moment-content prose">{{ memo.content|safe }}</div>
+</div>
+{% endfor %}<p id="moments-filter-empty" class="empty-state" hidden>{% if en %}No memos under this tag.{% else %}这个标签下还没有闪念。{% endif %}</p>
+{% else %}<p class="empty-state">{% if en %}No memos yet.{% else %}此刻还没有留下闪念。{% endif %}</p>{% endif %}
+</section>
+{% endblock %}

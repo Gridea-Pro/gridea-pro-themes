@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="{% if theme_config.uiLanguage == "en" %}en{% else %}zh-CN{% endif %}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{% block title %}{{ config.siteName }}{% endblock %}</title>
+<link rel="icon" href="/favicon.ico">
+{% if theme_config.feedEnabled != false %}<link rel="alternate" type="application/rss+xml" title="{{ config.siteName }}" href="/feed.xml">{% endif %}
+{% if theme_config.otherLanguageUrl %}<link rel="alternate" hreflang="{% if theme_config.uiLanguage == "en" %}zh-CN{% else %}en{% endif %}" href="{{ theme_config.otherLanguageUrl }}">{% endif %}
+<script>
+(function(){try{var saved=localStorage.getItem("theme");if(saved==="dark"||saved==="light")document.documentElement.dataset.theme=saved;else{var d="{{ theme_config.defaultColorMode|default:"system" }}";if(d==="dark"||d==="light")document.documentElement.dataset.theme=d;}}catch(_){}
+window.antvG2Charts=window.antvG2Charts||[];
+window.getTheme=function(){try{var s=localStorage.getItem("theme");if(s==="dark"||s==="light")return s;}catch(_){}var a=document.documentElement.getAttribute("data-theme");if(a==="dark"||a==="light")return a;return window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";};
+window.__inkstoneI18n={codeExpand:"{% if theme_config.uiLanguage == "en" %}Expand{% else %}展开{% endif %}",codeCollapse:"{% if theme_config.uiLanguage == "en" %}Collapse{% else %}收起{% endif %}"};})();
+</script>
+<link rel="preload" href="/fonts/noto-serif-sc-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/noto-serif-sc-400-cjk-common.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/noto-serif-sc-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/noto-serif-sc-600-cjk-common.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles/main.css">
+{% if theme_config.accentColor %}<style>:root{--color-accent:{{ theme_config.accentColor }};}</style>{% endif %}
+{% if theme_config.customCSS %}<style>{{ theme_config.customCSS|safe }}</style>{% endif %}
+{% if theme_config.customHeadHtml %}{{ theme_config.customHeadHtml|safe }}{% endif %}
+</head>
+<body class="{% block body_class %}page{% endblock %}">
+<a class="skip-link" href="#main">{% if theme_config.uiLanguage == "en" %}Skip to main content{% else %}跳到正文{% endif %}</a>
+<div class="shell">
+{% include "partials/sidebar.html" %}
+<main id="main" class="content">
+{% block content %}{% endblock %}
+{% include "partials/footer.html" %}
+</main>
+</div>
+{% include "partials/search-modal.html" %}
+{% include "partials/little-guy.html" %}
+<script>window.__inkstoneConfig={cdnMirror:"{{ theme_config.cdnMirror|default:"https://cdn.jsdelivr.net" }}",language:"{{ theme_config.uiLanguage|default:"zh" }}"};</script>
+<script src="/scripts/main.js" defer></script>
+{% if theme_config.customBodyEndHtml %}{{ theme_config.customBodyEndHtml|safe }}{% endif %}
+</body>
+</html>

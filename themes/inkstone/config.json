@@ -1,0 +1,396 @@
+{
+  "name": "Inkstone",
+  "version": "1.0.0",
+  "author": "Loria",
+  "engine": "jinja2",
+  "templateEngine": "jinja2",
+  "description": "Inkstone（砚）— 为长文阅读、慢速写作、中英排版而生的极简主题：220px 右对齐粘性侧栏、暖白纸面+朱砂红、15px/1.7 衬线 prose、右缘 Notion 刻度 TOC、沉浸阅读、⌘K 搜索、双语 UI、可选文章小人（16 套节日皮肤按日期自动换装）。源自 Hugo 主题 Inkstone（Jason/BerBai，MIT），由 Loria 移植到 Gridea Pro，补齐闪念热力图、友链、分类与全套页面。MIT。",
+  "credits": "原主题：Inkstone（砚）https://github.com/BerBai/inkstone，作者 Jason（BerBai），MIT，Demo https://inkstone.125520.xyz 。文章小人引擎上游 mapuchuu/little-guy（Matthew Chu，MIT）；字体 Noto Serif SC（Google）与 LXGW WenKai Lite（Lin Xiang Wei）为 SIL OFL 1.1，见 THIRD-PARTY-LICENSES.md。由 Loria 移植到 Gridea Pro，继续以 MIT 发布，保留原版权鸣谢。原站 favicon 印章、微信二维码、测试素材未打包。",
+  "preview": "/media/preview.png",
+  "repository": "https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/inkstone",
+  "customConfig": [
+    {
+      "name": "uiLanguage",
+      "label": "界面语言",
+      "group": "基础",
+      "type": "select",
+      "value": "zh",
+      "note": "整套 UI 文案中/英切换（对应原主题双语 i18n；Gridea 单站无同站双语文章配对）",
+      "options": [
+        {
+          "label": "中文",
+          "value": "zh"
+        },
+        {
+          "label": "English",
+          "value": "en"
+        }
+      ]
+    },
+    {
+      "name": "otherLanguageUrl",
+      "label": "另一语言站地址",
+      "group": "基础",
+      "type": "input",
+      "value": "",
+      "note": "填写后侧栏显示中/A 语言切换图标并输出 hreflang；留空不显示"
+    },
+    {
+      "name": "tagline",
+      "label": "侧栏寄语",
+      "group": "基础",
+      "type": "input",
+      "value": "",
+      "note": "侧栏站名下斜体寄语（对应原主题 tagline），留空显示站点描述"
+    },
+    {
+      "name": "homeIntro",
+      "label": "首页引言",
+      "group": "基础",
+      "type": "textarea",
+      "value": "",
+      "note": "首页站名下方正文，支持 HTML（对应原主题首页 .Content）"
+    },
+    {
+      "name": "aboutText",
+      "label": "关于页正文",
+      "group": "基础",
+      "type": "textarea",
+      "value": "",
+      "note": "支持 HTML；留空显示站点描述"
+    },
+    {
+      "name": "accentColor",
+      "label": "朱砂红主色",
+      "group": "样式",
+      "type": "input",
+      "value": "",
+      "note": "留空用原主题 #b91c1c（暗色 #f87171）；填写则覆盖亮暗两路",
+      "card": "color"
+    },
+    {
+      "name": "defaultColorMode",
+      "label": "默认配色模式",
+      "group": "样式",
+      "type": "select",
+      "value": "system",
+      "note": "访客未手动切换时生效；侧栏月/太阳按钮切换并持久化到 localStorage[theme]",
+      "options": [
+        {
+          "label": "跟随系统",
+          "value": "system"
+        },
+        {
+          "label": "浅色",
+          "value": "light"
+        },
+        {
+          "label": "深色",
+          "value": "dark"
+        }
+      ]
+    },
+    {
+      "name": "showCover",
+      "label": "显示文章封面",
+      "group": "样式",
+      "type": "toggle",
+      "value": false,
+      "note": "原主题无封面概念，默认关；开启后列表卡右侧小图、文章头大图"
+    },
+    {
+      "name": "showSearch",
+      "label": "显示搜索入口",
+      "group": "功能",
+      "type": "toggle",
+      "value": true,
+      "note": "侧栏搜索图标，⌘K/Ctrl+K 也可唤起（索引 /api/search.json）"
+    },
+    {
+      "name": "showToc",
+      "label": "显示右缘目录",
+      "group": "文章页",
+      "type": "toggle",
+      "value": true,
+      "note": "Notion 式刻度 TOC，≥2 个标题时出现，hover 展开"
+    },
+    {
+      "name": "showRelated",
+      "label": "显示相关文章",
+      "group": "文章页",
+      "type": "toggle",
+      "value": true,
+      "note": "文章页底部相关文章"
+    },
+    {
+      "name": "memosShowHeatmap",
+      "label": "闪念热力图",
+      "group": "功能",
+      "type": "toggle",
+      "value": true,
+      "note": "闪念页顶部发布热力图（PC 53 周，移动端月度条形）"
+    },
+    {
+      "name": "littleGuyEnabled",
+      "label": "开启文章小人",
+      "group": "文章小人",
+      "type": "toggle",
+      "value": false,
+      "note": "默认关（同原主题）；开启后小墨站在正文文字行上，侧栏出现开关"
+    },
+    {
+      "name": "littleGuyCalendar",
+      "label": "节日日历自动换装",
+      "group": "文章小人",
+      "type": "toggle",
+      "value": true,
+      "note": "16 套皮肤按日期自动换装（农历/节气/公历，含圣诞 12-20~12-26）"
+    },
+    {
+      "name": "littleGuySkin",
+      "label": "手动皮肤",
+      "group": "文章小人",
+      "type": "select",
+      "value": "default",
+      "note": "日历开启时被日历接管",
+      "options": [
+        {
+          "label": "default",
+          "value": "default"
+        },
+        {
+          "label": "new-year",
+          "value": "new-year"
+        },
+        {
+          "label": "spring-festival",
+          "value": "spring-festival"
+        },
+        {
+          "label": "lantern-festival",
+          "value": "lantern-festival"
+        },
+        {
+          "label": "valentines-day",
+          "value": "valentines-day"
+        },
+        {
+          "label": "qingming",
+          "value": "qingming"
+        },
+        {
+          "label": "labor-day",
+          "value": "labor-day"
+        },
+        {
+          "label": "childrens-day",
+          "value": "childrens-day"
+        },
+        {
+          "label": "dragon-boat",
+          "value": "dragon-boat"
+        },
+        {
+          "label": "qixi",
+          "value": "qixi"
+        },
+        {
+          "label": "mid-autumn",
+          "value": "mid-autumn"
+        },
+        {
+          "label": "national-day",
+          "value": "national-day"
+        },
+        {
+          "label": "double-ninth",
+          "value": "double-ninth"
+        },
+        {
+          "label": "halloween",
+          "value": "halloween"
+        },
+        {
+          "label": "winter-solstice",
+          "value": "winter-solstice"
+        },
+        {
+          "label": "christmas",
+          "value": "christmas"
+        }
+      ]
+    },
+    {
+      "name": "littleGuyTimeZone",
+      "label": "日历时区",
+      "group": "文章小人",
+      "type": "input",
+      "value": "Asia/Shanghai",
+      "note": "节日日期按此时区民用日期判定"
+    },
+    {
+      "name": "littleGuySize",
+      "label": "小人尺寸",
+      "group": "文章小人",
+      "type": "select",
+      "value": "0.85",
+      "note": "对应原主题 size（0.5–3）",
+      "options": [
+        {
+          "label": "0.7 小",
+          "value": "0.7"
+        },
+        {
+          "label": "0.85 中",
+          "value": "0.85"
+        },
+        {
+          "label": "1.1 大",
+          "value": "1.1"
+        }
+      ]
+    },
+    {
+      "name": "littleGuyEnergy",
+      "label": "小人精力",
+      "group": "文章小人",
+      "type": "select",
+      "value": "0.25",
+      "note": "日常动作节奏（对应 energy）",
+      "options": [
+        {
+          "label": "0.25 安静",
+          "value": "0.25"
+        },
+        {
+          "label": "0.5",
+          "value": "0.5"
+        },
+        {
+          "label": "0.8 活泼",
+          "value": "0.8"
+        }
+      ]
+    },
+    {
+      "name": "littleGuyAdventure",
+      "label": "小人冒险",
+      "group": "文章小人",
+      "type": "select",
+      "value": "0.2",
+      "note": "探索频率（对应 adventure）",
+      "options": [
+        {
+          "label": "0.2",
+          "value": "0.2"
+        },
+        {
+          "label": "0.5",
+          "value": "0.5"
+        },
+        {
+          "label": "0.8",
+          "value": "0.8"
+        }
+      ]
+    },
+    {
+      "name": "littleGuyDraggable",
+      "label": "可拎起投掷",
+      "group": "文章小人",
+      "type": "toggle",
+      "value": true,
+      "note": "拖拽小人并按速度投掷"
+    },
+    {
+      "name": "littleGuyReducedMotion",
+      "label": "减少动态效果",
+      "group": "文章小人",
+      "type": "select",
+      "value": "respect",
+      "note": "respect 跟随系统 prefers-reduced-motion；ignore 强制动",
+      "options": [
+        {
+          "label": "跟随系统",
+          "value": "respect"
+        },
+        {
+          "label": "强制动",
+          "value": "ignore"
+        }
+      ]
+    },
+    {
+      "name": "galleryDataUrl",
+      "label": "画廊数据源",
+      "group": "特殊页",
+      "type": "input",
+      "value": "",
+      "note": "短代码页 gallery 外部 JSON 地址，结构 [{src,alt}] 或 {items:[...]}；留空显示示例/空状态"
+    },
+    {
+      "name": "specialShowSample",
+      "label": "特殊页示例数据",
+      "group": "特殊页",
+      "type": "toggle",
+      "value": true,
+      "note": "未配置数据源时显示带「示例」标注的示例数据"
+    },
+    {
+      "name": "cdnMirror",
+      "label": "CDN 镜像",
+      "group": "高级",
+      "type": "input",
+      "value": "https://cdn.jsdelivr.net",
+      "note": "mermaid/markmap/mathjax 等按需加载的 CDN 前缀，版本已锁定"
+    },
+    {
+      "name": "copyrightAuthor",
+      "label": "版权所有者",
+      "group": "页脚",
+      "type": "input",
+      "value": "",
+      "note": "留空显示站点名"
+    },
+    {
+      "name": "icp",
+      "label": "ICP 备案号",
+      "group": "页脚",
+      "type": "input",
+      "value": "",
+      "note": "留空不显示"
+    },
+    {
+      "name": "footerExtra",
+      "label": "页脚附加信息",
+      "group": "页脚",
+      "type": "textarea",
+      "value": "",
+      "note": "支持 HTML"
+    },
+    {
+      "name": "customCSS",
+      "label": "自定义 CSS",
+      "group": "高级",
+      "type": "textarea",
+      "value": "",
+      "note": "注入 head style"
+    },
+    {
+      "name": "customHeadHtml",
+      "label": "自定义 Head HTML",
+      "group": "高级",
+      "type": "textarea",
+      "value": "",
+      "note": "注入 head 末尾"
+    },
+    {
+      "name": "customBodyEndHtml",
+      "label": "自定义 Body 末尾 HTML",
+      "group": "高级",
+      "type": "textarea",
+      "value": "",
+      "note": "注入 body 末尾"
+    }
+  ]
+}

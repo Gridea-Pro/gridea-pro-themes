@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}标签 · {{ config.siteName }}{% endblock %}
+{% block content %}{% set en = theme_config.uiLanguage == "en" %}
+<header class="page-header"><div class="page-heading"><h1 class="page-title">{% if en %}Tags{% else %}标签{% endif %}</h1>
+<p class="page-subtitle">{% if tags %}{% if en %}{{ tags|length }} tags total.{% else %}共 {{ tags|length }} 个标签。{% endif %}{% endif %}</p></div></header>
+{% if tags and tags|length > 0 %}<div class="tag-cloud">{% for tag in tags %}<a class="tag-mini" href="{{ tag.link }}">#{{ tag.name }} <span class="tag-count">{{ tag.count }}</span></a>{% endfor %}</div>
+{% else %}<p class="empty-state">{% if en %}No tags yet.{% else %}还没有标签。{% endif %}</p>{% endif %}
+{% endblock %}
