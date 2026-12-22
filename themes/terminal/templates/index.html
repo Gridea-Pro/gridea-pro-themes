@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName }}{% endblock %}
+{% block body_class %}home{% endblock %}
+{% block content %}
+{% if theme_config.showNotice != false %}
+<section class="index-content framed">
+  <h1 class="typed-text">{% if theme_config.noticeTitle %}{{ theme_config.noticeTitle }}{% else %}Hello {{ config.siteName }}!{% endif %}</h1>
+  <div>{% if theme_config.noticeContent %}{{ theme_config.noticeContent|safe }}{% elif config.siteDescription %}<p>{{ config.siteDescription }}</p>{% endif %}</div>
+  {% if theme_config.socialLinks and theme_config.socialLinks|length > 0 %}<p class="sns">{% for link in theme_config.socialLinks %}{% if link.url and link.name %}<a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">[{{ link.name }}]</a> {% endif %}{% endfor %}</p>{% endif %}
+</section>
+{% endif %}
+<section class="posts">
+  {% if posts and posts|length > 0 %}{% for post in posts %}{% include "partials/post-card.html" %}{% endfor %}
+  {% else %}<p class="empty-state">还没有文章，敬请期待。</p>{% endif %}
+</section>
+{% include "partials/pagination.html" %}
+{% endblock %}

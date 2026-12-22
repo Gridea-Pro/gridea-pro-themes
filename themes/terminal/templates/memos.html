@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}瞬间 · {{ config.siteName }}{% endblock %}
+{% block body_class %}memos{% endblock %}
+{% block content %}
+<h1 class="post-title">瞬间</h1>
+{% include "partials/heatmap.html" %}
+<div id="moments-filter" class="moments-filter" aria-label="闪念标签筛选" hidden></div>
+<section class="posts">
+  {% if memos and memos|length > 0 %}
+  {% for memo in memos %}
+  <article class="post on-list moment-card" data-date="{{ memo.createdAtISO }}"{% if memo.tags and memo.tags|length > 0 %} data-tags="{{ memo.tags|join:"," }}"{% endif %}>
+    <div class="post-meta"><time datetime="{{ memo.createdAtISO }}">{{ memo.createdAt }}</time>{% if memo.tags and memo.tags|length > 0 %}<span class="post-tags">{% for t in memo.tags %}<span class="post-tag">#{{ t }}</span>{% if not loop.last %} {% endif %}{% endfor %}</span>{% endif %}</div>
+    <div class="moment-content post-body">{{ memo.content|safe }}</div>
+  </article>
+  {% endfor %}
+  <p id="moments-filter-empty" class="empty-state" hidden>这个标签下还没有闪念。</p>
+  {% else %}<p class="empty-state">此刻还没有留下闪念。</p>{% endif %}
+</section>
+{% endblock %}

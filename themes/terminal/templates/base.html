@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-mode="{{ theme_config.defaultColorMode|default:"system" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}{{ config.siteName }}{% endblock %}</title>
+  <link rel="icon" href="/favicon.ico">
+  {% if theme_config.feedEnabled != false %}<link rel="alternate" type="application/rss+xml" title="{{ config.siteName }}" href="/feed.xml">{% endif %}
+  <script>
+    (function(){var r=document.documentElement,m='',p='',x='';try{m=localStorage.getItem('terminal-color-scheme')||'';p=localStorage.getItem('terminal-color-palette')||'';x=localStorage.getItem('terminal-pixel-style')||''}catch(e){}
+    if(m!=='light'&&m!=='dark'&&m!=='auto'){var d=r.dataset.defaultMode;m=d==='light'||d==='dark'?d:'auto'}
+    var dark=m==='dark'||(m==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+    r.dataset.scheme=dark?'dark':'light';r.dataset.themeMode=m;
+    if(p&&p!=='default')r.dataset.colorScheme=p;
+    if(x==='true')r.dataset.pixelStyle='true';
+    document.querySelector('meta[name="color-scheme"]').content=m==='auto'?'light dark':m;})();
+  </script>
+  <link rel="stylesheet" href="/styles/main.css">
+  {% if theme_config.customCSS %}<style>{{ theme_config.customCSS|safe }}</style>{% endif %}
+  {% if theme_config.customHeadHtml %}{{ theme_config.customHeadHtml|safe }}{% endif %}
+</head>
+<body class="{% block body_class %}page{% endblock %}">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="wrapper">
+    <div class="container">
+      {% include "partials/header.html" %}
+      <main class="content" id="main">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+    {% include "partials/footer.html" %}
+  </div>
+  <button class="to-top" id="back-to-top" type="button" aria-label="回到顶部">^</button>
+  {% include "partials/search-modal.html" %}
+  <script src="/scripts/main.js" defer></script>
+  {% if theme_config.customBodyEndHtml %}{{ theme_config.customBodyEndHtml|safe }}{% endif %}
+</body>
+</html>
