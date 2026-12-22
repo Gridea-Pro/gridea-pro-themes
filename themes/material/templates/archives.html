@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}归档 · {{ config.siteName }}{% endblock %}
+{% block body_class %}archives{% endblock %}
+{% block content %}
+<div class="material-index single-col">
+  <div class="mdl-card page-head-card"><h1>归档</h1><p>按年份回望{% if pagination %} · 共 {{ pagination.totalPosts }} 篇{% endif %}</p></div>
+  {% if archives and archives|length > 0 %}
+    {% for group in archives %}
+    <section class="mdl-card archive-card">
+      <h2 class="archive-year">{{ group.Year }}<span>{{ group.Posts|length }} 篇</span></h2>
+      <ul class="archive-list">
+        {% for post in group.Posts %}<li><time datetime="{{ post.date }}">{{ post.dateFormat }}</time><a href="{{ post.link }}">{{ post.title }}</a></li>{% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  {% elif posts and posts|length > 0 %}
+    {% for post in posts %}{% include "partials/post-card.html" %}{% endfor %}
+  {% else %}
+    <div class="mdl-card empty-card"><p class="empty-state">还没有文章可归档。</p></div>
+  {% endif %}
+  {% include "partials/pagination.html" %}
+</div>
+{% endblock %}

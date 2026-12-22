@@ -1,0 +1,30 @@
+<article class="post_entry-module mdl-card">
+  {% if post.feature %}
+  <div class="post_thumbnail-custom mdl-card__media">
+    <img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy">
+    <div class="post-thumbnail-filter" aria-hidden="true"></div>
+    <a href="{{ post.link }}" aria-label="{{ post.title }}"></a>
+  </div>
+  {% endif %}
+  <div class="mdl-card__supporting-text post_entry-content">
+    <h2 class="article-headline-p"><a href="{{ post.link }}">{{ post.title }}</a>{% if post.isTop %} <span class="post-top-badge">置顶</span>{% endif %}</h2>
+    <div class="post_entry-excerpt">
+      {% if post.description %}<p>{{ post.description }}</p>{% elif post.abstract %}{{ post.abstract|safe }}{% endif %}
+      <p class="read-more"><a href="{{ post.link }}">阅读全文</a></p>
+    </div>
+  </div>
+  <div class="post_entry-info">
+    <div class="post_entry-left-info mdl-card__supporting-text meta">
+      <div class="author-avatar">
+        {% if config.avatar %}<img src="{{ config.avatar }}" width="44" height="44" alt="{{ config.siteName }} 的头像">{% else %}<span class="avatar-fallback" aria-hidden="true">{{ config.siteName|slice:":1" }}</span>{% endif %}
+      </div>
+      <div class="meta-text">
+        <strong>{% if theme_config.authorName %}{{ theme_config.authorName }}{% else %}{{ config.siteName }}{% endif %}</strong>
+        <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+      </div>
+    </div>
+    <div class="post_entry-right-info">
+      {% if post.categories and post.categories|length > 0 %}{% for cat in post.categories %}<span class="post_entry-category"><a class="post_category-link" href="{{ cat.link }}">{{ cat.name }}</a></span>{% endfor %}{% endif %}
+    </div>
+  </div>
+</article>

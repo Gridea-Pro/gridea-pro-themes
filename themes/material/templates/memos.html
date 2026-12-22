@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}瞬间 · {{ config.siteName }}{% endblock %}
+{% block body_class %}memos{% endblock %}
+{% block content %}
+<div class="material-index single-col">
+  <div class="mdl-card page-head-card"><h1>瞬间</h1><p>短想法与灵感碎片</p></div>
+  {% include "partials/heatmap.html" %}
+  <div id="moments-filter" class="moments-filter" aria-label="闪念标签筛选" hidden></div>
+  {% if memos and memos|length > 0 %}
+    {% for memo in memos %}
+    <article class="mdl-card memo-card" data-date="{{ memo.createdAtISO }}"{% if memo.tags and memo.tags|length > 0 %} data-tags="{{ memo.tags|join:"," }}"{% endif %}>
+      <div class="memo-meta">
+        <span class="author-avatar small">{% if config.avatar %}<img src="{{ config.avatar }}" width="32" height="32" alt="">{% else %}<span class="avatar-fallback" aria-hidden="true">{{ config.siteName|slice:":1" }}</span>{% endif %}</span>
+        <strong>{% if theme_config.authorName %}{{ theme_config.authorName }}{% else %}{{ config.siteName }}{% endif %}</strong>
+        <time datetime="{{ memo.createdAtISO }}">{{ memo.createdAt }}</time>
+        {% if memo.tags and memo.tags|length > 0 %}<span class="memo-tags">{% for t in memo.tags %}<span class="post_entry-category"><span class="post_category-link">#{{ t }}</span></span>{% endfor %}</span>{% endif %}
+      </div>
+      <div class="memo-content post-body">{{ memo.content|safe }}</div>
+    </article>
+    {% endfor %}
+    <p id="moments-filter-empty" class="empty-state" hidden>这个标签下还没有闪念。</p>
+  {% else %}
+    <div class="mdl-card empty-card"><p class="empty-state">此刻还没有留下闪念。</p></div>
+  {% endif %}
+</div>
+{% endblock %}

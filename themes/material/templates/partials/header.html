@@ -1,0 +1,44 @@
+<div class="sidebar-overlay" data-sidebar-close></div>
+<aside id="sidebar" class="sidebar sidebar-colored sidebar-fixed-left" aria-label="站点导航">
+  <div class="sidebar-header header-cover"{% if theme_config.sidebarHeader %} style="background-image:url({{ theme_config.sidebarHeader }})"{% endif %}>
+    <button type="button" class="sidebar-toggle sidebar-close" data-sidebar-close aria-label="关闭菜单">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>
+    </button>
+    <div class="sidebar-image">
+      {% if config.avatar %}<img src="{{ config.avatar }}" alt="{{ config.siteName }} 的头像">{% else %}<span class="sidebar-avatar-fallback" aria-hidden="true">{{ config.siteName|slice:":1" }}</span>{% endif %}
+    </div>
+    <a class="sidebar-brand" href="/">{% if theme_config.authorName %}{{ theme_config.authorName }}{% else %}{{ config.siteName }}{% endif %}</a>
+    {% if config.siteDescription %}<p class="sidebar-desc">{{ config.siteDescription }}</p>{% endif %}
+  </div>
+  <nav>
+    <ul class="nav sidebar-nav">
+      {% for menu in menus %}
+      <li{% if menu.children and menu.children|length > 0 %} class="dropdown"{% endif %}>
+        <a href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>
+          <svg class="sidebar-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>{{ menu.name }}{% if menu.children and menu.children|length > 0 %}<b class="caret" aria-hidden="true"></b>{% endif %}
+        </a>
+        {% if menu.children and menu.children|length > 0 %}
+        <ul class="dropdown-menu">
+          {% for child in menu.children %}<li><a href="{{ child.link }}"{% if child.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ child.name }}</a></li>{% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% endfor %}
+      <li><a href="/archives/"><svg class="sidebar-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.5 5.2 19.3 3H4.7L3.5 5.2V20a1 1 0 0 0 1 1h15a1 1 0 0 0 1-1zM12 17a2 2 0 1 1 0-4 2 2 0 0 1 0 4zM6 5h12l.7 1.3H5.3z"/></svg>归档</a></li>
+      <li><a href="/tags/"><svg class="sidebar-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M21.4 11.6 12.4 2.6A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7c0 .5.2 1 .6 1.4l9 9a2 2 0 0 0 2.8 0l7-7a2 2 0 0 0 0-2.8zM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8z"/></svg>标签</a></li>
+      <li><a href="/links/"><svg class="sidebar-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M10.6 13.4a4 4 0 0 0 5.7 0l3-3a4 4 0 1 0-5.7-5.7l-1.5 1.5 1.4 1.4 1.5-1.5a2 2 0 1 1 2.9 2.9l-3 3a2 2 0 0 1-2.9 0zM13.4 10.6a4 4 0 0 0-5.7 0l-3 3a4 4 0 1 0 5.7 5.7l1.5-1.5-1.4-1.4-1.5 1.5a2 2 0 1 1-2.9-2.9l3-3a2 2 0 0 1 2.9 0z"/></svg>友链</a></li>
+      <li><a href="/about/"><svg class="sidebar-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>关于</a></li>
+    </ul>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="sidebar-tool" type="button" data-search-open aria-label="站内搜索">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8L20 21.5 21.5 20zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>搜索
+    </button>
+    <button class="sidebar-tool" type="button" data-theme-toggle aria-label="切换深色模式">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.5 0-1-.1-1.4A7 7 0 0 1 12 3z"/></svg><span data-theme-label>外观</span>
+    </button>
+    {% if theme_config.feedEnabled != false %}<a class="sidebar-tool" href="/feed.xml" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4 4.4v2.9c7 0 12.7 5.7 12.7 12.7h2.9C19.6 11.4 12.6 4.4 4 4.4zm0 5.8v2.9a6.9 6.9 0 0 1 6.9 6.9h2.9c0-5.4-4.4-9.8-9.8-9.8zM6.2 15.6a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z"/></svg>RSS
+    </a>{% endif %}
+  </div>
+</aside>

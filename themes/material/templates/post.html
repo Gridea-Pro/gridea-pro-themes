@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} · {{ config.siteName }}{% endblock %}
+{% block body_class %}post{% endblock %}
+{% block content %}
+<div class="material-post single-col">
+  <article class="mdl-card post-card-full">
+    {% if post.feature %}
+    <div class="mdl-card__media post-hero"><img src="{{ post.feature }}" alt="{{ post.title }}"><div class="post-thumbnail-filter" aria-hidden="true"></div></div>
+    {% endif %}
+    <div class="mdl-card__supporting-text post_entry-content post-head">
+      <h1 class="article-headline-p">{{ post.title }}</h1>
+      <div class="post-meta-line">
+        <span class="author-avatar small">{% if config.avatar %}<img src="{{ config.avatar }}" width="32" height="32" alt="">{% else %}<span class="avatar-fallback" aria-hidden="true">{{ config.siteName|slice:":1" }}</span>{% endif %}</span>
+        <strong>{% if theme_config.authorName %}{{ theme_config.authorName }}{% else %}{{ config.siteName }}{% endif %}</strong>
+        <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+        {% if post.stats and post.stats.text %}<span>{{ post.stats.text }}</span>{% endif %}
+        {% if post.categories and post.categories|length > 0 %}{% for cat in post.categories %}<span class="post_entry-category"><a class="post_category-link" href="{{ cat.link }}">{{ cat.name }}</a></span>{% endfor %}{% endif %}
+      </div>
+    </div>
+    {% if theme_config.showToc != false and post.toc %}
+    <details class="post-toc" open><summary>文章目录</summary><div class="toc-body">{{ post.toc|safe }}</div></details>
+    {% endif %}
+    <div class="mdl-card__supporting-text post-body" id="post-content">{{ post.content|safe }}</div>
+    {% if post.tags and post.tags|length > 0 %}
+    <div class="post-tags-row">{% for tag in post.tags %}<a class="post_tag-link" href="{{ tag.link }}"># {{ tag.name }}</a>{% endfor %}</div>
+    {% endif %}
+  </article>
+
+  <nav class="post-nav-cards" aria-label="上一篇下一篇">
+    {% if post.nextPost %}<a class="mdl-card post-nav-card" href="{{ post.nextPost.link }}"><span>← 上一篇</span><strong>{{ post.nextPost.title }}</strong></a>{% endif %}
+    {% if post.prevPost %}<a class="mdl-card post-nav-card next" href="{{ post.prevPost.link }}"><span>下一篇 →</span><strong>{{ post.prevPost.title }}</strong></a>{% endif %}
+  </nav>
+
+  {% if theme_config.showRelated != false and post.relatedPosts and post.relatedPosts|length > 0 %}
+  <section class="mdl-card related-card">
+    <h2 class="amos-card-title"><span class="dot" aria-hidden="true"></span>相关文章</h2>
+    <ul class="related-list">
+      {% for item in post.relatedPosts %}<li><a href="{{ item.link }}">{{ item.title }}</a>{% if item.dateFormat %}<time>{{ item.dateFormat }}</time>{% endif %}</li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% include "partials/comments.html" %}
+</div>
+{% endblock %}

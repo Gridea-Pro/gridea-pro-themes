@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}分类 · {{ config.siteName }}{% endblock %}
+{% block body_class %}categories{% endblock %}
+{% block content %}
+<div class="material-index single-col">
+  <div class="mdl-card page-head-card"><h1>分类</h1><p>共 {{ categories|length }} 个分类</p></div>
+  {% if categories and categories|length > 0 %}
+  <div class="category-grid">
+    {% for category in categories %}
+    <a class="mdl-card category-card" href="{{ category.link }}">
+      {% if category.cover %}<span class="category-cover"><img src="{{ category.cover }}" alt="{{ category.name }}" loading="lazy"></span>{% endif %}
+      <span class="category-body"><strong>{{ category.name }}</strong><span>{{ category.count }} 篇</span>{% if category.description %}<span class="category-desc">{{ category.description }}</span>{% endif %}</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}<div class="mdl-card empty-card"><p class="empty-state">还没有分类。</p></div>{% endif %}
+</div>
+{% endblock %}
