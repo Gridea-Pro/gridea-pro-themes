@@ -1,0 +1,36 @@
+<header class="header" aria-label="站点导航">
+  <a class="brand" href="/">
+    {% if config.avatar %}<img class="brand-avatar" src="{{ config.avatar }}" alt="">{% else %}<span class="brand-mark" aria-hidden="true">🍡</span>{% endif %}
+    <span class="brand-text"><strong>{{ config.siteName }}</strong>{% if config.siteDescription %}<small>{{ config.siteDescription }}</small>{% endif %}</span>
+  </a>
+  <nav class="header-nav" aria-label="主菜单">
+    {% for menu in menus %}
+    <span class="nav-item{% if menu.children and menu.children|length > 0 %} has-children{% endif %}">
+      <a href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ menu.name }}</a>
+      {% if menu.children and menu.children|length > 0 %}
+      <span class="nav-children">
+        {% for child in menu.children %}<a href="{{ child.link }}"{% if child.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ child.name }}</a>{% endfor %}
+      </span>
+      {% endif %}
+    </span>
+    {% endfor %}
+  </nav>
+  <div class="header-actions">
+    {% if theme_config.showSearch != false %}
+    <button class="round" type="button" data-search-open aria-label="站内搜索">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+    </button>
+    {% endif %}
+    <button class="round" type="button" data-theme-toggle aria-label="切换明暗模式（跟随系统 / 浅色 / 深色）">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg>
+    </button>
+    {% if theme_config.feedEnabled != false %}
+    <a class="round" href="/feed.xml" target="_blank" rel="noopener noreferrer" aria-label="RSS 订阅">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg>
+    </a>
+    {% endif %}
+    <button class="round nav-toggle" type="button" data-nav-toggle aria-label="打开菜单" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </button>
+  </div>
+</header>

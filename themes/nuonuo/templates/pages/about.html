@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}关于我 · {{ config.siteName }}{% endblock %}
+{% block body_class %}about{% endblock %}
+{% block content %}
+<section class="page-wrap narrow">
+  <div class="page-head"><p class="page-kicker">ABOUT</p><h1>关于我</h1><p>{{ config.siteDescription }}</p></div>
+  <article class="about-card">
+    <div class="about-profile">
+      {% if config.avatar %}<img class="profile-avatar large" src="{{ config.avatar }}" alt="{{ config.siteName }} 的头像">{% else %}<span class="profile-avatar large avatar-fallback" aria-hidden="true">{{ config.siteName|slice:":1" }}</span>{% endif %}
+      <div>
+        <h2>{% if theme_config.authorName %}{{ theme_config.authorName }}{% else %}{{ config.siteName }}{% endif %}</h2>
+        <p>{{ config.siteName }}{% if config.siteDescription %} · {{ config.siteDescription }}{% endif %}</p>
+        <div class="about-stats">
+          <span><strong>{{ config.posts|length }}</strong> 文章</span>
+          <span><strong>{{ categories|length }}</strong> 分类</span>
+          <span><strong>{{ tags|length }}</strong> 标签</span>
+          <span><strong>{{ links|length }}</strong> 友链</span>
+        </div>
+      </div>
+    </div>
+    <div class="post-body about-body">
+      {% if theme_config.aboutText %}{{ theme_config.aboutText|safe }}{% else %}
+      <p>你好，我是 {{ config.siteName }} 的作者。这里收好文章与生活，让认真记录的小事都有一个柔软的归宿。</p>
+      <p>在主题设置的「关于页正文」里可以替换这段介绍，支持 HTML。</p>
+      {% endif %}
+    </div>
+  </article>
+  {% include "partials/comments.html" %}
+</section>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} · {{ config.siteName }}{% endblock %}
+{% block body_class %}post{% endblock %}
+{% block content %}
+<div class="reading-progress" aria-hidden="true"><i id="reading-progress-bar"></i></div>
+<div class="post-layout">
+  <article class="post-full">
+    {% if post.feature %}<div class="post-hero"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>{% endif %}
+    <div class="post-head">
+      <div class="post-top">
+        <span class="terms">
+          {% if post.categories and post.categories|length > 0 %}{% for cat in post.categories %}<a class="cat-pill" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}{% endif %}
+          {% if post.isTop %}<span class="top-badge">精选</span>{% endif %}
+        </span>
+        <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+      </div>
+      <h1>{{ post.title }}</h1>
+      <div class="post-author-line">
+        {% if config.avatar %}<img src="{{ config.avatar }}" alt="">{% else %}<span class="avatar-fallback" aria-hidden="true">{{ config.siteName|slice:":1" }}</span>{% endif %}
+        <strong>{% if theme_config.authorName %}{{ theme_config.authorName }}{% else %}{{ config.siteName }}{% endif %}</strong>
+        {% if post.stats and post.stats.text %}<span>{{ post.stats.text }}</span>{% endif %}
+        {% if post.stats and post.stats.words %}<span>{{ post.stats.words }} 字</span>{% endif %}
+        {% if post.updatedAtFormat and post.updatedAtFormat != post.dateFormat %}<span>更新于 {{ post.updatedAtFormat }}</span>{% endif %}
+      </div>
+    </div>
+    <div class="post-body" id="post-content">{{ post.content|safe }}</div>
+    {% if post.tags and post.tags|length > 0 %}
+    <div class="post-tags-row">{% for tag in post.tags %}<a href="{{ tag.link }}">#{{ tag.name }}</a>{% endfor %}</div>
+    {% endif %}
+    <aside class="copyright-card">
+      <strong>原创文章 · 转载请注明出处</strong>
+      <p>本文由 {% if theme_config.authorName %}{{ theme_config.authorName }}{% else %}{{ config.siteName }}{% endif %} 发布于 {{ post.dateFormat }}，首发于 {{ config.siteName }}。</p>
+    </aside>
+  </article>
+
+  <aside class="post-side" aria-label="文章侧栏">
+    <section class="blog-widget widget-profile">
+      {% if config.avatar %}<img class="profile-avatar" src="{{ config.avatar }}" alt="">{% else %}<span class="profile-avatar avatar-fallback" aria-hidden="true">{{ config.siteName|slice:":1" }}</span>{% endif %}
+      <div class="profile-copy"><strong>{% if theme_config.authorName %}{{ theme_config.authorName }}{% else %}{{ config.siteName }}{% endif %}</strong><span>本文作者</span></div>
+    </section>
+    {% if theme_config.showToc != false and post.toc %}
+    <section class="blog-widget widget-toc">
+      <header class="widget-heading"><strong>本文目录</strong><small>TOC</small></header>
+      <div class="toc-body">{{ post.toc|safe }}</div>
+    </section>
+    {% endif %}
+    <section class="blog-widget widget-progress">
+      <header class="widget-heading"><strong>阅读进度</strong><small id="reading-progress-text">0%</small></header>
+      <div class="progress-track" aria-hidden="true"><i id="reading-progress-side"></i></div>
+      <button class="widget-btn" type="button" data-copy-link>复制文章链接</button>
+    </section>
+  </aside>
+</div>
+
+<nav class="post-nav-cards" aria-label="上一篇下一篇">
+  {% if post.nextPost %}<a class="post-nav-card" href="{{ post.nextPost.link }}"><span>← 上一篇</span><strong>{{ post.nextPost.title }}</strong></a>{% endif %}
+  {% if post.prevPost %}<a class="post-nav-card next" href="{{ post.prevPost.link }}"><span>下一篇 →</span><strong>{{ post.prevPost.title }}</strong></a>{% endif %}
+</nav>
+
+{% if theme_config.showRelated != false and post.relatedPosts and post.relatedPosts|length > 0 %}
+<section class="related-card">
+  <h2>相关文章</h2>
+  <ul class="related-list">
+    {% for item in post.relatedPosts %}<li><a href="{{ item.link }}">{{ item.title }}</a>{% if item.dateFormat %}<time>{{ item.dateFormat }}</time>{% endif %}</li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% include "partials/comments.html" %}
+{% endblock %}

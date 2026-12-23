@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}朋友们 · {{ config.siteName }}{% endblock %}
+{% block body_class %}links{% endblock %}
+{% block content %}
+<section class="page-wrap narrow">
+  <div class="page-head"><p class="page-kicker">FRIENDS</p><h1>朋友们</h1><p>邻居们的站点{% if links %} · 共 {{ links|length }} 个{% endif %}</p></div>
+  {% if links and links|length > 0 %}
+  <div class="links-grid">
+    {% for link in links %}
+    <a class="link-card" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
+      <span class="link-body"><strong>{{ link.siteName }}</strong>{% if link.description %}<span>{{ link.description }}</span>{% endif %}</span>
+      {% if link.avatar %}<img src="{{ link.avatar }}" alt="" loading="lazy">{% else %}<span class="avatar-fallback link-fallback" aria-hidden="true">{{ link.siteName|slice:":1" }}</span>{% endif %}
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}<div class="empty-card"><p class="empty-state">还没有友情链接。</p></div>{% endif %}
+  {% include "partials/comments.html" %}
+</section>
+{% endblock %}
