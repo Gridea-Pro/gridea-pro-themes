@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}片刻 · {{ config.siteName }}{% endblock %}
+{% block body_class %}memos{% endblock %}
+{% block content %}
+<section class="page-wrap narrow">
+  <div class="page-head"><p class="page-kicker">MOMENTS</p><h1>片刻</h1><p>碎碎念与生活的小纸条</p></div>
+  {% include "partials/heatmap.html" %}
+  <div id="moments-filter" class="moments-filter" aria-label="片刻标签筛选" hidden></div>
+  {% if memos and memos|length > 0 %}
+    {% for memo in memos %}
+    <article class="memo-card" data-date="{{ memo.createdAtISO }}"{% if memo.tags and memo.tags|length > 0 %} data-tags="{{ memo.tags|join:"," }}"{% endif %}>
+      <div class="memo-meta">
+        {% if config.avatar %}<img src="{{ config.avatar }}" alt="">{% else %}<span class="avatar-fallback" aria-hidden="true">{{ config.siteName|slice:":1" }}</span>{% endif %}
+        <strong>{% if theme_config.authorName %}{{ theme_config.authorName }}{% else %}{{ config.siteName }}{% endif %}</strong>
+        <time datetime="{{ memo.createdAtISO }}">{{ memo.createdAt }}</time>
+        {% if memo.tags and memo.tags|length > 0 %}<span class="memo-tags">{% for t in memo.tags %}<span>#{{ t }}</span>{% endfor %}</span>{% endif %}
+      </div>
+      <div class="memo-content post-body">{{ memo.content|safe }}</div>
+    </article>
+    {% endfor %}
+    <p id="moments-filter-empty" class="empty-state" hidden>这个标签下还没有片刻。</p>
+  {% else %}
+    <div class="empty-card"><p class="empty-state">此刻还没有留下片刻。</p></div>
+  {% endif %}
+</section>
+{% endblock %}

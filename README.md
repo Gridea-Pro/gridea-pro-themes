@@ -8,7 +8,7 @@
 
 <!-- GALLERY:BEGIN -->
 
-**共 69 款** · [内置主题 7](#内置主题) · [社区主题 62](#社区主题) · [官网筛选](https://gridea.pro/themes/)
+**共 70 款** · [内置主题 7](#内置主题) · [社区主题 63](#社区主题) · [官网筛选](https://gridea.pro/themes/)
 
 ### 内置主题
 
@@ -264,7 +264,7 @@
 
 [回到画廊](#主题画廊)
 
-#### mango — oranges
+#### mango — nuonuo
 
 <table>
 <tr>
@@ -322,8 +322,8 @@
 <br><code>Jinja2</code> · v1.0.0<br>seolcho0827
 </td>
 <td width="50%" valign="top">
-<a href="./themes/oranges/"><img src="./themes/oranges/assets/media/preview.png" width="420" alt="Oranges 主题预览"></a>
-<br><strong><a href="./themes/oranges/">Oranges</a></strong> · <a href="./themes/oranges/assets/media/preview.png">大图</a>
+<a href="./themes/nuonuo/"><img src="./themes/nuonuo/assets/media/preview.png" width="420" alt="Nuonuo 主题预览"></a>
+<br><strong><a href="./themes/nuonuo/">Nuonuo</a></strong> · <a href="./themes/nuonuo/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
 </tr>
@@ -331,154 +331,162 @@
 
 [回到画廊](#主题画廊)
 
-#### paper — sora-to-ki
+#### oranges — sora
 
 <table>
 <tr>
+<td width="50%" valign="top">
+<a href="./themes/oranges/"><img src="./themes/oranges/assets/media/preview.png" width="420" alt="Oranges 主题预览"></a>
+<br><strong><a href="./themes/oranges/">Oranges</a></strong> · <a href="./themes/oranges/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>Loria
+</td>
 <td width="50%" valign="top">
 <a href="./themes/paper/"><img src="./themes/paper/assets/media/preview.png" width="420" alt="Paper 主题预览"></a>
 <br><strong><a href="./themes/paper/">Paper</a></strong> · <a href="./themes/paper/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Eliauk
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/printer/"><img src="./themes/printer/assets/media/preview.png" width="420" alt="Printer 主题预览"></a>
 <br><strong><a href="./themes/printer/">Printer</a></strong> · <a href="./themes/printer/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/retypeset/"><img src="./themes/retypeset/assets/media/preview.png" width="420" alt="Retypeset 主题预览"></a>
 <br><strong><a href="./themes/retypeset/">Retypeset</a></strong> · <a href="./themes/retypeset/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/sakura/"><img src="./themes/sakura/assets/media/preview.png" width="420" alt="Sakura 主题预览"></a>
 <br><strong><a href="./themes/sakura/">Sakura</a></strong> · <a href="./themes/sakura/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/saturn/"><img src="./themes/saturn/assets/media/preview.png" width="420" alt="Saturn 主题预览"></a>
 <br><strong><a href="./themes/saturn/">Saturn</a></strong> · <a href="./themes/saturn/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>seolcho0827
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/simplecho/"><img src="./themes/simplecho/assets/media/preview.png" width="420" alt="simplecho 主题预览"></a>
 <br><strong><a href="./themes/simplecho/">simplecho</a></strong> · <a href="./themes/simplecho/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/skyblog/"><img src="./themes/skyblog/assets/media/preview.png" width="420" alt="skyblog 主题预览"></a>
 <br><strong><a href="./themes/skyblog/">skyblog</a></strong> · <a href="./themes/skyblog/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk (Origin: Sky)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/solace/"><img src="./themes/solace/assets/media/preview.png" width="420" alt="Solace 主题预览"></a>
 <br><strong><a href="./themes/solace/">Solace</a></strong> · <a href="./themes/solace/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/sora/"><img src="./themes/sora/assets/media/preview.png" width="420" alt="Sora 主题预览"></a>
 <br><strong><a href="./themes/sora/">Sora</a></strong> · <a href="./themes/sora/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
+</tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### sora-to-ki — vui
+
+<table>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/sora-to-ki/"><img src="./themes/sora-to-ki/assets/media/preview.png" width="420" alt="Sora to Ki 主题预览"></a>
 <br><strong><a href="./themes/sora-to-ki/">Sora to Ki</a></strong> · <a href="./themes/sora-to-ki/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
-</tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### stack — webinar
-
-<table>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/stack/"><img src="./themes/stack/assets/media/preview.png" width="420" alt="Stack 主题预览"></a>
 <br><strong><a href="./themes/stack/">Stack</a></strong> · <a href="./themes/stack/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/terminal/"><img src="./themes/terminal/assets/media/preview.png" width="420" alt="Terminal 主题预览"></a>
 <br><strong><a href="./themes/terminal/">Terminal</a></strong> · <a href="./themes/terminal/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/uranus/"><img src="./themes/uranus/assets/media/preview.png" width="420" alt="Uranus 主题预览"></a>
 <br><strong><a href="./themes/uranus/">Uranus</a></strong> · <a href="./themes/uranus/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>seolcho0827
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/vahlok/"><img src="./themes/vahlok/assets/media/preview.png" width="420" alt="Vahlok 主题预览"></a>
 <br><strong><a href="./themes/vahlok/">Vahlok</a></strong> · <a href="./themes/vahlok/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/vapor/"><img src="./themes/vapor/assets/media/preview.png" width="420" alt="Vapor 主题预览"></a>
 <br><strong><a href="./themes/vapor/">Vapor</a></strong> · <a href="./themes/vapor/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/vcard-portfolio/"><img src="./themes/vcard-portfolio/assets/media/preview.jpg" width="420" alt="vcard-portfolio 主题预览"></a>
 <br><strong><a href="./themes/vcard-portfolio/">vcard-portfolio</a></strong> · <a href="./themes/vcard-portfolio/assets/media/preview.jpg">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Dream（Atelier 数字工坊）· Gridea Pro 移植
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/venus/"><img src="./themes/venus/assets/media/preview.png" width="420" alt="Venus 主题预览"></a>
 <br><strong><a href="./themes/venus/">Venus</a></strong> · <a href="./themes/venus/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>seolcho0827
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/vermillion/"><img src="./themes/vermillion/assets/media/preview.png" width="420" alt="vermillion 主题预览"></a>
 <br><strong><a href="./themes/vermillion/">vermillion</a></strong> · <a href="./themes/vermillion/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/vui/"><img src="./themes/vui/assets/media/preview.png" width="420" alt="Vui 主题预览"></a>
 <br><strong><a href="./themes/vui/">Vui</a></strong> · <a href="./themes/vui/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Loria
-</td>
-<td width="50%" valign="top">
-<a href="./themes/webinar/"><img src="./themes/webinar/assets/media/preview.png" width="420" alt="webinar 主题预览"></a>
-<br><strong><a href="./themes/webinar/">webinar</a></strong> · <a href="./themes/webinar/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.0<br>Eliauk
 </td>
 </tr>
 </table>
 
 [回到画廊](#主题画廊)
 
-#### weibo — writecho
+#### webinar — writecho
 
 <table>
 <tr>
+<td width="50%" valign="top">
+<a href="./themes/webinar/"><img src="./themes/webinar/assets/media/preview.png" width="420" alt="webinar 主题预览"></a>
+<br><strong><a href="./themes/webinar/">webinar</a></strong> · <a href="./themes/webinar/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>Eliauk
+</td>
 <td width="50%" valign="top">
 <a href="./themes/weibo/"><img src="./themes/weibo/assets/media/preview.png" width="420" alt="weibo 主题预览"></a>
 <br><strong><a href="./themes/weibo/">weibo</a></strong> · <a href="./themes/weibo/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/writecho/"><img src="./themes/writecho/assets/media/preview.png" width="420" alt="writecho 主题预览"></a>
 <br><strong><a href="./themes/writecho/">writecho</a></strong> · <a href="./themes/writecho/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk
 </td>
+<td align="center" valign="middle"><a href="https://gridea.pro/themes/">按引擎筛选主题 ↗</a></td>
 </tr>
 </table>
 

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName }}{% endblock %}
+{% block body_class %}home{% endblock %}
+{% block content %}
+<section class="hero">
+  <span class="hero-watermark" aria-hidden="true">Nuonuo</span>
+  <figure class="hero-polaroid">
+    {% if theme_config.polaroidImage %}<img src="{{ theme_config.polaroidImage }}" alt="">{% elif config.avatar %}<img src="{{ config.avatar }}" alt="">{% else %}<span class="polaroid-empty" aria-hidden="true">🍡</span>{% endif %}
+    <figcaption>{{ theme_config.polaroidCaption|default:"soft days, sweet notes" }}</figcaption>
+  </figure>
+  <div class="hero-center">
+    <p class="hero-kicker"><i aria-hidden="true"></i>{{ theme_config.heroKicker|default:"欢迎来到我的小站" }}<i aria-hidden="true"></i></p>
+    <h1>{{ theme_config.heroTitle|default:config.siteName }}</h1>
+    {% if config.siteDescription %}<p class="hero-desc">“{{ config.siteDescription }}”</p>{% endif %}
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#latest">读最新文章 →</a>
+      <a class="btn" href="/about/">关于我</a>
+    </div>
+  </div>
+  <div class="hero-side" aria-hidden="true">
+    <div class="hero-music"><span class="vinyl"></span><span><strong>Lofi Coffee</strong><small>soft journal radio</small></span></div>
+    <div class="hero-letter"><strong>信笺 · 夏日寄语</strong><small>把认真记录的小事，收进柔软的归宿</small></div>
+  </div>
+  <a class="scroll-cue" href="#latest">向下探索 · 进入小站 ↓</a>
+</section>
+
+<section class="latest" id="latest">
+  <div class="filter-row">
+    <nav class="filter-pills" aria-label="分类筛选">
+      <a class="is-active" href="/">全部 {{ config.posts|length }}</a>
+      {% for cat in categories %}<a href="{{ cat.link }}">{{ cat.name }} {{ cat.count }}</a>{% endfor %}
+    </nav>
+    <p class="filter-note">精选手记 · 双列手帐</p>
+  </div>
+  <div class="latest-layout">
+    <div class="post-column">
+      {% if posts and posts|length > 0 %}
+      <div class="post-grid">
+        {% for post in posts %}{% include "partials/post-card.html" %}{% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-card"><p class="empty-state">还没有文章，敬请期待。</p></div>
+      {% endif %}
+      {% include "partials/pagination.html" %}
+    </div>
+    {% include "partials/aside.html" %}
+  </div>
+</section>
+{% endblock %}

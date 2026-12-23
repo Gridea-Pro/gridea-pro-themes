@@ -1,0 +1,33 @@
+<aside class="blog-widgets" aria-label="侧边小工具">
+  <section class="blog-widget widget-profile">
+    {% if config.avatar %}<img class="profile-avatar" src="{{ config.avatar }}" alt="{{ config.siteName }} 的头像">{% else %}<span class="profile-avatar avatar-fallback" aria-hidden="true">{{ config.siteName|slice:":1" }}</span>{% endif %}
+    <div class="profile-copy">
+      <strong>{% if theme_config.authorName %}{{ theme_config.authorName }}{% else %}{{ config.siteName }}{% endif %}</strong>
+      <span>{{ config.siteName }}</span>
+    </div>
+    {% if config.siteDescription %}<p>{{ config.siteDescription }}</p>{% endif %}
+    <a class="widget-btn" href="/about/">关于我</a>
+  </section>
+  <section class="blog-widget widget-now">
+    <header><span aria-hidden="true">✿</span><strong>此刻</strong></header>
+    <p class="now-quote">{{ theme_config.nowQuote|default:"以奶白与莓粉，收好文章与生活。" }}</p>
+    <small>一言 · 此刻</small>
+  </section>
+  <section class="blog-widget widget-stats">
+    <header class="widget-heading"><strong>站点概览</strong><small>持续更新</small></header>
+    <div class="stats-grid">
+      <a href="/archives/"><strong>{{ config.posts|length }}</strong><span>文章</span></a>
+      <a href="/categories/"><strong>{{ categories|length }}</strong><span>分类</span></a>
+      <a href="/tags/"><strong>{{ tags|length }}</strong><span>标签</span></a>
+    </div>
+  </section>
+  {% if tags and tags|length > 0 %}
+  <section class="blog-widget widget-tags">
+    <header class="widget-heading"><strong>标签云</strong><a href="/tags/">查看更多 ›</a></header>
+    <div class="tag-cloud">
+      {% for tag in tags %}<a href="{{ tag.link }}">{{ tag.name }}<sup>{{ tag.count }}</sup></a>{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  <a class="blog-widget widget-archive-link" href="/archives/">浏览时间归档 · 按发布时间整理 <span aria-hidden="true">›</span></a>
+</aside>
