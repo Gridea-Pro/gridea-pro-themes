@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}动态 | {{ config.siteName|default:"HeiBai" }}{% endblock %}
+{% block body_class %}memos{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+        <h1 class="page-title">动态</h1>
+        <p class="page-subtitle">一些碎碎念，一些唠叨</p>
+    </div>
+    <div class="memos-list">
+        {% if memos %}
+            {% for memo in memos %}
+            <article class="memo-item">
+                {% if config.avatar %}
+                <img class="memo-avatar" src="{{ config.avatar }}" alt="{{ config.siteName }}" loading="lazy">
+                {% else %}
+                <span class="memo-avatar" aria-hidden="true">{{ config.siteName|default:"M"|slice:":1" }}</span>
+                {% endif %}
+                <div class="memo-bubble">
+                    <div class="memo-content">{{ memo.content|safe }}</div>
+                    <div class="memo-meta">
+                        <time class="memo-date">{{ memo.createdAt }}</time>
+                        {% if memo.tags and memo.tags|length > 0 %}
+                        <span class="memo-tags">{% for memoTag in memo.tags %}<span class="memo-tag">#{{ memoTag }}</span>{% endfor %}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state"><p>暂无动态。</p></div>
+        {% endif %}
+    </div>
+{% endblock %}
