@@ -1,0 +1,300 @@
+/* Fogpaper 1.1 × Waline 3.18.0. Keep third-party markup and functionality;
+   replace its component layer with Fogpaper's own semantic primitives. */
+section[aria-labelledby="comment-heading"] {
+  border-top: 1px solid var(--rule);
+  margin-block: var(--space-7);
+  padding-top: var(--space-5);
+}
+section[aria-labelledby="comment-heading"] > h2 {
+  margin: 0 0 var(--space-2);
+  color: var(--ink);
+  font: 650 1.2rem/1.5 var(--serif);
+  letter-spacing: .015em;
+}
+section[aria-labelledby="comment-heading"] > p {
+  margin: 0 0 var(--space-5);
+  color: var(--muted);
+  font: var(--text-meta)/1.7 var(--sans);
+}
+#waline-load-status { color: var(--muted); }
+#fogpaper-comment-widget {
+  --waline-theme-color: var(--link);
+  --waline-active-color: var(--focus);
+  --waline-white: var(--on-primary);
+  --waline-color: var(--ink);
+  --waline-bg-color: var(--surface-1);
+  --waline-bg-color-light: var(--surface-2);
+  --waline-bg-color-hover: var(--surface-2);
+  --waline-border-color: var(--rule);
+  --waline-light-grey: var(--muted);
+  --waline-dark-grey: var(--muted);
+  --waline-bq-color: var(--rule);
+  --waline-info-bg-color: var(--surface-2);
+  --waline-info-color: var(--muted);
+  --waline-info-font-size: var(--text-meta);
+  --waline-disable-bg-color: var(--surface-2);
+  --waline-disable-color: var(--muted);
+  --waline-badge-color: var(--link);
+  --waline-warning-color: var(--muted);
+  --waline-warning-bg-color: var(--surface-2);
+  --waline-code-bg-color: var(--surface-2);
+  --waline-font-size: var(--text-ui);
+  --waline-avatar-size: 2rem;
+  --waline-m-avatar-size: 1.75rem;
+  --waline-avatar-radius: var(--radius-control);
+  --waline-box-shadow: none;
+  color: var(--ink);
+  font: var(--text-ui)/1.75 var(--sans);
+  min-width: 0;
+  max-width: 100%;
+}
+/* Waline sets content-box and 1.75 line-height on every descendant.
+   Restore Fogpaper's layout model and native controls' typography. */
+#fogpaper-comment-widget, #fogpaper-comment-widget *, #fogpaper-comment-widget *::before, #fogpaper-comment-widget *::after { box-sizing: border-box; }
+#fogpaper-comment-widget :is(button,input,textarea,select) { font-family: inherit; font-size: var(--text-ui); }
+#fogpaper-comment-widget :is(button,a,input,textarea,[role="button"]):focus-visible {
+  outline: 1px solid var(--focus); outline-offset: 3px; border-radius: var(--radius-control);
+}
+#fogpaper-comment-widget a { color: var(--link); text-underline-offset: .24em; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+#fogpaper-comment-widget a:hover { color: var(--focus); }
+#fogpaper-comment-widget p { color: var(--ink); }
+
+/* Composer: separate, legible identity controls; a generous paper writing field.
+   No enclosing dashed box, cramped inline labels or native green. */
+#fogpaper-comment-widget .wl-comment {
+  display: flex; flex-wrap: nowrap; align-items: flex-start;
+  gap: var(--space-3); margin: 0 0 var(--space-6); min-width: 0;
+}
+#fogpaper-comment-widget .wl-panel {
+  flex: 1 1 100%; width: 100%; min-width: 0; margin: 0; padding: 0;
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
+}
+#fogpaper-comment-widget .wl-header {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: var(--space-3); padding: 0; margin: 0 0 var(--space-4);
+  overflow: visible; background: transparent; border: 0; border-radius: 0;
+}
+#fogpaper-comment-widget .wl-header:is(.item1,.wl-header-1) { grid-template-columns: minmax(0,1fr); }
+#fogpaper-comment-widget .wl-header:is(.item3,.wl-header-3) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#fogpaper-comment-widget .wl-header .wl-header-item {
+  display: grid; grid-template-columns: minmax(0,1fr); align-content: start;
+  gap: var(--space-1); width: auto; flex: none; min-width: 0; padding: 0; border: 0;
+}
+#fogpaper-comment-widget .wl-header label {
+  display: block; min-width: 0; margin: 0; padding: 0;
+  font: 550 var(--text-meta)/1.5 var(--sans); color: var(--muted); text-align: start;
+}
+#fogpaper-comment-widget :is(.wl-input,.wl-editor) {
+  display: block; max-width: 100%; min-width: 0; width: 100%; margin: 0;
+  box-sizing: border-box; border: 1px solid var(--rule);
+  background: var(--surface-1); color: var(--ink); border-radius: var(--radius-control);
+  line-height: 1.65; transition: border-color var(--motion), background var(--motion);
+  appearance: none;
+}
+#fogpaper-comment-widget .wl-header input.wl-input {
+  min-height: var(--control-height); padding: var(--space-2) var(--space-3);
+  font: 1rem/1.5 var(--sans);
+}
+#fogpaper-comment-widget .wl-editor {
+  min-height: 9.5rem; resize: vertical; padding: var(--space-4);
+  font: 1rem/1.7 var(--sans); border-radius: var(--radius-panel);
+}
+#fogpaper-comment-widget :is(.wl-input,.wl-editor)::placeholder { color: var(--muted); opacity: .9; }
+#fogpaper-comment-widget :is(.wl-input,.wl-editor):focus {
+  border-color: var(--focus); background: var(--surface-3);
+  outline: 0; outline-offset: 0;
+}
+#fogpaper-comment-widget .wl-preview {
+  margin-top: var(--space-3); padding: var(--space-4);
+  border: 1px solid var(--rule); border-radius: var(--radius-panel); background: var(--surface-1);
+}
+#fogpaper-comment-widget .wl-preview hr { display: none; }
+#fogpaper-comment-widget .wl-preview h4 { margin: 0 0 var(--space-3); font: 550 var(--text-meta)/1.5 var(--sans); color: var(--muted); }
+#fogpaper-comment-widget .wl-preview .wl-content { padding: 0; font-size: 1rem; }
+#fogpaper-comment-widget .wl-footer {
+  display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between;
+  gap: var(--space-2); margin: var(--space-3) 0 0; padding: 0; min-width: 0;
+}
+#fogpaper-comment-widget .wl-actions { display: flex; align-items: center; gap: var(--space-1); flex: 0 1 auto; flex-wrap: wrap; min-width: 0; }
+#fogpaper-comment-widget .wl-info { display: flex; align-items: center; gap: var(--space-3); justify-content: flex-end; flex: 1 1 auto; min-width: 0; }
+#fogpaper-comment-widget .wl-info button { margin-inline-start: 0; }
+#fogpaper-comment-widget .wl-text-number { color: var(--muted); font: var(--text-meta)/1.5 var(--mono); white-space: nowrap; }
+#fogpaper-comment-widget .wl-text-number .illegal { color: var(--danger); }
+#fogpaper-comment-widget .wl-action:not([style*="display: none"]) {
+  width: var(--control-height); height: var(--control-height); margin: 0; padding: var(--space-2);
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  border: 1px solid transparent; border-radius: var(--radius-control); background: transparent; color: var(--muted);
+  line-height: 1; text-decoration: none; transition: color var(--motion), background var(--motion);
+}
+#fogpaper-comment-widget .wl-action svg { width: 1.2rem; height: 1.2rem; }
+#fogpaper-comment-widget .wl-action:hover, #fogpaper-comment-widget .wl-action.active { color: var(--ink); background: var(--surface-2); }
+#fogpaper-comment-widget .wl-action.active { border-color: var(--rule); }
+#fogpaper-comment-widget .wl-btn {
+  min-width: 0; min-height: var(--control-height); margin: 0; padding: var(--space-2) var(--space-4);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  border: 1px solid var(--rule); border-radius: var(--radius-control);
+  background: var(--surface-1); color: var(--ink);
+  font: 550 var(--text-ui)/1.3 var(--sans); text-decoration: none; white-space: normal;
+  transition: background var(--motion), color var(--motion), border-color var(--motion);
+}
+#fogpaper-comment-widget .wl-btn:not(:disabled):hover { background: var(--surface-2); color: var(--ink); border-color: var(--rule); }
+#fogpaper-comment-widget .wl-btn.primary {
+  min-width: 6rem; border-color: var(--link); background: var(--link); color: var(--on-primary);
+}
+#fogpaper-comment-widget .wl-btn.primary:not(:disabled):hover { background: var(--focus); border-color: var(--focus); color: var(--on-primary); }
+#fogpaper-comment-widget .wl-btn:disabled { opacity: .6; cursor: not-allowed; background: var(--surface-2); border-color: var(--rule); color: var(--muted); }
+
+/* Same lightweight row structure as Fogpaper archive/blogroll indexes. */
+#fogpaper-comment-widget .wl-meta-head {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  padding: var(--space-4) 0 var(--space-2); margin: 0; gap: var(--space-2);
+  border-top: 1px solid var(--rule);
+}
+#fogpaper-comment-widget .wl-count {
+  color: var(--ink); font: 650 var(--text-ui)/1.5 var(--sans);
+  margin: 0; padding: 0; white-space: nowrap;
+}
+#fogpaper-comment-widget .wl-count .wl-num { font-variant-numeric: tabular-nums; }
+#fogpaper-comment-widget .wl-sort {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1);
+  margin: 0; padding: 0; list-style: none;
+}
+#fogpaper-comment-widget .wl-sort li {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 36px; padding: var(--space-1) var(--space-3); margin: 0;
+  font: var(--text-meta)/1.4 var(--sans); color: var(--muted);
+  border-radius: var(--radius-control); border: 1px solid transparent; cursor: pointer;
+}
+#fogpaper-comment-widget .wl-sort li:hover { background: var(--surface-2); color: var(--ink); }
+#fogpaper-comment-widget .wl-sort li.active,
+#fogpaper-comment-widget .wl-sort li[aria-pressed="true"] {
+  color: var(--link); background: var(--surface-2); border-color: var(--rule); font-weight: 650;
+}
+#fogpaper-comment-widget :is(.wl-loading,.wl-empty,.wl-operation) {
+  padding: var(--space-6) var(--space-2); margin: 0; color: var(--muted);
+  font: var(--text-ui)/1.7 var(--sans); text-align: center;
+}
+#fogpaper-comment-widget .wl-loading svg { color: var(--link); }
+#fogpaper-comment-widget .wl-empty { background: transparent; border: 0; }
+
+/* Reader discussion: small neutral avatar slots, instead of oversized white
+   circles, inline metadata, readable prose, quiet reply and like controls. */
+#fogpaper-comment-widget .wl-cards { min-width: 0; }
+#fogpaper-comment-widget .wl-cards .wl-card-item {
+  display: flex; align-items: flex-start; gap: var(--space-3);
+  padding: var(--space-5) 0; min-width: 0; border-bottom: 1px solid var(--rule);
+}
+#fogpaper-comment-widget .wl-cards > .wl-card-item:last-child { border-bottom: 0; }
+#fogpaper-comment-widget .wl-cards .wl-user {
+  position: relative; flex: 0 0 var(--avatar-size); width: var(--avatar-size); height: var(--avatar-size);
+  margin: 0; display: grid; place-items: center; border-radius: var(--radius-control);
+  background: var(--surface-2); border: 1px solid var(--rule); color: var(--muted);
+}
+#fogpaper-comment-widget .wl-cards .wl-user:not(:has(img))::before {
+  content: ""; width: .42rem; height: .42rem; background: var(--fog); border-radius: 50%;
+}
+#fogpaper-comment-widget .wl-cards .wl-user .wl-user-avatar { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; box-shadow: none; }
+#fogpaper-comment-widget .wl-cards .wl-user :is(.verified-icon,.administrator-icon) {
+  width: .9rem; height: .9rem; top: auto; bottom: -.2rem; inset-inline-start: auto; inset-inline-end: -.2rem;
+  color: var(--link); background: var(--surface-1); border: 1px solid var(--rule); box-shadow: none;
+}
+#fogpaper-comment-widget .wl-card, #fogpaper-comment-widget .wl-card:first-child {
+  flex: 1 1 0; width: auto; min-width: 0; margin: 0; padding: 0; border: 0;
+}
+#fogpaper-comment-widget .wl-card .wl-head {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: var(--space-1) var(--space-2); overflow: visible; min-width: 0;
+}
+#fogpaper-comment-widget .wl-card .wl-head .wl-nick {
+  display: inline; flex: 0 1 auto; max-width: 100%; margin: 0; color: var(--ink);
+  font: 650 var(--text-ui)/1.5 var(--sans); overflow-wrap: anywhere;
+}
+#fogpaper-comment-widget .wl-card .wl-head a.wl-nick:hover { color: var(--link); text-decoration: underline; }
+#fogpaper-comment-widget .wl-card .wl-time { color: var(--muted); font: var(--text-meta)/1.5 var(--mono); margin: 0; }
+#fogpaper-comment-widget .wl-card .wl-badge {
+  display: inline-flex; align-items: center; margin: 0; padding: .08rem var(--space-2);
+  border: 1px solid var(--rule); border-radius: var(--radius-sm);
+  color: var(--link); font: var(--text-meta)/1.5 var(--sans); background: var(--surface-2);
+}
+#fogpaper-comment-widget .wl-card .wl-meta { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: var(--space-1) 0; }
+#fogpaper-comment-widget .wl-card .wl-meta:empty { display: none; }
+#fogpaper-comment-widget .wl-card .wl-meta > span { margin: 0; padding: .12rem var(--space-2); border-radius: var(--radius-sm); color: var(--muted); font: var(--text-meta)/1.4 var(--sans); }
+#fogpaper-comment-widget .wl-card .wl-comment-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); float: none;
+  margin-inline-start: auto; align-self: center; line-height: 1;
+}
+#fogpaper-comment-widget .wl-card :is(.wl-delete,.wl-like,.wl-reply,.wl-edit,.wl-rss) {
+  display: inline-flex; align-items: center; justify-content: center; gap: .2rem;
+  min-width: 36px; min-height: 36px; padding: var(--space-1) var(--space-2);
+  border: 1px solid transparent; border-radius: var(--radius-control);
+  background: transparent; color: var(--muted); font: var(--text-meta)/1 var(--sans); text-decoration: none;
+}
+#fogpaper-comment-widget .wl-card :is(.wl-delete,.wl-like,.wl-reply,.wl-edit,.wl-rss):hover,
+#fogpaper-comment-widget .wl-card :is(.wl-like,.wl-reply).active {
+  background: var(--surface-2); border-color: var(--rule); color: var(--link);
+}
+#fogpaper-comment-widget .wl-card .wl-warning {
+  margin: var(--space-2) 0 0; padding: var(--space-2) var(--space-3);
+  color: var(--muted); background: var(--surface-2);
+  border: 1px solid var(--rule); border-radius: var(--radius-control);
+  font: var(--text-meta)/1.6 var(--sans);
+}
+#fogpaper-comment-widget .wl-card .wl-content {
+  margin: var(--space-2) 0 0; padding: 0; color: var(--ink);
+  font: 1rem/1.75 var(--sans); overflow-wrap: anywhere;
+}
+#fogpaper-comment-widget .wl-content p { margin: 0 0 var(--space-3); }
+#fogpaper-comment-widget .wl-content :is(p,ul,ol,blockquote,pre):last-child { margin-bottom: 0; }
+#fogpaper-comment-widget .wl-content a { display: inline; text-decoration: underline; }
+#fogpaper-comment-widget .wl-content :is(code,pre) { font-family: var(--mono); background: var(--surface-2); border-radius: var(--radius-sm); }
+#fogpaper-comment-widget .wl-content pre { padding: var(--space-3); border: 1px solid var(--rule); max-width: 100%; overflow: auto; }
+#fogpaper-comment-widget .wl-content pre code { padding: 0; }
+#fogpaper-comment-widget .wl-content blockquote { margin: var(--space-3) 0; padding: var(--space-1) 0 var(--space-1) var(--space-3); border-inline-start: 2px solid var(--fog); color: var(--muted); }
+#fogpaper-comment-widget .wl-content blockquote p { color: var(--muted); }
+#fogpaper-comment-widget .wl-content img { height: auto; max-width: 100%; border-radius: var(--radius-control); }
+#fogpaper-comment-widget .wl-content hr { margin: var(--space-4) 0; border: 0; border-top: 1px solid var(--rule); }
+#fogpaper-comment-widget .wl-content table { max-width: 100%; display: block; overflow: auto; border-collapse: collapse; }
+#fogpaper-comment-widget .wl-content :is(th,td) { border: 1px solid var(--rule); padding: var(--space-2); text-align: start; }
+#fogpaper-comment-widget .wl-card .wl-quote {
+  border-inline-start: 1px solid var(--rule); margin: var(--space-4) 0 0; padding-inline-start: var(--space-3);
+}
+#fogpaper-comment-widget .wl-card .wl-quote .wl-card-item { padding: var(--space-3) 0; border-bottom: 0; }
+#fogpaper-comment-widget .wl-card .wl-comment { margin: var(--space-4) 0 0; }
+#fogpaper-comment-widget .wl-close { min-width: 36px; min-height: 36px; display: grid; place-items: center; color: var(--muted); border-radius: var(--radius-control); }
+#fogpaper-comment-widget .wl-close:hover { background: var(--surface-2); color: var(--ink); }
+#fogpaper-comment-widget .wl-card .wl-content.expand::before { background: linear-gradient(180deg, transparent, var(--surface-0)); }
+#fogpaper-comment-widget .wl-card .wl-content.expand::after { background: var(--surface-0); color: var(--muted); }
+#fogpaper-comment-widget .wl-meta-foot { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: flex-end; padding-top: var(--space-3); }
+#fogpaper-comment-widget .wl-power { margin: 0 0 0 auto; padding: 0; color: var(--muted); font: var(--text-meta)/1.5 var(--mono); }
+#fogpaper-comment-widget .wl-power a { color: var(--muted); text-decoration: underline; }
+#fogpaper-comment-widget .wl-power a:hover { color: var(--link); }
+/* Optional popup controls stay coherent if a future configuration enables them. */
+#fogpaper-comment-widget :is(.wl-emoji-popup,.wl-gif-popup) { border: 1px solid var(--rule); border-radius: var(--radius-panel); background: var(--surface-3); box-shadow: var(--shadow-pop); max-width: 100%; }
+#fogpaper-comment-widget .wl-emoji-popup .wl-tab.active { border-color: var(--rule); background: var(--surface-2); }
+#fogpaper-comment-widget .wl-emoji-popup button { border-radius: var(--radius-control); }
+#fogpaper-comment-widget .wl-emoji-popup button:hover { background: var(--surface-2); }
+#fogpaper-comment-widget .wl-gif-popup input { min-height: var(--control-height); border-color: var(--rule); border-radius: var(--radius-control); background: var(--surface-1); color: var(--ink); }
+@media (max-width: 42rem) {
+  #fogpaper-comment-widget .wl-header, #fogpaper-comment-widget .wl-header:is(.item3,.wl-header-3) { grid-template-columns: minmax(0,1fr); gap: var(--space-3); }
+  #fogpaper-comment-widget .wl-editor { min-height: 8.75rem; padding: var(--space-3); }
+  #fogpaper-comment-widget .wl-comment { margin-bottom: var(--space-5); }
+  #fogpaper-comment-widget .wl-sort li { min-height: var(--control-height); }
+  #fogpaper-comment-widget .wl-cards .wl-card-item { gap: var(--space-2); padding: var(--space-4) 0; }
+  #fogpaper-comment-widget .wl-card :is(.wl-delete,.wl-like,.wl-reply,.wl-edit,.wl-rss) { min-height: var(--control-height); }
+  #fogpaper-comment-widget .wl-card .wl-quote { padding-inline-start: var(--space-2); }
+  #fogpaper-comment-widget .wl-card .wl-quote .wl-user { display: none; }
+}
+@media (max-width: 25rem) {
+  #fogpaper-comment-widget .wl-comment .wl-login-info { display: none; }
+  #fogpaper-comment-widget .wl-card .wl-comment-actions { margin-inline-start: 0; }
+  #fogpaper-comment-widget .wl-card .wl-head { column-gap: var(--space-2); }
+}
+@media print { section[aria-labelledby="comment-heading"] { display: none !important; } }
+
+/* Fogpaper 1.1.2: single hairline only, not a forced double focus ring. */
+#fogpaper-comment-widget :is(.wl-input,.wl-editor){border-width:1px;border-color:var(--rule);box-shadow:none}
+#fogpaper-comment-widget :is(.wl-input,.wl-editor):focus,#fogpaper-comment-widget :is(.wl-input,.wl-editor):focus-visible{border:1px solid var(--focus);outline:none;box-shadow:none}
+
+/* Major section: solid hairline. Repeated comment rows: quiet dashed hairlines. */
+#fogpaper-comment-widget .wl-cards .wl-card-item{border-bottom:1px dashed var(--rule)}
+#fogpaper-comment-widget .wl-cards > .wl-card-item:last-child{border-bottom:0}

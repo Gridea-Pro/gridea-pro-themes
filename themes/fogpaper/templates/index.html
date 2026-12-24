@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block body_class %}home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">{{ theme_config.fogpaperEyebrow|default:"FIELD NOTES / 手记"|escape }}</p>
+    <h1>{{ config.siteName|escape }}</h1>
+    {% if config.siteDescription %}<p class="lede">{{ config.siteDescription|escape }}</p>{% endif %}
+    <div class="hero-links"><a href="/about/">关于这里 <span aria-hidden="true">↗</span></a><a href="/archives/">全部文章 <span aria-hidden="true">→</span></a></div>
+  </div>
+  <div class="fog-motif" aria-hidden="true"><span></span><span></span><span></span><small>01 / PAPER &amp; INK</small></div>
+</section>
+<section aria-labelledby="latest-title" class="latest">
+  <header class="section-heading"><h2 id="latest-title">最近更新 <span class="en">LATEST</span></h2><a href="/archives/">浏览归档 <span aria-hidden="true">↗</span></a></header>
+  <div class="post-list home-list">
+  {% for post in posts %}{% include "partials/post-card.html" %}{% empty %}<p class="empty">这里还没有文章。</p>{% endfor %}
+  </div>
+  {% include "partials/pagination.html" %}
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a href="/" class="brand"><span class="brand-mark" aria-hidden="true"></span><span>{{ config.siteName|escape }}</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      {% for menu in menus %}
+        <div class="nav-item">
+          <a href="{{ menu.link|escape }}"{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ menu.name|escape }}</a>
+          {% if menu.children %}<details class="nav-more"><summary aria-label="{{ menu.name|escape }}子菜单"><span aria-hidden="true">+</span></summary><div class="subnav">
+          {% for child in menu.children %}<a href="{{ child.link|escape }}"{% if child.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ child.name|escape }}</a>{% endfor %}
+          </div></details>{% endif %}
+        </div>
+      {% empty %}
+        <div class="nav-item"><a href="/archives/">归档</a></div><div class="nav-item"><a href="/about/">关于</a></div>
+      {% endfor %}
+    </nav>
+    <div class="actions">
+      <a class="iconbutton" href="/search/" data-search-open aria-haspopup="dialog" aria-label="搜索文章" title="搜索文章"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></a>
+      <button hidden class="iconbutton theme-toggle" type="button" aria-pressed="false" aria-label="切换深色模式" title="切换深色模式"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></svg></button>
+    </div>
+  </div>
+</header>
