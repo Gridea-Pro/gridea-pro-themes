@@ -166,7 +166,7 @@
 <td width="50%" valign="top">
 <a href="./themes/fogpaper/"><img src="./themes/fogpaper/assets/media/preview.png" width="420" alt="fogpaper 主题预览"></a>
 <br><strong><a href="./themes/fogpaper/">fogpaper</a></strong> · <a href="./themes/fogpaper/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.1.6<br>Alano
+<br><code>Jinja2</code> · v1.2.0<br>Alano
 </td>
 </tr>
 <tr>
