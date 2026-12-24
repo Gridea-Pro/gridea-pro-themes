@@ -34,3 +34,12 @@ Keyboard navigation, focus outlines, skip link, touch targets, responsive menus,
 Original CSS, markup and scripts built on the official Gridea Pro theme builder scaffold (MIT). Visual inspiration: [Sumi](https://github.com/kpab/astro-sumi), MIT, copyright 2026 kpab; its license is preserved. No Sumi demo text, image assets, fonts, simulation or scripts are incorporated.
 
 Theme author: Alano. Licenses: MIT, see LICENSE, LICENSE-SUMI, and the bundled Waline license at assets/media/fogpaper-waline/LICENSE.
+
+
+## Optional installed-web-app pull to refresh
+
+Set **已安装 PWA 下拉刷新** to “启用” only if the host already provides an installed standalone web app. The theme adds a small local gesture controller and indicator, not an installer, service worker, manifest, splash image or site identity. Normal browser tabs and non-touch desktops are unaffected. Input fields, scrollable sections, dialogs and already-open or loading third-party comments prevent the custom gesture; this deliberately protects drafts that cannot be safely inspected. Reduced-motion settings are respected. The browser controls its own installation and startup experience.
+
+The dark palette is neutral graphite, and mobile adjacent-article links use independent full-width rows. Waline's editorial styling does not replace the service's normal privacy or login settings. Per-site analytics, translated content and native launch images are intentionally outside this generic theme.
+
+Regression: `node --test themes/fogpaper/tests/pwa-refresh.test.cjs` from the theme repository root (Node built-in test runner; no extra dependencies). The synthetic fixture was rendered with Gridea Pro 1.4.0 and exercised in isolated Chromium 141 without sending comments; 320/390/430/1280px, mobile metadata and archive date positions, adjacent-link alignment, reduced heading sizes, neutral dark palette, Waline click-to-load and control sizing, standalone opt-in/default-off and a protected unsent draft. Actual installed iOS device behavior is not claimed from the simulated browser.

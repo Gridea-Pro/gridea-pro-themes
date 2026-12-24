@@ -1,0 +1,9 @@
+/* Preserve local overscroll/bounce; suppress an additional browser refresh where supported. */
+html.fogpaper-ptr-enabled{overscroll-behavior-y:contain}
+.fogpaper-ptr{position:fixed;z-index:15;top:calc(env(safe-area-inset-top, 0px) + 12px);left:50%;width:28px;height:28px;pointer-events:none;color:var(--muted,#566166);opacity:0;visibility:hidden;transform:translate(-50%,-24px);transition:opacity .14s ease,transform .2s ease,visibility .2s;--progress:0}
+.fogpaper-ptr.is-active{visibility:visible;opacity:1;transform:translate(-50%,calc(-24px + var(--progress)*24px));transition:none}
+.fogpaper-ptr svg{display:block;width:100%;height:100%}
+.fogpaper-ptr.is-ready{color:var(--link,#3d6076)}
+.fogpaper-ptr.is-loading svg{animation:fogpaper-ptr-spin .9s steps(12,end) infinite;transform-origin:center}
+@keyframes fogpaper-ptr-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.fogpaper-ptr,.fogpaper-ptr.is-active{transition:none}.fogpaper-ptr.is-loading svg{animation:none}}

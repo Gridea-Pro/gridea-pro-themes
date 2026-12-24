@@ -1,6 +1,6 @@
 /* Fogpaper — deliberately static, light-first and typography-led. */
 :root{color-scheme:light;--paper:#f3f4f4;--ink:#22292c;--muted:#566166;--link:#3d6076;--rule:#ced4d5;--soft:#e9edee;--raised:#fcfcfc;--fog:#647c88;--focus:#244f70;--sans:Inter,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;--serif:"Noto Serif CJK SC","Songti SC","SimSun",Georgia,serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--gutter:clamp(1.25rem,5vw,3.75rem)}
-:root[data-theme=dark]{color-scheme:dark;--paper:#191e21;--ink:#e5e9e9;--muted:#b1bdc0;--link:#a1c4d7;--rule:#465359;--soft:#252e32;--raised:#20292e;--fog:#94adba;--focus:#bddff4}
+:root[data-theme=dark]{color-scheme:dark;--paper:#202124;--ink:#e0e1e3;--muted:#afb1b6;--link:#adc6e0;--rule:#3e4045;--soft:#2a2b2e;--raised:#252629;--fog:#9aa4af;--focus:#c3d8f0}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html{font-size:16px;scroll-padding-top:1rem}
@@ -185,7 +185,7 @@ img,video{max-width:100%;height:auto;vertical-align:middle}
   .site-nav{position:relative}
   .subnav{left:0;right:0;top:100%;max-width:none}
   .nav-item a{white-space:normal}
-  .archive-group time{white-space:normal;flex-shrink:1}
+  .archive-group time{white-space:nowrap;flex-shrink:0}
   .archive-group li{align-items:flex-start}
   .footer-links a{display:inline-flex;min-height:36px;align-items:center}
 }
@@ -200,7 +200,7 @@ img,video{max-width:100%;height:auto;vertical-align:middle}
   --text-meta:.8125rem;--text-ui:.9rem;--text-body:1rem;--control-height:44px;
   --motion:150ms ease;--reading-width:45rem;--shadow-pop:0 8px 24px rgb(28 41 43/.08);
 }
-:root[data-theme=dark]{--surface-3:#253034;--control-border:#85979e;--on-primary:#192124;--positive:#a4d5b5;--danger:#ffc0b9}
+:root[data-theme=dark]{--surface-3:#303135;--control-border:#858890;--on-primary:#202124;--positive:#a4d5b5;--danger:#ffc0b9}
 /* Site-local tools consume the same component contract without separate themes. */
 .studio-card{border:1px solid var(--rule);border-radius:var(--radius-panel);background:var(--surface-1);padding:var(--space-5);margin-top:var(--space-5)}
 .studio-card h2{font:650 1.5rem/1.35 var(--serif);margin:var(--space-2) 0 var(--space-3)}
@@ -344,7 +344,7 @@ html.search-dialog-open{overflow:hidden}
 .toc-content a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
 
 /* The summary belongs to the reading rhythm, not a decorated card. */
-.article-abstract{margin:0 0 1.5rem;padding:.7rem 0 .85rem;color:var(--muted);font-size:.94rem;line-height:1.75}
+.article-abstract{margin:0 0 1.25rem;padding:.7rem 0 1.05rem;border-bottom:1px dashed var(--rule);color:var(--muted);font-size:.94rem;line-height:1.75}
 .article-abstract p{margin:0}
 .article-abstract .abstract-label{font-size:.75rem;font-weight:500;color:var(--ink);letter-spacing:.08em;margin-bottom:.4rem}
 
@@ -381,4 +381,38 @@ html.search-dialog-open{overflow:hidden}
     padding-inline-start:.75rem
   }
   .reading-with-toc>.toc .toc-content a{min-height:30px;padding:.21rem .15rem}
+}
+
+/* On narrow readings, adjacent posts get independent full-width rows, not half-column title fragments. */
+@media(max-width:42rem){
+  .post-nav{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:.25rem 0}
+  .post-nav a{display:block;min-width:0;min-height:44px;padding:.85rem 0;overflow-wrap:anywhere}
+  .post-nav a+a{border-top:1px dashed var(--rule)}
+  .archive-group li{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline;gap:.8rem}
+  .archive-group time{white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums}
+  .archive-group li>a{min-width:0;overflow-wrap:anywhere}
+}
+
+/* Compact mobile metadata: the desktop editorial categories stay above titles,
+   but on narrow screens only the identical category link in the date row is visible. */
+.row-categories-mobile{display:none}
+@media(max-width:42rem){
+  .row-date{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .4rem;min-width:0;font-size:.75rem}
+  .row-date>time,.row-date>.pin,.row-date>.row-categories-mobile{white-space:nowrap;flex-shrink:0;margin:0}
+  .row-date>.row-categories-mobile{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:.3rem;font:inherit;min-width:0;max-width:100%;white-space:normal;flex-shrink:1;overflow-wrap:anywhere}
+  .row-text>.row-categories{display:none}
+  .row-date>:not(:first-child):not([hidden])::before{content:"·";color:var(--muted);margin-inline-end:.3rem}
+}
+
+/* Reading directions follow the semantic link, even when only one neighbour exists. */
+.post-nav .post-nav-earlier{text-align:start}
+.post-nav .post-nav-later{text-align:end}
+@media(max-width:42rem){
+  .post-detail .prose h2{font-size:1.23rem;line-height:1.56}
+  .post-detail .prose h3{font-size:1.10rem;line-height:1.58}
+  .post-detail .prose h4{font-size:1.02rem;line-height:1.6}
+}
+/* Keep the preferred mobile typography; Apple desktop gets system/PingFang and Songti first. */
+@media(min-width:42.001rem){
+  :root{--sans:-apple-system,BlinkMacSystemFont,"PingFang SC",Inter,"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;--serif:"Songti SC","Noto Serif CJK SC","SimSun",Georgia,serif}
 }
