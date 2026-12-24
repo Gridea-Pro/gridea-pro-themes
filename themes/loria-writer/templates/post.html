@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} · {{ config.siteName }}{% endblock %}
+{% block body_class %}post-page{% endblock %}
+{% block content %}
+<main class="main-content">
+  <article class="heti">
+    <div class="post-title-wrap">
+      <button id="back-button" type="button" aria-label="返回" title="返回">
+        <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M7.828 11H20v2H7.828l5.364 5.364-1.414 1.414L4 12l7.778-7.778 1.414 1.414L7.828 11Z"/></svg>
+      </button>
+      <h1 class="post-title">{{ post.title }}</h1>
+    </div>
+    <div class="post-date">
+      <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+      {% if post.stats and post.stats.text %}<span class="post-reading">{{ post.stats.text }}</span>{% endif %}
+      {% if post.categories and post.categories|length > 0 %}<span class="post-categories">{% for category in post.categories %}<a href="{{ category.link }}">{{ category.name }}</a>{% if not forloop.Last %} · {% endif %}{% endfor %}</span>{% endif %}
+    </div>
+    {% if theme_config.showToc != false and post.toc %}
+    <details class="toc-container" id="toc-container" open>
+      <summary class="toc-title">目录</summary>
+      <nav class="toc-content" aria-label="目录">{{ post.toc|safe }}</nav>
+    </details>
+    {% endif %}
+    <div class="post-content" id="post-content">{{ post.content|safe }}</div>
+    {% if post.updatedAtFormat and post.updatedAtFormat != post.dateFormat %}
+    <p class="post-update">更新于 <time datetime="{{ post.updatedAt }}">{{ post.updatedAtFormat }}</time></p>
+    {% endif %}
+    {% if post.tags and post.tags|length > 0 %}
+    <div class="decorative-line post-tags-line"></div>
+    <div class="post-tags">
+      {% for tag in post.tags %}<a href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}
+    </div>
+    {% endif %}
+    {% if theme_config.showRelated != false and post.relatedPosts and post.relatedPosts|length > 0 %}
+    <section class="related">
+      <div class="decorative-line"></div>
+      <h2 class="section-title">相关文章</h2>
+      <ul class="related-list">
+        {% for item in post.relatedPosts %}
+        <li><a href="{{ item.link }}">{{ item.title }}</a>{% if item.dateFormat %} <time>{{ item.dateFormat }}</time>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    {% if post.prevPost or post.nextPost %}
+    <nav class="prev-next" aria-label="上下篇">
+      <div>{% if post.nextPost %}<a class="highlight-hover" href="{{ post.nextPost.link }}" rel="next">上一篇：{{ post.nextPost.title }}</a>{% endif %}</div>
+      <div class="prev-next-right">{% if post.prevPost %}<a class="highlight-hover" href="{{ post.prevPost.link }}" rel="prev">下一篇：{{ post.prevPost.title }}</a>{% endif %}</div>
+    </nav>
+    {% endif %}
+    {% include "partials/comments.html" %}
+  </article>
+</main>
+{% endblock %}

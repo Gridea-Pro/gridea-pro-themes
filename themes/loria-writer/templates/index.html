@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block body_class %}home{% endblock %}
+{% block content %}
+<main class="main-content">
+  <section class="hero">
+    <span class="hero-watermark" aria-hidden="true">{{ theme_config.heroWatermark|default:"L" }}</span>
+    <div class="hero-inner reveal">
+      {% if theme_config.heroKicker %}<p class="hero-kicker">{{ theme_config.heroKicker }}</p>{% endif %}
+      <h1 class="hero-title">{{ config.siteName }}</h1>
+      {% if config.siteDescription %}<p class="hero-desc">{{ config.siteDescription }}</p>{% endif %}
+      <p class="hero-actions">
+        <a class="btn btn-solid" href="/blog/">阅读文章</a>
+        <a class="btn btn-ghost" href="/about/">关于我</a>
+      </p>
+    </div>
+    <a class="hero-scroll" href="#writing" aria-label="向下滚动">
+      <span class="hero-scroll-line" aria-hidden="true"></span>
+      <span class="hero-scroll-text">Scroll</span>
+    </a>
+  </section>
+  <section class="home-section reveal" id="about">
+    <p class="section-label"><span class="section-num">01</span> 关于</p>
+    <div class="heti home-about">
+      {% if theme_config.aboutText %}
+      {{ theme_config.aboutText|safe }}
+      {% elif config.siteDescription %}
+      <p>{{ config.siteDescription }}</p>
+      {% else %}
+      <p>在主题设置里填写「关于页正文」，这里会显示你的自我介绍。</p>
+      {% endif %}
+    </div>
+  </section>
+  <section class="home-section reveal" id="writing">
+    <p class="section-label"><span class="section-num">02</span> 写作</p>
+    <h2 class="section-heading">精选作品</h2>
+    {% if posts and posts|length > 0 %}
+    <ul class="post-list">
+      {% for post in posts %}{% include "partials/post-item.html" %}{% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty-text">暂无文章</p>
+    {% endif %}
+    {% include "partials/pagination.html" %}
+  </section>
+</main>
+{% endblock %}
