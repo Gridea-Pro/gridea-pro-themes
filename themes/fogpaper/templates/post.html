@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title|escape }} | {{ config.siteName|escape }}{% endblock %}
+{% block body_class %}post-detail{% endblock %}
+{% block content %}
+<article class="reading{% if post.toc %} reading-with-toc{% endif %}">
+  <div class="article-intro">
+  <header class="article-heading">
+    <p class="eyebrow"><a href="/archives/">WRITING / 文章</a>{% for category in post.categories %} / <a href="{{ category.link|escape }}">{{ category.name|escape }}</a>{% endfor %}</p>
+    <h1>{{ post.title|escape }}</h1>
+    <div class="article-meta"><time datetime="{{ post.date|escape }}">{{ post.dateFormat|escape }}</time>{% if post.stats.text %}<span>{{ post.stats.text|escape }}</span>{% endif %}</div>
+    {% if post.tags %}<div class="tag-list">{% for tag in post.tags %}<a href="{{ tag.link|escape }}">#{{ tag.name|escape }}</a>{% endfor %}</div>{% endif %}
+  </header>
+  {% if post.feature %}<figure class="feature"><img src="{{ post.feature|escape }}" alt="{{ post.title|escape }}"></figure>{% endif %}
+  {% if post.description %}<aside class="article-abstract" aria-label="文章摘要"><p class="abstract-label">摘要</p><p>{{ post.description|escape }}</p></aside>{% endif %}
+  </div>
+  {% if post.toc %}<details class="toc" data-responsive-toc><summary>文章目录</summary><nav class="toc-content" aria-label="文章目录">{{ post.toc|safe }}</nav></details>{% endif %}
+  <div class="prose">{{ post.content|safe }}</div>
+</article>
+<div class="reading endmatter">
+  {% if post.prevPost or post.nextPost %}
+  <nav aria-label="相邻文章" class="post-nav">{% if post.nextPost %}<a href="{{ post.nextPost.link|escape }}"><span>← 更早</span>{{ post.nextPost.title|escape }}</a>{% endif %}{% if post.prevPost %}<a href="{{ post.prevPost.link|escape }}"><span>更新 →</span>{{ post.prevPost.title|escape }}</a>{% endif %}</nav>
+  {% endif %}
+  {% if post.relatedPosts %}<section class="related"><h2>相关文章</h2><ul>{% for item in post.relatedPosts %}<li><a href="{{ item.link|escape }}">{{ item.title|escape }}</a> <span>{{ item.dateFormat|escape }}</span></li>{% endfor %}</ul></section>{% endif %}
+  {% include "partials/comments.html" %}
+</div>
+{% endblock %}
