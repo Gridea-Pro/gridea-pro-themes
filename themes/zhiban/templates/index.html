@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName }}{% if pagination and pagination.currentPage > 1 %} · 第 {{ pagination.currentPage }} 页{% endif %}{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block content %}
+{% include "partials/featured.html" %}
+<section class="zb-grid" aria-label="刊物卡片">
+{% if posts and posts|length > 0 %}
+  {% for post in posts %}
+    {% include "partials/post-card.html" %}
+  {% endfor %}
+{% else %}
+  <p class="empty-state">纸版待印，暂无内容。</p>
+{% endif %}
+</section>
+{% include "partials/pagination.html" %}
+{% endblock %}
