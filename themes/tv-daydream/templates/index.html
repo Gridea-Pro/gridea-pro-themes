@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="hero">
+    <h1 class="hero-title">{{ config.siteName|default:"浮岚" }}</h1>
+    <p class="hero-desc">{{ theme_config.heroSubtitle|default:config.siteDescription }}</p>
+  </section>
+  <div class="section-label"><span>近期书写</span><a href="/archives">归档 →</a></div>
+  {% if posts|length > 0 %}
+  <div>
+    {% for post in posts|slice:":10" %}
+    <article class="minimal-item">
+      <time class="minimal-date">{{ post.dateFormat }}</time>
+      <div>
+        <h2 class="post-row__title" style="margin:0 0 4px;"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        {% if post.description %}<p class="post-row__excerpt">{{ post.description }}</p>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">暂无内容，静候第一阵风。</div>
+  {% endif %}
+</div>
+{% endblock %}
