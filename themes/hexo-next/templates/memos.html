@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}随想 | {{ config.siteName }}{% endblock %}
+{% block content %}
+<section class="page-header">
+  <h1 class="page-title">随想 / Memos</h1>
+  <p class="page-subtitle">零碎念头、阅读摘记与日常片段</p>
+</section>
+{% if memos %}
+  <div class="memos-list">
+    {% for memo in memos %}
+      <article class="memo-card">
+        <div class="memo-meta">
+          <time datetime="{{ memo.createdAtISO|default:memo.createdAt }}">{{ memo.dateFormat|default:memo.createdAt }}</time>
+        </div>
+        <div class="memo-content prose">{{ memo.content|safe }}</div>
+        {% if memo.tags %}
+          <div class="memo-tags">
+            {% for tag in memo.tags %}
+              <span class="tag-pill">#{{ tag }}</span>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state"><p>暂无随想记录。</p></div>
+{% endif %}
+{% endblock %}
