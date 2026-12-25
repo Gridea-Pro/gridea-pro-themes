@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-theme="{{ theme_config.defaultThemeMode|default:'light' }}">
+<head>
+  <title>{% block title %}{{ config.siteName }}{% endblock %}</title>
+  {% include "partials/head.html" %}
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}page-home{% endblock %}">
+  {% if theme_config.enableReadingProgress %}<div class="reading-progress" data-reading-progress aria-hidden="true"></div>{% endif %}
+  <a class="skip-link" href="#main-content">跳至正文</a>
+  <div class="margin-wrap">
+    <header class="margin-header">
+      <a class="margin-brand" href="/">{{ config.siteName }}</a>
+      <nav class="margin-nav" aria-label="主导航">
+        {% if menus and menus|length > 0 %}{% for menu in menus %}<a href="{{ menu.link }}">{{ menu.name }}</a>{% endfor %}{% else %}
+        <a href="/">首页</a><a href="/post/">文章</a><a href="/archives/">归档</a>{% if categories and categories|length > 0 %}<a href="/categories/">分类</a>{% endif %}<a href="/tags/">标签</a><a href="/memos/">闪念</a><a href="/links/">友链</a><a href="/about/">关于</a><a href="/guestbook/">留言</a>
+        {% endif %}
+      </nav>
+      <div class="margin-tools">
+        {% if theme_config.enableSearch %}<button type="button" class="icon-btn" data-search-open aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><line x1="20.5" y1="20.5" x2="16.3" y2="16.3"></line></svg></button>{% endif %}
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="切换浅色或深色模式" title="切换深色模式"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8z"></path></svg></button>
+        <button type="button" class="mobile-menu-btn" data-menu-toggle aria-expanded="false">菜单</button>
+      </div>
+    </header>
+    <nav class="mobile-nav" data-mobile-nav aria-label="移动端导航">
+      {% if menus and menus|length > 0 %}{% for menu in menus %}<a href="{{ menu.link }}">{{ menu.name }}</a>{% endfor %}{% else %}
+      <a href="/">首页</a><a href="/post/">文章</a><a href="/archives/">归档</a>{% if categories and categories|length > 0 %}<a href="/categories/">分类</a>{% endif %}<a href="/tags/">标签</a><a href="/memos/">闪念</a><a href="/links/">友链</a><a href="/about/">关于</a><a href="/guestbook/">留言</a>
+      {% endif %}
+    </nav>
+    <div class="margin-grid">
+      <main id="main-content">
+        {% block content %}{% endblock %}
+      </main>
+      <aside class="margin-rail" aria-label="旁注栏">
+        {% block margin %}
+        <div class="margin-note-block">
+          <p class="margin-note-label">Marginalia</p>
+          <p style="margin:0;">{{ theme_config.subtitle|default:config.siteDescription|default:"慢一点读，认真回音。旁注处安放线索与注脚。" }}</p>
+        </div>
+        {% if categories and categories|length > 0 %}
+        <div class="margin-note-block">
+          <p class="margin-note-label">分类索引</p>
+          <ul class="margin-note-list">
+            {% for cat in categories %}<li><a href="{{ cat.link }}">{{ cat.name }} · {{ cat.count }}</a></li>{% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+        {% if tags and tags|length > 0 %}
+        <div class="margin-note-block">
+          <p class="margin-note-label">常见标签</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+            {% for tag in tags|slice:":10" %}<a class="tag-chip" style="padding:0.2rem 0.65rem;font-size:0.76rem;" href="{{ tag.link }}">#{{ tag.name }}</a>{% endfor %}
+          </div>
+        </div>
+        {% endif %}
+        {% endblock %}
+      </aside>
+    </div>
+    <footer class="margin-footer">
+      <span>© {{ config.siteName }} · Theme Marginalia by <a href="https://chloe-card.vercel.app/" target="_blank" rel="noopener noreferrer">陈知予 (Chloe)</a></span>
+      <div class="site-footer-links">
+        {% if theme_config.socialGithub %}<a href="{{ theme_config.socialGithub }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}
+        {% if theme_config.socialEmail %}<a href="mailto:{{ theme_config.socialEmail }}">Email</a>{% endif %}
+        {% if theme_config.feedEnabled %}<a href="/feed.xml">RSS</a>{% endif %}
+        <button type="button" class="back-to-top" data-back-to-top>回到顶部 ↑</button>
+      </div>
+    </footer>
+  </div>
+  {% include "partials/search-modal.html" %}
+  <script src="/scripts/main.js" defer></script>
+  {% if theme_config.customJS %}<script>{{ theme_config.customJS|safe }}</script>{% endif %}
+</body>
+</html>
