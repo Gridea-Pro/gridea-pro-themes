@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <section class="bento-hero">
+    <div class="bento-panel">
+      <div>
+        <span class="hero-kicker">{{ themeConfig.siteName }}</span>
+        <h1 class="hero-title">{{ site.customConfig.subtitle|default:themeConfig.siteDescription|default:themeConfig.siteName }}</h1>
+        <p class="hero-sub">{{ themeConfig.siteDescription }}</p>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;">
+        <a class="btn-primary" href="{{ themeConfig.domain }}/post/">浏览文章</a>
+        <a class="btn-ghost" href="{{ themeConfig.domain }}/about/">关于</a>
+      </div>
+    </div>
+    <div class="bento-panel">
+      <div class="bento-stats">
+        <div class="stat-box"><div class="stat-num">{{ posts|length }}</div><div class="stat-label">本页文章</div></div>
+        <div class="stat-box"><div class="stat-num">{{ site.tags|length }}</div><div class="stat-label">标签</div></div>
+        <div class="stat-box"><div class="stat-num">{{ site.categories|length }}</div><div class="stat-label">分类</div></div>
+        <div class="stat-box"><div class="stat-num">{{ menus|length }}</div><div class="stat-label">导航</div></div>
+      </div>
+      <p class="hero-sub" style="font-size:0.86rem;margin-top:14px;">慢写、常读、与开往世界保持连结。</p>
+    </div>
+  </section>
+  <div class="section-head">
+    <h2 class="section-title">最新文章</h2>
+    <a class="section-more" href="{{ themeConfig.domain }}/post/">全部 →</a>
+  </div>
+  {% if posts %}
+  <div class="post-grid-2">
+    {% for post in posts %}
+    <article class="post-card">
+  {% if post.feature %}<a href="{{ post.link }}"><img class="post-card-cover" src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy"></a>{% endif %}
+  <div class="post-meta">
+    <time>{{ post.dateFormat }}</time>
+    {% if post.stats and post.stats.text %}<span>{{ post.stats.text }}</span>{% endif %}
+    {% if post.isTop %}<span class="badge-accent">置顶</span>{% endif %}
+  </div>
+  <h3 class="post-title"><a href="{{ post.link }}">{{ post.title }}</a></h3>
+  {% if post.abstract %}<p class="post-excerpt">{{ post.abstract }}</p>{% endif %}
+  {% if post.tags %}
+  <div class="tag-list">
+    {% for tag in post.tags %}
+    <a class="tag-pill" href="{{ tag.link }}"># {{ tag.name }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">暂时还没有发布文章。</div>
+  {% endif %}
+  {% include "partials/pagination.html" %}
+</div>
+{% endblock %}
