@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ category.name }} · {{ themeConfig.siteName }}{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="hero">
+    <span class="hero-kicker">CATEGORY</span>
+    <h1 class="hero-title">{{ category.name }}</h1>
+  </section>
+  {% if posts %}
+  <div class="post-grid-1">
+    {% for post in posts %}
+    <article class="post-card">
+  {% if post.feature %}<a href="{{ post.link }}"><img class="post-card-cover" src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy"></a>{% endif %}
+  <div class="post-meta">
+    <time>{{ post.dateFormat }}</time>
+    {% if post.stats and post.stats.text %}<span>{{ post.stats.text }}</span>{% endif %}
+    {% if post.isTop %}<span class="badge-accent">置顶</span>{% endif %}
+  </div>
+  <h3 class="post-title"><a href="{{ post.link }}">{{ post.title }}</a></h3>
+  {% if post.abstract %}<p class="post-excerpt">{{ post.abstract }}</p>{% endif %}
+  {% if post.tags %}
+  <div class="tag-list">
+    {% for tag in post.tags %}
+    <a class="tag-pill" href="{{ tag.link }}"># {{ tag.name }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">该分类下暂无文章。</div>
+  {% endif %}
+  {% include "partials/pagination.html" %}
+</div>
+{% endblock %}
