@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName }}{% if pagination and pagination.currentPage > 1 %} · 第 {{ pagination.currentPage }} 页{% endif %}{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block content %}
+{% include "partials/featured.html" %}
+<div class="sw-index-head" aria-hidden="true">
+  <span>NO.</span><span>DATE</span><span>TITLE</span><span style="text-align:right;">INDEX</span>
+</div>
+<section aria-label="文章索引表">
+{% if posts and posts|length > 0 %}
+  {% for post in posts %}
+    {% include "partials/post-card.html" %}
+  {% endfor %}
+{% else %}
+  <p class="empty-state">NO ENTRIES YET.</p>
+{% endif %}
+</section>
+{% include "partials/pagination.html" %}
+{% endblock %}
