@@ -1,0 +1,97 @@
+{% if commentSetting and commentSetting.showComment %}
+<section class="comments-section" id="comments" aria-label="评论区">
+  <h2 class="comments-title">回应与留言</h2>
+  {% if commentSetting.commentPlatform|lower == "giscus" and commentSetting.repo %}
+  <div id="giscus-container"></div>
+  <script>
+  (function () {
+    var root = document.documentElement;
+    function giscusTheme() {
+      return root.getAttribute('data-theme') === 'dark' ? 'dark_dimmed' : 'light';
+    }
+    var s = document.createElement('script');
+    s.src = 'https://giscus.app/client.js';
+    s.setAttribute('data-repo', '{{ commentSetting.repo|escapejs }}');
+    s.setAttribute('data-repo-id', '{{ commentSetting.repoId|escapejs }}');
+    s.setAttribute('data-category', '{{ commentSetting.category|escapejs }}');
+    s.setAttribute('data-category-id', '{{ commentSetting.categoryId|escapejs }}');
+    s.setAttribute('data-mapping', 'pathname');
+    s.setAttribute('data-strict', '0');
+    s.setAttribute('data-reactions-enabled', '1');
+    s.setAttribute('data-emit-metadata', '0');
+    s.setAttribute('data-input-position', 'top');
+    s.setAttribute('data-theme', giscusTheme());
+    s.setAttribute('data-lang', 'zh-CN');
+    s.setAttribute('crossorigin', 'anonymous');
+    s.async = true;
+    var box = document.getElementById('giscus-container');
+    if (box) box.appendChild(s);
+
+    function syncGiscusTheme() {
+      var iframe = document.querySelector('iframe.giscus-frame');
+      if (!iframe || !iframe.contentWindow) return;
+      iframe.contentWindow.postMessage({
+        giscus: { setConfig: { theme: giscusTheme() } }
+      }, 'https://giscus.app');
+    }
+    if (window.MutationObserver) {
+      new MutationObserver(syncGiscusTheme).observe(root, {
+        attributes: true,
+        attributeFilter: ['data-theme']
+      });
+    }
+  })();
+  </script>
+  {% elif commentSetting.commentPlatform|lower == "waline" %}
+    {% if commentSetting.serverURLs %}
+  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+  <div id="waline"></div>
+  <script type="module">
+  import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+  init({
+    el: '#waline',
+    serverURL: '{{ commentSetting.serverURLs|escapejs }}',
+    path: window.location.pathname,
+    lang: 'zh-CN',
+    dark: 'html[data-theme="dark"]',
+    locale: { placeholder: '写点什么吧……支持 Markdown' }
+  });
+  </script>
+    {% else %}
+  <p class="comments-note">已选择 Waline 评论，请在后台填写 <code>serverURLs</code> 服务地址。</p>
+    {% endif %}
+  {% elif commentSetting.commentPlatform|lower == "twikoo" %}
+    {% if commentSetting.envId %}
+  <div id="twikoo"></div>
+  <script src="https://cdn.jsdelivr.net/npm/twikoo@1/dist/twikoo.all.min.js" defer></script>
+  <script>
+  (function () {
+    function mountTwikoo() {
+      if (window.twikoo && typeof window.twikoo.init === 'function') {
+        window.twikoo.init({
+          envId: '{{ commentSetting.envId|escapejs }}',
+          el: '#twikoo',
+          path: window.location.pathname,
+          lang: 'zh-CN'
+        });
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', mountTwikoo);
+    } else {
+      mountTwikoo();
+    }
+    window.addEventListener('load', function () {
+      var el = document.getElementById('twikoo');
+      if (el && !el.hasChildNodes()) mountTwikoo();
+    });
+  })();
+  </script>
+    {% else %}
+  <p class="comments-note">已选择 Twikoo 评论，请在后台填写 <code>envId</code> 环境 ID。</p>
+    {% endif %}
+  {% else %}
+  <p class="comments-note">欢迎在留言区交流，当前评论平台：{{ commentSetting.commentPlatform|default:"未配置" }}。</p>
+  {% endif %}
+</section>
+{% endif %}
