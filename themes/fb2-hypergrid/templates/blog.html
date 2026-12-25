@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="{{ themeConfig.language|default:'zh-CN' }}">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="main-content">
+    <div class="container">
+      <header class="page-header">
+        <div class="eyebrow">Writing</div>
+        <h1 class="page-title">All Articles</h1>
+        <p class="page-desc">Every published essay and note in chronological order.</p>
+      </header>
+      {% if posts %}
+        <div class="post-list">
+          {% for p in posts %}
+            <article class="post-row">
+              <h2 class="post-row-title"><a href="{{ p.link }}">{{ p.title }}</a></h2>
+              <span class="post-date">{{ p.dateFormat }}</span>
+              {% if p.abstract %}<p class="post-row-excerpt">{{ p.abstract|striptags|truncatechars:145 }}</p>{% endif %}
+            </article>
+          {% endfor %}
+        </div>
+        {% if pagination and (pagination.prev or pagination.next) %}
+          <nav class="pagination" aria-label="Pagination">
+            {% if pagination.prev %}<a class="btn-ghost" href="{{ pagination.prev }}">← Previous</a>{% endif %}
+            {% if pagination.next %}<a class="btn-ghost" href="{{ pagination.next }}">Next →</a>{% endif %}
+          </nav>
+        {% endif %}
+      {% else %}
+        <div class="empty-state">No posts available yet.</div>
+      {% endif %}
+    </div>
+  </main>
+  {% include "partials/footer.html" %}
+</body>
+</html>

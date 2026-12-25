@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="{{ themeConfig.language|default:'zh-CN' }}">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="main-content">
+    <div class="container rail-shell">
+      <article>
+        <header class="article-header">
+          <div class="post-meta" style="margin-bottom:0.75rem;">
+            <span class="post-date">{{ post.dateFormat }}</span>
+            {% if post.stats and post.stats.text %}<span class="meta-dot"></span><span>{{ post.stats.text }}</span>{% endif %}
+            {% for tg in post.tags %}<a class="chip" href="{{ tg.link }}"># {{ tg.name }}</a>{% endfor %}
+          </div>
+          <h1 class="page-title">{{ post.title }}</h1>
+        </header>
+        {% if post.feature %}
+          <figure class="article-cover"><img src="{{ post.feature }}" alt="{{ post.title }}"></figure>
+        {% endif %}
+        <div class="prose">{{ post.content|safe }}</div>
+        {% if post.prevPost or post.nextPost %}
+          <nav class="post-nav" aria-label="Adjacent articles">
+            {% if post.prevPost %}<a class="post-nav-card" href="{{ post.prevPost.link }}"><div class="post-nav-label">← Previous</div><div class="post-nav-title">{{ post.prevPost.title }}</div></a>{% else %}<div></div>{% endif %}
+            {% if post.nextPost %}<a class="post-nav-card" href="{{ post.nextPost.link }}" style="text-align:right;"><div class="post-nav-label">Next →</div><div class="post-nav-title">{{ post.nextPost.title }}</div></a>{% endif %}
+          </nav>
+        {% endif %}
+        {% include "partials/comment.html" %}
+      </article>
+      <aside class="sticky-rail">
+        <div class="widget-card">
+          <div class="widget-title">On this page</div>
+          <ul class="toc-list" data-article-toc></ul>
+        </div>
+        <div class="widget-card">
+          <div class="widget-title">Navigation</div>
+          <div style="display:flex;flex-direction:column;gap:0.4rem;font-size:0.88rem;">
+            <a href="/">← Back home</a>
+            <a href="/archives">Archives</a>
+            <a href="#comments">Jump to comments</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  {% include "partials/footer.html" %}
+</body>
+</html>
