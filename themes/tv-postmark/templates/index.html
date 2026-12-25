@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="hero">
+    <div class="hero-eyebrow">Passenger Log</div>
+    <h1 class="hero-title">{{ config.siteName }}</h1>
+    <p class="hero-desc">{{ theme_config.heroSubtitle|default:config.siteDescription }}</p>
+  </section>
+  <div class="section-label"><span>近期邮票与信件</span><a href="/post/">全部 →</a></div>
+  {% if posts|length > 0 %}
+  <div class="post-list">
+    {% for post in posts|slice:":8" %}
+    <article class="ticket-card">
+      <div class="ticket-stub">
+        <strong>NO.{{ forloop.Counter }}</strong>
+        <span>{{ post.dateFormat }}</span>
+      </div>
+      <div class="ticket-body">
+        <div class="meta-row" style="margin-bottom:6px;">
+          {% if post.categories|length > 0 %}<span class="pill">{{ post.categories.0.name }}</span>{% endif %}
+          {% if post.stats.minutes > 0 %}<span>{{ post.stats.minutes }} min</span>{% endif %}
+        </div>
+        <h2 class="post-row__title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        {% if post.description %}<p class="post-row__excerpt" style="margin-top:6px;">{{ post.description }}</p>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">邮筒暂时空着。</div>
+  {% endif %}
+</div>
+{% endblock %}
