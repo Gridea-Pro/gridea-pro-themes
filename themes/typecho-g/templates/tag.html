@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}标签：{{ current_tag.name }} - {{ config.siteName }}{% endblock %}
+{% block content %}
+<section class="container content-section">
+  <header class="page-header">
+    <p class="page-kicker">标签</p>
+    <h1 class="page-title"># {{ current_tag.name }}</h1>
+    <p class="page-desc">共 {{ current_tag.count|default:posts|length }} 篇文章</p>
+  </header>
+  {% if posts and posts|length > 0 %}
+  <div class="post-list">
+    {% for post in posts %}
+    <article class="post-card">
+      <div class="post-card-body">
+        <div class="post-meta"><time datetime="{{ post.date }}">{{ post.dateFormat }}</time></div>
+        <h2 class="post-card-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        {% if post.description %}<p class="post-card-excerpt">{{ post.description }}</p>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% include "partials/pagination.html" %}
+  {% else %}
+  <div class="empty-state"><p>该标签下暂无文章。</p></div>
+  {% endif %}
+</section>
+{% endblock %}
