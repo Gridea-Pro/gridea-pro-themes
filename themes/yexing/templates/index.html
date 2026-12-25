@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName }}{% if pagination and pagination.currentPage > 1 %} · 第 {{ pagination.currentPage }} 页{% endif %}{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block content %}
+{% include "partials/featured.html" %}
+<p class="yx-section-bar">// index ({{ posts|length }} entries){% if theme_config.subtitle %} — {{ theme_config.subtitle }}{% endif %}</p>
+<section class="yx-list" aria-label="笔记列表">
+{% if posts and posts|length > 0 %}
+  {% for post in posts %}
+    {% include "partials/post-card.html" %}
+  {% endfor %}
+{% else %}
+  <p class="empty-state" style="border:0;">// empty directory</p>
+{% endif %}
+</section>
+{% include "partials/pagination.html" %}
+{% endblock %}
