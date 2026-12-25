@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} — {{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="post-layout{% if theme_config.showToc != false and post.toc %} has-toc{% endif %}">
+  <article>
+    <header class="post-article-header">
+      <div class="post-card-meta">
+        <span>{{ post.dateFormat }}</span>
+        {% if post.stats and post.stats.text %}
+        <span class="meta-dot"></span>
+        <span>{{ post.stats.text }}</span>
+        {% endif %}
+        {% if post.tags %}
+        <span class="meta-dot"></span>
+        {% for tag in post.tags %}
+        <a class="tag-pill" href="{{ tag.link }}">#{{ tag.name }}</a>
+        {% endfor %}
+        {% endif %}
+      </div>
+      <h1 class="post-article-title">{{ post.title }}</h1>
+    </header>
+
+    {% if post.feature %}
+    <img class="post-feature" src="{{ post.feature }}" alt="{{ post.title }}">
+    {% endif %}
+
+    <div class="post-content">
+      {{ post.content|safe }}
+    </div>
+
+    {% if post.prevPost or post.nextPost %}
+    <nav class="post-neighbors" aria-label="相邻文章">
+      {% if post.prevPost %}
+      <a class="neighbor-card" href="{{ post.prevPost.link }}">
+        <span class="neighbor-label">← 上一篇</span>
+        <span class="neighbor-title">{{ post.prevPost.title }}</span>
+      </a>
+      {% endif %}
+      {% if post.nextPost %}
+      <a class="neighbor-card" href="{{ post.nextPost.link }}">
+        <span class="neighbor-label">下一篇 →</span>
+        <span class="neighbor-title">{{ post.nextPost.title }}</span>
+      </a>
+      {% endif %}
+    </nav>
+    {% endif %}
+
+    {% if theme_config.showRelatedPosts != false and relatedPosts %}
+    <section class="related-box">
+      <h2 class="section-title" style="margin-bottom:14px;">推荐阅读</h2>
+      <div class="related-list">
+        {% for rp in relatedPosts %}
+        <a class="related-item" href="{{ rp.link }}">
+          <div style="font-weight:600;font-size:0.95rem;">{{ rp.title }}</div>
+          <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--muted);margin-top:4px;">{{ rp.dateFormat }}</div>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% include "partials/comment.html" %}
+  </article>
+
+  {% if theme_config.showToc != false and post.toc %}
+  <aside class="post-toc-aside" aria-label="文章目录">
+    <div class="post-toc-box">
+      <p class="toc-title">目录</p>
+      {{ post.toc|safe }}
+    </div>
+  </aside>
+  {% endif %}
+</div>
+{% endblock %}
