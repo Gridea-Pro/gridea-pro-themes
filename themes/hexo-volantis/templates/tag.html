@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}#{{ tag.name }} · {{ config.siteName }}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <span class="eyebrow">TAG</span>
+  <h1>#{{ tag.name }}</h1>
+  <p>共 {{ posts|length }} 篇相关文章</p>
+</header>
+<section class="post-list-compact">
+  {% if posts and posts|length > 0 %}
+    {% for post in posts %}
+    <article class="list-row">
+      <div class="list-row-main">
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        {% if post.abstract %}<p>{{ post.abstract|striptags|truncatechars:120 }}</p>{% endif %}
+      </div>
+      <div class="list-row-meta"><time datetime="{{ post.date }}">{{ post.dateFormat }}</time></div>
+    </article>
+    {% endfor %}
+    {% include "partials/pagination.html" %}
+  {% else %}
+    <div class="empty-state"><p>该标签下暂无文章。</p></div>
+  {% endif %}
+</section>
+{% endblock %}
