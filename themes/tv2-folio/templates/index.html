@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container rail-layout">
+  <aside class="rail-nav">
+    <strong style="font-family:var(--font-display);font-size:1.05rem;">索引</strong>
+    <a href="{{ themeConfig.domain }}/">精选首页</a>
+    <a href="{{ themeConfig.domain }}/post/">全部笔记</a>
+    <a href="{{ themeConfig.domain }}/archives/">时间归档</a>
+    {% if categories and categories|length > 0 %}<a href="{{ themeConfig.domain }}/categories/">专题分类</a>{% endif %}
+    <a href="{{ themeConfig.domain }}/tags/">标签索引</a>
+    <a href="{{ themeConfig.domain }}/links/">友人链接</a>
+    <a href="{{ themeConfig.domain }}/memos/">片段记录</a>
+  </aside>
+  <section>
+    <div class="hero">
+      <span class="hero-kicker">RESEARCH FOLIO</span>
+      <h1 class="hero-title">{{ themeConfig.siteName }}</h1>
+      <p class="hero-sub">{{ site.customConfig.subtitle|default:themeConfig.siteDescription }}</p>
+    </div>
+    {% if posts %}
+    <div class="post-grid-1">
+      {% for post in posts %}
+      <article class="post-card">
+  {% if post.feature %}<a href="{{ post.link }}"><img class="post-card-cover" src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy"></a>{% endif %}
+  <div class="post-meta">
+    <time>{{ post.dateFormat }}</time>
+    {% if post.stats and post.stats.text %}<span>{{ post.stats.text }}</span>{% endif %}
+    {% if post.isTop %}<span class="badge-accent">置顶</span>{% endif %}
+  </div>
+  <h3 class="post-title"><a href="{{ post.link }}">{{ post.title }}</a></h3>
+  {% if post.abstract %}<p class="post-excerpt">{{ post.abstract }}</p>{% endif %}
+  {% if post.tags %}
+  <div class="tag-list">
+    {% for tag in post.tags %}
+    <a class="tag-pill" href="{{ tag.link }}"># {{ tag.name }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">暂时还没有发布文章。</div>
+    {% endif %}
+    {% include "partials/pagination.html" %}
+  </section>
+</div>
+{% endblock %}
