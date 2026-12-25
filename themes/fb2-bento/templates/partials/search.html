@@ -1,0 +1,14 @@
+<div class="search-modal" data-search-modal aria-hidden="true">
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
+      <input class="search-input" type="search" placeholder="Search articles, notes, or tags..." data-search-input aria-label="Search query">
+      <button class="icon-btn" type="button" data-search-close aria-label="Close search" title="Close search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="search-results" data-search-results></div>
+  </div>
+</div>
+<script id="search-index-data" type="application/json">[{% for p in posts %}{"title":"{{ p.title|escape }}","link":"{{ p.link }}","date":"{{ p.dateFormat }}","excerpt":"{{ p.abstract|striptags|truncatechars:100|escape }}","tags":"{% for tg in p.tags %}{{ tg.name }}{% if not forloop.Last %}, {% endif %}{% endfor %}"}{% if not forloop.Last %},{% endif %}{% endfor %}]</script>
