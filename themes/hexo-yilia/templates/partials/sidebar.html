@@ -1,0 +1,53 @@
+<aside class="site-sidebar" aria-label="侧边栏">
+  <section class="widget widget-profile">
+    {% if config.avatar %}
+      <img class="widget-avatar" src="{{ config.avatar }}" alt="{{ config.siteName }}" loading="lazy">
+    {% endif %}
+    <h2 class="widget-name">{{ config.siteName }}</h2>
+    {% if config.siteDescription %}
+      <p class="widget-bio">{{ config.siteDescription }}</p>
+    {% endif %}
+    <div class="widget-stats">
+      <a href="/archives/"><strong>{{ posts|length }}</strong><span>文章</span></a>
+      {% if categories and categories|length > 0 %}<a href="/categories/"><strong>{{ categories|length }}</strong><span>分类</span></a>{% endif %}
+      <a href="/tags/"><strong>{{ tags|length }}</strong><span>标签</span></a>
+    </div>
+  </section>
+
+  {% if categories %}
+  <section class="widget widget-categories">
+    <h3 class="widget-title">分类目录</h3>
+    <ul class="widget-list">
+      {% for cat in categories %}
+        <li><a href="{{ cat.link }}"><span>{{ cat.name }}</span><span class="widget-count">{{ cat.count }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if posts %}
+  <section class="widget widget-recent">
+    <h3 class="widget-title">近期文章</h3>
+    <ul class="widget-list">
+      {% for item in posts %}
+        {% if forloop.Counter <= 5 %}
+          <li><a href="{{ item.link }}">{{ item.title }}</a></li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if tags %}
+  <section class="widget widget-tags">
+    <h3 class="widget-title">标签云</h3>
+    <div class="tag-cloud-mini">
+      {% for t in tags %}
+        {% if forloop.Counter <= 14 %}
+          <a class="tag-pill" href="{{ t.link }}">{{ t.name }}</a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</aside>
