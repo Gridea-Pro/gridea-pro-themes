@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName|default:"Keep" }} — {{ config.siteDescription|default:"安静中文书房 · 克制垂直韵律" }}{% endblock %}
+{% block content %}
+<section class="keep-intro">
+  <h1>{{ config.siteName|default:"Keep" }}</h1>
+  <p>{{ config.siteDescription|default:"安静、克制的中文阅读书房，把全部注意力交还给文字本身。" }}</p>
+</section>
+<section class="keep-stream">
+  {% if posts and posts|length > 0 %}
+    {% for post in posts %}
+    <article class="keep-card">
+      <h2 class="keep-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      {% if post.abstract %}<p class="keep-excerpt">{{ post.abstract|striptags|truncatechars:155 }}</p>{% endif %}
+      <div class="keep-meta">
+        <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+        {% if post.stats and post.stats.text %}<span>· {{ post.stats.text }}</span>{% endif %}
+        {% if post.tags and post.tags|length > 0 %}
+          {% for tag in post.tags %}
+            {% if loop.index <= 2 %}<a class="tag-inline" href="{{ tag.link }}">#{{ tag.name }}</a>{% endif %}
+          {% endfor %}
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+    {% include "partials/pagination.html" %}
+  {% else %}
+    <div class="empty-state"><p>暂无文章。</p></div>
+  {% endif %}
+</section>
+{% endblock %}
