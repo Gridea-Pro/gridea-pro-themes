@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}闪念 | {{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="container">
+  <header class="page-head">
+    <h1 class="page-title">闪念</h1>
+    <p class="page-subtitle">零碎想法与日常片刻</p>
+  </header>
+  {% if theme_config.showHeatmap %}
+  <div class="heatmap-box" id="heatmapRoot" aria-label="闪念活跃度热力图"></div>
+  {% endif %}
+  {% if memos|length > 0 %}
+  <div class="memo-list">
+    {% for memo in memos %}
+    <article class="card memo-card" data-created="{{ memo.createdAt }}">
+      <div class="memo-time">{{ memo.createdAt }}</div>
+      <div class="prose" style="font-size:0.97rem;">{{ memo.content|safe }}</div>
+      {% if memo.tags|length > 0 %}
+      <div class="memo-tags">
+        {% for tag in memo.tags %}<span class="pill"># {{ tag }}</span>{% endfor %}
+      </div>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">暂无闪念记录。</div>
+  {% endif %}
+</div>
+{% endblock %}

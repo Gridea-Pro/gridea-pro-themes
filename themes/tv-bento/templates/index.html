@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="bento-grid">
+    <div class="card bento-hero">
+      <div>
+        <div class="hero-eyebrow">Creator Bento</div>
+        <h1 class="hero-title" style="color:#fff;">{{ config.siteName }}</h1>
+        <p class="hero-desc">{{ theme_config.heroSubtitle|default:config.siteDescription }}</p>
+      </div>
+      <div class="hero-actions" style="margin-top:20px;">
+        <a class="btn" style="background:#fff;color:#171a26;border-color:#fff;" href="/post/">开始阅读 →</a>
+      </div>
+    </div>
+    <div class="card bento-stat"><strong>{{ posts|length }}</strong><span class="page-subtitle">篇文章</span></div>
+    <div class="card bento-stat"><strong>{{ tags|length }}</strong><span class="page-subtitle">个标签</span></div>
+    <div class="card bento-wide">
+      <div><strong>探索友链</strong><div class="page-subtitle" style="font-size:0.86rem;">与独立创作者们保持连接</div></div>
+      <a class="pill" href="/links">前往 →</a>
+    </div>
+  </section>
+  <div class="section-label"><span>最新发布</span><a href="/post/">全部 →</a></div>
+  {% if posts|length > 0 %}
+  <div class="post-grid-2">
+    {% for post in posts|slice:":6" %}
+    <article class="card post-row">
+      <div class="meta-row">
+        <span>{{ post.dateFormat }}</span>
+        {% if post.categories|length > 0 %}<span class="pill">{{ post.categories.0.name }}</span>{% endif %}
+      </div>
+      <h2 class="post-row__title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      {% if post.description %}<p class="post-row__excerpt">{{ post.description }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">暂无文章。</div>
+  {% endif %}
+</div>
+{% endblock %}
