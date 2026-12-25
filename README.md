@@ -8,7 +8,7 @@
 
 <!-- GALLERY:BEGIN -->
 
-**共 73 款** · [内置主题 7](#内置主题) · [社区主题 66](#社区主题) · [官网筛选](https://gridea.pro/themes/)
+**共 74 款** · [内置主题 7](#内置主题) · [社区主题 67](#社区主题) · [官网筛选](https://gridea.pro/themes/)
 
 ### 内置主题
 
@@ -499,10 +499,18 @@
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk
 </td>
 <td width="50%" valign="top">
+<a href="./themes/weisay/"><img src="./themes/weisay/assets/media/preview.png" width="420" alt="weisay 主题预览"></a>
+<br><strong><a href="./themes/weisay/">weisay</a></strong> · <a href="./themes/weisay/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>Mr.Seaning
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <a href="./themes/writecho/"><img src="./themes/writecho/assets/media/preview.png" width="420" alt="writecho 主题预览"></a>
 <br><strong><a href="./themes/writecho/">writecho</a></strong> · <a href="./themes/writecho/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk
 </td>
+<td align="center" valign="middle"><a href="https://gridea.pro/themes/">按引擎筛选主题 ↗</a></td>
 </tr>
 </table>
 

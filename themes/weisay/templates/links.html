@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}友链 | {{ config.siteName|default:"HeiBai" }}{% endblock %}
+{% block body_class %}links{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+        <h1 class="page-title">友链</h1>
+        <p class="page-subtitle">在别处，也遇见一些有趣的人</p>
+    </div>
+
+<div class="links-board">
+    {# 本站信息卡 #}
+    <div class="link-self">
+        <div class="link-self-main">
+            {% if config.avatar %}
+            <img class="link-self-avatar" src="{{ config.avatar }}" alt="{{ config.siteName|default:"" }}" loading="lazy">
+            {% else %}
+            <span class="link-self-avatar" aria-hidden="true">{{ config.siteName|default:"H"|slice:":1" }}</span>
+            {% endif %}
+            <div class="link-self-info">
+                <span class="link-self-name">{{ config.siteName|default:"HeiBai" }}</span>
+                {% if config.siteDescription %}<span class="link-self-desc">{{ config.siteDescription }}</span>{% endif %}
+            </div>
+        </div>
+        <button class="link-self-copy" id="link-self-copy" type="button" title="复制本站友链信息">复制站点信息</button>
+    </div>
+
+    {% if links and links|length > 0 %}
+    <section class="link-section">
+        <h2 class="link-section-title"><span class="link-section-mark" aria-hidden="true">✦</span> 好朋友 <span class="link-section-line"></span></h2>
+        <div class="links-list">
+            {% for link in links %}
+            <a class="link-item" href="{{ link.siteLink }}" target="_blank" rel="noopener">
+                {% if link.avatar %}
+                <img class="link-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy">
+                {% else %}
+                <span class="link-avatar" aria-hidden="true">{{ link.siteName|default:"L"|slice:":1" }}</span>
+                {% endif %}
+                <span class="link-body">
+                    <span class="link-name">{{ link.siteName }}</span>
+                    {% if link.description %}<span class="link-desc">{{ link.description }}</span>{% endif %}
+                </span>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% else %}
+    <div class="empty-state"><p>暂无友情链接。</p></div>
+    {% endif %}
+</div>
+{% endblock %}

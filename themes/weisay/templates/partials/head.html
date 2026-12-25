@@ -1,0 +1,34 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="{% if post and post.description %}{{ post.description }}{% else %}{{ config.siteDescription|default:"" }}{% endif %}">
+{% if post and post.tagsString %}<meta name="keywords" content="{{ post.tagsString }}">{% endif %}
+<meta property="og:type" content="{% if post %}article{% else %}website{% endif %}">
+<meta property="og:site_name" content="{{ config.siteName|default:"" }}">
+<meta property="og:title" content="{% if post %}{{ post.title }}{% else %}{{ config.siteName|default:"" }}{% endif %}">
+<meta property="og:description" content="{% if post and post.description %}{{ post.description }}{% else %}{{ config.siteDescription|default:"" }}{% endif %}">
+{% if post %}<meta property="article:published_time" content="{{ post.date }}">{% endif %}
+{% if config.favicon %}<link rel="icon" href="{{ config.favicon }}">{% endif %}
+<link rel="canonical" href="{{ config.domain|default:"" }}{% if post %}{{ post.link }}{% endif %}">
+<link rel="alternate" type="application/rss+xml" title="{{ config.siteName|default:"Blog" }} Feed" href="{{ config.domain|default:"" }}/feed.xml">
+<link rel="stylesheet" href="/styles/main.min.css">
+
+<style>
+:root {
+    /* 用户配置存入独立变量，由 main.css 在浅色/暗色各模式中引用，避免被硬编码值覆盖 */
+    --user-primary: {{ theme_config.primaryColor|default:"#c8371e" }};
+    --user-paper: {{ theme_config.paperColor|default:"#faf9f6" }};
+    --article-width: {{ theme_config.contentWidth|default:"auto" }};
+    {% if theme_config.backgroundImage %}--bg-image: url("{{ theme_config.backgroundImage }}");{% endif %}
+}
+{{ theme_config.customCSS|safe }}
+</style>
+<script>
+(function () {
+    var saved = localStorage.getItem('heibai-theme');
+    if (saved === 'dark' || saved === 'light') {
+        document.documentElement.setAttribute('data-theme', saved);
+    }
+})();
+</script>
+{% if theme_config.headerScript %}{{ theme_config.headerScript|safe }}{% endif %}

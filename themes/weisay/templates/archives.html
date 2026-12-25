@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}归档 | {{ config.siteName|default:"HeiBai" }}{% endblock %}
+{% block body_class %}archives{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+        <h1 class="page-title">归档</h1>
+        <p class="page-subtitle">时间会留下所有认真写下的字</p>
+    </div>
+    {% if archives %}
+        {% for group in archives %}
+        <details class="archive-year" open>
+            <summary class="archive-year-title">
+                <span>{{ group.Year }}</span>
+                <span class="archive-year-count">{{ group.Posts|length }} 篇</span>
+            </summary>
+            <ul class="archive-stream">
+                {% for post in group.Posts %}
+                <li class="archive-item">
+                    <time datetime="{{ post.date }}">{{ post.date|slice:"5:10" }}</time>
+                    <a href="{{ post.link }}">{{ post.title }}</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </details>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state"><p>暂无归档。</p></div>
+    {% endif %}
+{% endblock %}
