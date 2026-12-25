@@ -38,9 +38,9 @@ const url='http://127.0.0.1:8912';
     for(const route of routes){
      const response=await page.goto(url+route,{waitUntil:'load'});
      assert.equal(response.status(),200,site+route);
-     const actual=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,h1:document.querySelectorAll('h1').length,theme:document.documentElement.dataset.resolvedTheme,sheet:document.querySelector('.sheet').getBoundingClientRect().width}));
+     const actual=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,h1:document.querySelectorAll('h1').length,theme:document.documentElement.dataset.resolvedTheme,sheet:document.querySelector('.sheet').getBoundingClientRect().width,rail:!!document.querySelector('.reading .toc-rail'),inside:(()=>{const r=document.querySelector('.toc-rail'),s=document.querySelector('.sheet');if(!r)return true;return r.getBoundingClientRect().right<=s.getBoundingClientRect().right+1;})()}));
      assert(actual.width<=width+1,JSON.stringify({site,route,width,actual}));assert.equal(actual.h1,1,site+route);
-     assert.equal(actual.theme,site==='mock-alt'?'light':colorScheme);assert(actual.sheet<=640.5);
+     assert.equal(actual.theme,site==='mock-alt'?'light':colorScheme);assert(actual.sheet<=(width>=1120&&actual.rail?862.5:640.5));assert(actual.inside,site+route+" TOC outside sheet");
      count++;
     }
     assert.deepEqual(errors,[]);await context.close();
@@ -60,14 +60,14 @@ const url='http://127.0.0.1:8912';
  });
  const p=await ctx.newPage(); await p.goto(url+'/');
  if(preview)await p.screenshot({path:preview});
- const trigger=p.locator('[data-search-open]');await trigger.click();
+ const trigger=p.locator('[data-search-open]');assert(await trigger.locator('svg').isVisible());assert(await p.locator('[data-theme-toggle] svg:visible').count()===1);await trigger.click();
  const dialog=p.locator('#search-dialog'); assert(await dialog.isVisible());
  const input=dialog.locator('input');await input.fill('晨间');
  await dialog.locator('[data-search-status]').filter({hasText:'暂不可用'}).waitFor();
  await input.press('Enter');await dialog.locator('.search-result-title').first().waitFor();
  assert((await dialog.locator('.search-result-title').first().getAttribute('href')).startsWith(url+'/'));
  await p.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});assert(await trigger.evaluate(e=>document.activeElement===e));
- const toggle=p.locator('[data-theme-toggle]');await toggle.click();await toggle.click();assert.equal(await p.locator('html').getAttribute('data-resolved-theme'),'dark');await p.reload();assert.equal(await p.locator('html').getAttribute('data-resolved-theme'),'dark');
+ const toggle=p.locator('[data-theme-toggle]');await toggle.click();await toggle.click();assert.equal(await p.locator('html').getAttribute('data-resolved-theme'),'dark');assert(await toggle.locator('[data-mode-icon=dark]').isVisible());await p.reload();assert.equal(await p.locator('html').getAttribute('data-resolved-theme'),'dark');
  await p.goto(url+'/post/morning-notes/');assert.equal(external.filter(x=>x.includes('comments.example.invalid')).length,0);
  await p.locator('[data-comment-load]').click();await p.getByText('Synthetic Waline mount').waitFor();
  const opts=await p.evaluate(()=>window.__commentOptions);assert.equal(opts.serverURL,'https://comments.example.invalid/');assert.deepEqual(opts.requiredMeta,['nick','mail','link']);

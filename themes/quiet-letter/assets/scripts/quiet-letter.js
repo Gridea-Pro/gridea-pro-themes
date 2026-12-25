@@ -18,7 +18,8 @@
     root.dataset.resolvedTheme = mode === 'auto' ? (system.matches ? 'dark' : 'light') : mode;
     if (toggle) {
       const label = { auto:t('随系统','System'),light:t('浅色','Light'),dark:t('深色','Dark') }[mode];
-      toggle.textContent = label;
+      toggle.dataset.mode = mode;
+      toggle.title = t('色彩模式：','Colour mode: ') + label;
       toggle.setAttribute('aria-label', t('色彩模式：','Colour mode: ') + label + t('，点击切换','; cycle mode'));
     }
   };
