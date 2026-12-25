@@ -8,7 +8,7 @@
 
 <!-- GALLERY:BEGIN -->
 
-**共 74 款** · [内置主题 7](#内置主题) · [社区主题 67](#社区主题) · [官网筛选](https://gridea.pro/themes/)
+**共 75 款** · [内置主题 7](#内置主题) · [社区主题 68](#社区主题) · [官网筛选](https://gridea.pro/themes/)
 
 ### 内置主题
 
@@ -465,7 +465,7 @@
 
 [回到画廊](#主题画廊)
 
-#### venus — writecho
+#### venus — yexing
 
 <table>
 <tr>
@@ -510,7 +510,11 @@
 <br><strong><a href="./themes/writecho/">writecho</a></strong> · <a href="./themes/writecho/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk
 </td>
-<td align="center" valign="middle"><a href="https://gridea.pro/themes/">按引擎筛选主题 ↗</a></td>
+<td width="50%" valign="top">
+<a href="./themes/yexing/"><img src="./themes/yexing/assets/media/preview.png" width="420" alt="夜行 Yexing 主题预览"></a>
+<br><strong><a href="./themes/yexing/">夜行 Yexing</a></strong> · <a href="./themes/yexing/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
 </tr>
 </table>
 
