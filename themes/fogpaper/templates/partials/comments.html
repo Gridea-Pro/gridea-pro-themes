@@ -1,0 +1,14 @@
+{% if commentSetting.showComment %}
+  {% if commentSetting.commentPlatform|lower == "waline" and commentSetting.serverURLs %}
+  <section id="fogpaper-comments" class="comments" aria-labelledby="comment-heading" data-platform="waline" data-server="{{ commentSetting.serverURLs|escape }}">
+      {% include "partials/comments-widget.html" %}
+  {% elif commentSetting.commentPlatform|lower == "giscus" and commentSetting.repo and commentSetting.repoId and commentSetting.category and commentSetting.categoryId %}
+  <section id="fogpaper-comments" class="comments" aria-labelledby="comment-heading" data-platform="giscus" data-repo="{{ commentSetting.repo|escape }}" data-repo-id="{{ commentSetting.repoId|escape }}" data-category="{{ commentSetting.category|escape }}" data-category-id="{{ commentSetting.categoryId|escape }}">
+    {% include "partials/comments-widget.html" %}
+  {% else %}
+  <section id="fogpaper-comments" class="comments" aria-labelledby="comment-heading" data-platform="unavailable">
+    <h2 id="comment-heading">文章评论</h2>
+    <p>评论服务未配置完整，或此主题暂不支持所选平台。</p>
+  {% endif %}
+  </section>
+{% endif %}
