@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <section class="hero" style="text-align:center;padding:18px 0 10px;">
+    <span class="hero-kicker">{{ themeConfig.siteName }}</span>
+    <h1 class="hero-title">{{ site.customConfig.subtitle|default:themeConfig.siteDescription|default:themeConfig.siteName }}</h1>
+    <p class="hero-sub" style="margin:0 auto;">{{ themeConfig.siteDescription }}</p>
+  </section>
+  {% if posts %}
+  <div class="post-grid-2">
+    {% for post in posts %}
+    <article class="post-card">
+  {% if post.feature %}<a href="{{ post.link }}"><img class="post-card-cover" src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy"></a>{% endif %}
+  <div class="post-meta">
+    <time>{{ post.dateFormat }}</time>
+    {% if post.stats and post.stats.text %}<span>{{ post.stats.text }}</span>{% endif %}
+    {% if post.isTop %}<span class="badge-accent">置顶</span>{% endif %}
+  </div>
+  <h3 class="post-title"><a href="{{ post.link }}">{{ post.title }}</a></h3>
+  {% if post.abstract %}<p class="post-excerpt">{{ post.abstract }}</p>{% endif %}
+  {% if post.tags %}
+  <div class="tag-list">
+    {% for tag in post.tags %}
+    <a class="tag-pill" href="{{ tag.link }}"># {{ tag.name }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">暂时还没有发布文章。</div>
+  {% endif %}
+  {% include "partials/pagination.html" %}
+</div>
+{% endblock %}
