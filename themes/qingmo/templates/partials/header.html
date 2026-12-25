@@ -1,0 +1,29 @@
+<aside class="qm-rail">
+  {% if config.avatar %}
+  <a href="/"><img class="qm-avatar" src="{{ config.avatar }}" alt="{{ config.siteName }}"></a>
+  {% else %}
+  <a href="/" class="qm-seal" aria-hidden="true">{{ config.siteName|slice:":1" }}</a>
+  {% endif %}
+  <a class="qm-title" href="/">{{ config.siteName }}</a>
+  <p class="qm-motto">{{ theme_config.subtitle|default:config.siteDescription }}</p>
+  <nav class="qm-nav" aria-label="主导航">
+    {% for menu in menus %}
+    <a href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ menu.name }}</a>
+    {% endfor %}
+  </nav>
+  <div class="qm-stats">
+    <div><strong>{{ categories|length }}</strong>分类</div>
+    <div><strong>{{ tags|length }}</strong>标签</div>
+    <div><strong>{{ links|length }}</strong>友邻</div>
+  </div>
+  <div class="qm-rail-actions">
+    {% if theme_config.enableSearch %}<button type="button" class="icon-btn" data-search-open>搜索</button>{% endif %}
+    <button type="button" class="icon-btn" data-theme-toggle><span data-theme-label>深色</span></button>
+    <button type="button" class="icon-btn qm-mobile-bar" data-menu-toggle aria-expanded="false">菜单</button>
+  </div>
+  <nav class="mobile-nav" data-mobile-nav aria-label="移动端导航">
+    {% for menu in menus %}
+    <a href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ menu.name }}</a>
+    {% endfor %}
+  </nav>
+</aside>
