@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ config.siteName }}{% endblock %}
+
+{% block content %}
+<section class="intro-head">
+  <h1 class="intro-title">{{ theme_config.heroTitle|default:config.siteName }}</h1>
+  {% if theme_config.heroSubtitle or config.siteDescription %}
+  <p class="intro-subtitle">{{ theme_config.heroSubtitle|default:config.siteDescription }}</p>
+  {% endif %}
+</section>
+
+<section class="gallery-grid">
+  {% for post in posts %}
+    {% include "partials/post-card.html" %}
+  {% empty %}
+    <p class="empty-state">还没有发布任何文章。</p>
+  {% endfor %}
+</section>
+{% include "partials/pagination.html" %}
+{% endblock %}
