@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="{{ themeConfig.language|default:'zh-CN' }}">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="main-content">
+    <div class="container">
+      <div class="reading-container" style="padding:0;">
+    <section class="hero">
+    <div class="eyebrow">Whispers · Seasons · Essays</div>
+    <h1 class="hero-title">{{ themeConfig.siteName }}</h1>
+    <p class="hero-desc">{{ themeConfig.siteDescription }}</p>
+  </section>
+    {% if posts %}
+      <div class="post-list">
+        {% for p in posts %}
+          <article class="post-row" style="grid-template-columns:1fr;padding:1.5rem 0;">
+            <span class="post-date">{{ p.dateFormat }}</span>
+            <h2 class="post-row-title" style="font-size:1.28rem;"><a href="{{ p.link }}">{{ p.title }}</a></h2>
+            {% if p.abstract %}<p class="post-row-excerpt">{{ p.abstract|striptags|truncatechars:155 }}</p>{% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}<div class="empty-state">No posts published yet. Check back soon.</div>{% endif %}
+  </div>
+      {% if pagination and (pagination.prev or pagination.next) %}
+    <nav class="pagination" aria-label="Pagination">
+      {% if pagination.prev %}<a class="btn-ghost" href="{{ pagination.prev }}">← Previous</a>{% endif %}
+      {% if pagination.next %}<a class="btn-ghost" href="{{ pagination.next }}">Next →</a>{% endif %}
+    </nav>
+  {% endif %}
+    </div>
+  </main>
+  {% include "partials/footer.html" %}
+</body>
+</html>
