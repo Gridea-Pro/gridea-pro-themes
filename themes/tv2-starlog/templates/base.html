@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ themeConfig.siteName }}{% endblock %}</title>
+  <link rel="icon" href="{{ themeConfig.domain }}/favicon.ico">
+  {% if config.feedEnabled %}<link rel="alternate" type="application/rss+xml" title="{{ themeConfig.siteName }}" href="{{ themeConfig.domain }}/feed.xml">{% endif %}
+  <script>
+    (function () {
+      var def = '{{ site.customConfig.defaultThemeMode|default:"dark" }}';
+      try {
+        var saved = localStorage.getItem('tv2-theme-mode');
+        var mode = saved || def;
+        if (mode === 'auto') {
+          mode = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', mode === 'dark' ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', def === 'dark' ? 'dark' : 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ themeConfig.domain }}/styles/main.css">
+  {% if site.customConfig.accentColor %}
+  <style>:root { --accent: {{ site.customConfig.accentColor }}; }</style>
+  {% endif %}
+  {% block head %}{% endblock %}
+</head>
+<body>
+  {% if site.customConfig.enableReadingProgress %}
+  <div class="reading-progress" aria-hidden="true"></div>
+  {% endif %}
+  {% include "partials/header.html" %}
+  <main class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+  {% include "partials/footer.html" %}
+  {% include "partials/search-modal.html" %}
+  <script src="{{ themeConfig.domain }}/js/main.js" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
