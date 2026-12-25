@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}文章 | {{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="container">
+  <header class="page-head">
+    <h1 class="page-title">全部文章</h1>
+    <p class="page-subtitle">共 {{ posts|length }} 篇写作记录</p>
+  </header>
+  {% if posts|length > 0 %}
+  <div class="post-list">
+    {% for post in posts %}
+    <article class="card post-row">
+      <div class="meta-row">
+        <span>{{ post.dateFormat }}</span>
+        {% if post.categories|length > 0 %}<span class="pill">{{ post.categories.0.name }}</span>{% endif %}
+        {% if post.stats.minutes > 0 %}<span>{{ post.stats.minutes }} 分钟阅读</span>{% endif %}
+      </div>
+      <h2 class="post-row__title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      {% if post.description %}<p class="post-row__excerpt">{{ post.description }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% if pagination %}
+  <div class="pagination">
+    {% if pagination.prev %}<a class="btn" href="{{ pagination.prev }}">← 上一页</a>{% else %}<span></span>{% endif %}
+    {% if pagination.next %}<a class="btn" href="{{ pagination.next }}">下一页 →</a>{% endif %}
+  </div>
+  {% endif %}
+  {% else %}
+  <div class="empty-state">暂无文章。</div>
+  {% endif %}
+</div>
+{% endblock %}
