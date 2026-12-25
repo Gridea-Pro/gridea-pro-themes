@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}友情链接 | {{ config.siteName }}{% endblock %}
+{% block body_class %}page-links{% endblock %}
+{% block content %}
+<header class="page-head">
+  <p class="page-eyebrow">Blogroll</p>
+  <h1 class="page-title">友情链接</h1>
+  <p class="page-desc">安静散落在各处的独立博客与朋友们。</p>
+</header>
+{% if links and links|length > 0 %}
+<div class="links-grid">
+  {% for link in links %}
+  <a class="friend-card" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
+    {% if link.avatar %}
+    <img class="friend-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy">
+    {% else %}
+    <span class="friend-avatar-fallback" aria-hidden="true">{{ link.siteName|slice:":1" }}</span>
+    {% endif %}
+    <div>
+      <div class="friend-name">{{ link.siteName }}</div>
+      {% if link.description %}<div class="friend-desc">{{ link.description }}</div>{% endif %}
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+  <p class="empty-state">暂无友情链接，欢迎通过留言簿交换。</p>
+{% endif %}
+{% endblock %}
