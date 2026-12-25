@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="{{ themeConfig.language|default:'zh-CN' }}">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="main-content">
+    <div class="container">
+      <section class="hero">
+    <div class="eyebrow">Systems · Web · Notes</div>
+    <h1 class="hero-title">{{ themeConfig.siteName }}</h1>
+    <p class="hero-desc">{{ themeConfig.siteDescription }}</p>
+  </section>
+  <div class="rail-shell">
+    <div>
+      {% if posts %}
+        <div class="post-list">
+          {% for p in posts %}
+            <article class="post-row">
+              <h2 class="post-row-title"><a href="{{ p.link }}">{{ p.title }}</a></h2>
+              <span class="post-date">{{ p.dateFormat }}</span>
+              {% if p.abstract %}<p class="post-row-excerpt">{{ p.abstract|striptags|truncatechars:125 }}</p>{% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}<div class="empty-state">No posts published yet. Check back soon.</div>{% endif %}
+    </div>
+    <aside class="sticky-rail">
+      <div class="widget-card">
+        <div class="widget-title">Index</div>
+        <div style="display:flex;flex-direction:column;gap:0.45rem;font-size:0.9rem;">
+          <a href="/post/">All Articles ({{ posts|length }})</a>
+          {% if categories and categories|length > 0 %}<a href="/categories">Categories ({{ categories|length }})</a>{% endif %}
+          <a href="/tags">Tags ({{ tags|length }})</a>
+          <a href="/memos">Signals ({{ memos|length }})</a>
+        </div>
+      </div>
+      {% if categories %}
+        <div class="widget-card">
+          <div class="widget-title">Categories</div>
+          <div class="tag-cloud" style="gap:0.45rem;">
+            {% for c in categories %}<a class="chip" href="{{ c.link }}">{{ c.name }}</a>{% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    </aside>
+  </div>
+      {% if pagination and (pagination.prev or pagination.next) %}
+    <nav class="pagination" aria-label="Pagination">
+      {% if pagination.prev %}<a class="btn-ghost" href="{{ pagination.prev }}">← Previous</a>{% endif %}
+      {% if pagination.next %}<a class="btn-ghost" href="{{ pagination.next }}">Next →</a>{% endif %}
+    </nav>
+  {% endif %}
+    </div>
+  </main>
+  {% include "partials/footer.html" %}
+</body>
+</html>
