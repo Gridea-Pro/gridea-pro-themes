@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ theme_config.siteName }}{% endblock %}
+{% block body_class %}home{% endblock %}
+{% block content %}
+<div class="shell-grid">
+    <section>
+        {% if posts|length > 0 %}
+        <div class="posts-grid">
+            {% for post in posts %}{% include "partials/post-card.html" %}{% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">暂无文章，开始写下第一篇吧。</div>
+        {% endif %}
+        {% include "partials/pagination.html" %}
+    </section>
+    <aside>
+        <div class="sidebar-widget">
+            <h3>关于博主</h3>
+            <div class="sidebar-bio">
+                {% if theme_config.avatar %}<img class="sidebar-avatar" src="{{ theme_config.avatar }}" alt="{{ theme_config.siteName }}">{% endif %}
+                <div>
+                    <div style="font-weight:700">{{ theme_config.siteName }}</div>
+                    <div style="font-size:0.84rem;color:var(--text-muted)">{{ theme_config.authorBio|default:theme_config.siteDescription }}</div>
+                </div>
+            </div>
+        </div>
+        {% if categories|length > 0 %}
+        <div class="sidebar-widget">
+            <h3>分类目录</h3>
+            <ul class="sidebar-list">
+                {% for cat in categories %}<li><a href="{{ cat.link }}"><span>{{ cat.name }}</span><span class="cloud-count">{{ cat.count }}</span></a></li>{% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+        {% if tags|length > 0 %}
+        <div class="sidebar-widget">
+            <h3>热门标签</h3>
+            <div class="cloud-grid">
+                {% for tg in tags %}<a class="tag-chip" href="{{ tg.link }}">{{ tg.name }}</a>{% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </aside>
+</div>
+{% endblock %}
