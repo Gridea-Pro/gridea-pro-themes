@@ -1,0 +1,18 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico">
+{% if theme_config.feedEnabled %}<link rel="alternate" type="application/rss+xml" title="{{ theme_config.siteName }}" href="/feed.xml">{% endif %}
+<script>
+(function() {
+  try {
+    var saved = localStorage.getItem('gp-theme');
+    var autoDark = {% if theme_config.enableDarkMode %}true{% else %}false{% endif %};
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme = saved || (autoDark && prefersDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="/styles/main.css">
+{% if theme_config.primaryColor %}<style>:root { --accent: {{ theme_config.primaryColor }}; }</style>{% endif %}
+{% if theme_config.customCSS %}<style>{{ theme_config.customCSS|safe }}</style>{% endif %}
