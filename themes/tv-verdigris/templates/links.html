@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}友链 | {{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="container">
+  <header class="page-head">
+    <h1 class="page-title">友情链接</h1>
+    <p class="page-subtitle">在广阔网络中相遇的独立站点</p>
+  </header>
+  {% if links|length > 0 %}
+  <div class="links-grid">
+    {% for link in links %}
+    <a class="card link-card" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
+      <div class="link-avatar">
+        {% if link.avatar %}<img src="{{ link.avatar }}" alt="{{ link.siteName }}">{% else %}{{ link.siteName|slice:":1" }}{% endif %}
+      </div>
+      <div style="min-width:0;">
+        <div class="link-name">{{ link.siteName }}</div>
+        {% if link.description %}<div class="link-desc">{{ link.description }}</div>{% endif %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">暂无友链记录。</div>
+  {% endif %}
+</div>
+{% endblock %}
