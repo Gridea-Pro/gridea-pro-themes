@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName }}{% if pagination and pagination.currentPage > 1 %} · 第 {{ pagination.currentPage }} 页{% endif %}{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block content %}
+{% include "partials/featured.html" %}
+{% if posts and posts|length > 0 %}
+  {% for post in posts %}
+    {% if forloop.First %}
+    <article class="sz-hero">
+      <a class="sz-hero-media" href="{{ post.link }}" style="text-decoration:none;">
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% else %}<span class="sz-hero-typo">{{ post.title|slice:":2" }}</span>{% endif %}
+      </a>
+      <div>
+        <div class="sz-hero-cat">{% if post.categories and post.categories|length > 0 %}{{ post.categories.0.name }}{% else %}头条长文{% endif %}</div>
+        <h2 class="sz-hero-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        {% if post.description %}<p class="sz-hero-excerpt">{{ post.description|truncatechars:180 }}</p>{% endif %}
+        <div class="sz-meta"><time datetime="{{ post.date }}">{{ post.dateFormat }}</time>{% if post.stats and post.stats.text %} · {{ post.stats.text }}{% endif %}</div>
+      </div>
+    </article>
+    <div class="sz-grid">
+    {% else %}
+      {% include "partials/post-card.html" %}
+    {% endif %}
+  {% endfor %}
+    </div>
+{% else %}
+  <p class="empty-state">书斋静谧，尚未收录新篇。</p>
+{% endif %}
+{% include "partials/pagination.html" %}
+{% endblock %}
