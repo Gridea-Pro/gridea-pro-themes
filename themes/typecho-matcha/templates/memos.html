@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}闪念 | {{ theme_config.siteName }}{% endblock %}
+{% block body_class %}memos{% endblock %}
+{% block content %}
+<header class="page-header">
+    <h1 class="page-title">闪念</h1>
+    <p class="page-desc">随手记录的片段与想法。</p>
+</header>
+{% if memos|length > 0 %}
+<div class="memos-list">
+    {% for memo in memos %}
+    <article class="memo-card">
+        <div class="memo-meta">{{ memo.dateFormat|default:memo.createdAt }}</div>
+        <div class="prose">{{ memo.content|safe }}</div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">暂无闪念记录。</div>
+{% endif %}
+{% endblock %}
