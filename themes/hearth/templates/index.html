@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block body_class %}page-home{% endblock %}
+{% block hero %}
+<section class="hearth-hero">
+  <span class="hearth-dot" aria-hidden="true"></span>
+  <h1 class="hearth-hero-title">{{ config.siteName }}</h1>
+  <p class="hearth-hero-sub">{{ theme_config.subtitle|default:config.siteDescription|default:"围炉夜话式的安静角落，慢一点读，认真回音。" }}</p>
+</section>
+{% if tags and tags|length > 0 %}
+<div class="hearth-tag-rail" aria-label="标签导航">
+  {% for tag in tags|slice:":8" %}<a class="hearth-pill" href="{{ tag.link }}"># {{ tag.name }}</a>{% endfor %}
+</div>
+{% endif %}
+{% endblock %}
+{% block content %}
+{% include "partials/featured.html" %}
+<div class="post-list">
+{% if posts and posts|length > 0 %}
+  {% for post in posts %}
+    {% include "partials/post-card.html" %}
+  {% endfor %}
+{% else %}
+  <p class="empty-state">炉火温热，等待第一篇文章。</p>
+{% endif %}
+</div>
+{% include "partials/pagination.html" %}
+{% endblock %}
