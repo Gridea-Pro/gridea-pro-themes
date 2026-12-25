@@ -1,0 +1,10 @@
+{% if commentSetting.showComment %}
+<section id="quiet-letter-comments" class="comments" aria-labelledby="comment-heading" data-platform="{{ commentSetting.commentPlatform|lower }}" data-require-contact="{% if theme_config.letterWalineRequireContact %}true{% else %}false{% endif %}" data-server="{{ commentSetting.serverURLs }}" data-repo="{{ commentSetting.repo }}" data-repo-id="{{ commentSetting.repoId }}" data-category="{{ commentSetting.category }}" data-category-id="{{ commentSetting.categoryId }}">
+  <h2 id="comment-heading" class="section-label">{% if "en" in config.language|lower %}Comments{% else %}评论{% endif %}</h2>
+  {% if commentSetting.commentPlatform|lower == "waline" and commentSetting.serverURLs %}
+    {% include "partials/comments-widget.html" %}
+  {% elif commentSetting.commentPlatform|lower == "giscus" and commentSetting.repo and commentSetting.repoId and commentSetting.category and commentSetting.categoryId %}
+    {% include "partials/comments-widget.html" %}
+  {% else %}<p class="empty">{% if "en" in config.language|lower %}The comment provider is unconfigured or unsupported (Waline and Giscus are supported).{% else %}评论服务未完成配置，或当前主题暂不支持此平台（支持 Waline、Giscus）。{% endif %}</p>{% endif %}
+</section>
+{% endif %}

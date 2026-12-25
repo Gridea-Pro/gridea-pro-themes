@@ -1,0 +1,22 @@
+<header class="masthead">
+  <a class="brand" href="/"><span aria-hidden="true" class="brand-mark">◇</span><span>{{ config.siteName }}</span></a>
+  <nav class="site-nav" aria-label="{% if "en" in config.language|lower %}Main navigation{% else %}主导航{% endif %}">
+    {% if menus %}
+      {% for menu in menus %}
+        {% if menu.link and (menu.link|slice:":8" == "https://" or menu.link|slice:":7" == "http://" or (menu.link|slice:":1" == "/" and menu.link|slice:":2" != "//") or menu.link|slice:":1" == "#") %}
+        <div class="nav-item"><a href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ menu.name }}</a>
+          {% if menu.children %}<details class="nav-sub"><summary aria-label="{{ menu.name }} · {% if "en" in config.language|lower %}Open submenu{% else %}展开子菜单{% endif %}">＋</summary><div class="nav-sub-menu">{% for child in menu.children %}{% if child.link and (child.link|slice:":8" == "https://" or child.link|slice:":7" == "http://" or (child.link|slice:":1" == "/" and child.link|slice:":2" != "//") or child.link|slice:":1" == "#") %}<a href="{{ child.link }}"{% if child.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ child.name }}</a>{% endif %}{% endfor %}</div></details>{% endif %}
+        </div>
+        {% endif %}
+      {% endfor %}
+    {% else %}
+      <div class="nav-item"><a href="/">{% if "en" in config.language|lower %}Home{% else %}首页{% endif %}</a></div>
+      <div class="nav-item"><a href="/archives/">{% if "en" in config.language|lower %}Archive{% else %}归档{% endif %}</a></div>
+      <div class="nav-item"><a href="/about/">{% if "en" in config.language|lower %}About{% else %}关于{% endif %}</a></div>
+    {% endif %}
+  </nav>
+  <div class="header-actions">
+    <a href="/search/" class="text-action" data-search-open>{% if "en" in config.language|lower %}Search{% else %}搜索{% endif %}</a>
+    <button type="button" hidden class="text-action" data-theme-toggle aria-label="{% if "en" in config.language|lower %}Change colour scheme{% else %}切换明暗色彩{% endif %}">{% if "en" in config.language|lower %}Theme{% else %}色彩{% endif %}</button>
+  </div>
+</header>

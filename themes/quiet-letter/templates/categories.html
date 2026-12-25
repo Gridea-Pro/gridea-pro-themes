@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{% if "en" in config.language|lower %}Categories{% else %}分类{% endif %} | {{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">COLLECTIONS</p><h1>{% if "en" in config.language|lower %}Categories{% else %}分类{% endif %}</h1></div>
+
+<div class="taxonomy-list">
+{% for item in categories %}
+<article class="taxonomy-item">
+  <h2><a href="{{ item.link }}">{{ item.name }}</a><span class="item-count">{{ item.count }}</span></h2>
+  {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+  {% if item.cover %}<img class="category-cover" src="{{ item.cover }}" alt="{{ item.name }}" loading="lazy">{% endif %}
+</article>
+{% empty %}<p class="empty">{% if "en" in config.language|lower %}No categories yet.{% else %}暂无分类。{% endif %}</p>{% endfor %}
+</div>
+
+{% endblock %}
