@@ -1,0 +1,50 @@
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="{{ config.domain|default:'/' }}">
+      <span class="brand-mark">
+        {% if theme_config.siteLogo %}
+          <img src="{{ theme_config.siteLogo }}" alt="{{ config.siteName }}">
+        {% elif config.avatar %}
+          <img src="{{ config.avatar }}" alt="{{ config.siteName }}">
+        {% else %}
+          {{ config.siteName|slice:":1"|default:"B" }}
+        {% endif %}
+      </span>
+      <span>{{ config.siteName|default:"Journal" }}</span>
+    </a>
+
+    <nav class="site-nav" aria-label="主导航">
+      {% for menu in menus %}
+      <a class="nav-link" href="{{ menu.link }}">{{ menu.name }}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="searchOpenBtn" aria-label="搜索文章" title="搜索文章">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+      </button>
+      <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="切换明暗主题" title="切换明暗主题">
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
+        </svg>
+      </button>
+      <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="展开导航菜单" title="菜单" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="移动端导航">
+    {% for menu in menus %}
+    <a class="nav-link" href="{{ menu.link }}">{{ menu.name }}</a>
+    {% endfor %}
+  </nav>
+</header>
