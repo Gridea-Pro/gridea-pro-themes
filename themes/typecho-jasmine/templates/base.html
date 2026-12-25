@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="{{ theme_config.language|default:"zh-CN" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %} {{ config.siteName }} {% endblock %}</title>
+  {% if config.feedEnabled %}<link rel="alternate" type="application/rss+xml" title="{{ config.siteName }}" href="/feed.xml">{% endif %}
+  <link rel="stylesheet" href="/styles/main.css">
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('theme-mode');
+        if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  {% block head %}{% endblock %}
+</head>
+<body class="theme-jasmine">
+<div class="jasmine-shell">
+  <aside class="jasmine-rail" aria-label="快捷导航">
+    <a class="rail-brand" href="/" title="{{ config.siteName }}">
+      {% if config.avatar %}
+      <img src="{{ config.avatar }}" alt="{{ config.siteName }}">
+      {% else %}
+      <span>{{ config.siteName|slice:":1"|default:"J" }}</span>
+      {% endif %}
+    </a>
+    <nav class="rail-nav">
+      {% if menus and menus|length > 0 %}
+        {% for menu in menus %}
+        <a class="rail-link" href="{{ menu.link }}" title="{{ menu.name }}"{% if menu.openType == "External" %} target="_blank" rel="noopener"{% endif %}>{{ menu.name }}</a>
+        {% endfor %}
+      {% else %}
+        <a class="rail-link" href="/">首页</a>
+        <a class="rail-link" href="/archives/">归档</a>
+        {% if categories and categories|length > 0 %}<a class="rail-link" href="/categories/">分类</a>{% endif %}
+        <a class="rail-link" href="/tags/">标签</a>
+        <a class="rail-link" href="/memos/">动态</a>
+        <a class="rail-link" href="/links/">友链</a>
+        <a class="rail-link" href="/about/">关于</a>
+        <a class="rail-link" href="/guestbook/">留言</a>
+      {% endif %}
+    </nav>
+    <div class="rail-tools">
+      <button type="button" class="icon-btn" data-search-open aria-label="搜索文章" title="搜索文章"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg></button>
+      <button type="button" class="icon-btn theme-toggle" id="theme-toggle-rail" aria-label="切换深浅色主题" title="切换深浅色主题"><svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><line x1="12" y1="2.5" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="21.5"></line><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"></line><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"></line><line x1="2.5" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="21.5" y2="12"></line><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"></line><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"></line></svg><svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></button>
+    </div>
+  </aside>
+  <div class="jasmine-stage">
+    <div class="jasmine-mobile-head">{% include "partials/header.html" %}</div>
+    <main class="site-main" id="main">
+      {% block content %}{% endblock %}
+    </main>
+    {% include "partials/footer.html" %}
+  </div>
+</div>
+{% include "partials/search_modal.html" %}
+<script src="/js/main.js" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
