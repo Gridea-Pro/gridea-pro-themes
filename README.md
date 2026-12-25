@@ -8,7 +8,7 @@
 
 <!-- GALLERY:BEGIN -->
 
-**共 74 款** · [内置主题 7](#内置主题) · [社区主题 67](#社区主题) · [官网筛选](https://gridea.pro/themes/)
+**共 75 款** · [内置主题 7](#内置主题) · [社区主题 68](#社区主题) · [官网筛选](https://gridea.pro/themes/)
 
 ### 内置主题
 
@@ -475,42 +475,46 @@
 <br><code>Jinja2</code> · v1.0.0<br>seolcho0827
 </td>
 <td width="50%" valign="top">
+<a href="./themes/veranda/"><img src="./themes/veranda/assets/media/preview.png" width="420" alt="廊下 · Veranda 主题预览"></a>
+<br><strong><a href="./themes/veranda/">廊下 · Veranda</a></strong> · <a href="./themes/veranda/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <a href="./themes/vermillion/"><img src="./themes/vermillion/assets/media/preview.png" width="420" alt="vermillion 主题预览"></a>
 <br><strong><a href="./themes/vermillion/">vermillion</a></strong> · <a href="./themes/vermillion/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/vui/"><img src="./themes/vui/assets/media/preview.png" width="420" alt="Vui 主题预览"></a>
 <br><strong><a href="./themes/vui/">Vui</a></strong> · <a href="./themes/vui/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/webinar/"><img src="./themes/webinar/assets/media/preview.png" width="420" alt="webinar 主题预览"></a>
 <br><strong><a href="./themes/webinar/">webinar</a></strong> · <a href="./themes/webinar/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/weibo/"><img src="./themes/weibo/assets/media/preview.png" width="420" alt="weibo 主题预览"></a>
 <br><strong><a href="./themes/weibo/">weibo</a></strong> · <a href="./themes/weibo/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/weisay/"><img src="./themes/weisay/assets/media/preview.png" width="420" alt="weisay 主题预览"></a>
 <br><strong><a href="./themes/weisay/">weisay</a></strong> · <a href="./themes/weisay/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Mr.Seaning
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/writecho/"><img src="./themes/writecho/assets/media/preview.png" width="420" alt="writecho 主题预览"></a>
 <br><strong><a href="./themes/writecho/">writecho</a></strong> · <a href="./themes/writecho/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk
 </td>
-<td align="center" valign="middle"><a href="https://gridea.pro/themes/">按引擎筛选主题 ↗</a></td>
 </tr>
 </table>
 

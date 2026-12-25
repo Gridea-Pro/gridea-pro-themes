@@ -1,0 +1,110 @@
+{% if commentSetting and commentSetting.showComment %}
+<section class="comments-section" id="comments" aria-label="评论区">
+  <h2 class="comments-title">回应与留言</h2>
+  {% if commentSetting.commentPlatform|lower == "giscus" %}
+    {% if commentSetting.repo %}
+    <div class="giscus" id="giscus-container"></div>
+    <script>
+      (function () {
+        var mode = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        var s = document.createElement('script');
+        s.src = 'https://giscus.app/client.js';
+        s.setAttribute('data-repo', '{{ commentSetting.repo|escapejs }}');
+        s.setAttribute('data-repo-id', '{{ commentSetting.repoId|escapejs }}');
+        s.setAttribute('data-category', '{{ commentSetting.category|escapejs }}');
+        s.setAttribute('data-category-id', '{{ commentSetting.categoryId|escapejs }}');
+        s.setAttribute('data-mapping', 'pathname');
+        s.setAttribute('data-strict', '0');
+        s.setAttribute('data-reactions-enabled', '1');
+        s.setAttribute('data-emit-metadata', '0');
+        s.setAttribute('data-input-position', 'top');
+        s.setAttribute('data-theme', mode);
+        s.setAttribute('data-lang', 'zh-CN');
+        s.setAttribute('crossorigin', 'anonymous');
+        s.async = true;
+        var box = document.getElementById('giscus-container');
+        if (box) box.appendChild(s);
+      })();
+    </script>
+    {% else %}
+    <p class="comments-note">请在 Gridea Pro 评论设置中填写 Giscus 的 repo、repoId、category 与 categoryId。</p>
+    {% endif %}
+  {% elif commentSetting.commentPlatform|lower == "waline" %}
+    {% if commentSetting.serverURLs %}
+    <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+    <div id="waline"></div>
+    <script>
+      (function () {
+        var el = document.getElementById('waline');
+        if (!el) return;
+        var serverURL = '{{ commentSetting.serverURLs|escapejs }}';
+        function mount(mod) {
+          var init = (mod && typeof mod.init === 'function') ? mod.init : (window.Waline && window.Waline.init);
+          if (!init) return;
+          init({
+            el: '#waline',
+            serverURL: serverURL,
+            path: window.location.pathname,
+            dark: 'html[data-theme="dark"]',
+            lang: 'zh-CN'
+          });
+        }
+        var script = document.createElement('script');
+        script.src = 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+        script.async = true;
+        script.onload = function () {
+          if (window.Waline && typeof window.Waline.init === 'function') {
+            mount(window.Waline);
+          } else {
+            import('https://unpkg.com/@waline/client@v3/dist/waline.js').then(mount).catch(function () {});
+          }
+        };
+        script.onerror = function () {
+          import('https://unpkg.com/@waline/client@v3/dist/waline.js').then(mount).catch(function () {});
+        };
+        document.body.appendChild(script);
+      })();
+    </script>
+    {% else %}
+    <p class="comments-note">请在 Gridea Pro 评论设置中填写 Waline 的服务端地址（serverURLs）。</p>
+    {% endif %}
+  {% elif commentSetting.commentPlatform|lower == "twikoo" %}
+    {% if commentSetting.envId %}
+    <div id="twikoo"></div>
+    <script src="https://unpkg.com/twikoo/dist/twikoo.all.min.js" defer></script>
+    <script>
+      (function () {
+        var envId = '{{ commentSetting.envId|escapejs }}';
+        function initTwikoo() {
+          if (window.twikoo && typeof window.twikoo.init === 'function') {
+            window.twikoo.init({
+              envId: envId,
+              el: '#twikoo',
+              path: window.location.pathname,
+              lang: 'zh-CN'
+            });
+            return true;
+          }
+          return false;
+        }
+        if (!initTwikoo()) {
+          window.addEventListener('DOMContentLoaded', function () {
+            if (!initTwikoo()) {
+              var s = document.createElement('script');
+              s.src = 'https://cdn.jsdelivr.net/npm/twikoo@1/dist/twikoo.all.min.js';
+              s.async = true;
+              s.onload = initTwikoo;
+              document.body.appendChild(s);
+            }
+          });
+        }
+      })();
+    </script>
+    {% else %}
+    <p class="comments-note">请在 Gridea Pro 评论设置中填写 Twikoo 的环境 ID（envId）。</p>
+    {% endif %}
+  {% else %}
+  <p class="comments-note">欢迎在留言区交流，当前评论平台：{{ commentSetting.commentPlatform|default:"未配置" }}。</p>
+  {% endif %}
+</section>
+{% endif %}
