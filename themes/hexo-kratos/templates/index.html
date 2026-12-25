@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName|default:"Kratos" }} — {{ config.siteDescription|default:"经典暖色侧栏 · 圆润阅读卡片" }}{% endblock %}
+{% block content %}
+<section class="warm-banner">
+  <h1>{{ config.siteName|default:"Kratos" }}</h1>
+  <p>{{ config.siteDescription|default:"一杯温热的茶，一页圆润的白卡片，慢慢写完眼前的故事。" }}</p>
+</section>
+<div class="layout-grid layout-with-sidebar">
+  <section class="post-stream">
+    {% if posts and posts|length > 0 %}
+      {% for post in posts %}
+      <article class="post-card kratos-card">
+        {% if post.feature %}
+        <a class="card-cover" href="{{ post.link }}">
+          <img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy">
+        </a>
+        {% endif %}
+        <div class="card-body">
+          <div class="card-meta">
+            <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+            {% if post.stats and post.stats.text %}<span>· {{ post.stats.text }}</span>{% endif %}
+          </div>
+          <h2 class="card-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          {% if post.abstract %}<p class="card-excerpt">{{ post.abstract|striptags|truncatechars:140 }}</p>{% endif %}
+          <a class="read-more" href="{{ post.link }}">阅读全文 →</a>
+        </div>
+      </article>
+      {% endfor %}
+      {% include "partials/pagination.html" %}
+    {% else %}
+      <div class="empty-state"><p>暂无文章。</p></div>
+    {% endif %}
+  </section>
+  <aside class="sidebar">
+    <div class="widget author-widget">
+      {% if theme_config.avatar %}<img class="widget-avatar" src="{{ theme_config.avatar }}" alt="{{ config.siteName }}">{% endif %}
+      <h3>{{ config.siteName|default:"Kratos" }}</h3>
+      <p>{{ theme_config.bio|default:config.siteDescription|default:"温柔地记录生活与思考。" }}</p>
+      <div class="widget-stats">
+        <div><strong>{{ posts|length }}</strong><span>文章</span></div>
+        <div><strong>{{ categories|length }}</strong><span>分类</span></div>
+        <div><strong>{{ tags|length }}</strong><span>标签</span></div>
+      </div>
+    </div>
+    {% if tags and tags|length > 0 %}
+    <div class="widget">
+      <h4 class="widget-title">标签云</h4>
+      <div class="tag-cloud">
+        {% for tag in tags %}
+          {% if loop.index <= 14 %}<a class="tag-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}
