@@ -1,0 +1,100 @@
+{% if commentSetting and commentSetting.showComment %}
+{% with platform=commentSetting.commentPlatform|default:""|lower %}
+<section class="gp-comment-section" id="comments" aria-label="评论区">
+  <h2 class="gp-comment-title">评论</h2>
+
+  {% if platform == "waline" %}
+    {% if commentSetting.serverURLs %}
+      <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+      <div id="waline" class="gp-waline"></div>
+      <script type="module">
+        import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+        init({
+          el: '#waline',
+          serverURL: '{{ commentSetting.serverURLs|escapejs }}',
+          path: window.location.pathname,
+          lang: 'zh-CN',
+          dark: 'html[data-theme="dark"]'
+        });
+      </script>
+    {% else %}
+      <p class="gp-comment-hint">请在 Gridea Pro 评论设置中填写 Waline 的 serverURLs 地址以启用评论。</p>
+    {% endif %}
+
+  {% elif platform == "twikoo" %}
+    {% if commentSetting.envId %}
+      <div id="twikoo" class="gp-twikoo"></div>
+      <script src="https://cdn.jsdelivr.net/npm/twikoo@1/dist/twikoo.all.min.js"></script>
+      <script>
+        (function() {
+          var mount = function() {
+            if (window.twikoo && document.getElementById('twikoo')) {
+              window.twikoo.init({
+                envId: '{{ commentSetting.envId|escapejs }}',
+                el: '#twikoo',
+                path: window.location.pathname,
+                lang: 'zh-CN'
+              });
+            }
+          };
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', mount);
+          } else {
+            mount();
+          }
+        })();
+      </script>
+    {% else %}
+      <p class="gp-comment-hint">请在 Gridea Pro 评论设置中填写 Twikoo 的 envId 环境地址以启用评论。</p>
+    {% endif %}
+
+  {% elif platform == "giscus" %}
+    {% if commentSetting.repo and commentSetting.repoId and commentSetting.categoryId %}
+      <div class="gp-comment-giscus-wrap">
+        <div class="giscus" id="gp-giscus"></div>
+      </div>
+      <script>
+        (function() {
+          var lightTheme = 'light';
+          var darkTheme = 'dark_dimmed';
+          function currentGiscusTheme() {
+            return document.documentElement.getAttribute('data-theme') === 'dark' ? darkTheme : lightTheme;
+          }
+          var container = document.getElementById('gp-giscus');
+          if (!container) return;
+          var s = document.createElement('script');
+          s.src = 'https://giscus.app/client.js';
+          s.async = true;
+          s.crossOrigin = 'anonymous';
+          s.setAttribute('data-repo', '{{ commentSetting.repo|escapejs }}');
+          s.setAttribute('data-repo-id', '{{ commentSetting.repoId|escapejs }}');
+          s.setAttribute('data-category', '{{ commentSetting.category|default:"Announcements"|escapejs }}');
+          s.setAttribute('data-category-id', '{{ commentSetting.categoryId|escapejs }}');
+          s.setAttribute('data-mapping', 'pathname');
+          s.setAttribute('data-strict', '0');
+          s.setAttribute('data-reactions-enabled', '1');
+          s.setAttribute('data-emit-metadata', '0');
+          s.setAttribute('data-input-position', 'top');
+          s.setAttribute('data-theme', currentGiscusTheme());
+          s.setAttribute('data-lang', 'zh-CN');
+          s.setAttribute('data-loading', 'lazy');
+          container.appendChild(s);
+
+          var observer = new MutationObserver(function() {
+            var iframe = document.querySelector('iframe.giscus-frame');
+            if (!iframe || !iframe.contentWindow) return;
+            iframe.contentWindow.postMessage(
+              { giscus: { setConfig: { theme: currentGiscusTheme() } } },
+              'https://giscus.app'
+            );
+          });
+          observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        })();
+      </script>
+    {% else %}
+      <p class="gp-comment-hint">请在 Gridea Pro 评论设置中补全 Giscus 的 repo、repoId 与 categoryId。</p>
+    {% endif %}
+  {% endif %}
+</section>
+{% endwith %}
+{% endif %}
