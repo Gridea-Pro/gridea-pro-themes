@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{% if "en" in config.language|lower %}Links{% else %}友链{% endif %} | {{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">ON THE WEB</p><h1>{% if "en" in config.language|lower %}Links{% else %}友链{% endif %}</h1></div>
+
+<div class="friend-list">
+{% for link in links %}
+<article class="friend-row">
+{% if link.avatar %}<img src="{{ link.avatar }}" alt="" loading="lazy" width="42" height="42" decoding="async">{% else %}<span class="friend-placeholder" aria-hidden="true">◇</span>{% endif %}
+<div>{% if link.siteLink and (link.siteLink|slice:":8" == "https://" or link.siteLink|slice:":7" == "http://" or (link.siteLink|slice:":1" == "/" and link.siteLink|slice:":2" != "//") or link.siteLink|slice:":1" == "#") %}<h2><a href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">{{ link.siteName }}</a></h2>{% else %}<h2>{{ link.siteName }}</h2>{% endif %}
+{% if link.description %}<p>{{ link.description }}</p>{% endif %}</div></article>
+{% empty %}<p class="empty">{% if "en" in config.language|lower %}No links yet.{% else %}暂无友链。{% endif %}</p>{% endfor %}
+</div>
+<section class="link-info">
+  <h2 class="section-label">{% if "en" in config.language|lower %}Site information{% else %}站点信息{% endif %}</h2>
+  <dl><dt>{% if "en" in config.language|lower %}Name{% else %}名称{% endif %}</dt><dd>{{ config.siteName }}</dd><dt>URL</dt><dd>{{ config.domain }}</dd>{% if config.siteDescription %}<dt>{% if "en" in config.language|lower %}Description{% else %}简介{% endif %}</dt><dd>{{ config.siteDescription }}</dd>{% endif %}{% if config.avatar %}<dt>{% if "en" in config.language|lower %}Avatar{% else %}头像{% endif %}</dt><dd>{{ config.avatar }}</dd>{% endif %}</dl>
+  {% if theme_config.letterLinksNote %}<p class="plain-text">{{ theme_config.letterLinksNote }}</p>{% endif %}
+</section>
+{% if theme_config.letterLinkComments %}{% include "partials/comments.html" %}{% endif %}
+
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{% if "en" in config.language|lower %}Reading room{% else %}阅读室{% endif %} | {{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">READING ROOM</p><h1>{% if "en" in config.language|lower %}Reading room{% else %}阅读室{% endif %}</h1></div>
+
+<div class="reading-list">
+{% for item in theme_config.letterReadingList %}
+  {% if item.title and item.url and (item.url|slice:":8" == "https://" or item.url|slice:":7" == "http://" or (item.url|slice:":1" == "/" and item.url|slice:":2" != "//") or item.url|slice:":1" == "#") %}
+  <article class="post-row"><span class="row-index" aria-hidden="true">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span><div class="row-body"><h2 class="row-title"><a href="{{ item.url }}">{{ item.title }}</a></h2>{% if item.note %}<p>{{ item.note }}</p>{% endif %}</div></article>
+  {% endif %}
+{% endfor %}
+</div>
+<p class="empty reading-empty">{% if "en" in config.language|lower %}Add recommendations in theme settings.{% else %}阅读室的推荐书单可在主题设置中填写。{% endif %}</p>
+<section><h2 class="section-label">{% if "en" in config.language|lower %}Keep reading{% else %}继续阅读{% endif %}</h2><ul class="plain-links"><li><a href="/archives/">{% if "en" in config.language|lower %}Browse by date{% else %}按时间翻阅{% endif %}</a></li>{% if categories %}<li><a href="/{{ theme_config.categoriesPath|default:"categories" }}/">{% if "en" in config.language|lower %}Browse by collection{% else %}按分类探索{% endif %}</a></li>{% endif %}<li><a href="/{{ theme_config.tagsPath|default:"tags" }}/">{% if "en" in config.language|lower %}Browse by tag{% else %}按标签寻找{% endif %}</a></li></ul></section>
+
+{% endblock %}

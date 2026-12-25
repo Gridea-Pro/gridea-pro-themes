@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{% if "en" in config.language|lower %}Memos{% else %}闪念{% endif %} | {{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">MARGINALIA</p><h1>{% if "en" in config.language|lower %}Memos{% else %}闪念{% endif %}</h1></div>
+
+<div class="memo-list">
+{% for memo in memos %}
+<article class="memo-row" id="memo-{{ memo.id }}">
+  <time datetime="{{ memo.createdAtISO }}">{{ memo.createdAt }}</time>
+  <div class="prose">{{ memo.content|safe }}</div>
+  {% if memo.tags %}<p class="memo-tags">{% for tag in memo.tags %}<span>#{{ tag }}</span>{% endfor %}</p>{% endif %}
+</article>
+{% empty %}<p class="empty">{% if "en" in config.language|lower %}No memos yet.{% else %}暂无闪念。{% endif %}</p>{% endfor %}
+</div>
+{% endblock %}

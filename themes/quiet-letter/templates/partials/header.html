@@ -1,0 +1,28 @@
+<header class="masthead">
+  <a class="brand" href="/"><span aria-hidden="true" class="brand-mark">◇</span><span>{{ config.siteName }}</span></a>
+  <nav class="site-nav" aria-label="{% if "en" in config.language|lower %}Main navigation{% else %}主导航{% endif %}">
+    {% if menus %}
+      {% for menu in menus %}
+        {% if menu.link and (menu.link|slice:":8" == "https://" or menu.link|slice:":7" == "http://" or (menu.link|slice:":1" == "/" and menu.link|slice:":2" != "//") or menu.link|slice:":1" == "#") %}
+        <div class="nav-item"><a href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ menu.name }}</a>
+          {% if menu.children %}<details class="nav-sub"><summary aria-label="{{ menu.name }} · {% if "en" in config.language|lower %}Open submenu{% else %}展开子菜单{% endif %}">＋</summary><div class="nav-sub-menu">{% for child in menu.children %}{% if child.link and (child.link|slice:":8" == "https://" or child.link|slice:":7" == "http://" or (child.link|slice:":1" == "/" and child.link|slice:":2" != "//") or child.link|slice:":1" == "#") %}<a href="{{ child.link }}"{% if child.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ child.name }}</a>{% endif %}{% endfor %}</div></details>{% endif %}
+        </div>
+        {% endif %}
+      {% endfor %}
+    {% else %}
+      <div class="nav-item"><a href="/">{% if "en" in config.language|lower %}Home{% else %}首页{% endif %}</a></div>
+      <div class="nav-item"><a href="/archives/">{% if "en" in config.language|lower %}Archive{% else %}归档{% endif %}</a></div>
+      <div class="nav-item"><a href="/about/">{% if "en" in config.language|lower %}About{% else %}关于{% endif %}</a></div>
+    {% endif %}
+  </nav>
+  <div class="header-actions">
+    <a href="/search/" class="icon-action" data-search-open aria-label="{% if "en" in config.language|lower %}Search{% else %}搜索{% endif %}" title="{% if "en" in config.language|lower %}Search{% else %}搜索{% endif %}">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.3 4.3"/></svg>
+    </a>
+    <button type="button" hidden class="icon-action" data-theme-toggle aria-label="{% if "en" in config.language|lower %}Change colour scheme{% else %}切换明暗色彩{% endif %}">
+      <svg data-mode-icon="auto" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M12 4a8 8 0 0 1 0 16" fill="currentColor" stroke="none"/></svg>
+      <svg data-mode-icon="light" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1m9.2 9.2 2.1 2.1M5.3 18.7l2.1-2.1m9.2-9.2 2.1-2.1"/></svg>
+      <svg data-mode-icon="dark" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M20.3 15.2A8.6 8.6 0 0 1 8.8 3.7a8.9 8.9 0 1 0 11.5 11.5Z"/></svg>
+    </button>
+  </div>
+</header>

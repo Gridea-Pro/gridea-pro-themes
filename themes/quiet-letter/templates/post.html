@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} | {{ config.siteName }}{% endblock %}
+{% block content %}
+<article class="reading">
+  <header class="page-heading post-heading">
+    <p class="eyebrow">A LETTER</p><h1>{{ post.title }}</h1>
+    <div class="post-meta">
+      {% if post.dateFormat %}<time datetime="{{ post.date }}">{{ post.dateFormat }}</time>{% endif %}
+      {% if post.stats and post.stats.minutes %}<span>{{ post.stats.minutes }} {% if "en" in config.language|lower %}min read{% else %}分钟阅读{% endif %}</span>{% endif %}
+      {% for item in post.categories %}<a href="{{ item.link }}">{{ item.name }}</a>{% endfor %}
+    </div>
+  </header>
+  {% if post.feature %}<img class="article-cover" src="{{ post.feature }}" alt="{{ post.title }}" decoding="async">{% endif %}
+  {% if theme_config.letterShowSummary and post.description %}<aside class="summary" aria-labelledby="summary-heading"><h2 id="summary-heading" class="section-label">{% if "en" in config.language|lower %}Summary{% else %}摘要{% endif %}</h2><p>{{ post.description }}</p></aside>{% endif %}
+  {% if theme_config.letterShowToc and post.toc %}<aside class="toc-rail"><details class="toc" open><summary>{% if "en" in config.language|lower %}Contents{% else %}文章目录{% endif %}</summary><nav aria-label="{% if "en" in config.language|lower %}Contents{% else %}文章目录{% endif %}">{{ post.toc|safe }}</nav></details></aside>{% endif %}
+  <div class="prose">{{ post.content|safe }}</div>
+  {% if post.tags %}<nav aria-label="{% if "en" in config.language|lower %}Post tags{% else %}文章标签{% endif %}" class="post-tags">{% for item in post.tags %}<a href="{{ item.link }}">#{{ item.name }}</a>{% endfor %}</nav>{% endif %}
+  {% if post.prevPost or post.nextPost %}
+  <nav class="post-neighbours" aria-label="{% if "en" in config.language|lower %}Adjacent posts{% else %}相邻文章{% endif %}">
+    <div class="older">{% if post.nextPost %}<span>← {% if "en" in config.language|lower %}Older{% else %}更早{% endif %}</span><a href="{{ post.nextPost.link }}">{{ post.nextPost.title }}</a>{% endif %}</div>
+    <div class="newer">{% if post.prevPost %}<span>{% if "en" in config.language|lower %}Newer{% else %}更新{% endif %} →</span><a href="{{ post.prevPost.link }}">{{ post.prevPost.title }}</a>{% endif %}</div>
+  </nav>{% endif %}
+  {% if theme_config.letterRelated and post.relatedPosts %}<section class="related"><h2 class="section-label">{% if "en" in config.language|lower %}Related reading{% else %}相关文章{% endif %}</h2><ul class="plain-links">{% for item in post.relatedPosts %}<li><a href="{{ item.link }}">{{ item.title }}</a></li>{% endfor %}</ul></section>{% endif %}
+  {% include "partials/comments.html" %}
+</article>
+{% endblock %}

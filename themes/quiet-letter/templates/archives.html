@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{% if "en" in config.language|lower %}Archive{% else %}归档{% endif %} | {{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">CHRONOLOGY</p><h1>{% if "en" in config.language|lower %}Archive{% else %}归档{% endif %}</h1></div>
+
+{% for group in archives %}
+<section class="archive-group"><h2>{{ group.Year }}</h2>
+  <ol class="archive-list">
+    {% for post in group.Posts %}
+    <li class="archive-entry" data-month="{{ post.date|slice:"5:7" }}"><time datetime="{{ post.date }}">{{ post.date|slice:"5:10" }}</time><a href="{{ post.link }}">{{ post.title }}</a></li>
+    {% endfor %}
+  </ol>
+</section>
+{% empty %}<p class="empty">{% if "en" in config.language|lower %}No archives yet.{% else %}暂无归档。{% endif %}</p>{% endfor %}
+{% include "partials/pagination.html" %}
+
+{% endblock %}

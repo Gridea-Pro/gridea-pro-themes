@@ -1,0 +1,14 @@
+<article class="post-row">
+  <span class="row-index" aria-hidden="true">{% if ql_index < 10 %}0{% endif %}{{ ql_index }}</span>
+  <div class="row-body">
+    <h2 class="row-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+    <div class="post-meta">
+      {% if post.dateFormat %}<time datetime="{{ post.date }}">{{ post.dateFormat }}</time>{% endif %}
+      {% if post.isTop %}<span>{% if "en" in config.language|lower %}Pinned{% else %}置顶{% endif %}</span>{% endif %}
+      {% if post.stats and post.stats.minutes %}<span>{{ post.stats.minutes }} {% if "en" in config.language|lower %}min{% else %}分钟{% endif %}</span>{% endif %}
+      {% for cat in post.categories %}<a href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}
+    </div>
+    {% if post.description %}<p class="excerpt">{{ post.description|truncatechars:160 }}</p>{% elif post.abstract %}<p class="excerpt">{{ post.abstract|striptags|truncatechars:160 }}</p>{% endif %}
+    {% if theme_config.showFeatureImage and post.feature %}<a href="{{ post.link }}" class="cover-link" aria-label="{{ post.title }}"><img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy" decoding="async"></a>{% endif %}
+  </div>
+</article>
