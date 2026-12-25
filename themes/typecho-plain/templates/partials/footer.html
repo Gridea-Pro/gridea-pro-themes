@@ -1,0 +1,101 @@
+<footer class="site-footer">
+    <div class="footer-inner">
+        {% if theme_config.footerSlogan %}<p>{{ theme_config.footerSlogan }}</p>{% endif %}
+        <p>&copy; {{ now|date:"2006" }} {{ theme_config.siteName }} · Theme <strong>Plain</strong> ported by <a href="https://chloe-card.vercel.app/" target="_blank" rel="noopener">陈知予 (Chloe)</a></p>
+        {% if theme_config.footerInfo %}<p>{{ theme_config.footerInfo|safe }}</p>{% endif %}
+        {% if theme_config.socialGithub or theme_config.socialTwitter %}
+        <div class="footer-links">
+            {% if theme_config.socialGithub %}<a href="{{ theme_config.socialGithub }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+            {% if theme_config.socialTwitter %}<a href="{{ theme_config.socialTwitter }}" target="_blank" rel="noopener">Twitter</a>{% endif %}
+        </div>
+        {% endif %}
+    </div>
+</footer>
+
+<script>
+(function() {
+  var toggle = document.getElementById('gp-theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function() {
+      var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      var next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('gp-theme', next); } catch (e) {}
+    });
+  }
+  var railToggle = document.getElementById('gp-rail-theme-toggle');
+  if (railToggle) {
+    railToggle.addEventListener('click', function() {
+      var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      var next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('gp-theme', next); } catch (e) {}
+    });
+  }
+  var menuBtn = document.getElementById('gp-menu-toggle');
+  var mobileNav = document.getElementById('gp-mobile-nav');
+  if (menuBtn && mobileNav) {
+    menuBtn.addEventListener('click', function() {
+      var open = mobileNav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+  var modal = document.getElementById('gp-search-modal');
+  var openBtn = document.getElementById('gp-search-open');
+  var railSearch = document.getElementById('gp-rail-search-open');
+  var closeBtn = document.getElementById('gp-search-close');
+  var input = document.getElementById('gp-search-input');
+  var results = document.getElementById('gp-search-results');
+  function openSearch() {
+    if (!modal) return;
+    modal.classList.add('open');
+    if (input) { input.focus(); }
+  }
+  function closeSearch() {
+    if (modal) modal.classList.remove('open');
+  }
+  if (openBtn) openBtn.addEventListener('click', openSearch);
+  if (railSearch) railSearch.addEventListener('click', openSearch);
+  if (closeBtn) closeBtn.addEventListener('click', closeSearch);
+  if (modal) modal.addEventListener('click', function(e) { if (e.target === modal) closeSearch(); });
+  document.addEventListener('keydown', function(e) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearch();
+    } else if (e.key === 'Escape') {
+      closeSearch();
+    }
+  });
+  if (input && results) {
+    input.addEventListener('input', function() {
+      var q = input.value.trim().toLowerCase();
+      var list = window.__GP_POSTS__ || [];
+      if (!q) {
+        results.innerHTML = '<p class="search-empty">输入标题关键词开始检索。</p>';
+        return;
+      }
+      var hits = list.filter(function(item) { return (item.t || '').toLowerCase().indexOf(q) >= 0; });
+      if (!hits.length) {
+        results.innerHTML = '<p class="search-empty">未找到匹配的文章。</p>';
+        return;
+      }
+      results.innerHTML = hits.map(function(item) {
+        return '<a class="search-result-item" href="' + item.u + '"><div>' + item.t + '</div><small style="color:var(--text-muted)">' + item.d + '</small></a>';
+      }).join('');
+    });
+  }
+  var backTop = document.getElementById('gp-back-top');
+  if (backTop) {
+    backTop.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  }
+  var bar = document.getElementById('gp-read-progress');
+  if (bar) {
+    window.addEventListener('scroll', function() {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0;
+      bar.style.width = pct + '%';
+    }, { passive: true });
+  }
+})();
+</script>
+{% if theme_config.customJS %}<script>{{ theme_config.customJS|safe }}</script>{% endif %}
