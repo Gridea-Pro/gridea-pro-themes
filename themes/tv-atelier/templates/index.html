@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="atelier-top">
+    <div>
+      <div class="hero-eyebrow">Studio Notes</div>
+      <h1 class="hero-title">{{ config.siteName }}</h1>
+      <p class="hero-desc">{{ theme_config.heroSubtitle|default:config.siteDescription }}</p>
+    </div>
+    <div class="atelier-meta-box">
+      <div style="display:flex;justify-content:space-between;"><span>已发布</span><strong>{{ posts|length }} 篇</strong></div>
+      <div style="display:flex;justify-content:space-between;"><span>分类</span><strong>{{ categories|length }} 组</strong></div>
+      <div style="display:flex;justify-content:space-between;"><span>标签</span><strong>{{ tags|length }} 枚</strong></div>
+    </div>
+  </section>
+  <div class="section-label"><span>近期工作台记录</span><a href="/post/">全部 →</a></div>
+  {% if posts|length > 0 %}
+  <div class="post-grid-2">
+    {% for post in posts|slice:":6" %}
+    <article class="card post-row">
+      <div class="meta-row">
+        <span style="font-family:var(--font-mono);">{{ post.dateFormat }}</span>
+        {% if post.categories|length > 0 %}<span class="pill">{{ post.categories.0.name }}</span>{% endif %}
+      </div>
+      <h2 class="post-row__title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      {% if post.description %}<p class="post-row__excerpt">{{ post.description }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">工作台安静无声，等待第一份草稿。</div>
+  {% endif %}
+</div>
+{% endblock %}
