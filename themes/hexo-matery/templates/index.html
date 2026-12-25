@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName|default:"Matery" }} — {{ config.siteDescription|default:"Material 层次卡片 · 明快现代网格" }}{% endblock %}
+{% block content %}
+<section class="matery-hero">
+  <div class="matery-hero-inner">
+    <h1>{{ config.siteName|default:"Matery" }}</h1>
+    <p>{{ config.siteDescription|default:"明快立体的 Material 卡片网格，呈现清晰有层次的知识与作品。" }}</p>
+  </div>
+</section>
+<section class="matery-stats-bar">
+  <div class="m-stat"><strong>{{ posts|length }}</strong><span>文章</span></div>
+  <div class="m-stat"><strong>{{ categories|length }}</strong><span>分类</span></div>
+  <div class="m-stat"><strong>{{ tags|length }}</strong><span>标签</span></div>
+</section>
+{% if posts and posts|length > 0 %}
+<section class="matery-grid">
+  {% for post in posts %}
+  <article class="post-card matery-card">
+    {% if post.feature %}
+    <a class="card-cover" href="{{ post.link }}">
+      <img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy">
+    </a>
+    {% else %}
+    <a class="card-cover card-cover-placeholder" href="{{ post.link }}"><span>{{ post.title|truncatechars:1 }}</span></a>
+    {% endif %}
+    <div class="card-body">
+      <div class="card-meta"><time datetime="{{ post.date }}">{{ post.dateFormat }}</time></div>
+      <h2 class="card-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      {% if post.abstract %}<p class="card-excerpt">{{ post.abstract|striptags|truncatechars:96 }}</p>{% endif %}
+      {% if post.tags and post.tags|length > 0 %}
+      <div class="card-tags">
+        {% for tag in post.tags %}
+          {% if loop.index <= 2 %}<a class="tag-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endif %}
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% include "partials/pagination.html" %}
+{% else %}
+<div class="empty-state"><p>暂无文章。</p></div>
+{% endif %}
+{% endblock %}
