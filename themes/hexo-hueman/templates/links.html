@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}友情链接 | {{ config.siteName }}{% endblock %}
+{% block content %}
+<section class="page-header">
+  <h1 class="page-title">友情链接</h1>
+  <p class="page-subtitle">值得反复拜访的独立博客与创作者</p>
+</section>
+{% if links %}
+  <div class="links-grid">
+    {% for link in links %}
+      <a class="link-card" href="{{ link.siteLink }}" target="_blank" rel="noopener">
+        {% if link.avatar %}
+          <img class="link-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy">
+        {% else %}
+          <span class="link-avatar link-avatar-fallback" aria-hidden="true">{{ link.siteName|slice:":1" }}</span>
+        {% endif %}
+        <div class="link-info">
+          <h2 class="link-name">{{ link.siteName }}</h2>
+          {% if link.description %}<p class="link-desc">{{ link.description }}</p>{% endif %}
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state"><p>暂无友情链接。</p></div>
+{% endif %}
+{% endblock %}
