@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="hero" style="border-bottom:1px solid var(--border);padding-bottom:28px;">
+    <div class="hero-eyebrow">Index / Edition</div>
+    <h1 class="hero-title">{{ config.siteName }}</h1>
+    <p class="hero-desc">{{ theme_config.heroSubtitle|default:config.siteDescription }}</p>
+  </section>
+  <div class="section-label"><span>精选目录</span><a href="/post/">完整列表 →</a></div>
+  {% if posts|length > 0 %}
+  <div class="post-grid-3">
+    {% for post in posts|slice:":6" %}
+    <article class="cell">
+      <div>
+        <div class="meta-row" style="margin-bottom:10px;font-family:var(--font-mono);">
+          <span>{{ post.dateFormat }}</span>
+        </div>
+        <h2 class="post-row__title" style="font-size:1.12rem;margin-bottom:8px;"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        {% if post.description %}<p class="post-row__excerpt">{{ post.description }}</p>{% endif %}
+      </div>
+      <div class="meta-row">
+        {% if post.categories|length > 0 %}<span>{{ post.categories.0.name }}</span>{% else %}<span>Article</span>{% endif %}
+        <a href="{{ post.link }}" style="color:var(--accent);font-weight:600;">阅读 →</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">目录为空，暂无发布记录。</div>
+  {% endif %}
+</div>
+{% endblock %}
