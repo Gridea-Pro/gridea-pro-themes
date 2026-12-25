@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="{{ themeConfig.language|default:'zh-CN' }}">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="main-content">
+    <div class="container">
+      <section class="hero">
+    <div class="eyebrow">Editorial · Notes · Design</div>
+    <h1 class="hero-title">{{ themeConfig.siteName }}</h1>
+    <p class="hero-desc">{{ themeConfig.siteDescription }}</p>
+  </section>
+  {% if posts %}
+    {% for p in posts %}
+    {% if forloop.First %}
+      <article class="featured-card{% if not p.feature %} no-media{% endif %}">
+        {% if p.feature %}
+          <a class="featured-media" href="{{ p.link }}"><img src="{{ p.feature }}" alt="{{ p.title }}"></a>
+        {% endif %}
+        <div class="featured-body">
+          <span class="featured-label">Featured Essay</span>
+          <h2 class="featured-title"><a href="{{ p.link }}">{{ p.title }}</a></h2>
+          {% if p.abstract %}<p class="featured-excerpt">{{ p.abstract|striptags|truncatechars:140 }}</p>{% endif %}
+          <div class="post-meta">
+            <span class="post-date">{{ p.dateFormat }}</span>
+            {% if p.stats and p.stats.text %}<span class="meta-dot"></span><span>{{ p.stats.text }}</span>{% endif %}
+            {% for tg in p.tags %}{% if forloop.Counter <= 2 %}<a class="chip" href="{{ tg.link }}"># {{ tg.name }}</a>{% endif %}{% endfor %}
+          </div>
+        </div>
+      </article>
+    {% endif %}
+  {% endfor %}
+    <div class="section-head">
+      <h2 class="section-title">Latest Essays</h2>
+      <a class="section-link" href="/post/">View all →</a>
+    </div>
+    <div class="post-list">
+      {% for p in posts %}{% if not forloop.First %}
+        <article class="post-row">
+          <h3 class="post-row-title"><a href="{{ p.link }}">{{ p.title }}</a></h3>
+          <span class="post-date">{{ p.dateFormat }}</span>
+          {% if p.abstract %}<p class="post-row-excerpt">{{ p.abstract|striptags|truncatechars:130 }}</p>{% endif %}
+        </article>
+      {% endif %}{% endfor %}
+    </div>
+    <div class="callout-band">
+      <div>
+        <h3>Keep reading slowly</h3>
+        <p>Browse the complete archive or explore topics across the journal.</p>
+      </div>
+      <a class="btn-primary" href="/archives">Open Archive</a>
+    </div>
+  {% else %}
+    <div class="empty-state">No posts published yet. Check back soon.</div>
+  {% endif %}
+      {% if pagination and (pagination.prev or pagination.next) %}
+    <nav class="pagination" aria-label="Pagination">
+      {% if pagination.prev %}<a class="btn-ghost" href="{{ pagination.prev }}">← Previous</a>{% endif %}
+      {% if pagination.next %}<a class="btn-ghost" href="{{ pagination.next }}">Next →</a>{% endif %}
+    </nav>
+  {% endif %}
+    </div>
+  </main>
+  {% include "partials/footer.html" %}
+</body>
+</html>
