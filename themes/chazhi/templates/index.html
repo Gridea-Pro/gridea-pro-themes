@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName }}{% if pagination and pagination.currentPage > 1 %} · 第 {{ pagination.currentPage }} 页{% endif %}{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block content %}
+{% if theme_config.subtitle %}<p class="cz-intro">{{ theme_config.subtitle }}</p>{% endif %}
+{% include "partials/featured.html" %}
+<section class="cz-timeline" aria-label="时间线日志">
+{% if posts and posts|length > 0 %}
+  {% for post in posts %}
+    {% include "partials/post-card.html" %}
+  {% endfor %}
+{% else %}
+  <p class="empty-state">茶水尚温，未有新录。</p>
+{% endif %}
+</section>
+{% include "partials/pagination.html" %}
+{% endblock %}
