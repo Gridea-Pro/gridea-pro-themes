@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} · {{ config.siteName }}{% endblock %}
+
+{% block content %}
+<article class="post-article">
+  {% if post.feature and theme_config.showFeatureImage != false %}
+  <div class="post-hero-cover">
+    <img src="{{ post.feature }}" alt="{{ post.title }}">
+  </div>
+  {% endif %}
+  <header class="post-header">
+    <div class="post-meta">
+      <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+      {% if post.stats and post.stats.text %}
+      <span class="meta-dot">·</span>
+      <span>{{ post.stats.text }}</span>
+      {% endif %}
+      {% if post.categories|length > 0 %}
+      <span class="meta-dot">·</span>
+      {% for cat in post.categories %}<a class="meta-cat" href="{{ cat.link }}">{{ cat.name }}</a>{% if not forloop.Last %} / {% endif %}{% endfor %}
+      {% endif %}
+    </div>
+    <h1 class="post-title">{{ post.title }}</h1>
+  </header>
+
+  {% if post.toc and theme_config.showToc != false %}
+  <details class="post-toc" open>
+    <summary class="post-toc-title">目录</summary>
+    <div class="post-toc-body">{{ post.toc|safe }}</div>
+  </details>
+  {% endif %}
+
+  <div class="prose post-content">
+    {{ post.content|safe }}
+  </div>
+
+  {% if post.tags|length > 0 %}
+  <div class="post-tags-row">
+    {% for tag in post.tags %}
+    <a class="tag-pill" href="{{ tag.link }}">#{{ tag.name }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if post.prevPost or post.nextPost %}
+  <nav class="post-nav" aria-label="上下篇导航">
+    <div class="post-nav-item">
+      {% if post.prevPost %}
+      <a href="{{ post.prevPost.link }}" rel="prev">
+        <span class="post-nav-label">← 较新一篇</span>
+        <span class="post-nav-title">{{ post.prevPost.title }}</span>
+      </a>
+      {% endif %}
+    </div>
+    <div class="post-nav-item post-nav-right">
+      {% if post.nextPost %}
+      <a href="{{ post.nextPost.link }}" rel="next">
+        <span class="post-nav-label">更早一篇 →</span>
+        <span class="post-nav-title">{{ post.nextPost.title }}</span>
+      </a>
+      {% endif %}
+    </div>
+  </nav>
+  {% endif %}
+
+  {% if post.relatedPosts and theme_config.showRelatedPosts != false %}
+  <section class="related-posts">
+    <h2 class="section-heading">推荐阅读</h2>
+    <ul class="related-list">
+      {% for item in post.relatedPosts %}
+      <li>
+        <a href="{{ item.link }}">{{ item.title }}</a>
+        <time>{{ item.dateFormat }}</time>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% include "partials/comment.html" %}
+</article>
+{% endblock %}
