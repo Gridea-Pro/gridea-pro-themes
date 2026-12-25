@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}归档 — {{ config.siteName }}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <h1 class="page-title">文章归档</h1>
+  <p class="page-desc">按年份回溯所有文字。</p>
+</header>
+{% if posts %}
+  {% for year in years %}
+  <section class="archive-year">
+    <h2 class="archive-year-title">{{ year }}</h2>
+    <ul class="archive-list">
+      {% for post in posts %}
+        {% if post.dateFormat|slice:":4" == year %}
+        <li class="archive-item">
+          <a class="archive-item-title" href="{{ post.link }}">{{ post.title }}</a>
+          <span class="archive-item-date">{{ post.dateFormat }}</span>
+        </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </section>
+  {% empty %}
+  <ul class="archive-list">
+    {% for post in posts %}
+    <li class="archive-item">
+      <a class="archive-item-title" href="{{ post.link }}">{{ post.title }}</a>
+      <span class="archive-item-date">{{ post.dateFormat }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+{% else %}
+<div class="empty-state">暂无归档记录。</div>
+{% endif %}
+{% endblock %}
