@@ -439,8 +439,8 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="./themes/typecho-g/"><img src="./themes/typecho-g/assets/media/preview.png" width="420" alt="Typecho G 主题预览"></a>
-<br><strong><a href="./themes/typecho-g/">Typecho G</a></strong> · <a href="./themes/typecho-g/assets/media/preview.png">大图</a>
+<a href="./themes/typecho-g/"><img src="./themes/typecho-g/assets/media/preview.png" width="420" alt="G · Ink 主题预览"></a>
+<br><strong><a href="./themes/typecho-g/">G · Ink</a></strong> · <a href="./themes/typecho-g/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 <td width="50%" valign="top">

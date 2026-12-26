@@ -1,4 +1,4 @@
-# Typecho G（Gridea Pro 主题）
+# G · Ink（Gridea Pro 主题）
 
 > 移植自 youranreus 极简优雅 Typecho 主题 G — 苔绿水墨点缀、去边框的宽松列表与诗意居中页眉（替代冷门仓库 Initial 的开源精品）。
 
