@@ -214,8 +214,8 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="./themes/hexo-diaspora/"><img src="./themes/hexo-diaspora/assets/media/preview.png" width="420" alt="Hexo Diaspora 主题预览"></a>
-<br><strong><a href="./themes/hexo-diaspora/">Hexo Diaspora</a></strong> · <a href="./themes/hexo-diaspora/assets/media/preview.png">大图</a>
+<a href="./themes/hexo-diaspora/"><img src="./themes/hexo-diaspora/assets/media/preview.png" width="420" alt="Diaspora 主题预览"></a>
+<br><strong><a href="./themes/hexo-diaspora/">Diaspora</a></strong> · <a href="./themes/hexo-diaspora/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · Port of Fechin / dmoosocool
 </td>
 <td width="50%" valign="top">

@@ -1,4 +1,4 @@
-# Hexo Diaspora (Gridea Pro Port)
+# Diaspora (Gridea Pro Port)
 
 > Port of hexo-theme-diaspora with atmospheric full-bleed cover gallery split, poetic typography, and serene pacing.
 
