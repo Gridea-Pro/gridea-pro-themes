@@ -1,4 +1,4 @@
-# Typecho Aria（Gridea Pro 主题）
+# Aria（Gridea Pro 主题）
 
 > 移植自 Siphils 清新文艺 Typecho 主题 Aria（书写自己的篇章）— 晴空青蓝渐变头图、简洁时间轴卡片与舒适阅读节奏。
 
