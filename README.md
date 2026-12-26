@@ -164,8 +164,8 @@
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
 <td width="50%" valign="top">
-<a href="./themes/fb-folio/"><img src="./themes/fb-folio/assets/media/preview.png" width="420" alt="FB Folio 主题预览"></a>
-<br><strong><a href="./themes/fb-folio/">FB Folio</a></strong> · <a href="./themes/fb-folio/assets/media/preview.png">大图</a>
+<a href="./themes/fb-folio/"><img src="./themes/fb-folio/assets/media/preview.png" width="420" alt="Folio 主题预览"></a>
+<br><strong><a href="./themes/fb-folio/">Folio</a></strong> · <a href="./themes/fb-folio/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
