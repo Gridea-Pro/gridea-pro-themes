@@ -1,0 +1,89 @@
+{% set commentPlatform = commentSetting.commentPlatform|default:""|lower %}
+{% if commentSetting and commentSetting.showComment and commentPlatform %}
+<section class="gp-comments" id="comments" data-comment-platform="{{ commentPlatform }}">
+  <h2 class="gp-comments-heading">评论交流</h2>
+  {% if commentPlatform == "waline" %}
+    {% if commentSetting.serverURLs %}
+    <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+    <div id="waline"></div>
+    <script type="module">
+      import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+      init({
+        el: '#waline',
+        serverURL: '{{ commentSetting.serverURLs|escapejs }}',
+        path: window.location.pathname,
+        lang: 'zh-CN',
+        dark: 'html[data-theme="dark"]',
+        pageview: false
+      });
+    </script>
+    {% else %}
+    <p class="gp-comment-hint">已启用 Waline 评论，请在 Gridea Pro 评论设置中填写 <code>serverURLs</code> 服务地址。</p>
+    {% endif %}
+  {% elif commentPlatform == "twikoo" %}
+    {% if commentSetting.envId %}
+    <div id="twikoo"></div>
+    <script src="https://cdn.jsdelivr.net/npm/twikoo@1/dist/twikoo.all.min.js" defer></script>
+    <script>
+      window.addEventListener('DOMContentLoaded', function() {
+        if (window.twikoo && window.twikoo.init) {
+          window.twikoo.init({
+            envId: '{{ commentSetting.envId|escapejs }}',
+            el: '#twikoo',
+            path: window.location.pathname,
+            lang: 'zh-CN'
+          });
+        }
+      });
+    </script>
+    {% else %}
+    <p class="gp-comment-hint">已启用 Twikoo 评论，请在 Gridea Pro 评论设置中填写 <code>envId</code> 环境地址。</p>
+    {% endif %}
+  {% elif commentPlatform == "giscus" %}
+    {% if commentSetting.repo and commentSetting.repoId %}
+    <div class="gp-comment-giscus-wrap">
+      <div class="giscus" id="giscus-container"></div>
+    </div>
+    <script>
+      (function() {
+        var lightTheme = 'light_protanopia';
+        var darkTheme = 'dark_dimmed';
+        function currentTheme() {
+          return document.documentElement.getAttribute('data-theme') === 'dark' ? darkTheme : lightTheme;
+        }
+        var s = document.createElement('script');
+        s.src = 'https://giscus.app/client.js';
+        s.setAttribute('data-repo', '{{ commentSetting.repo|escapejs }}');
+        s.setAttribute('data-repo-id', '{{ commentSetting.repoId|escapejs }}');
+        s.setAttribute('data-category', '{{ commentSetting.category|default:"Announcements"|escapejs }}');
+        s.setAttribute('data-category-id', '{{ commentSetting.categoryId|escapejs }}');
+        s.setAttribute('data-mapping', 'pathname');
+        s.setAttribute('data-strict', '0');
+        s.setAttribute('data-reactions-enabled', '1');
+        s.setAttribute('data-emit-metadata', '0');
+        s.setAttribute('data-input-position', 'top');
+        s.setAttribute('data-theme', currentTheme());
+        s.setAttribute('data-lang', 'zh-CN');
+        s.crossOrigin = 'anonymous';
+        s.async = true;
+        var host = document.getElementById('giscus-container');
+        if (host) host.appendChild(s);
+
+        function syncGiscusTheme() {
+          var frame = document.querySelector('iframe.giscus-frame');
+          if (frame && frame.contentWindow) {
+            frame.contentWindow.postMessage({ giscus: { setConfig: { theme: currentTheme() } } }, 'https://giscus.app');
+          }
+        }
+        var obs = new MutationObserver(syncGiscusTheme);
+        obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      })();
+    </script>
+    {% else %}
+    <p class="gp-comment-hint">已启用 Giscus 评论，请在 Gridea Pro 评论设置中填写 <code>repo</code> 与 <code>repoId</code>。</p>
+    {% endif %}
+  {% else %}
+    <p class="gp-comment-hint">当前评论平台（{{ commentSetting.commentPlatform }}）暂未内置样式模板，请在后台切换为 Waline、Twikoo 或 Giscus。</p>
+  {% endif %}
+</section>
+{% endif %}
