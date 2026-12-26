@@ -1,4 +1,4 @@
-# FBS Liebling (`fbs-liebling`)
+# Liebling (`fbs-liebling`)
 
 A faithful source-code-level **Gridea Pro (`jinja2` / Pongo2)** port of **[eddiesigner/liebling](https://github.com/eddiesigner/liebling)** (Ghost theme).
 

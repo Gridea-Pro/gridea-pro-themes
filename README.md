@@ -164,8 +164,8 @@
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
 <td width="50%" valign="top">
-<a href="./themes/fbs-liebling/"><img src="./themes/fbs-liebling/assets/media/preview.png" width="420" alt="FBS Liebling 主题预览"></a>
-<br><strong><a href="./themes/fbs-liebling/">FBS Liebling</a></strong> · <a href="./themes/fbs-liebling/assets/media/preview.png">大图</a>
+<a href="./themes/fbs-liebling/"><img src="./themes/fbs-liebling/assets/media/preview.png" width="420" alt="Liebling 主题预览"></a>
+<br><strong><a href="./themes/fbs-liebling/">Liebling</a></strong> · <a href="./themes/fbs-liebling/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eduardo Gómez (port by 陈知予 (Chloe))
 </td>
 </tr>
