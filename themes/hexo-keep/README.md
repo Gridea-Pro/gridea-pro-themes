@@ -1,4 +1,4 @@
-# Hexo Keep (Gridea Pro Port)
+# Keep (Gridea Pro Port)
 
 > Port of hexo-theme-keep as a calm minimalist Chinese reading room with crisp vertical rhythm and generous margins.
 

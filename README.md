@@ -214,8 +214,8 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="./themes/hexo-keep/"><img src="./themes/hexo-keep/assets/media/preview.png" width="420" alt="Hexo Keep 主题预览"></a>
-<br><strong><a href="./themes/hexo-keep/">Hexo Keep</a></strong> · <a href="./themes/hexo-keep/assets/media/preview.png">大图</a>
+<a href="./themes/hexo-keep/"><img src="./themes/hexo-keep/assets/media/preview.png" width="420" alt="Keep 主题预览"></a>
+<br><strong><a href="./themes/hexo-keep/">Keep</a></strong> · <a href="./themes/hexo-keep/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · Port of XPoet
 </td>
 <td width="50%" valign="top">
