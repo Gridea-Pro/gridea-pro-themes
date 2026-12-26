@@ -1,4 +1,4 @@
-# TVS2 LoveIt
+# LoveIt · Classic
 
 Faithful source-code-level **Gridea Pro** (`jinja2`/Pongo2) port of **[LoveIt](https://github.com/dillonzq/LoveIt)** (Hugo).
 

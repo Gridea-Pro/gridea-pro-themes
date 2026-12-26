@@ -439,8 +439,8 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="./themes/tvs2-loveit/"><img src="./themes/tvs2-loveit/assets/media/preview.png" width="420" alt="TVS2 LoveIt 主题预览"></a>
-<br><strong><a href="./themes/tvs2-loveit/">TVS2 LoveIt</a></strong> · <a href="./themes/tvs2-loveit/assets/media/preview.png">大图</a>
+<a href="./themes/tvs2-loveit/"><img src="./themes/tvs2-loveit/assets/media/preview.png" width="420" alt="LoveIt · Classic 主题预览"></a>
+<br><strong><a href="./themes/tvs2-loveit/">LoveIt · Classic</a></strong> · <a href="./themes/tvs2-loveit/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 <td width="50%" valign="top">
