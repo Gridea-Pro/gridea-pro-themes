@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}友链 · {{ config.siteName }}{% endblock %}
+{% block content %}
+<section class="hero-block">
+  <h1 class="hero-title">友链</h1>
+  <p class="hero-desc">散落在独立网络里的邻居与同路人。</p>
+</section>
+{% if links %}
+<div class="links-grid">
+  {% for item in links %}
+  <a class="link-card" href="{{ item.siteLink }}" target="_blank" rel="noopener">
+    <div class="link-avatar">{% if item.siteLogo %}<img src="{{ item.siteLogo }}" alt="{{ item.siteName }}">{% else %}{{ item.siteName|slice:":1" }}{% endif %}</div>
+    <div>
+      <div class="link-name">{{ item.siteName }}</div>
+      <div class="link-desc">{{ item.description }}</div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">暂无友链。</div>
+{% endif %}
+{% endblock %}
