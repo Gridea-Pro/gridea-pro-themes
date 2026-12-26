@@ -1,4 +1,4 @@
-# TVS2 PaperMod
+# PaperMod · Rounded
 
 Faithful source-code-level **Gridea Pro** (`jinja2`/Pongo2) port of **[PaperMod](https://github.com/adityatelange/hugo-PaperMod)** (Hugo).
 
