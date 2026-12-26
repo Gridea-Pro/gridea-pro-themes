@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName }}{% if config.siteDescription %} - {{ config.siteDescription }}{% endif %}{% endblock %}
+{% block content %}
+<section class="container dual-layout">
+  <div class="main-col">
+    
+    {% if posts and posts|length > 0 %}
+    <div class="post-list">
+      {% for post in posts %}
+      <article class="post-card{% if post.isTop %} is-top{% endif %}">
+        {% if post.feature %}
+        <a class="post-card-cover" href="{{ post.link }}">
+          <img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy">
+        </a>
+        {% endif %}
+        <div class="post-card-body">
+          <div class="post-meta">
+            {% if post.isTop %}<span class="badge-top">置顶</span>{% endif %}
+            {% if post.categories and post.categories|length > 0 %}
+            <a class="meta-cat" href="{{ post.categories.0.link }}">{{ post.categories.0.name }}</a>
+            <span class="meta-dot">·</span>
+            {% endif %}
+            <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+          </div>
+          <h2 class="post-card-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          {% if post.abstract %}
+          <div class="post-card-excerpt">{{ post.abstract|safe }}</div>
+          {% elif post.description %}
+          <p class="post-card-excerpt">{{ post.description }}</p>
+          {% endif %}
+          <div class="post-card-footer">
+            <div class="tag-row">
+              {% for tag in post.tags %}
+              {% if forloop.Counter <= 3 %}
+              <a class="tag-pill" href="{{ tag.link }}">{{ tag.name }}</a>
+              {% endif %}
+              {% endfor %}
+            </div>
+            {% if post.stats and post.stats.text %}<span class="meta-read">{{ post.stats.text }}</span>{% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% include "partials/pagination.html" %}
+    {% else %}
+    <div class="empty-state"><p>暂无文章内容。</p></div>
+    {% endif %}
+  </div>
+
+  <aside class="side-col" aria-label="侧边栏">
+    <div class="widget widget-profile">
+      <div class="widget-profile-banner"></div>
+      <div class="widget-profile-body">
+        {% if config.avatar %}
+        <img class="widget-avatar" src="{{ config.avatar }}" alt="{{ config.siteName }}">
+        {% else %}
+        <div class="widget-avatar widget-avatar--fallback">{{ config.siteName|slice:":1"|default:"B" }}</div>
+        {% endif %}
+        <h3 class="widget-author">{{ config.siteName }}</h3>
+        <p class="widget-bio">{{ theme_config.bio|default:theme_config.tagline|default:config.siteDescription|default:"探索、写作与分享" }}</p>
+        <div class="widget-stats">
+          <div><strong>{{ posts|length|default:0 }}</strong><span>文章</span></div>
+          <div><strong>{{ categories|length|default:0 }}</strong><span>分类</span></div>
+          <div><strong>{{ tags|length|default:0 }}</strong><span>标签</span></div>
+        </div>
+      </div>
+    </div>
+
+    {% if categories and categories|length > 0 %}
+    <div class="widget">
+      <h3 class="widget-title">分类目录</h3>
+      <ul class="widget-list">
+        {% for cat in categories %}
+        <li><a href="{{ cat.link }}"><span>{{ cat.name }}</span><span class="widget-count">{{ cat.count }}</span></a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if tags and tags|length > 0 %}
+    <div class="widget">
+      <h3 class="widget-title">热门标签</h3>
+      <div class="tag-cloud">
+        {% for tag in tags %}
+        <a class="tag-pill" href="{{ tag.link }}">{{ tag.name }} <span>{{ tag.count }}</span></a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </aside>
+</section>
+{% endblock %}
