@@ -1,4 +1,4 @@
-# Typecho Jasmine（Gridea Pro 主题）
+# Jasmine（Gridea Pro 主题）
 
 > 移植自 liaocp666 精致 Typecho 主题 Jasmine — 标志性左窄导航栏 + 中间信息流 + 右侧栏三段结构，温润石色基调与清晰秩序感。
 
