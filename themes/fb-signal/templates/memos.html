@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}闪念 — {{ config.siteName }}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <h1 class="page-title">闪念</h1>
+  <p class="page-desc">随手记下的片段、想法与日常。</p>
+</header>
+{% if memos %}
+<div class="memo-list">
+  {% for memo in memos %}
+  <article class="memo-card">
+    <div class="memo-meta">{{ memo.dateFormat|default:memo.createdAt }}</div>
+    <div class="memo-body">{{ memo.content|safe }}</div>
+    {% if memo.tags %}
+    <div class="post-card-tags" style="margin-top:12px;">
+      {% for tag in memo.tags %}
+      <span class="tag-pill">#{{ tag }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">暂无闪念记录。</div>
+{% endif %}
+{% endblock %}
