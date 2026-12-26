@@ -1,0 +1,32 @@
+<article class="post-card">
+  {% if post.feature %}
+  <a class="post-card-cover" href="{{ post.link }}">
+    <img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy">
+  </a>
+  {% endif %}
+  <div class="post-card-body">
+    <div class="post-card-meta">
+      {% if post.isTop %}
+      <span class="pinned-badge">置顶</span>
+      {% endif %}
+      <span>{{ post.dateFormat }}</span>
+      {% if post.stats and post.stats.text %}
+      <span class="meta-dot"></span>
+      <span>{{ post.stats.text }}</span>
+      {% endif %}
+    </div>
+    <h3 class="post-card-title">
+      <a href="{{ post.link }}">{{ post.title }}</a>
+    </h3>
+    {% if post.abstract %}
+    <p class="post-card-excerpt">{{ post.abstract|striptags|truncatechars:120 }}</p>
+    {% endif %}
+    {% if post.tags %}
+    <div class="post-card-tags">
+      {% for tag in post.tags %}
+      <a class="tag-pill" href="{{ tag.link }}">#{{ tag.name }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</article>
