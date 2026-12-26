@@ -1,4 +1,4 @@
-# Typecho Joe（Gridea Pro 主题）
+# Joe（Gridea Pro 主题）
 
 > 移植自 HaoOuBa 高星 Typecho 主题 Joe — 现代双栏资讯卡片布局、清新蔚蓝主色、右侧博主信息与热门文章栏。
 
