@@ -1,4 +1,4 @@
-# Hexo Butterfly（全幅视觉双栏）— Gridea Pro Theme Port
+# Butterfly · Hero（全幅视觉双栏）— Gridea Pro Theme Port
 
 > Port of the modern card-based Butterfly theme featuring a full-bleed atmospheric hero, alternating thumbnail cards, sleek info rail, and dark mode.
 
