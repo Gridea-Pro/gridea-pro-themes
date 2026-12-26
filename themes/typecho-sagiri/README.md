@@ -1,4 +1,4 @@
-# Typecho Sagiri（Gridea Pro 主题）
+# Sagiri（Gridea Pro 主题）
 
 > 移植自 shiyiya 可爱清新 Typecho 主题 Sagiri — 樱粉与晴空双色点缀、居中圆形头像页眉、轻盈半透卡片与柔美圆角。
 
