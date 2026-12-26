@@ -1,4 +1,4 @@
-# TVS2 Pure
+# Pure
 
 Faithful source-code-level **Gridea Pro** (`jinja2`/Pongo2) port of **[Astro Theme Pure](https://github.com/cworld1/astro-theme-pure)** (Astro + UnoCSS).
 
