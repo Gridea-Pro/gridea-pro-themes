@@ -164,8 +164,8 @@
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
 <td width="50%" valign="top">
-<a href="./themes/fbs-stack/"><img src="./themes/fbs-stack/assets/media/preview.png" width="420" alt="FBS Stack 主题预览"></a>
-<br><strong><a href="./themes/fbs-stack/">FBS Stack</a></strong> · <a href="./themes/fbs-stack/assets/media/preview.png">大图</a>
+<a href="./themes/fbs-stack/"><img src="./themes/fbs-stack/assets/media/preview.png" width="420" alt="Stack · Widgets 主题预览"></a>
+<br><strong><a href="./themes/fbs-stack/">Stack · Widgets</a></strong> · <a href="./themes/fbs-stack/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Jimmy Cai (port by 陈知予 (Chloe))
 </td>
 </tr>

@@ -1,4 +1,4 @@
-# FBS Stack (`fbs-stack`)
+# Stack · Widgets (`fbs-stack`)
 
 A faithful source-code-level **Gridea Pro (`jinja2` / Pongo2)** port of **[CaiJimmy/hugo-theme-stack](https://github.com/CaiJimmy/hugo-theme-stack)** (Hugo theme).
 
