@@ -1,4 +1,4 @@
-# Hexo NexT（学者双栏手记）— Gridea Pro Theme Port
+# NexT（学者双栏手记）— Gridea Pro Theme Port
 
 > Port of the iconic scholarly NexT (Muse/Pisces) theme featuring a crisp left brand card, reading counters, article TOC rail, and dark mode.
 

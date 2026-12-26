@@ -214,8 +214,8 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="./themes/hexo-next/"><img src="./themes/hexo-next/assets/media/preview.png" width="420" alt="Hexo NexT 主题预览"></a>
-<br><strong><a href="./themes/hexo-next/">Hexo NexT</a></strong> · <a href="./themes/hexo-next/assets/media/preview.png">大图</a>
+<a href="./themes/hexo-next/"><img src="./themes/hexo-next/assets/media/preview.png" width="420" alt="NexT 主题预览"></a>
+<br><strong><a href="./themes/hexo-next/">NexT</a></strong> · <a href="./themes/hexo-next/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) — ported from iissnan / theme-next
 </td>
 <td width="50%" valign="top">
