@@ -214,8 +214,8 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="./themes/hexo-aurora/"><img src="./themes/hexo-aurora/assets/media/preview.png" width="420" alt="Hexo Aurora 主题预览"></a>
-<br><strong><a href="./themes/hexo-aurora/">Hexo Aurora</a></strong> · <a href="./themes/hexo-aurora/assets/media/preview.png">大图</a>
+<a href="./themes/hexo-aurora/"><img src="./themes/hexo-aurora/assets/media/preview.png" width="420" alt="Aurora 主题预览"></a>
+<br><strong><a href="./themes/hexo-aurora/">Aurora</a></strong> · <a href="./themes/hexo-aurora/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · Port of TriDiamond &amp; bennyxguo (auroral-ui)
 </td>
 <td width="50%" valign="top">

@@ -1,4 +1,4 @@
-# Hexo Aurora (Gridea Pro Port)
+# Aurora (Gridea Pro Port)
 
 > Port of hexo-theme-aurora with soft modern gradient-accent bento cards, translucent surfaces, and calm futuristic polish.
 
