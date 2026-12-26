@@ -1,4 +1,4 @@
-# TVS2 Cactus
+# Cactus · Garden
 
 Faithful source-code-level **Gridea Pro** (`jinja2`/Pongo2) port of **[Astro Theme Cactus](https://github.com/chrismwilliams/astro-theme-cactus)** (Astro + Tailwind v4).
 
