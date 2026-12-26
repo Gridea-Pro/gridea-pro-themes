@@ -214,8 +214,8 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="./themes/hexo-redefine/"><img src="./themes/hexo-redefine/assets/media/preview.png" width="420" alt="Hexo Redefine 主题预览"></a>
-<br><strong><a href="./themes/hexo-redefine/">Hexo Redefine</a></strong> · <a href="./themes/hexo-redefine/assets/media/preview.png">大图</a>
+<a href="./themes/hexo-redefine/"><img src="./themes/hexo-redefine/assets/media/preview.png" width="420" alt="Redefine 主题预览"></a>
+<br><strong><a href="./themes/hexo-redefine/">Redefine</a></strong> · <a href="./themes/hexo-redefine/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · Port of EvanNotFound (Evan Luo)
 </td>
 <td width="50%" valign="top">

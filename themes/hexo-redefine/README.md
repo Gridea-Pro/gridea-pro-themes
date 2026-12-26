@@ -1,4 +1,4 @@
-# Hexo Redefine (Gridea Pro Port)
+# Redefine (Gridea Pro Port)
 
 > Port of hexo-theme-redefine with refined contemporary hairline-card journal styling, sharp contrast, and crisp precision.
 
