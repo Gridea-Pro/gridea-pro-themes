@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="liebling-hero">
+  <h1>{{ config.siteName|default:'Independent Blog' }}</h1>
+  <p>{{ theme_config.heroSubtitle|default:config.siteDescription|default:'Thoughtful writing in a calm editorial space.' }}</p>
+</section>
+<div class="container" style="padding:1rem 1.25rem 2.5rem;">
+  <div class="post-grid">
+    {% for post in posts %}
+    <article class="post-card" data-search-title="{{ post.title }}" data-search-url="{{ post.link }}">
+      {% if post.feature %}<img class="post-cover" src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <div class="post-meta" style="margin-bottom:0.4rem;">
+        {% for cat in post.categories %}<a class="pill" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}
+      </div>
+      <h2 class="post-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      <p class="post-excerpt">{{ post.description|default:'' }}</p>
+      <div class="post-meta">
+        <span>{{ post.dateFormat }}</span>
+        {% if post.stats %}<span>{{ post.stats.minutes }} min read</span>{% endif %}
+      </div>
+    </article>
+    {% empty %}
+    <div class="empty-state" style="grid-column:1/-1;">No posts yet.</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
