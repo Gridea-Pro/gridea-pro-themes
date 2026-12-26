@@ -1,4 +1,4 @@
-# Hexo Volantis (Gridea Pro Port)
+# Volantis (Gridea Pro Port)
 
 > Port of hexo-theme-volantis with refined floating glass nav, modular content cards, and elevated typography.
 
