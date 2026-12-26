@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}归档 · {{ config.siteName }}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <span class="eyebrow">ARCHIVES</span>
+  <h1>时间归档</h1>
+  <p>按年份梳理站点所有文章</p>
+</header>
+<section class="archives-wrap">
+  {% if archives and archives|length > 0 %}
+    {% for group in archives %}
+    <div class="archive-year">
+      <h2 class="archive-year-title">{{ group.Year }}</h2>
+      <ul class="archive-list">
+        {% for post in group.Posts %}
+        <li class="archive-item">
+          <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+          <a href="{{ post.link }}">{{ post.title }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state"><p>暂无归档文章。</p></div>
+  {% endif %}
+</section>
+{% endblock %}
