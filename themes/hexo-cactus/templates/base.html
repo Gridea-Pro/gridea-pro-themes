@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="{{ config.language|default:"zh-CN" }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}{{ config.siteName }}{% endblock %}</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/styles/main.css">
+{% if config.feedEnabled %}{% if config.feedEnabled %}<link rel="alternate" type="application/rss+xml" title="{{ config.siteName }}" href="/feed.xml">{% endif %}{% endif %}
+{% if theme_config.customCSS %}<style>{{ theme_config.customCSS|safe }}</style>{% endif %}
+{% block head %}{% endblock %}
+</head>
+<body class="theme-hexo-cactus layout-minimal-mono">
+<header class="cactus-header">
+  <div class="cactus-brand-wrap">
+    <a class="brand-link" href="/"><span class="brand-mark">❯</span>{{ config.siteName }}</a>
+    <nav class="site-nav" aria-label="主导航">
+  {% for menu in menus %}
+    <a href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener"{% endif %}>{{ menu.name }}</a>
+  {% endfor %}
+  {% if theme_pages %}
+    {% for pg in theme_pages %}
+      {% if pg == "guestbook" %}
+        <a href="/guestbook/">留言板</a>
+      {% elif pg == "about" %}
+        <a href="/about/">关于</a>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+</nav>
+  </div>
+  <div class="header-actions"><button type="button" class="icon-btn" data-search-open aria-label="站内搜索" title="站内搜索"><svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line></svg></button><button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="切换明暗主题" title="切换明暗主题"><svg class="ui-icon icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path></svg><svg class="ui-icon icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8z"></path></svg></button><button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-label="打开菜单" title="打开菜单"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg></button></div>
+</header>
+<main class="site-main">
+  {% block content %}{% endblock %}
+</main>
+{% include "partials/footer.html" %}
+{% include "partials/search.html" %}
+{% include "partials/drawer.html" %}
+<script src="/script/main.js" defer></script>
+{% if theme_config.customJS %}<script>{{ theme_config.customJS|safe }}</script>{% endif %}
+{% block scripts %}{% endblock %}
+</body>
+</html>
