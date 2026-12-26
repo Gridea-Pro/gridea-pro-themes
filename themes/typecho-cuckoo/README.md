@@ -1,4 +1,4 @@
-# Typecho Cuckoo（Gridea Pro 主题）
+# Cuckoo（Gridea Pro 主题）
 
 > 移植自 bhaoo Material Design 双栏 Typecho 主题 Cuckoo — 靛蓝与青碧配色、立体阴影卡片、圆角标签胶囊与层次清晰的侧边栏。
 
