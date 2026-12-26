@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName }}{% if config.siteDescription %} - {{ config.siteDescription }}{% endif %}{% endblock %}
+{% block content %}
+<section class="container g-intro">
+  <h1 class="g-title">{{ config.siteName }}</h1>
+  <p class="g-motto">{{ theme_config.motto|default:config.siteDescription|default:"素履以往，文字生光。" }}</p>
+</section>
+<section class="container content-section">
+  {% if posts and posts|length > 0 %}
+  <div class="g-list">
+    {% for post in posts %}
+    <article class="g-row">
+      <div class="g-row-meta">
+        <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+        {% if post.isTop %}<span class="badge-top">置顶</span>{% endif %}
+      </div>
+      <h2 class="g-row-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      {% if post.abstract %}
+      <div class="g-row-excerpt">{{ post.abstract|safe }}</div>
+      {% elif post.description %}
+      <p class="g-row-excerpt">{{ post.description }}</p>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% include "partials/pagination.html" %}
+  {% else %}
+  <div class="empty-state"><p>暂无文章。</p></div>
+  {% endif %}
+</section>
+{% endblock %}
