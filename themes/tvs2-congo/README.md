@@ -1,4 +1,4 @@
-# TVS2 Congo
+# Congo
 
 Faithful source-code-level **Gridea Pro** (`jinja2`/Pongo2) port of **[Congo](https://github.com/jpanther/congo)** (Hugo + Tailwind).
 
