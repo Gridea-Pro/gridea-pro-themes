@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block hero %}
+<section class="tp-hero">
+  <div class="tp-container tp-hero-inner">
+    <h1 class="tp-hero-title">{{ site.siteName }}</h1>
+    <p class="tp-hero-desc">{{ site.customConfig.heroTagline|default:site.siteDescription }}</p>
+    <div class="tp-hero-meta">
+      <span>文章 {{ posts|length }}</span>
+      <span>分类 {{ categories|length }}</span>
+      <span>标签 {{ tags|length }}</span>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block content %}
+<div class="tp-layout-sidebar">
+  <section class="tp-post-list">
+    {% for post in posts %}
+      {% include "partials/post-card.html" %}
+    {% empty %}
+      <div class="tp-empty">暂无文章，发布第一篇内容后将在此显示。</div>
+    {% endfor %}
+    {% include "partials/pagination.html" %}
+  </section>
+  <aside class="tp-sidebar" aria-label="侧边栏">
+    <div class="tp-widget">
+      <div class="tp-profile-avatar">
+        {% if site.customConfig.avatar %}
+        <img src="{{ site.customConfig.avatar }}" alt="{{ site.siteName }}">
+        {% else %}
+        {{ site.siteName|slice:":1" }}
+        {% endif %}
+      </div>
+      <h2 class="tp-profile-name">{{ site.siteName }}</h2>
+      <p class="tp-profile-bio">{{ site.customConfig.authorBio|default:site.siteDescription }}</p>
+      <div class="tp-stats-row">
+        <div><span class="tp-stat-num">{{ posts|length }}</span><span class="tp-stat-lbl">文章</span></div>
+        <div><span class="tp-stat-num">{{ categories|length }}</span><span class="tp-stat-lbl">分类</span></div>
+        <div><span class="tp-stat-num">{{ tags|length }}</span><span class="tp-stat-lbl">标签</span></div>
+      </div>
+    </div>
+    {% if categories %}
+    <div class="tp-widget">
+      <h3 class="tp-widget-title">分类</h3>
+      <div class="tp-tag-list">
+        {% for cat in categories %}
+        <a class="tp-tag" href="{{ cat.link }}">{{ cat.name }} ({{ cat.count }})</a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    {% if tags %}
+    <div class="tp-widget">
+      <h3 class="tp-widget-title">标签</h3>
+      <div class="tp-tag-list">
+        {% for tag in tags %}
+        <a class="tp-tag" href="{{ tag.link }}">#{{ tag.name }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}
