@@ -1,0 +1,77 @@
+{# Deeply themed native comments: Waline v3 / Twikoo / Giscus #}
+{% if commentSetting and commentSetting.showComment %}
+  {% with platform=commentSetting.commentPlatform|lower %}
+  <section class="comment-section" id="comments">
+    <h2 class="comment-title">Comments</h2>
+
+    {% if platform == "waline" %}
+    <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+    <div id="waline"></div>
+    <script type="module">
+      import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+      init({
+        el: '#waline',
+        serverURL: '{{ commentSetting.serverURLs }}',
+        dark: 'html[data-theme="dark"]',
+        lang: 'zh-CN',
+        placeholder: 'Write a thoughtful comment...',
+        meta: ['nick', 'mail', 'link']
+      });
+    </script>
+
+    {% elif platform == "twikoo" %}
+    <div id="twikoo"></div>
+    <script src="https://cdn.jsdelivr.net/npm/twikoo@1/dist/twikoo.all.min.js"></script>
+    <script>
+      if (window.twikoo) {
+        twikoo.init({
+          envId: '{{ commentSetting.envId }}',
+          el: '#twikoo'
+        });
+      }
+    </script>
+
+    {% elif platform == "giscus" %}
+    <div class="giscus-wrap" id="giscusWrap">
+      <script src="https://giscus.app/client.js"
+        data-repo="{{ commentSetting.repo }}"
+        data-repo-id="{{ commentSetting.repoId }}"
+        data-category="{{ commentSetting.category }}"
+        data-category-id="{{ commentSetting.categoryId }}"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+      </script>
+    </div>
+    <script>
+      (function () {
+        function syncGiscusTheme() {
+          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          var iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe || !iframe.contentWindow) return;
+          iframe.contentWindow.postMessage(
+            { giscus: { setConfig: { theme: isDark ? 'dark_dimmed' : 'light' } } },
+            'https://giscus.app'
+          );
+        }
+        var observer = new MutationObserver(function (mutations) {
+          mutations.forEach(function (m) {
+            if (m.attributeName === 'data-theme') syncGiscusTheme();
+          });
+        });
+        observer.observe(document.documentElement, { attributes: true });
+        window.addEventListener('message', function (ev) {
+          if (ev.origin === 'https://giscus.app') syncGiscusTheme();
+        });
+      })();
+    </script>
+    {% endif %}
+  </section>
+  {% endwith %}
+{% endif %}
