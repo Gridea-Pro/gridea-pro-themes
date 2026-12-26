@@ -1,4 +1,4 @@
-# Hexo Hueman（结构杂志网格）— Gridea Pro Theme Port
+# Hueman（结构杂志网格）— Gridea Pro Theme Port
 
 > Port of the structured magazine theme Hueman with a bold dark masthead, lead story highlight, two-column editorial card grid, and right-rail widgets.
 
