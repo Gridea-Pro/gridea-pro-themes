@@ -1,0 +1,72 @@
+<div class="site-header-wrap">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="/">
+        {% if site.customConfig.avatar %}<img src="{{ site.customConfig.avatar }}" alt="{{ themeConfig.siteName }}">{% endif %}
+        <span class="brand-mark">{{ themeConfig.siteName }}</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        {% for menu in menus %}
+          {% if menu.children %}
+            <div class="nav-item">
+              <a class="nav-link" href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ menu.name }}</a>
+              <div class="nav-dropdown">
+                {% for child in menu.children %}
+                  <a href="{{ child.link }}"{% if child.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ child.name }}</a>
+                {% endfor %}
+              </div>
+            </div>
+          {% else %}
+            <div class="nav-item">
+              <a class="nav-link" href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ menu.name }}</a>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-search-open aria-label="搜索文章" title="搜索 (Ctrl+K / ⌘K)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
+        </button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深浅色主题" title="切换深浅色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><line x1="12" y1="2" x2="12" y2="4.5"></line><line x1="12" y1="19.5" x2="12" y2="22"></line><line x1="2" y1="12" x2="4.5" y2="12"></line><line x1="19.5" y1="12" x2="22" y2="12"></line><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"></line><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"></line><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"></line><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"></line></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"></path></svg>
+        </button>
+        <button class="icon-btn mobile-menu-btn" type="button" data-menu-open aria-label="打开菜单" title="菜单">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+</div>
+
+<div class="mobile-drawer" data-mobile-drawer>
+  <div class="mobile-drawer-backdrop" data-menu-close></div>
+  <div class="mobile-drawer-panel">
+    <div class="mobile-drawer-header">
+      <span>{{ themeConfig.siteName }}</span>
+      <button class="icon-btn" type="button" data-menu-close aria-label="关闭菜单">
+        <svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+      </button>
+    </div>
+    {% for menu in menus %}
+      <a href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ menu.name }}</a>
+      {% if menu.children %}
+        {% for child in menu.children %}
+          <a href="{{ child.link }}" style="padding-left:26px;font-size:0.9rem;color:var(--muted);"{% if child.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ child.name }}</a>
+        {% endfor %}
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+<div class="search-modal" data-search-modal role="dialog" aria-modal="true" aria-label="站内搜索">
+  <div class="search-dialog">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
+      <input class="search-input" type="search" data-search-input placeholder="搜索文章标题..." autocomplete="off">
+    </div>
+    <div class="search-results" data-search-results>
+      <div class="search-empty">输入关键词搜索文章</div>
+    </div>
+  </div>
+</div>
