@@ -1,4 +1,4 @@
-# TVS2 Blowfish
+# Blowfish
 
 Faithful source-code-level **Gridea Pro** (`jinja2`/Pongo2) port of **[Blowfish](https://github.com/nunocoracao/blowfish)** (Hugo + Tailwind).
 
