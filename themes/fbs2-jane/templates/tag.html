@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}#{{ tag.name }} — {{ themeConfig.siteName }}{% endblock %}
+{% block content %}
+<section class="hero-intro">
+  <h1>#{{ tag.name }}</h1>
+  <p>{{ tag.count }} posts</p>
+</section>
+<ul class="entry-list">
+  {% for post in posts %}
+    <li class="entry-item">
+      <div class="entry-meta"><span>{{ post.dateFormat }}</span></div>
+      <h2 class="entry-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      {% if post.abstract %}<div class="entry-excerpt">{{ post.abstract|safe }}</div>{% endif %}
+    </li>
+  {% empty %}
+    <li class="empty-state">No posts with this tag.</li>
+  {% endfor %}
+</ul>
+{% include "partials/pagination.html" %}
+{% endblock %}
