@@ -1,4 +1,4 @@
-# Typecho VOID（Gridea Pro 主题）
+# VOID（Gridea Pro 主题）
 
 > 移植自 AlanDecode 经典 Typecho 主题 VOID — 优雅衬线混排、大气横幅封面与克制的玻璃态导航，专注长文阅读体验。
 
