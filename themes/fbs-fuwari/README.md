@@ -1,4 +1,4 @@
-# FBS Fuwari (`fbs-fuwari`)
+# Fuwari · Floating (`fbs-fuwari`)
 
 A faithful source-code-level **Gridea Pro (`jinja2` / Pongo2)** port of **[saicaca/fuwari](https://github.com/saicaca/fuwari)** (Astro theme).
 
