@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName|default:"Chic" }} — {{ config.siteDescription|default:"黑白极简名片 · 克制优雅随笔" }}{% endblock %}
+{% block content %}
+<section class="chic-profile">
+  {% if theme_config.avatar %}<img class="chic-avatar" src="{{ theme_config.avatar }}" alt="{{ config.siteName }}">{% endif %}
+  <h1>{{ config.siteName|default:"Chic" }}</h1>
+  <p class="chic-bio">{{ config.siteDescription|default:"Less, but better. 写给时间与自己的文字。" }}</p>
+  <div class="chic-links">
+    <a href="/post/">Blog</a>
+    <a href="/archives/">Archives</a>
+    <a href="/tags/">Tags</a>
+    <a href="/memos/">Memos</a>
+    <a href="/about/">About</a>
+  </div>
+</section>
+<section class="chic-essays">
+  <div class="section-label"><span>最新随笔</span><a href="/post/">全部 →</a></div>
+  {% if posts and posts|length > 0 %}
+    {% for post in posts %}
+    <article class="chic-row">
+      <a class="chic-title" href="{{ post.link }}">{{ post.title }}</a>
+      <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+    </article>
+    {% endfor %}
+    {% include "partials/pagination.html" %}
+  {% else %}
+    <div class="empty-state"><p>暂无文章。</p></div>
+  {% endif %}
+</section>
+{% endblock %}
