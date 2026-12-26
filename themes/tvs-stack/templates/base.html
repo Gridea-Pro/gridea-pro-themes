@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="{{ themeConfig.language|default:'zh-CN' }}">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="layout-shell">
+    <aside class="rail-left">
+      <div class="rail-sticky">
+        <div class="surface-card profile-card">
+          {% if config.avatar %}<img class="profile-avatar" src="{{ config.avatar }}" alt="{{ themeConfig.siteName }}" onerror="this.style.display='none'">{% endif %}
+          <h2 class="profile-name">{{ themeConfig.siteName }}</h2>
+          <p class="profile-bio">{{ themeConfig.siteDescription }}</p>
+          <div class="profile-stats">
+            <div><strong>{{ posts|length }}</strong><span>Posts</span></div>
+            <div><strong>{{ tags|length }}</strong><span>Tags</span></div>
+            <div><strong>{{ categories|length }}</strong><span>Cats</span></div>
+          </div>
+        </div>
+        {% if categories %}
+        <div class="surface-card">
+          <h3 class="widget-title">Categories</h3>
+          <div class="chip-list">
+            {% for cat in categories %}
+            <a class="chip" href="{{ cat.link }}">{{ cat.name }}</a>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </aside>
+    <main>{% block content %}{% endblock %}</main>
+    <aside class="rail-right">
+      <div class="rail-sticky">
+        <div class="surface-card">
+          <h3 class="widget-title">Tags</h3>
+          {% if tags %}
+          <div class="chip-list">
+            {% for tag in tags %}
+            <a class="chip" href="{{ tag.link }}"># {{ tag.name }}</a>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p style="margin:0;color:var(--muted);font-size:0.88rem;">No tags yet.</p>
+          {% endif %}
+        </div>
+        <div class="surface-card">
+          <h3 class="widget-title">Quick Links</h3>
+          <div class="chip-list">
+            <a class="chip" href="/archives/">Archives</a>
+            <a class="chip" href="/links/">Friends</a>
+            <a class="chip" href="/memos/">Memos</a>
+            <a class="chip" href="/about/">About</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+  {% include "partials/footer.html" %}
+  {% include "partials/search.html" %}
+</body>
+</html>
