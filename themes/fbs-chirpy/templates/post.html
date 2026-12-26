@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title|default:'Post' }} · {{ config.siteName|default:'Independent Blog' }}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="reading-col">
+    <article class="article-wrap">
+      {% if post.feature %}<img class="post-cover" src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <header style="margin-bottom:1.5rem;">
+        <h1 class="article-title">{{ post.title|default:'Untitled' }}</h1>
+        <div class="post-meta">
+          <span>{{ post.dateFormat|default:'' }}</span>
+          {% if post.stats %}<span>{{ post.stats.minutes }} min read · {{ post.stats.words }} words</span>{% endif %}
+          {% for cat in post.categories %}<a class="pill" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}
+        </div>
+      </header>
+      <div class="prose">
+        {{ post.content|safe }}
+      </div>
+      {% if post.tags %}
+      <div class="chip-cloud" style="margin-top:1.75rem;">
+        {% for tag in post.tags %}<a class="pill" href="{{ tag.link }}">#{{ tag.name }}</a>{% endfor %}
+      </div>
+      {% endif %}
+      {% include 'partials/comment.html' %}
+    </article>
+    <nav class="post-nav" aria-label="Post navigation">
+      {% if post.prevPost %}<a href="{{ post.prevPost.link }}"><span>← Previous</span>{{ post.prevPost.title }}</a>{% else %}<span></span>{% endif %}
+      {% if post.nextPost %}<a href="{{ post.nextPost.link }}"><span>Next →</span>{{ post.nextPost.title }}</a>{% endif %}
+    </nav>
+  </div>
+</div>
+{% endblock %}
