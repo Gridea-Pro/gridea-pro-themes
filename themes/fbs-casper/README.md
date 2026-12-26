@@ -1,4 +1,4 @@
-# FBS Casper (`fbs-casper`)
+# Casper (`fbs-casper`)
 
 A faithful source-code-level **Gridea Pro (`jinja2` / Pongo2)** port of **[TryGhost/Casper](https://github.com/TryGhost/Casper)** (Ghost theme).
 
