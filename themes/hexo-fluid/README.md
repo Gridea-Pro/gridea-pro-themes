@@ -1,4 +1,4 @@
-# Hexo Fluid（流光静谧板面）— Gridea Pro Theme Port
+# Fluid · Slate（流光静谧板面）— Gridea Pro Theme Port
 
 > Port of the Material-inspired Fluid theme featuring a tranquil slate cover hero, overlapping elevated paper board, clean typography, and dark mode.
 
