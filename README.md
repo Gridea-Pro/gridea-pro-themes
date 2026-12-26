@@ -164,8 +164,8 @@
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
 <td width="50%" valign="top">
-<a href="./themes/fbs-papermod/"><img src="./themes/fbs-papermod/assets/media/preview.png" width="420" alt="FBS PaperMod 主题预览"></a>
-<br><strong><a href="./themes/fbs-papermod/">FBS PaperMod</a></strong> · <a href="./themes/fbs-papermod/assets/media/preview.png">大图</a>
+<a href="./themes/fbs-papermod/"><img src="./themes/fbs-papermod/assets/media/preview.png" width="420" alt="PaperMod · Centered 主题预览"></a>
+<br><strong><a href="./themes/fbs-papermod/">PaperMod · Centered</a></strong> · <a href="./themes/fbs-papermod/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Aditya Telange (port by 陈知予 (Chloe))
 </td>
 </tr>

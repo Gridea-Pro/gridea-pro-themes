@@ -1,4 +1,4 @@
-# FBS PaperMod (`fbs-papermod`)
+# PaperMod · Centered (`fbs-papermod`)
 
 A faithful source-code-level **Gridea Pro (`jinja2` / Pongo2)** port of **[adityatelange/hugo-PaperMod](https://github.com/adityatelange/hugo-PaperMod)** (Hugo theme).
 
