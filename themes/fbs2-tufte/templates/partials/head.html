@@ -1,0 +1,23 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ themeConfig.siteName }}{% endblock %}</title>
+{% if themeConfig.siteDescription %}
+{% endif %}
+{% if themeConfig.feedEnabled %}
+{% if config.feedEnabled %}<link rel="alternate" type="application/rss+xml" title="{{ themeConfig.siteName }}" href="/feed.xml">{% endif %}
+{% endif %}
+<link rel="stylesheet" href="/styles/main.css">
+<script>
+(function(){
+  try {
+    var saved = localStorage.getItem('theme-mode');
+    var pref = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var mode = saved || pref;
+    document.documentElement.setAttribute('data-theme', mode);
+    if (mode === 'dark') document.documentElement.classList.add('dark');
+  } catch (e) {}
+})();
+</script>
+{% if site.customConfig.customCSS %}
+<style>{{ site.customConfig.customCSS }}</style>
+{% endif %}
