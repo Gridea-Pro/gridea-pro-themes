@@ -164,8 +164,8 @@
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
 <td width="50%" valign="top">
-<a href="./themes/fb-meadow/"><img src="./themes/fb-meadow/assets/media/preview.png" width="420" alt="FB Meadow 主题预览"></a>
-<br><strong><a href="./themes/fb-meadow/">FB Meadow</a></strong> · <a href="./themes/fb-meadow/assets/media/preview.png">大图</a>
+<a href="./themes/fb-meadow/"><img src="./themes/fb-meadow/assets/media/preview.png" width="420" alt="Meadow 主题预览"></a>
+<br><strong><a href="./themes/fb-meadow/">Meadow</a></strong> · <a href="./themes/fb-meadow/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
