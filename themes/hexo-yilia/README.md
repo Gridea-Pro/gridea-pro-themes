@@ -1,4 +1,4 @@
-# Hexo Yilia（分栏固定名片）— Gridea Pro Theme Port
+# Yilia（分栏固定名片）— Gridea Pro Theme Port
 
 > Port of Litten's iconic split-pane Yilia theme with a fixed left profile panel, overlapping circular avatar, and gallery-clean right essay feed.
 

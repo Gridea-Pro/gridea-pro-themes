@@ -214,8 +214,8 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="./themes/hexo-yilia/"><img src="./themes/hexo-yilia/assets/media/preview.png" width="420" alt="Hexo Yilia 主题预览"></a>
-<br><strong><a href="./themes/hexo-yilia/">Hexo Yilia</a></strong> · <a href="./themes/hexo-yilia/assets/media/preview.png">大图</a>
+<a href="./themes/hexo-yilia/"><img src="./themes/hexo-yilia/assets/media/preview.png" width="420" alt="Yilia 主题预览"></a>
+<br><strong><a href="./themes/hexo-yilia/">Yilia</a></strong> · <a href="./themes/hexo-yilia/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) — ported from Litten
 </td>
 <td width="50%" valign="top">
