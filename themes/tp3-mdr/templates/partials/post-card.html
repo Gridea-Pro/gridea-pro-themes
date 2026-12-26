@@ -1,0 +1,27 @@
+<article class="tp-post-card">
+  {% if post.feature %}
+  <a class="tp-post-card-cover" href="{{ post.link }}">
+    <img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy">
+  </a>
+  {% endif %}
+  <div class="tp-post-meta">
+    {% if post.isTop %}<span class="tp-badge">置顶</span>{% endif %}
+    <time>{{ post.dateFormat }}</time>
+    {% if post.stats and post.stats.text %}<span>{{ post.stats.text }}</span>{% endif %}
+    {% for cat in post.categories %}
+    <a href="{{ cat.link }}">{{ cat.name }}</a>
+    {% endfor %}
+  </div>
+  <h2 class="tp-post-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+  {% if post.abstract %}
+  <div class="tp-post-excerpt">{{ post.abstract|striptags|truncatechars:140 }}</div>
+  {% endif %}
+  <div class="tp-post-foot">
+    <div class="tp-tag-list">
+      {% for tag in post.tags %}
+      <a class="tp-tag" href="{{ tag.link }}">#{{ tag.name }}</a>
+      {% endfor %}
+    </div>
+    <a class="tp-read-more" href="{{ post.link }}">阅读全文 →</a>
+  </div>
+</article>
