@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="{{ theme_config.defaultTheme|default:'light' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.siteName }}{% endblock %}</title>
+  <link rel="stylesheet" href="/styles/theme.css">
+  {% if theme_config.accentColor %}<style>:root { --accent: {{ theme_config.accentColor }}; }</style>{% endif %}
+  <script>
+    (function(){try{var s=localStorage.getItem('theme-mode');if(s==='light'||s==='dark'){document.documentElement.setAttribute('data-theme',s);}}catch(e){}})();
+  </script>
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="site-main">
+    <div class="container">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+  {% include "partials/footer.html" %}
+  <div id="search-overlay" class="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-dialog">
+      <div class="search-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
+        <input id="search-input" class="search-input" type="search" placeholder="搜索文章标题或摘要..." autocomplete="off">
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+  <script src="/scripts/theme.js"></script>
+</body>
+</html>

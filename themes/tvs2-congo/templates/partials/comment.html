@@ -1,0 +1,65 @@
+<section class="comments-section" id="comments">
+  <h2 class="comments-heading">评论</h2>
+  {% if commentSetting and commentSetting.showComment %}
+    {% if commentSetting.commentPlatform|lower == 'waline' %}
+      <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+      <div id="waline"></div>
+      <script type="module">
+        import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+        init({
+          el: '#waline',
+          serverURL: '{{ commentSetting.walineSetting.serverURL|default:"" }}',
+          lang: '{{ commentSetting.walineSetting.lang|default:"zh-CN" }}',
+          dark: 'html[data-theme="dark"]'
+        });
+      </script>
+    {% elif commentSetting.commentPlatform|lower == 'twikoo' %}
+      <div id="twikoo"></div>
+      <script src="https://cdn.staticfile.net/twikoo/1.6.39/twikoo.all.min.js"></script>
+      <script>
+        if (window.twikoo) {
+          twikoo.init({
+            envId: '{{ commentSetting.twikooSetting.envId|default:"" }}',
+            el: '#twikoo',
+            lang: 'zh-CN'
+          });
+        }
+      </script>
+    {% elif commentSetting.commentPlatform|lower == 'giscus' %}
+      <div id="giscus-container"></div>
+      <script>
+        (function() {
+          function giscusTheme() {
+            return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          }
+          var s = document.createElement('script');
+          s.src = 'https://giscus.app/client.js';
+          s.setAttribute('data-repo', '{{ commentSetting.giscusSetting.repo|default:"" }}');
+          s.setAttribute('data-repo-id', '{{ commentSetting.giscusSetting.repoId|default:"" }}');
+          s.setAttribute('data-category', '{{ commentSetting.giscusSetting.category|default:"General" }}');
+          s.setAttribute('data-category-id', '{{ commentSetting.giscusSetting.categoryId|default:"" }}');
+          s.setAttribute('data-mapping', 'pathname');
+          s.setAttribute('data-reactions-enabled', '1');
+          s.setAttribute('data-emit-metadata', '0');
+          s.setAttribute('data-input-position', 'bottom');
+          s.setAttribute('data-theme', giscusTheme());
+          s.setAttribute('data-lang', 'zh-CN');
+          s.crossOrigin = 'anonymous';
+          s.async = true;
+          document.getElementById('giscus-container').appendChild(s);
+
+          var obs = new MutationObserver(function() {
+            var iframe = document.querySelector('iframe.giscus-frame');
+            if (!iframe || !iframe.contentWindow) return;
+            iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: giscusTheme() } } }, 'https://giscus.app');
+          });
+          obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        })();
+      </script>
+    {% else %}
+      <p class="comments-unconfigured">当前评论平台暂未适配，请在后台选择 Waline、Twikoo 或 Giscus。</p>
+    {% endif %}
+  {% else %}
+    <p class="comments-unconfigured">评论功能未开启。</p>
+  {% endif %}
+</section>
