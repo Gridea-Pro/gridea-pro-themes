@@ -1,4 +1,4 @@
-# FBS Chirpy (`fbs-chirpy`)
+# Chirpy · Profile (`fbs-chirpy`)
 
 A faithful source-code-level **Gridea Pro (`jinja2` / Pongo2)** port of **[cotes2020/jekyll-theme-chirpy](https://github.com/cotes2020/jekyll-theme-chirpy)** (Jekyll theme).
 

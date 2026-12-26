@@ -164,8 +164,8 @@
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
 <td width="50%" valign="top">
-<a href="./themes/fbs-chirpy/"><img src="./themes/fbs-chirpy/assets/media/preview.png" width="420" alt="FBS Chirpy 主题预览"></a>
-<br><strong><a href="./themes/fbs-chirpy/">FBS Chirpy</a></strong> · <a href="./themes/fbs-chirpy/assets/media/preview.png">大图</a>
+<a href="./themes/fbs-chirpy/"><img src="./themes/fbs-chirpy/assets/media/preview.png" width="420" alt="Chirpy · Profile 主题预览"></a>
+<br><strong><a href="./themes/fbs-chirpy/">Chirpy · Profile</a></strong> · <a href="./themes/fbs-chirpy/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Cotes Chung (port by 陈知予 (Chloe))
 </td>
 </tr>
