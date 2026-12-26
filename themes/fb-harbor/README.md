@@ -1,4 +1,4 @@
-# FB Harbor
+# Harbor
 
 一款原创 **Gridea Pro (`jinja2` / Pongo2)** 独立博客主题，由 **陈知予 (Chloe)** ([https://chloe-card.vercel.app/](https://chloe-card.vercel.app/)) 设计制作。
 

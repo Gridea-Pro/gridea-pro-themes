@@ -164,8 +164,8 @@
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
 <td width="50%" valign="top">
-<a href="./themes/fb-harbor/"><img src="./themes/fb-harbor/assets/media/preview.png" width="420" alt="FB Harbor 主题预览"></a>
-<br><strong><a href="./themes/fb-harbor/">FB Harbor</a></strong> · <a href="./themes/fb-harbor/assets/media/preview.png">大图</a>
+<a href="./themes/fb-harbor/"><img src="./themes/fb-harbor/assets/media/preview.png" width="420" alt="Harbor 主题预览"></a>
+<br><strong><a href="./themes/fb-harbor/">Harbor</a></strong> · <a href="./themes/fb-harbor/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
