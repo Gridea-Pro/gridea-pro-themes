@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+  <div class="reading-col">
+    <section class="site-hero">
+      
+      <h1 class="hero-title">{{ config.siteName|default:'Independent Blog' }}</h1>
+      <p class="hero-desc"{% if 'literary-even' == 'profile-center' %} style="margin:0 auto;"{% endif %}>{{ theme_config.heroSubtitle|default:config.siteDescription|default:'Slow writing, careful reading, and independent thoughts.' }}</p>
+    </section>
+    <section class="post-list">
+      {% for post in posts %}
+      <article class="post-card-flat" data-search-title="{{ post.title }}" data-search-url="{{ post.link }}">
+        {% if post.feature %}<img class="post-cover" src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+        <h2 class="post-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p class="post-excerpt">{{ post.description|default:'' }}</p>
+        <div class="post-meta">
+          <span>{{ post.dateFormat }}</span>
+          {% if post.stats %}<span>{{ post.stats.minutes }} min · {{ post.stats.words }} words</span>{% endif %}
+          {% for cat in post.categories %}<a class="pill" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}
+        </div>
+      </article>
+      {% empty %}
+      <div class="empty-state">No posts yet.</div>
+      {% endfor %}
+    </section>
+  </div>
+</div>
+{% endblock %}
