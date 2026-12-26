@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="{{ themeConfig.language|default:'zh-CN' }}">
+<head>{% with pageTitle='归档' %}{% include "partials/head.html" %}{% endwith %}</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="site-main">
+    <div class="page-shell">
+      
+<div class="page-header"><h1>文章归档</h1><p>按年份回溯全部记录</p></div>
+{% if archives %}
+  {% for group in archives %}
+    <section class="archive-group">
+      <h2 class="archive-year">{{ group.year }}</h2>
+      <ul class="archive-list">
+        {% for post in group.posts %}
+          <li>
+            <a href="{{ post.link }}" data-searchable-post data-title="{{ post.title }}" data-url="{{ post.link }}" data-date="{{ post.dateFormat }}">{{ post.title }}</a>
+            <span class="archive-date">{{ post.dateFormat }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+{% else %}
+  <div class="empty-state">暂无归档记录。</div>
+{% endif %}
+
+    </div>
+  </main>
+  {% include "partials/footer.html" %}
+</body>
+</html>
