@@ -1,4 +1,4 @@
-# TVS2 Tailwind Starter
+# Tailwind Starter
 
 Faithful source-code-level **Gridea Pro** (`jinja2`/Pongo2) port of **[Tailwind Next.js Starter Blog](https://github.com/timlrx/tailwind-nextjs-starter-blog)** (Next.js + Tailwind v4).
 

@@ -439,8 +439,8 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="./themes/tvs2-tailwind/"><img src="./themes/tvs2-tailwind/assets/media/preview.png" width="420" alt="TVS2 Tailwind Starter 主题预览"></a>
-<br><strong><a href="./themes/tvs2-tailwind/">TVS2 Tailwind Starter</a></strong> · <a href="./themes/tvs2-tailwind/assets/media/preview.png">大图</a>
+<a href="./themes/tvs2-tailwind/"><img src="./themes/tvs2-tailwind/assets/media/preview.png" width="420" alt="Tailwind Starter 主题预览"></a>
+<br><strong><a href="./themes/tvs2-tailwind/">Tailwind Starter</a></strong> · <a href="./themes/tvs2-tailwind/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 <td width="50%" valign="top">
