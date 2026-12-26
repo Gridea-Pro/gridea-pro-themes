@@ -164,8 +164,8 @@
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
 <td width="50%" valign="top">
-<a href="./themes/fb-vellum/"><img src="./themes/fb-vellum/assets/media/preview.png" width="420" alt="FB Vellum 主题预览"></a>
-<br><strong><a href="./themes/fb-vellum/">FB Vellum</a></strong> · <a href="./themes/fb-vellum/assets/media/preview.png">大图</a>
+<a href="./themes/fb-vellum/"><img src="./themes/fb-vellum/assets/media/preview.png" width="420" alt="Vellum 主题预览"></a>
+<br><strong><a href="./themes/fb-vellum/">Vellum</a></strong> · <a href="./themes/fb-vellum/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
