@@ -1,4 +1,4 @@
-# Hexo Stellar (Gridea Pro Port)
+# Stellar · Docs (Gridea Pro Port)
 
 > Port of hexo-theme-stellar with structured docs-and-journal split layout, sticky left rail, and clean hierarchy.
 
