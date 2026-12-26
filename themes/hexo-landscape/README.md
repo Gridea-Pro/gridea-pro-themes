@@ -1,4 +1,4 @@
-# Hexo Landscape（经典横幅社论）— Gridea Pro Theme Port
+# Landscape（经典横幅社论）— Gridea Pro Theme Port
 
 > Port of Hexo's classic banner-editorial Landscape theme with elevated paper cards, right-rail widgets, dark mode, and crisp inline SVG controls.
 
