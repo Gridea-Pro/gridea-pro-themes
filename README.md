@@ -164,8 +164,8 @@
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
 <td width="50%" valign="top">
-<a href="./themes/fbs-cactus/"><img src="./themes/fbs-cactus/assets/media/preview.png" width="420" alt="FBS Cactus 主题预览"></a>
-<br><strong><a href="./themes/fbs-cactus/">FBS Cactus</a></strong> · <a href="./themes/fbs-cactus/assets/media/preview.png">大图</a>
+<a href="./themes/fbs-cactus/"><img src="./themes/fbs-cactus/assets/media/preview.png" width="420" alt="Cactus · OKLCH 主题预览"></a>
+<br><strong><a href="./themes/fbs-cactus/">Cactus · OKLCH</a></strong> · <a href="./themes/fbs-cactus/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Chris Williams (port by 陈知予 (Chloe))
 </td>
 </tr>

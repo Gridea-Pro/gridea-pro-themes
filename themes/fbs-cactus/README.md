@@ -1,4 +1,4 @@
-# FBS Cactus (`fbs-cactus`)
+# Cactus · OKLCH (`fbs-cactus`)
 
 A faithful source-code-level **Gridea Pro (`jinja2` / Pongo2)** port of **[chrismwilliams/astro-theme-cactus](https://github.com/chrismwilliams/astro-theme-cactus)** (Astro theme).
 
