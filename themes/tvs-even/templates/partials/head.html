@@ -1,0 +1,19 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}{{ themeConfig.siteName }}{% endblock %}</title>
+<link rel="shortcut icon" href="/favicon.ico">
+{% if config.feedEnabled %}<link rel="alternate" type="application/rss+xml" title="{{ themeConfig.siteName }} - RSS" href="/feed.xml">{% endif %}
+<link rel="stylesheet" href="/styles/theme.css">
+<script>
+  (function () {
+    var def = '{{ site.customConfig.defaultTheme|default:"light" }}';
+    try {
+      var s = localStorage.getItem('tvs-theme');
+      if (s === 'dark' || s === 'light') def = s;
+    } catch (e) {}
+    document.documentElement.setAttribute('data-theme', def);
+  })();
+</script>
+{% if site.customConfig.accentColor %}
+<style>:root { --accent: {{ site.customConfig.accentColor }}; }</style>
+{% endif %}
