@@ -1,4 +1,4 @@
-# Hexo Chic (Gridea Pro Port)
+# Chic (Gridea Pro Port)
 
 > Port of hexo-theme-Chic with crisp monochrome personal profile card, restrained elegance, and airy essay index.
 

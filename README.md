@@ -214,8 +214,8 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="./themes/hexo-chic/"><img src="./themes/hexo-chic/assets/media/preview.png" width="420" alt="Hexo Chic 主题预览"></a>
-<br><strong><a href="./themes/hexo-chic/">Hexo Chic</a></strong> · <a href="./themes/hexo-chic/assets/media/preview.png">大图</a>
+<a href="./themes/hexo-chic/"><img src="./themes/hexo-chic/assets/media/preview.png" width="420" alt="Chic 主题预览"></a>
+<br><strong><a href="./themes/hexo-chic/">Chic</a></strong> · <a href="./themes/hexo-chic/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · Port of Siricee (Bentham)
 </td>
 <td width="50%" valign="top">
