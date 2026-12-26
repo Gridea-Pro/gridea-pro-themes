@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName|default:"Volantis" }} — {{ config.siteDescription|default:"浮空导航 · 模块化内容卡片" }}{% endblock %}
+{% block content %}
+<section class="hero hero-volantis">
+  <div class="hero-content">
+    <span class="hero-pill">浮空导航 · 模块化内容卡片</span>
+    <h1>{{ config.siteName|default:"Volantis" }}</h1>
+    <p>{{ config.siteDescription|default:"记录技术思考、设计笔记与日常片段，在浮空与秩序之间保持从容阅读。" }}</p>
+    <div class="hero-stats">
+      <span class="stat-chip"><strong>{{ posts|length }}</strong> 篇文章</span>
+      <span class="stat-chip"><strong>{{ categories|length }}</strong> 个分类</span>
+      <span class="stat-chip"><strong>{{ tags|length }}</strong> 个标签</span>
+    </div>
+  </div>
+</section>
+<div class="layout-grid layout-with-sidebar">
+  <section class="post-stream">
+    {% if posts and posts|length > 0 %}
+      {% for post in posts %}
+      <article class="post-card card-modular">
+        {% if post.feature %}
+        <a class="card-cover" href="{{ post.link }}">
+          <img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy">
+        </a>
+        {% endif %}
+        <div class="card-body">
+          <div class="card-meta">
+            <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+            {% if post.stats and post.stats.text %}<span>· {{ post.stats.text }}</span>{% endif %}
+            {% if post.isTop %}<span class="badge-top">置顶</span>{% endif %}
+          </div>
+          <h2 class="card-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          {% if post.abstract %}<p class="card-excerpt">{{ post.abstract|striptags|truncatechars:140 }}</p>{% endif %}
+          {% if post.tags and post.tags|length > 0 %}
+          <div class="card-tags">
+            {% for tag in post.tags %}
+              {% if loop.index <= 3 %}<a class="tag-chip" href="{{ tag.link }}">#{{ tag.name }}</a>{% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+      {% include "partials/pagination.html" %}
+    {% else %}
+      <div class="empty-state"><p>暂无文章，开始写下第一篇内容吧。</p></div>
+    {% endif %}
+  </section>
+  <aside class="sidebar">
+    <div class="widget author-widget">
+      {% if theme_config.avatar %}<img class="widget-avatar" src="{{ theme_config.avatar }}" alt="{{ config.siteName }}">{% endif %}
+      <h3>{{ config.siteName|default:"Volantis" }}</h3>
+      <p>{{ theme_config.bio|default:config.siteDescription|default:"保持好奇，持续书写。" }}</p>
+      <div class="widget-stats">
+        <div><strong>{{ posts|length }}</strong><span>文章</span></div>
+        <div><strong>{{ categories|length }}</strong><span>分类</span></div>
+        <div><strong>{{ tags|length }}</strong><span>标签</span></div>
+      </div>
+    </div>
+    {% if categories and categories|length > 0 %}
+    <div class="widget">
+      <h4 class="widget-title">专栏分类</h4>
+      <ul class="widget-list">
+        {% for cat in categories %}
+          {% if loop.index <= 6 %}<li><a href="{{ cat.link }}"><span>{{ cat.name }}</span><span class="count">{{ cat.count|default:0 }}</span></a></li>{% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    {% if tags and tags|length > 0 %}
+    <div class="widget">
+      <h4 class="widget-title">热门标签</h4>
+      <div class="tag-cloud">
+        {% for tag in tags %}
+          {% if loop.index <= 12 %}<a class="tag-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}
