@@ -214,8 +214,8 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="./themes/hexo-icarus/"><img src="./themes/hexo-icarus/assets/media/preview.png" width="420" alt="Hexo Icarus 主题预览"></a>
-<br><strong><a href="./themes/hexo-icarus/">Hexo Icarus</a></strong> · <a href="./themes/hexo-icarus/assets/media/preview.png">大图</a>
+<a href="./themes/hexo-icarus/"><img src="./themes/hexo-icarus/assets/media/preview.png" width="420" alt="Icarus 主题预览"></a>
+<br><strong><a href="./themes/hexo-icarus/">Icarus</a></strong> · <a href="./themes/hexo-icarus/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) — ported from Ruipeng Zhang (PPOffice)
 </td>
 <td width="50%" valign="top">

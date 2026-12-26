@@ -1,4 +1,4 @@
-# Hexo Icarus（三栏卡片门户）— Gridea Pro Theme Port
+# Icarus（三栏卡片门户）— Gridea Pro Theme Port
 
 > Port of PPOffice's delicate 3-column card portal Icarus with balanced profile/feed/widget columns, rounded cards, and clean blue accents.
 
