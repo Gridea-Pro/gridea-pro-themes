@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}友情链接 — {{ config.siteName }}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <h1 class="page-title">友情链接</h1>
+  <p class="page-desc">与同样认真写字的人保持联系。</p>
+</header>
+{% if links %}
+<div class="links-grid">
+  {% for link in links %}
+  <a class="link-card" href="{{ link.siteLink }}" target="_blank" rel="noopener">
+    {% if link.siteLogo %}
+    <img class="link-avatar" src="{{ link.siteLogo }}" alt="{{ link.siteName }}" loading="lazy">
+    {% endif %}
+    <div>
+      <p class="link-name">{{ link.siteName }}</p>
+      {% if link.description %}
+      <p class="link-desc">{{ link.description }}</p>
+      {% endif %}
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">暂无友链，欢迎在留言板交换链接。</div>
+{% endif %}
+{% endblock %}
