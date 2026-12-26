@@ -1,4 +1,4 @@
-# FBS AstroPaper (`fbs-astropaper`)
+# AstroPaper · Wavy (`fbs-astropaper`)
 
 A faithful source-code-level **Gridea Pro (`jinja2` / Pongo2)** port of **[satnaing/astro-paper](https://github.com/satnaing/astro-paper)** (Astro theme).
 
