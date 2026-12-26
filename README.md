@@ -439,8 +439,8 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="./themes/tvs2-astropaper/"><img src="./themes/tvs2-astropaper/assets/media/preview.png" width="420" alt="TVS2 AstroPaper 主题预览"></a>
-<br><strong><a href="./themes/tvs2-astropaper/">TVS2 AstroPaper</a></strong> · <a href="./themes/tvs2-astropaper/assets/media/preview.png">大图</a>
+<a href="./themes/tvs2-astropaper/"><img src="./themes/tvs2-astropaper/assets/media/preview.png" width="420" alt="AstroPaper · Dashed 主题预览"></a>
+<br><strong><a href="./themes/tvs2-astropaper/">AstroPaper · Dashed</a></strong> · <a href="./themes/tvs2-astropaper/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 <td width="50%" valign="top">

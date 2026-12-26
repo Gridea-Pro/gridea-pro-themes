@@ -1,4 +1,4 @@
-# TVS2 AstroPaper
+# AstroPaper · Dashed
 
 Faithful source-code-level **Gridea Pro** (`jinja2`/Pongo2) port of **[AstroPaper](https://github.com/satnaing/astro-paper)** (Astro + Tailwind v4).
 
