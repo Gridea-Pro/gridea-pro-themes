@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Blog — {{ themeConfig.siteName }}{% endblock %}
+{% block content %}
+<section class="hero-intro">
+  <h1>Blog</h1>
+  <p>All articles and essays.</p>
+</section>
+<ul class="entry-list">
+  {% for post in posts %}
+    {% if not post.hideInList %}
+    <li class="entry-item">
+      <div class="entry-meta">
+        <span>{{ post.dateFormat }}</span>
+        {% if post.isTop %}<span class="badge-pin">Pinned</span>{% endif %}
+      </div>
+      <h2 class="entry-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      {% if post.abstract %}<div class="entry-excerpt">{{ post.abstract|safe }}</div>{% endif %}
+    </li>
+    {% endif %}
+  {% empty %}
+    <li class="empty-state">No posts published yet.</li>
+  {% endfor %}
+</ul>
+{% include "partials/pagination.html" %}
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero-banner">
+  <h1>{{ themeConfig.siteName }}</h1>
+  {% if themeConfig.siteDescription %}<p>{{ themeConfig.siteDescription }}</p>{% endif %}
+</section>
+<div class="two-col">
+  <section>
+    <ul class="entry-list">
+      {% for post in posts %}
+        {% if not post.hideInList %}
+        <li class="entry-item">
+          <div class="entry-meta">
+            <span>{{ post.dateFormat }}</span>
+            {% if post.isTop %}<span class="badge-pin">Pinned</span>{% endif %}
+            {% for tag in post.tags %}
+              <a href="{{ tag.link }}" class="tag-pill">#{{ tag.name }}</a>
+            {% endfor %}
+          </div>
+          <h2 class="entry-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          {% if post.feature and themeConfig.showFeatureImage %}
+            <a href="{{ post.link }}"><img src="{{ post.feature }}" alt="{{ post.title }}" class="entry-cover"></a>
+          {% endif %}
+          {% if post.abstract %}
+            <div class="entry-excerpt">{{ post.abstract|safe }}</div>
+          {% endif %}
+          <a href="{{ post.link }}" class="read-more-link">Read more &rarr;</a>
+        </li>
+        {% endif %}
+      {% empty %}
+        <li class="empty-state">No posts published yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+  <aside>
+    <div class="side-rail-card">
+      <h3>Categories</h3>
+      {% for cat in categories %}
+        <div style="display:flex;justify-content:space-between;padding:0.25rem 0;font-size:0.9rem;">
+          <a href="{{ cat.link }}">{{ cat.name }}</a>
+          <span style="color:var(--subtle);">{{ cat.count }}</span>
+        </div>
+      {% empty %}
+        <p style="font-size:0.86rem;color:var(--muted);margin:0;">No categories yet.</p>
+      {% endfor %}
+    </div>
+    <div class="side-rail-card">
+      <h3>Tags</h3>
+      <div class="tag-cloud" style="margin-top:0;">
+        {% for tag in tags %}
+          <a href="{{ tag.link }}" class="tag-pill">{{ tag.name }}</a>
+        {% empty %}
+          <span style="font-size:0.86rem;color:var(--muted);">No tags yet.</span>
+        {% endfor %}
+      </div>
+    </div>
+  </aside>
+</div>
+{% include "partials/pagination.html" %}
+{% endblock %}
