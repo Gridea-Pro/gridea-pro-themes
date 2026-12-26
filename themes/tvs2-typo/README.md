@@ -1,4 +1,4 @@
-# TVS2 Typo
+# Typo
 
 Faithful source-code-level **Gridea Pro** (`jinja2`/Pongo2) port of **[Typo](https://github.com/tomfran/typo)** (Hugo).
 
