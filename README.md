@@ -214,8 +214,8 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="./themes/hexo-maupassant/"><img src="./themes/hexo-maupassant/assets/media/preview.png" width="420" alt="Hexo Maupassant 主题预览"></a>
-<br><strong><a href="./themes/hexo-maupassant/">Hexo Maupassant</a></strong> · <a href="./themes/hexo-maupassant/assets/media/preview.png">大图</a>
+<a href="./themes/hexo-maupassant/"><img src="./themes/hexo-maupassant/assets/media/preview.png" width="420" alt="Maupassant 主题预览"></a>
+<br><strong><a href="./themes/hexo-maupassant/">Maupassant</a></strong> · <a href="./themes/hexo-maupassant/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) — ported from tufu9441 / Cho / icylogic
 </td>
 <td width="50%" valign="top">

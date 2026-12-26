@@ -1,4 +1,4 @@
-# Hexo Maupassant（大道至简纸墨）— Gridea Pro Theme Port
+# Maupassant（大道至简纸墨）— Gridea Pro Theme Port
 
 > Port of the beloved paper-and-ink Maupassant theme with a bottom-ruled tab header, refined essay typography, crisp sidebar widgets, and dark mode.
 
