@@ -1,4 +1,4 @@
-# Hexo Kratos (Gridea Pro Port)
+# Kratos (Gridea Pro Port)
 
 > Port of Kratos-Rebirth / Kratos with classic warm-sidebar blog layout, rounded white cards, and gentle serif-friendly prose.
 
