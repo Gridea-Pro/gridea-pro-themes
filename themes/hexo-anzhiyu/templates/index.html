@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName|default:"Anzhiyu" }} — {{ config.siteDescription|default:"温暖杂志卡片 · 清晰视觉层级" }}{% endblock %}
+{% block content %}
+<section class="mag-hero">
+  <div class="mag-hero-main">
+    <span class="eyebrow">MAGAZINE EDITION</span>
+    <h1>{{ config.siteName|default:"Anzhiyu" }}</h1>
+    <p>{{ config.siteDescription|default:"温暖明亮的杂志卡片，记录每一段值得分享的创作与体验。" }}</p>
+  </div>
+  <div class="mag-hero-cats">
+    {% if categories and categories|length > 0 %}
+      {% for cat in categories %}
+        {% if loop.index <= 6 %}<a class="cat-pill" href="{{ cat.link }}">{{ cat.name }}</a>{% endif %}
+      {% endfor %}
+    {% else %}
+      <a class="cat-pill" href="/post/">全部文章</a>
+      <a class="cat-pill" href="/memos/">生活随笔</a>
+      <a class="cat-pill" href="/archives/">归档</a>
+    {% endif %}
+  </div>
+</section>
+{% if posts and posts|length > 0 %}
+<section class="mag-grid">
+  {% for post in posts %}
+  <article class="post-card mag-card">
+    {% if post.feature %}
+    <a class="card-cover" href="{{ post.link }}">
+      <img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy">
+    </a>
+    {% else %}
+    <a class="card-cover card-cover-placeholder" href="{{ post.link }}"><span>{{ post.title|truncatechars:1 }}</span></a>
+    {% endif %}
+    <div class="card-body">
+      <div class="card-meta">
+        <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+        {% if post.stats and post.stats.text %}<span>· {{ post.stats.text }}</span>{% endif %}
+      </div>
+      <h2 class="card-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      {% if post.abstract %}<p class="card-excerpt">{{ post.abstract|striptags|truncatechars:110 }}</p>{% endif %}
+      {% if post.tags and post.tags|length > 0 %}
+      <div class="card-tags">
+        {% for tag in post.tags %}
+          {% if loop.index <= 2 %}<a class="tag-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endif %}
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% include "partials/pagination.html" %}
+{% else %}
+<div class="empty-state"><p>暂无文章。</p></div>
+{% endif %}
+{% endblock %}

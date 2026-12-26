@@ -1,0 +1,96 @@
+{% if commentSetting and commentSetting.showComment %}
+<section class="comments-section comments-warm_magazine" id="comments" aria-label="评论区">
+  <div class="comments-head">
+    <h2 class="comments-title">评论交流</h2>
+  </div>
+  {% set _platform = commentSetting.commentPlatform|default:""|lower %}
+  {% if _platform == "waline" %}
+    {% if commentSetting.serverURLs %}
+      <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+      <div id="waline" class="comment-mount comment-waline"></div>
+      <script type="module">
+        import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+        init({
+          el: '#waline',
+          serverURL: '{{ commentSetting.serverURLs|escapejs }}',
+          path: window.location.pathname,
+          lang: 'zh-CN',
+          dark: 'html[data-theme="dark"]'
+        });
+      </script>
+    {% else %}
+      <p class="comment-hint">请在 Gridea Pro 评论设置中填写 Waline <code>serverURLs</code> 地址以启用评论。</p>
+    {% endif %}
+  {% elif _platform == "twikoo" %}
+    {% if commentSetting.envId %}
+      <div id="twikoo" class="comment-mount comment-twikoo"></div>
+      <script src="https://cdn.jsdelivr.net/npm/twikoo@1/dist/twikoo.all.min.js" defer></script>
+      <script>
+        (function initTwikoo() {
+          function mount() {
+            if (window.twikoo && typeof window.twikoo.init === 'function') {
+              window.twikoo.init({
+                envId: '{{ commentSetting.envId|escapejs }}',
+                el: '#twikoo',
+                path: window.location.pathname,
+                lang: 'zh-CN'
+              });
+            }
+          }
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', mount);
+          } else {
+            mount();
+          }
+        })();
+      </script>
+    {% else %}
+      <p class="comment-hint">请在 Gridea Pro 评论设置中填写 Twikoo <code>envId</code> 以启用评论。</p>
+    {% endif %}
+  {% elif _platform == "giscus" %}
+    {% if commentSetting.repo and commentSetting.repoId and commentSetting.categoryId %}
+      <div class="giscus-frame-wrap">
+        <div id="giscus-container" class="comment-mount comment-giscus"></div>
+      </div>
+      <script>
+        (function() {
+          function currentGiscusTheme() {
+            return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark_dimmed' : 'light';
+          }
+          var s = document.createElement('script');
+          s.src = 'https://giscus.app/client.js';
+          s.async = true;
+          s.crossOrigin = 'anonymous';
+          s.setAttribute('data-repo', '{{ commentSetting.repo|escapejs }}');
+          s.setAttribute('data-repo-id', '{{ commentSetting.repoId|escapejs }}');
+          s.setAttribute('data-category', '{{ commentSetting.category|default:"Announcements"|escapejs }}');
+          s.setAttribute('data-category-id', '{{ commentSetting.categoryId|escapejs }}');
+          s.setAttribute('data-mapping', 'pathname');
+          s.setAttribute('data-strict', '0');
+          s.setAttribute('data-reactions-enabled', '1');
+          s.setAttribute('data-emit-metadata', '0');
+          s.setAttribute('data-input-position', 'top');
+          s.setAttribute('data-theme', currentGiscusTheme());
+          s.setAttribute('data-lang', 'zh-CN');
+          document.getElementById('giscus-container').appendChild(s);
+
+          var obs = new MutationObserver(function() {
+            var frame = document.querySelector('iframe.giscus-frame');
+            if (frame && frame.contentWindow) {
+              frame.contentWindow.postMessage(
+                { giscus: { setConfig: { theme: currentGiscusTheme() } } },
+                'https://giscus.app'
+              );
+            }
+          });
+          obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        })();
+      </script>
+    {% else %}
+      <p class="comment-hint">请在 Gridea Pro 评论设置中补全 Giscus <code>repo</code>、<code>repoId</code> 与 <code>categoryId</code> 以启用评论。</p>
+    {% endif %}
+  {% else %}
+    <p class="comment-hint">当前评论平台（{{ commentSetting.commentPlatform|default:"未配置" }}）暂未内置初始化脚本，支持 Waline v3、Twikoo 与 Giscus。</p>
+  {% endif %}
+</section>
+{% endif %}
