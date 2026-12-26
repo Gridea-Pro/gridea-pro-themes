@@ -1,4 +1,4 @@
-# Hexo Cactus（极简等宽终端）— Gridea Pro Theme Port
+# Cactus · Terminal（极简等宽终端）— Gridea Pro Theme Port
 
 > Port of Pieter Robberechts' minimalist monospace literary theme Cactus, featuring crisp chronological writing lists, emerald underlines, and live dark/light switching.
 
