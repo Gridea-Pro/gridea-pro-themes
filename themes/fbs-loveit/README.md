@@ -1,4 +1,4 @@
-# FBS LoveIt (`fbs-loveit`)
+# LoveIt (`fbs-loveit`)
 
 A faithful source-code-level **Gridea Pro (`jinja2` / Pongo2)** port of **[dillonzq/LoveIt](https://github.com/dillonzq/LoveIt)** (Hugo theme).
 
