@@ -1,4 +1,4 @@
-# Hexo Matery (Gridea Pro Port)
+# Matery (Gridea Pro Port)
 
 > Port of hexo-theme-matery with elevated material card grid, crisp hero header, and clean geometric hierarchy.
 
