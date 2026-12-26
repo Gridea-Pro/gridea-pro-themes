@@ -439,8 +439,8 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="./themes/typecho-pinghsu/"><img src="./themes/typecho-pinghsu/assets/media/preview.png" width="420" alt="Typecho Pinghsu 主题预览"></a>
-<br><strong><a href="./themes/typecho-pinghsu/">Typecho Pinghsu</a></strong> · <a href="./themes/typecho-pinghsu/assets/media/preview.png">大图</a>
+<a href="./themes/typecho-pinghsu/"><img src="./themes/typecho-pinghsu/assets/media/preview.png" width="420" alt="Pinghsu 主题预览"></a>
+<br><strong><a href="./themes/typecho-pinghsu/">Pinghsu</a></strong> · <a href="./themes/typecho-pinghsu/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 <td width="50%" valign="top">

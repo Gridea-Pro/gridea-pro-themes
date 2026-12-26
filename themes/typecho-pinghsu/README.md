@@ -1,4 +1,4 @@
-# Typecho Pinghsu（Gridea Pro 主题）
+# Pinghsu（Gridea Pro 主题）
 
 > 移植自 Chakhsu 经典 Typecho 主题 Pinghsu — 标志性三栏卡片网格、珊瑚红点缀、轻量极速与精炼排版。
 
