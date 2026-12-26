@@ -1,4 +1,4 @@
-# Hexo Apollo（素雅单栏随笔）— Gridea Pro Theme Port
+# Apollo（素雅单栏随笔）— Gridea Pro Theme Port
 
 > Port of Sean Sun's serene single-column Apollo theme with calm typography, signature emerald accents, spacious reading rhythm, and dark mode.
 
