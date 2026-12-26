@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Links — {{ themeConfig.siteName }}{% endblock %}
+{% block content %}
+<section class="hero-intro">
+  <h1>Friends &amp; Links</h1>
+  <p>Fellow independent blogs and inspiring corners of the web.</p>
+</section>
+<div class="links-grid">
+  {% for link in site.customConfig.links %}
+    <a href="{{ link.siteLink }}" class="link-card" target="_blank" rel="noopener noreferrer">
+      {% if link.avatar %}
+        <img src="{{ link.avatar }}" alt="{{ link.siteName }}" class="link-avatar">
+      {% else %}
+        <div class="link-avatar" style="display:flex;align-items:center;justify-content:center;font-weight:700;">{{ link.siteName|first }}</div>
+      {% endif %}
+      <div>
+        <div style="font-weight:600;">{{ link.siteName }}</div>
+        {% if link.description %}<div style="font-size:0.84rem;color:var(--muted);">{{ link.description }}</div>{% endif %}
+      </div>
+    </a>
+  {% empty %}
+    <div class="empty-state" style="grid-column:1/-1;">No links added yet.</div>
+  {% endfor %}
+</div>
+{% endblock %}
