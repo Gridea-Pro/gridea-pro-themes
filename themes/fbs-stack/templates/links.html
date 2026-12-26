@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Links · {{ config.siteName|default:'Independent Blog' }}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="reading-col">
+    <section class="site-hero">
+      <h1 class="hero-title">Friends & Links</h1>
+      <p class="hero-desc">Neighbors across the independent web.</p>
+    </section>
+    <div class="links-grid">
+      {% for friend in friends %}
+      <a class="link-card" href="{{ friend.siteLink }}" target="_blank" rel="noopener">
+        <div class="link-avatar">{{ friend.siteName|default:'F'|slice:':1' }}</div>
+        <div>
+          <div style="font-weight:600;">{{ friend.siteName }}</div>
+          <div style="font-size:0.82rem;color:var(--muted);">{{ friend.description|default:'' }}</div>
+        </div>
+      </a>
+      {% empty %}
+      <div class="empty-state" style="grid-column:1/-1;">No friend links yet.</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

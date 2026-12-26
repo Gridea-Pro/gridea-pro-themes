@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Blog · {{ config.siteName|default:'Independent Blog' }}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="reading-col">
+    <section class="site-hero">
+      <h1 class="hero-title">All Posts</h1>
+      <p class="hero-desc">Essays, technical notes, and observations.</p>
+    </section>
+    <section class="post-list">
+      {% for post in posts %}
+      <article class="post-card" data-search-title="{{ post.title }}" data-search-url="{{ post.link }}">
+        <h2 class="post-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p class="post-excerpt">{{ post.description|default:'' }}</p>
+        <div class="post-meta">
+          <span>{{ post.dateFormat }}</span>
+          {% for cat in post.categories %}<a class="pill" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}
+        </div>
+      </article>
+      {% empty %}
+      <div class="empty-state">No posts published yet.</div>
+      {% endfor %}
+    </section>
+    {% if pagination %}
+    <nav class="pagination" aria-label="Pagination">
+      {% if pagination.prev %}<a class="btn" href="{{ pagination.prev }}">← Previous</a>{% else %}<span></span>{% endif %}
+      {% if pagination.next %}<a class="btn" href="{{ pagination.next }}">Next →</a>{% endif %}
+    </nav>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
