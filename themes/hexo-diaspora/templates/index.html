@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName|default:"Diaspora" }} — {{ config.siteDescription|default:"全屏画幅封面 · 电影感图文分栏" }}{% endblock %}
+{% block content %}
+{% if posts and posts|length > 0 %}
+  {% for post in posts %}
+    {% if loop.first %}
+    <section class="diaspora-hero">
+      <a class="diaspora-media" href="{{ post.link }}">
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% else %}<div class="diaspora-placeholder"></div>{% endif %}
+      </a>
+      <div class="diaspora-copy">
+        <span class="eyebrow">FEATURED · {{ post.dateFormat }}</span>
+        <h1><a href="{{ post.link }}">{{ post.title }}</a></h1>
+        {% if post.abstract %}<p>{{ post.abstract|striptags|truncatechars:150 }}</p>{% endif %}
+        <a class="read-more" href="{{ post.link }}">展开阅读 →</a>
+      </div>
+    </section>
+    {% endif %}
+  {% endfor %}
+  <section class="diaspora-feed">
+    {% for post in posts %}
+      {% if not loop.first %}
+      <article class="diaspora-row">
+        <a class="diaspora-thumb" href="{{ post.link }}">
+          {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy">{% else %}<div class="diaspora-thumb-empty"></div>{% endif %}
+        </a>
+        <div class="diaspora-row-body">
+          <div class="card-meta"><time datetime="{{ post.date }}">{{ post.dateFormat }}</time>{% if post.stats and post.stats.text %}<span>· {{ post.stats.text }}</span>{% endif %}</div>
+          <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          {% if post.abstract %}<p>{{ post.abstract|striptags|truncatechars:130 }}</p>{% endif %}
+        </div>
+      </article>
+      {% endif %}
+    {% endfor %}
+  </section>
+  {% include "partials/pagination.html" %}
+{% else %}
+  <section class="empty-state"><p>暂无文章。</p></section>
+{% endif %}
+{% endblock %}
