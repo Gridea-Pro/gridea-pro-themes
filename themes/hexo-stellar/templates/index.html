@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName|default:"Stellar" }} — {{ config.siteDescription|default:"知识库与日志双栏 · 秩序与留白" }}{% endblock %}
+{% block content %}
+<div class="docs-split-layout">
+  <aside class="docs-rail">
+    <div class="rail-profile">
+      {% if theme_config.avatar %}<img class="rail-avatar" src="{{ theme_config.avatar }}" alt="{{ config.siteName }}">{% endif %}
+      <h1>{{ config.siteName|default:"Stellar" }}</h1>
+      <p>{{ config.siteDescription|default:"结构化知识库与日常研究日志。" }}</p>
+    </div>
+    <nav class="rail-nav" aria-label="知识库导航">
+      <div class="rail-group-title">目录</div>
+      <a class="rail-link is-active" href="/">全部动态</a>
+      <a class="rail-link" href="/post/">文章索引</a>
+      <a class="rail-link" href="/archives/">时间归档</a>
+      {% if categories and categories|length > 0 %}<a class="rail-link" href="/categories/">知识分类</a>{% endif %}
+      <a class="rail-link" href="/tags/">标签检索</a>
+      <a class="rail-link" href="/memos/">灵感闪念</a>
+      <a class="rail-link" href="/links/">友链收藏</a>
+      <a class="rail-link" href="/about/">关于作者</a>
+      <a class="rail-link" href="/guestbook/">留言板</a>
+    </nav>
+    {% if categories and categories|length > 0 %}
+    <div class="rail-group">
+      <div class="rail-group-title">分类</div>
+      {% for cat in categories %}
+        {% if loop.index <= 8 %}<a class="rail-link" href="{{ cat.link }}"><span>{{ cat.name }}</span><span class="count">{{ cat.count|default:0 }}</span></a>{% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  </aside>
+  <section class="docs-main">
+    <header class="docs-intro">
+      <span class="eyebrow">JOURNAL &amp; WIKI</span>
+      <h2>近期记录</h2>
+      <p>按时间组织的文章与笔记，兼顾知识检索与沉浸阅读。</p>
+    </header>
+    {% if posts and posts|length > 0 %}
+      <div class="docs-list">
+        {% for post in posts %}
+        <article class="docs-row">
+          <div class="docs-row-meta">
+            <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+            {% if post.stats and post.stats.text %}<span>{{ post.stats.text }}</span>{% endif %}
+          </div>
+          <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+          {% if post.abstract %}<p>{{ post.abstract|striptags|truncatechars:140 }}</p>{% endif %}
+          {% if post.tags and post.tags|length > 0 %}
+          <div class="card-tags">
+            {% for tag in post.tags %}
+              {% if loop.index <= 3 %}<a class="tag-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </div>
+      {% include "partials/pagination.html" %}
+    {% else %}
+      <div class="empty-state"><p>暂无记录。</p></div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
