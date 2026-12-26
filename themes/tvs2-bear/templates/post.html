@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} · {{ config.siteName }}{% endblock %}
+{% block content %}
+<article>
+  <header class="article-header">
+    <h1 class="article-title">{{ post.title }}</h1>
+    <div class="item-meta">
+      <time>{{ post.dateFormat }}</time>
+      {% if post.stats and post.stats.words %}<span>{{ post.stats.words }} 字</span>{% endif %}
+      {% if post.stats and post.stats.minutes %}<span>{{ post.stats.minutes }} min</span>{% endif %}
+      {% for cat in post.categories %}<a href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}
+    </div>
+    {% if post.tags %}
+    <div class="tag-row">
+      {% for tag in post.tags %}<a class="tag-chip" href="{{ tag.link }}">#{{ tag.name }}</a>{% endfor %}
+    </div>
+    {% endif %}
+  </header>
+  <div class="article-content">{{ post.content|safe }}</div>
+  {% if post.prevPost or post.nextPost %}
+  <nav class="post-nav" aria-label="Post navigation">
+    {% if post.prevPost %}
+    <a class="post-nav-card" href="{{ post.prevPost.link }}">
+      <div class="post-nav-label">← 上一篇</div>
+      <div class="post-nav-title">{{ post.prevPost.title }}</div>
+    </a>
+    {% endif %}
+    {% if post.nextPost %}
+    <a class="post-nav-card" href="{{ post.nextPost.link }}">
+      <div class="post-nav-label">下一篇 →</div>
+      <div class="post-nav-title">{{ post.nextPost.title }}</div>
+    </a>
+    {% endif %}
+  </nav>
+  {% endif %}
+</article>
+{% include "partials/comment.html" %}
+{% endblock %}
