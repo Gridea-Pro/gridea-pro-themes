@@ -214,8 +214,8 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="./themes/hexo-anzhiyu/"><img src="./themes/hexo-anzhiyu/assets/media/preview.png" width="420" alt="Hexo Anzhiyu 主题预览"></a>
-<br><strong><a href="./themes/hexo-anzhiyu/">Hexo Anzhiyu</a></strong> · <a href="./themes/hexo-anzhiyu/assets/media/preview.png">大图</a>
+<a href="./themes/hexo-anzhiyu/"><img src="./themes/hexo-anzhiyu/assets/media/preview.png" width="420" alt="Anzhiyu 主题预览"></a>
+<br><strong><a href="./themes/hexo-anzhiyu/">Anzhiyu</a></strong> · <a href="./themes/hexo-anzhiyu/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · Port of anzhiyu-c
 </td>
 <td width="50%" valign="top">

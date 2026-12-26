@@ -1,4 +1,4 @@
-# Hexo Anzhiyu (Gridea Pro Port)
+# Anzhiyu (Gridea Pro Port)
 
 > Port of hexo-theme-anzhiyu with warm lively magazine cards, crisp typographic hierarchy, and clean editorial polish.
 
