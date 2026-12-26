@@ -1,4 +1,4 @@
-# TVS2 Bear
+# Bear
 
 Faithful source-code-level **Gridea Pro** (`jinja2`/Pongo2) port of **[Hugo Bear Blog](https://github.com/janraasch/hugo-bearblog)** (Hugo).
 
