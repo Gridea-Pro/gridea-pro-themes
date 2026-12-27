@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}{{ config.siteName }}{% endblock %}
+
+{% block content %}
+<section class="site-hero">
+  <div class="hero-inner">
+    {% if config.avatar %}<img class="hero-avatar" src="{{ config.avatar }}" alt="{{ config.siteName }}">{% endif %}
+    <h1 class="hero-title">{{ theme_config.heroTitle|default:config.siteName }}</h1>
+    <p class="hero-subtitle">{{ theme_config.heroSubtitle|default:config.siteDescription }}</p>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,36 C240,72 480,0 720,36 C960,72 1200,0 1440,36 L1440,72 L0,72 Z"></path>
+  </svg>
+</section>
+
+<section class="post-list">
+  {% for post in posts %}
+    {% include "partials/post-card.html" %}
+  {% empty %}
+    <p class="empty-state">还没有发布任何文章。</p>
+  {% endfor %}
+</section>
+{% include "partials/pagination.html" %}
+{% endblock %}

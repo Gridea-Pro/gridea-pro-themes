@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}分类 · {{ config.siteName }}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <span class="eyebrow">CATEGORIES</span>
+  <h1>全部分类</h1>
+  <p>共 {{ categories|length }} 个分类</p>
+</header>
+<section class="tax-grid cat-grid">
+  {% if categories and categories|length > 0 %}
+    {% for cat in categories %}
+    <a class="tax-card cat-card" href="{{ cat.link }}">
+      <div class="tax-card-top">
+        <span class="tax-name">{{ cat.name }}</span>
+        <span class="count">{{ cat.count|default:0 }}</span>
+      </div>
+      {% if cat.description %}<p class="tax-desc">{{ cat.description }}</p>{% endif %}
+    </a>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state"><p>暂无分类。</p></div>
+  {% endif %}
+</section>
+{% endblock %}

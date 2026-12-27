@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}#{{ current_tag.name }} | {{ config.siteName }}{% endblock %}
+{% block content %}
+<section class="page-header">
+  <p class="eyebrow">标签归档</p>
+  <h1 class="page-title">#{{ current_tag.name }}</h1>
+  <p class="page-subtitle">共 {{ current_tag.count|default:posts|length }} 篇文章</p>
+</section>
+<div class="post-list">
+  {% if posts %}
+    {% for post in posts %}
+      {% include "partials/post-card.html" %}
+    {% endfor %}
+  {% else %}
+    <div class="empty-state"><p>该标签下暂无文章。</p></div>
+  {% endif %}
+</div>
+{% include "partials/pagination.html" %}
+{% endblock %}

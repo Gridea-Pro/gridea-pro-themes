@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="{{ config.language|default:"zh-CN" }}">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="layout-hairline_journal">
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <div class="site-shell">
+    {% include "partials/header.html" %}
+    <main class="site-main" id="main-content">
+      {% block content %}{% endblock %}
+    </main>
+    {% include "partials/footer.html" %}
+  </div>
+  {% include "partials/search-modal.html" %}
+  <script src="/js/main.js" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

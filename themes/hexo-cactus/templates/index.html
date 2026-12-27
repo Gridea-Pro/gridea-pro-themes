@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+{% if config.siteDescription %}
+  <p class="cactus-intro">{{ config.siteDescription }}</p>
+{% endif %}
+<h2 class="cactus-section-title">Writing</h2>
+{% if posts %}
+  <ul class="cactus-writing-list">
+    {% for post in posts %}
+      <li class="cactus-writing-item">
+        <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+        <a href="{{ post.link }}">{{ post.title }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <div class="empty-state"><p>暂无文章。</p></div>
+{% endif %}
+{% if memos %}
+  <h2 class="cactus-section-title">Memos</h2>
+  <div class="memos-list">
+    {% for memo in memos %}
+      {% if forloop.Counter <= 3 %}
+        <article class="memo-card">
+          <div class="memo-meta"><time datetime="{{ memo.createdAtISO|default:memo.createdAt }}">{{ memo.dateFormat|default:memo.createdAt }}</time></div>
+          <div class="memo-content prose">{{ memo.content|safe }}</div>
+        </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+{% endif %}
+{% include "partials/pagination.html" %}
+{% endblock %}

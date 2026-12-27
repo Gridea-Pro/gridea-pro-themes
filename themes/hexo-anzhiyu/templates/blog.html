@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}全部文章 · {{ config.siteName }}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <span class="eyebrow">ALL POSTS</span>
+  <h1>全部文章</h1>
+  <p>共 {{ posts|length }} 篇文章</p>
+</header>
+<section class="post-list-compact">
+  {% if posts and posts|length > 0 %}
+    {% for post in posts %}
+    <article class="list-row">
+      <div class="list-row-main">
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        {% if post.abstract %}<p>{{ post.abstract|striptags|truncatechars:120 }}</p>{% endif %}
+      </div>
+      <div class="list-row-meta">
+        <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+        {% if post.stats and post.stats.text %}<span>{{ post.stats.text }}</span>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+    {% include "partials/pagination.html" %}
+  {% else %}
+    <div class="empty-state"><p>暂无文章。</p></div>
+  {% endif %}
+</section>
+{% endblock %}

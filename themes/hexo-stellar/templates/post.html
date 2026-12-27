@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} · {{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="read-progress" id="read-progress" aria-hidden="true"></div>
+<article class="article-wrap">
+  <header class="article-header">
+    <div class="card-meta">
+      <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+      {% if post.stats and post.stats.text %}<span>· {{ post.stats.text }}</span>{% endif %}
+      {% if post.stats and post.stats.words %}<span>· {{ post.stats.words }} 字</span>{% endif %}
+    </div>
+    <h1 class="article-title">{{ post.title }}</h1>
+    {% if post.tags and post.tags|length > 0 %}
+    <div class="card-tags">
+      {% for tag in post.tags %}
+        <a class="tag-chip" href="{{ tag.link }}">#{{ tag.name }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </header>
+  {% if post.feature and config.showFeatureImage %}
+  <figure class="article-cover">
+    <img src="{{ post.feature }}" alt="{{ post.title }}">
+  </figure>
+  {% endif %}
+  <div class="prose article-content">
+    {{ post.content|safe }}
+  </div>
+  {% if post.prevPost or post.nextPost %}
+  <nav class="post-nav" aria-label="上下篇">
+    {% if post.prevPost %}
+      <a class="post-nav-item" href="{{ post.prevPost.link }}"><span>← 上一篇</span><strong>{{ post.prevPost.title }}</strong></a>
+    {% else %}
+      <div></div>
+    {% endif %}
+    {% if post.nextPost %}
+      <a class="post-nav-item is-next" href="{{ post.nextPost.link }}"><span>下一篇 →</span><strong>{{ post.nextPost.title }}</strong></a>
+    {% endif %}
+  </nav>
+  {% endif %}
+  {% if post.relatedPosts and post.relatedPosts|length > 0 %}
+  <section class="related-section">
+    <h2>相关阅读</h2>
+    <div class="related-grid">
+      {% for rp in post.relatedPosts %}
+        {% if loop.index <= 3 %}
+        <a class="related-card" href="{{ rp.link }}">
+          <strong>{{ rp.title }}</strong>
+          <span>{{ rp.dateFormat }}</span>
+        </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  {% include "partials/comment.html" %}
+</article>
+{% endblock %}
