@@ -1,0 +1,17 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico">
+{% if theme_config.feedEnabled %}<link rel="alternate" type="application/rss+xml" title="{{ config.siteName }}" href="/feed.xml">{% endif %}
+<script>
+(function(){
+  var s = null;
+  try { s = localStorage.getItem('gridea-theme-mode'); } catch (e) {}
+  var d = document.documentElement.getAttribute('data-default-theme') || 'dark';
+  var pref = '{{ theme_config.defaultThemeMode|default:"dark" }}';
+  var m = (s === 'dark' || s === 'light') ? s : (pref === 'auto' ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : d);
+  document.documentElement.setAttribute('data-theme', m);
+})();
+</script>
+<link rel="stylesheet" href="/styles/main.css">
+{% if theme_config.accentColor %}<style>:root { --accent-custom: {{ theme_config.accentColor }}; }</style>{% endif %}
+{% if theme_config.customCSS %}<style>{{ theme_config.customCSS|safe }}</style>{% endif %}

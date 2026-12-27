@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{ theme_config.language|default:"zh-CN" }}" data-default-theme="{{ theme_config.defaultThemeMode|default:"light" }}">
+<head>
+  {% include "partials/head.html" %}
+  <title>{% block title %}{{ config.siteName }}{% endblock %}</title>
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}page{% endblock %}">
+  {% if theme_config.enableReadingProgress %}<div class="reading-progress" data-reading-progress aria-hidden="true"></div>{% endif %}
+  <div class="ln-wrap">
+    <header class="ln-header">
+      <div class="ln-monogram" aria-hidden="true">亚</div>
+      <h1 class="ln-title"><a href="/">{{ config.siteName }}</a></h1>
+      {% if config.siteDescription %}<p class="ln-desc">{{ config.siteDescription }}</p>{% endif %}
+      <div class="ln-nav-row">
+        <nav class="ln-nav" aria-label="主导航">
+          {% for menu in menus %}
+          <a href="{{ menu.link }}"{% if menu.openType == 'External' %} target="_blank" rel="noopener"{% endif %}>{{ menu.name }}</a>
+          {% endfor %}
+        </nav>
+        <div class="ln-tools">
+          <button type="button" class="gp-icon-btn" data-search-open aria-label="搜索文章" title="搜索文章（⌘K / Ctrl+K）"><svg class="gp-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+          <button type="button" class="gp-icon-btn" data-theme-toggle aria-label="切换浅色与深色模式" title="切换浅色 / 深色模式"><svg class="gp-svg icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.7 6.7 0 0 0 10.7 10.7Z"></path></svg><svg class="gp-svg icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
+          {% if config.feedEnabled %}<a class="gp-icon-btn" href="/feed.xml" aria-label="RSS 订阅" title="RSS 订阅"><svg class="gp-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1.2" fill="currentColor" stroke="none"></circle></svg></a>{% endif %}
+        </div>
+      </div>
+    </header>
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="ln-footer">
+      <div>{{ config.footerInfo|safe }}</div>
+      <div>&copy; {{ config.siteName }} · Theme <strong>亚麻 · Linen</strong> by <a href="https://chloe-card.vercel.app/" target="_blank" rel="noopener">陈知予 (Chloe)</a></div>
+    </footer>
+  </div>
+  {% include "partials/search-modal.html" %}
+  <script src="/scripts/main.js" defer></script>
+  {% if theme_config.customJS %}<script>{{ theme_config.customJS|safe }}</script>{% endif %}
+</body>
+</html>
