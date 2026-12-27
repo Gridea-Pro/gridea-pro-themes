@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}归档 · {{ themeConfig.siteName }}{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="hero">
+    <span class="hero-kicker">ARCHIVES</span>
+    <h1 class="hero-title">文章归档</h1>
+    <p class="hero-sub">按年份回溯过往的文字。</p>
+  </section>
+  {% if archives %}
+    {% for group in archives %}
+    <h2 class="archive-year">{{ group.year }}</h2>
+    <ul class="archive-list">
+      {% for post in group.posts %}
+      <li class="archive-item">
+        <a href="{{ post.link }}">{{ post.title }}</a>
+        <span class="archive-date">{{ post.dateFormat }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+  {% elif posts %}
+    <ul class="archive-list">
+      {% for post in posts %}
+      <li class="archive-item">
+        <a href="{{ post.link }}">{{ post.title }}</a>
+        <span class="archive-date">{{ post.dateFormat }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state">暂无归档记录。</div>
+  {% endif %}
+</div>
+{% endblock %}

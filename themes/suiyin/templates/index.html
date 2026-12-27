@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName }}{% if pagination and pagination.currentPage > 1 %} · 第 {{ pagination.currentPage }} 页{% endif %}{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block content %}
+<div class="sy-intro">
+  <h1>{{ config.siteName }}</h1>
+  <p>{{ theme_config.subtitle|default:config.siteDescription }}</p>
+</div>
+{% include "partials/featured.html" %}
+<section class="sy-gallery" aria-label="视觉画廊">
+{% if posts and posts|length > 0 %}
+  {% for post in posts %}
+    {% include "partials/post-card.html" %}
+  {% endfor %}
+{% else %}
+  <p class="empty-state">相册尚空，等待第一帧光线。</p>
+{% endif %}
+</section>
+{% include "partials/pagination.html" %}
+{% endblock %}

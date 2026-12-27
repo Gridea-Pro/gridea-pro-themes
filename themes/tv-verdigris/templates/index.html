@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="hero">
+    <div class="hero-eyebrow">Neo Editorial</div>
+    <h1 class="hero-title">{{ config.siteName }}</h1>
+    <p class="hero-desc">{{ theme_config.heroSubtitle|default:config.siteDescription }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/post/">浏览全部文章</a>
+      <a class="btn" href="/memos">查看闪念</a>
+    </div>
+  </section>
+  {% if posts|length > 0 %}
+  <div class="post-grid-2">
+    {% for post in posts|slice:":6" %}
+    <article class="card post-row">
+      <div class="meta-row">
+        <span class="pill">{{ post.categories.0.name|default:"手记" }}</span>
+        <span>{{ post.dateFormat }}</span>
+      </div>
+      <h2 class="post-row__title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      {% if post.description %}<p class="post-row__excerpt">{{ post.description }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">这里还空着，先写一篇吧。</div>
+  {% endif %}
+</div>
+{% endblock %}

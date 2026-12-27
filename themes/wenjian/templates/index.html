@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName }}{% if pagination and pagination.currentPage > 1 %} · 第 {{ pagination.currentPage }} 页{% endif %}{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block content %}
+{% include "partials/featured.html" %}
+<section class="wj-list" aria-label="文章列表">
+{% if posts and posts|length > 0 %}
+  {% for post in posts %}
+    {% include "partials/post-card.html" %}
+  {% endfor %}
+{% else %}
+  <p class="empty-state">纸笺尚空，静待第一篇文字。</p>
+{% endif %}
+</section>
+{% include "partials/pagination.html" %}
+{% endblock %}

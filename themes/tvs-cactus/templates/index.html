@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<section class='hero-block'><h1>{{ themeConfig.siteName }}</h1><p>{{ site.customConfig.heroSubtitle|default:themeConfig.siteDescription }}</p></section>
+{% if posts %}
+<div class="post-list">
+  {% for post in posts %}
+  <article class="post-card">
+    {% if post.feature %}
+    <a href="{{ post.link }}"><img class="post-card-cover" src="{{ post.feature }}" alt="{{ post.title }}"></a>
+    {% endif %}
+    <h2 class="post-card-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+    <div class="post-meta">
+      <time>{{ post.dateFormat }}</time>
+      {% if post.stats and post.stats.text %}<span>{{ post.stats.text }}</span>{% endif %}
+      {% if post.categories %}
+        {% for c in post.categories %}<a href="{{ c.link }}">{{ c.name }}</a>{% endfor %}
+      {% endif %}
+    </div>
+    {% if post.abstract %}
+    <p class="post-excerpt">{{ post.abstract|striptags }}</p>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">No posts published yet.</div>
+{% endif %}
+
+{% if pagination and (pagination.prev or pagination.next) %}
+<nav class="pagination" aria-label="Pagination">
+  {% if pagination.prev %}<a href="{{ pagination.prev }}">← Previous</a>{% endif %}
+  {% if pagination.next %}<a href="{{ pagination.next }}">Next →</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

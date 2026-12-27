@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}归档 | {{ theme_config.siteName }}{% endblock %}
+{% block body_class %}archives{% endblock %}
+{% block content %}
+<header class="page-header">
+    <h1 class="page-title">文章归档</h1>
+    <p class="page-desc">共 {{ posts|length }} 篇已发布文章。</p>
+</header>
+{% if posts|length > 0 %}
+    {% set last_year = "" %}
+    {% for post in posts %}
+        {% set yr = post.dateFormat|default:post.date|slice:":4" %}
+        {% if yr != last_year %}
+            <h2 class="archive-year">{{ yr }}</h2>
+            {% set last_year = yr %}
+        {% endif %}
+        <div class="archive-item">
+            <a href="{{ post.link }}">{{ post.title }}</a>
+            <time class="archive-date">{{ post.dateFormat|default:post.date }}</time>
+        </div>
+    {% endfor %}
+{% else %}
+    <div class="empty-state">暂无归档文章。</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="split-wrap">
+    <aside class="card sidebar">
+      <div class="sidebar-avatar">
+        {% if config.avatar %}<img src="{{ config.avatar }}" alt="{{ config.siteName }}">{% else %}{{ config.siteName|slice:":1"|default:"W" }}{% endif %}
+      </div>
+      <div>
+        <h1 style="margin:0 0 6px;font-size:1.35rem;">{{ config.siteName }}</h1>
+        <p class="page-subtitle" style="font-size:0.9rem;">{{ theme_config.heroSubtitle|default:config.siteDescription }}</p>
+      </div>
+      <div class="sidebar-stats">
+        <div><strong>{{ posts|length }}</strong><span>文章</span></div>
+        <div><strong>{{ tags|length }}</strong><span>标签</span></div>
+        <div><strong>{{ categories|length }}</strong><span>分类</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <a class="btn" href="/archives">时间归档</a>
+        <a class="btn" href="/about">关于我</a>
+      </div>
+    </aside>
+    <section>
+      <div class="section-label" style="margin-top:0;"><span>最新动态</span><a href="/post/">全部 →</a></div>
+      {% if posts|length > 0 %}
+      <div class="post-list">
+        {% for post in posts|slice:":8" %}
+        <article class="card post-row">
+          <div class="meta-row">
+            <span>{{ post.dateFormat }}</span>
+            {% if post.categories|length > 0 %}<span class="pill">{{ post.categories.0.name }}</span>{% endif %}
+            {% if post.stats.minutes > 0 %}<span>{{ post.stats.minutes }} 分钟</span>{% endif %}
+          </div>
+          <h2 class="post-row__title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          {% if post.description %}<p class="post-row__excerpt">{{ post.description }}</p>{% endif %}
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">尚未发布文章。</div>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

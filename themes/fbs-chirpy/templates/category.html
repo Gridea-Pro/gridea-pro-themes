@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ category.name|default:'Category' }} · {{ config.siteName|default:'Independent Blog' }}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="reading-col">
+    <section class="site-hero">
+      <h1 class="hero-title">{{ category.name|default:'Category' }}</h1>
+      <p class="hero-desc">Posts filed under {{ category.name|default:'' }}.</p>
+    </section>
+    <section class="post-list">
+      {% for post in posts %}
+      <article class="post-card" data-search-title="{{ post.title }}" data-search-url="{{ post.link }}">
+        <h2 class="post-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <div class="post-meta"><span>{{ post.dateFormat }}</span></div>
+      </article>
+      {% empty %}
+      <div class="empty-state">No posts in this category.</div>
+      {% endfor %}
+    </section>
+  </div>
+</div>
+{% endblock %}

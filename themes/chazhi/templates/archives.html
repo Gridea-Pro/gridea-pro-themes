@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}归档 | {{ config.siteName }}{% endblock %}
+{% block body_class %}page-archives{% endblock %}
+{% block content %}
+<header class="page-head">
+  <p class="page-eyebrow">Archive</p>
+  <h1 class="page-title">时间归档</h1>
+  {% if pagination and pagination.totalPosts %}<p class="page-desc">按年份整理，共 {{ pagination.totalPosts }} 篇记录。</p>{% endif %}
+</header>
+{% if archives and archives|length > 0 %}
+  {% for group in archives %}
+  <section class="archive-group">
+    <h2 class="archive-year">
+      <span>{{ group.Year }}</span>
+      <span class="archive-year-count">{{ group.Posts|length }} 篇</span>
+    </h2>
+    <ul class="archive-list">
+      {% for post in group.Posts %}
+      <li class="archive-item">
+        <time class="archive-date" datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+        <a class="archive-link" href="{{ post.link }}">{{ post.title }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+{% else %}
+  <p class="empty-state">暂无归档文章。</p>
+{% endif %}
+{% include "partials/pagination.html" %}
+{% endblock %}

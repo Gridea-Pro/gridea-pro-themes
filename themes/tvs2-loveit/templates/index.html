@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero-block">
+  {% if config.avatar %}<img class="hero-avatar" src="{{ config.avatar }}" alt="{{ config.siteName }}">{% endif %}
+  <h1 class="hero-title">{{ config.siteName }}</h1>
+  <p class="hero-desc">{{ theme_config.heroSubtitle|default:config.siteDescription }}</p>
+</section>
+<div class="section-head">
+  <span class="section-title">最新文章</span>
+  <a class="section-more" href="/post/">全部文章 →</a>
+</div>
+{% if posts %}
+<div class="post-list">
+  {% for post in posts %}
+  <article class="post-item">
+    <span class="item-date">{{ post.dateFormat }}</span>
+    <div class="item-body">
+      <h2 class="item-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      {% if post.description %}<p class="item-excerpt">{{ post.description }}</p>{% endif %}
+      <div class="item-meta">
+        {% if post.stats and post.stats.minutes %}<span>{{ post.stats.minutes }} min read</span>{% endif %}
+        {% for cat in post.categories %}<a href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}
+      </div>
+      {% if post.tags %}
+      <div class="tag-row">
+        {% for tag in post.tags %}<a class="tag-chip" href="{{ tag.link }}">#{{ tag.name }}</a>{% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">暂无文章，写下第一篇吧。</div>
+{% endif %}
+{% endblock %}

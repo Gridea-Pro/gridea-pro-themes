@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="{{ config.language|default:"zh-CN" }}" data-theme="light">
+<head>
+  {% include "partials/head.html" %}
+  <title>{% block title %}{{ config.siteName }}{% endblock %}</title>
+  {% block head %}{% endblock %}
+</head>
+<body class="layout-split-bio theme-hexo-anatole">
+  {% if theme_config.showReadingProgress != false %}<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>{% endif %}
+  <div class="split-shell">
+    <aside class="bio-rail">
+      <div class="bio-rail-inner">
+        <a class="bio-avatar-link" href="/">
+          {% if config.avatar %}<img class="bio-avatar" src="{{ config.avatar }}" alt="{{ config.siteName }}">{% else %}<div class="bio-avatar bio-avatar-fallback">{{ config.siteName|slice:":1" }}</div>{% endif %}
+        </a>
+        <h1 class="bio-name"><a href="/">{{ theme_config.heroTitle|default:config.siteName }}</a></h1>
+        <p class="bio-desc">{{ theme_config.heroSubtitle|default:config.siteDescription }}</p>
+        <div class="bio-stats">
+          <span><strong>{{ posts|length }}</strong> 文章</span>
+          <span><strong>{{ categories|length }}</strong> 分类</span>
+          <span><strong>{{ tags|length }}</strong> 标签</span>
+        </div>
+        <div class="bio-links">
+          {% if theme_config.socialGithub %}<a href="{{ theme_config.socialGithub }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+          {% if theme_config.socialEmail %}<a href="mailto:{{ theme_config.socialEmail }}">Email</a>{% endif %}
+          {% if config.feedEnabled %}<a href="/feed.xml">RSS</a>{% endif %}
+        </div>
+      </div>
+    </aside>
+    <div class="split-main">
+      {% include "partials/header.html" %}
+      <main class="main-content">{% block content %}{% endblock %}</main>
+      {% include "partials/footer.html" %}
+    </div>
+  </div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden>
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+  {% include "partials/search.html" %}
+  <script src="/scripts/main.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

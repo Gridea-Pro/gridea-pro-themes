@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName }}{% if pagination and pagination.currentPage > 1 %} · 第 {{ pagination.currentPage }} 页{% endif %}{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block content %}
+<div class="jz-main-offset">{% include "partials/featured.html" %}</div>
+<section aria-label="文章列表">
+{% if posts and posts|length > 0 %}
+  {% for post in posts %}
+    {% include "partials/post-card.html" %}
+  {% endfor %}
+{% else %}
+  <p class="empty-state">边注留白，尚无文章。</p>
+{% endif %}
+</section>
+<div class="jz-main-offset">{% include "partials/pagination.html" %}</div>
+{% endblock %}

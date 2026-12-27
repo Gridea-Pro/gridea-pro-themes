@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Blog · {{ themeConfig.siteName }}{% endblock %}
+{% block content %}
+<h1 class="page-heading">All Articles</h1>
+{% if posts %}
+<div class="post-list">
+  {% for post in posts %}
+  <article class="post-card">
+    <h2 class="post-card-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+    <div class="post-meta">
+      <time>{{ post.dateFormat }}</time>
+      {% if post.stats and post.stats.text %}<span>{{ post.stats.text }}</span>{% endif %}
+    </div>
+    {% if post.abstract %}
+    <p class="post-excerpt">{{ post.abstract|striptags }}</p>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">No articles found.</div>
+{% endif %}
+{% if pagination and (pagination.prev or pagination.next) %}
+<nav class="pagination">
+  {% if pagination.prev %}<a href="{{ pagination.prev }}">← Previous</a>{% endif %}
+  {% if pagination.next %}<a href="{{ pagination.next }}">Next →</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

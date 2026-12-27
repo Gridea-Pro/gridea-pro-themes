@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}动态 - {{ config.siteName }}{% endblock %}
+{% block content %}
+<section class="container content-section">
+  <header class="page-header">
+    <h1 class="page-title">即时动态</h1>
+    <p class="page-desc">零碎想法、日常切片与 fleeting notes</p>
+  </header>
+  {% if memos and memos|length > 0 %}
+  <div class="memo-list">
+    {% for memo in memos %}
+    <article class="memo-card">
+      <div class="memo-head">
+        <time datetime="{{ memo.createdAtISO }}">{{ memo.createdAt }}</time>
+      </div>
+      <div class="prose memo-content">{{ memo.content|safe }}</div>
+      {% if memo.tags and memo.tags|length > 0 %}
+      <div class="tag-row">
+        {% for tag in memo.tags %}
+        <span class="tag-pill"># {{ tag }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state"><p>还没有发布动态。</p></div>
+  {% endif %}
+</section>
+{% endblock %}

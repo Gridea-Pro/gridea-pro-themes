@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName|default:"Redefine" }} — {{ config.siteDescription|default:"当代细线卡片日志 · 锋利而克制" }}{% endblock %}
+{% block content %}
+<section class="redefine-hero">
+  <span class="eyebrow">CONTEMPORARY JOURNAL</span>
+  <h1>{{ config.siteName|default:"Redefine" }}</h1>
+  <p>{{ config.siteDescription|default:"以 1px 细线卡片与锋利留白，构建当代感十足的数字日志。" }}</p>
+</section>
+<section class="redefine-list">
+  {% if posts and posts|length > 0 %}
+    {% for post in posts %}
+    <article class="redefine-card">
+      <div class="redefine-card-top">
+        <div class="card-meta">
+          <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+          {% if post.stats and post.stats.text %}<span>· {{ post.stats.text }}</span>{% endif %}
+        </div>
+        <h2 class="redefine-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        {% if post.abstract %}<p class="card-excerpt">{{ post.abstract|striptags|truncatechars:140 }}</p>{% endif %}
+      </div>
+      {% if post.tags and post.tags|length > 0 %}
+      <div class="redefine-card-foot">
+        {% for tag in post.tags %}
+          {% if loop.index <= 3 %}<a class="tag-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endif %}
+        {% endfor %}
+        <a class="redefine-more" href="{{ post.link }}">阅读 →</a>
+      </div>
+      {% endif %}
+    </article>
+    {% endfor %}
+    {% include "partials/pagination.html" %}
+  {% else %}
+    <div class="empty-state"><p>暂无文章。</p></div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName|default:"Aurora" }} — {{ config.siteDescription|default:"柔光极光渐变 · 现代 Bento 卡片" }}{% endblock %}
+{% block content %}
+<section class="bento-hero">
+  <div class="bento-card bento-lead">
+    <span class="hero-pill">AURORA JOURNAL</span>
+    <h1>{{ config.siteName|default:"Aurora" }}</h1>
+    <p>{{ config.siteDescription|default:"以柔光渐变与现代 Bento 秩序，收集值得反复回看的技术与生活。" }}</p>
+    <div class="bento-actions">
+      <a class="btn-primary" href="/post/">浏览文章</a>
+      <a class="btn-ghost" href="/about/">关于我</a>
+    </div>
+  </div>
+  <div class="bento-side">
+    <div class="bento-card bento-stat">
+      <span class="stat-label">文章总数</span>
+      <strong>{{ posts|length }}</strong>
+    </div>
+    <div class="bento-card bento-stat accent-2">
+      <span class="stat-label">分类与标签</span>
+      <strong>{{ categories|length }} / {{ tags|length }}</strong>
+    </div>
+  </div>
+</section>
+{% if posts and posts|length > 0 %}
+<section class="bento-grid">
+  {% for post in posts %}
+  <article class="post-card bento-post{% if loop.first %} bento-span-2{% endif %}">
+    {% if post.feature %}
+    <a class="card-cover" href="{{ post.link }}">
+      <img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy">
+    </a>
+    {% endif %}
+    <div class="card-body">
+      <div class="card-meta">
+        <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+        {% if post.stats and post.stats.text %}<span>· {{ post.stats.text }}</span>{% endif %}
+      </div>
+      <h2 class="card-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      {% if post.abstract %}<p class="card-excerpt">{{ post.abstract|striptags|truncatechars:120 }}</p>{% endif %}
+      {% if post.tags and post.tags|length > 0 %}
+      <div class="card-tags">
+        {% for tag in post.tags %}
+          {% if loop.index <= 3 %}<a class="tag-chip" href="{{ tag.link }}">#{{ tag.name }}</a>{% endif %}
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% include "partials/pagination.html" %}
+{% else %}
+<div class="empty-state"><p>暂无文章。</p></div>
+{% endif %}
+{% endblock %}

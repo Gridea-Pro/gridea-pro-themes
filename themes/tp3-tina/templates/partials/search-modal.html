@@ -1,0 +1,78 @@
+<div class="tp-modal-backdrop" id="tp-search-modal" role="dialog" aria-modal="true" aria-label="站内搜索">
+  <div class="tp-modal">
+    <div class="tp-modal-head">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+      </svg>
+      <input type="search" class="tp-modal-input" id="tp-search-input" placeholder="输入关键词搜索文章…" aria-label="搜索关键词">
+      <button type="button" class="tp-icon-btn" id="tp-search-close" aria-label="关闭搜索" title="关闭">×</button>
+    </div>
+    <div class="tp-modal-results" id="tp-search-results">
+      <div class="tp-modal-empty">输入标题关键词快速筛选当前页文章。</div>
+    </div>
+  </div>
+</div>
+<script>
+(function() {
+  var themeBtn = document.getElementById('tp-theme-toggle');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function() {
+      var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      var next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('tp3-theme', next); } catch (e) {}
+    });
+  }
+  var menuBtn = document.getElementById('tp-menu-toggle');
+  var mobileNav = document.getElementById('tp-mobile-nav');
+  if (menuBtn && mobileNav) {
+    menuBtn.addEventListener('click', function() {
+      var open = mobileNav.classList.toggle('is-open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+  var modal = document.getElementById('tp-search-modal');
+  var openBtn = document.getElementById('tp-search-open');
+  var closeBtn = document.getElementById('tp-search-close');
+  var input = document.getElementById('tp-search-input');
+  var results = document.getElementById('tp-search-results');
+
+  function openSearch() {
+    if (!modal) return;
+    modal.classList.add('is-open');
+    if (input) { input.value = ''; input.focus(); }
+    renderSearch('');
+  }
+  function closeSearch() {
+    if (modal) modal.classList.remove('is-open');
+  }
+  function renderSearch(q) {
+    if (!results) return;
+    var items = [];
+    document.querySelectorAll('.tp-post-title a, .tp-archive-item a').forEach(function(a) {
+      var title = (a.textContent || '').trim();
+      var href = a.getAttribute('href') || '#';
+      if (title) items.push({ title: title, href: href });
+    });
+    var term = q.trim().toLowerCase();
+    var matched = term ? items.filter(function(it) { return it.title.toLowerCase().indexOf(term) >= 0; }) : items.slice(0, 8);
+    if (!matched.length) {
+      results.innerHTML = '<div class="tp-modal-empty">未找到匹配文章</div>';
+      return;
+    }
+    results.innerHTML = matched.map(function(it) {
+      var safe = it.title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return '<a class="tp-modal-item" href="' + it.href + '">' + safe + '</a>';
+    }).join('');
+  }
+  if (openBtn) openBtn.addEventListener('click', openSearch);
+  if (closeBtn) closeBtn.addEventListener('click', closeSearch);
+  if (modal) modal.addEventListener('click', function(e) { if (e.target === modal) closeSearch(); });
+  if (input) input.addEventListener('input', function() { renderSearch(input.value); });
+  document.addEventListener('keydown', function(e) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
+    if (e.key === 'Escape') closeSearch();
+  });
+})();
+</script>

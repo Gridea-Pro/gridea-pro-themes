@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block body_class %}page-home{% endblock %}
+{% block hero %}
+<section class="atelier-note-head">
+  <div>
+    <p class="page-eyebrow">ARTIST NOTE · STUDIO INDEX</p>
+    <h1 class="page-title" style="margin-bottom:0.4rem;">{{ config.siteName }}</h1>
+    <p class="page-desc">{{ theme_config.subtitle|default:config.siteDescription|default:"每一篇文字都像一幅安静装裱的习作。" }}</p>
+  </div>
+  {% if pagination and pagination.totalPosts %}<span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--muted);">CATALOG · {{ pagination.totalPosts }} WORKS</span>{% endif %}
+</section>
+{% endblock %}
+{% block content %}
+{% include "partials/featured.html" %}
+<div class="atelier-grid">
+{% if posts and posts|length > 0 %}
+  {% for post in posts %}
+    {% include "partials/post-card.html" %}
+  {% endfor %}
+{% else %}
+  <p class="empty-state" style="grid-column:1/-1;">画室陈列空着，等待第一件作品。</p>
+{% endif %}
+</div>
+{% include "partials/pagination.html" %}
+{% endblock %}

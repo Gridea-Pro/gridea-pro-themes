@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ category.name }} · {{ config.siteName }}{% endblock %}
+{% block content %}
+<section class="hero-block">
+  <h1 class="hero-title">{{ category.name }}</h1>
+  <p class="hero-desc">该分类下的全部文章。</p>
+</section>
+{% if posts %}
+<div class="post-list">
+  {% for post in posts %}
+  <article class="post-item">
+    <span class="item-date">{{ post.dateFormat }}</span>
+    <div class="item-body">
+      <h2 class="item-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      {% if post.description %}<p class="item-excerpt">{{ post.description }}</p>{% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">该分类下暂无文章。</div>
+{% endif %}
+{% endblock %}

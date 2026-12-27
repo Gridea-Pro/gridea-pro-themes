@@ -1,0 +1,65 @@
+{% if commentSetting and commentSetting.showComment %}
+<section class="comments-section" id="comments">
+  <h3 class="comments-heading">评论</h3>
+  {% if commentSetting.commentPlatform|lower == "waline" %}
+    <div id="waline"></div>
+    <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+    <script type="module">
+      import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+      init({
+        el: '#waline',
+        serverURL: '{{ commentSetting.serverURLs }}',
+        dark: 'html[data-theme="dark"]'
+      });
+    </script>
+  {% elif commentSetting.commentPlatform|lower == "twikoo" %}
+    <div id="twikoo"></div>
+    <script src="https://cdn.staticfile.org/twikoo/1.6.39/twikoo.all.min.js"></script>
+    <script>
+      if (window.twikoo) {
+        twikoo.init({
+          envId: '{{ commentSetting.envId }}',
+          el: '#twikoo'
+        });
+      }
+    </script>
+  {% elif commentSetting.commentPlatform|lower == "giscus" %}
+    <div class="giscus-wrap" id="giscus-container"></div>
+    <script>
+      (function () {
+        var container = document.getElementById('giscus-container');
+        if (!container) return;
+        function giscusTheme() {
+          return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark_dimmed' : 'light';
+        }
+        var script = document.createElement('script');
+        script.src = 'https://giscus.app/client.js';
+        script.setAttribute('data-repo', '{{ commentSetting.repo }}');
+        script.setAttribute('data-repo-id', '{{ commentSetting.repoId }}');
+        script.setAttribute('data-category', '{{ commentSetting.category }}');
+        script.setAttribute('data-category-id', '{{ commentSetting.categoryId }}');
+        script.setAttribute('data-mapping', 'pathname');
+        script.setAttribute('data-strict', '0');
+        script.setAttribute('data-reactions-enabled', '1');
+        script.setAttribute('data-emit-metadata', '0');
+        script.setAttribute('data-input-position', 'bottom');
+        script.setAttribute('data-theme', giscusTheme());
+        script.setAttribute('data-lang', 'zh-CN');
+        script.setAttribute('crossorigin', 'anonymous');
+        script.async = true;
+        container.appendChild(script);
+
+        var observer = new MutationObserver(function () {
+          var iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe || !iframe.contentWindow) return;
+          iframe.contentWindow.postMessage(
+            { giscus: { setConfig: { theme: giscusTheme() } } },
+            'https://giscus.app'
+          );
+        });
+        observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      })();
+    </script>
+  {% endif %}
+</section>
+{% endif %}

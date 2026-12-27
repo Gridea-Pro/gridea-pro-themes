@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}随笔 · {{ config.siteName }}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <span class="eyebrow">MEMOS</span>
+  <h1>灵感随笔</h1>
+  <p>短暂却值得留存的碎片念头。</p>
+</header>
+<section class="memos-list">
+  {% if memos and memos|length > 0 %}
+    {% for memo in memos %}
+    <article class="memo-card">
+      <div class="memo-meta">
+        <time datetime="{{ memo.date }}">{{ memo.date|relative|default:memo.date }}</time>
+      </div>
+      <div class="prose memo-body">{{ memo.content|safe }}</div>
+      {% if memo.tags and memo.tags|length > 0 %}
+      <div class="card-tags">
+        {% for tag in memo.tags %}<span class="tag-chip">#{{ tag }}</span>{% endfor %}
+      </div>
+      {% endif %}
+    </article>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state"><p>暂无随笔记录。</p></div>
+  {% endif %}
+</section>
+{% endblock %}

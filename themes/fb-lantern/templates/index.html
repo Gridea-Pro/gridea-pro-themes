@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ config.siteName }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <span class="hero-badge">LIGHTWEIGHT CRAFT · MEMOS</span>
+  <h1 class="hero-title">{{ theme_config.heroTitle|default:config.siteName }}</h1>
+  <p class="hero-subtitle">{{ theme_config.heroSubtitle|default:config.siteDescription|default:"好好生活，记录日常与小工具。" }}</p>
+  <div class="hero-stats">
+    <span><strong>{{ posts|length }}</strong>篇文章</span>
+    <span><strong>{{ tags|length }}</strong>个标签</span>
+    <span><strong>{{ categories|length }}</strong>个分类</span>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2 class="section-title">最新文章</h2>
+    <a class="section-more" href="/post/">查看全部 →</a>
+  </div>
+  {% if posts %}
+  <div class="post-grid">
+    {% for post in posts %}
+      {% include "partials/post-card.html" %}
+    {% endfor %}
+  </div>
+  {% include "partials/pagination.html" %}
+  {% else %}
+  <div class="empty-state">暂无文章，开始写下第一篇内容吧。</div>
+  {% endif %}
+</section>
+{% endblock %}

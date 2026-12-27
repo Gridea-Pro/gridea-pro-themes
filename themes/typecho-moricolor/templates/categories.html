@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}分类 | {{ theme_config.siteName }}{% endblock %}
+{% block body_class %}categories{% endblock %}
+{% block content %}
+<header class="page-header">
+    <h1 class="page-title">分类目录</h1>
+    <p class="page-desc">按内容领域整理的文章集合。</p>
+</header>
+{% if categories|length > 0 %}
+<div class="cat-grid">
+    {% for cat in categories %}
+    <a class="cat-card" href="{{ cat.link }}">
+        <div style="flex:1">
+            <div class="link-name">{{ cat.name }}</div>
+            {% if cat.description %}<div class="link-desc">{{ cat.description }}</div>{% endif %}
+        </div>
+        <span class="cloud-count">{{ cat.count }}</span>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">暂无分类。</div>
+{% endif %}
+{% endblock %}

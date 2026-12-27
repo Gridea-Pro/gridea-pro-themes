@@ -1,0 +1,43 @@
+<article class="post-card{% if post.isTop %} is-top{% endif %}">
+  {% if post.feature and theme_config.showFeatureImage %}
+    <a class="post-card-cover" href="{{ post.link }}">
+      <img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy">
+    </a>
+  {% endif %}
+  <div class="post-card-body">
+    <div class="post-meta">
+      <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+      {% if post.categories %}
+        <span class="meta-sep">·</span>
+        {% for cat in post.categories %}
+          {% if forloop.Counter == 1 %}
+            <a class="meta-cat" href="{{ cat.link }}">{{ cat.name }}</a>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+      {% if post.stats and post.stats.text %}
+        <span class="meta-sep">·</span>
+        <span>{{ post.stats.text }}</span>
+      {% endif %}
+      {% if post.isTop %}
+        <span class="badge-top">置顶</span>
+      {% endif %}
+    </div>
+    <h2 class="post-card-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+    {% if post.abstract %}
+      <div class="post-card-excerpt">{{ post.abstract|safe }}</div>
+    {% elif post.description %}
+      <p class="post-card-excerpt">{{ post.description }}</p>
+    {% endif %}
+    <div class="post-card-foot">
+      <div class="post-card-tags">
+        {% for t in post.tags %}
+          {% if forloop.Counter <= 3 %}
+            <a class="tag-pill" href="{{ t.link }}">#{{ t.name }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <a class="read-more" href="{{ post.link }}">阅读全文 →</a>
+    </div>
+  </div>
+</article>

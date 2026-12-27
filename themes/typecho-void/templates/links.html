@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}友情链接 - {{ config.siteName }}{% endblock %}
+{% block content %}
+<section class="container content-section">
+  <header class="page-header">
+    <h1 class="page-title">友情链接</h1>
+    <p class="page-desc">与有趣的人相遇在广袤的互联网角落</p>
+  </header>
+  {% if links and links|length > 0 %}
+  <div class="links-grid">
+    {% for link in links %}
+    <a class="link-card" href="{{ link.siteLink }}" target="_blank" rel="noopener">
+      {% if link.avatar %}
+      <img class="link-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy">
+      {% else %}
+      <div class="link-avatar link-avatar--fallback">{{ link.siteName|slice:":1"|default:"F" }}</div>
+      {% endif %}
+      <div class="link-body">
+        <h3>{{ link.siteName }}</h3>
+        {% if link.description %}<p>{{ link.description }}</p>{% endif %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state"><p>暂无友情链接，欢迎前往留言板交换友链。</p></div>
+  {% endif %}
+</section>
+{% endblock %}

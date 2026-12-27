@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}关于 — {{ config.siteName }}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <h1 class="page-title">关于</h1>
+  <p class="page-desc">关于这个站点与背后的作者。</p>
+</header>
+<div class="standalone-card">
+  <div class="about-header">
+    {% if config.avatar %}
+    <img class="about-avatar" src="{{ config.avatar }}" alt="{{ config.siteName }}">
+    {% endif %}
+    <div>
+      <h2 style="margin:0 0 6px;font-family:var(--font-display);">{{ config.siteName }}</h2>
+      <p style="margin:0;color:var(--muted);">{{ config.siteDescription|default:theme_config.aboutBio }}</p>
+    </div>
+  </div>
+  <div class="post-content">
+    {% if post and post.content %}
+      {{ post.content|safe }}
+    {% else %}
+      <p>{{ theme_config.aboutBio|default:"写下值得留存的思考、观察与日常。" }}</p>
+    {% endif %}
+  </div>
+  {% if theme_config.socialGithub or theme_config.socialEmail %}
+  <div class="tax-grid" style="margin-top:24px;">
+    {% if theme_config.socialGithub %}
+    <a class="tax-chip" href="{{ theme_config.socialGithub }}" target="_blank" rel="noopener">GitHub</a>
+    {% endif %}
+    {% if theme_config.socialEmail %}
+    <a class="tax-chip" href="mailto:{{ theme_config.socialEmail }}">Email</a>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
