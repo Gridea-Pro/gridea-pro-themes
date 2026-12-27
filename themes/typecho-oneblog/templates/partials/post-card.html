@@ -1,0 +1,13 @@
+<article class="post-card{% if not post.feature %} no-cover{% endif %}">
+    {% if post.feature %}<a class="post-card-cover" href="{{ post.link }}"><img src="{{ post.feature }}" alt="{{ post.title }}"></a>{% endif %}
+    <div class="post-card-body">
+        <div class="post-card-meta">
+            {% if post.isTop %}<span class="badge-top">置顶</span>{% endif %}
+            <time>{{ post.dateFormat|default:post.date }}</time>
+            {% if post.stats and post.stats.text %}<span>{{ post.stats.text }}</span>{% endif %}
+        </div>
+        <h2 class="post-card-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        {% if post.abstract or post.description %}<p class="post-card-excerpt">{{ post.abstract|default:post.description|striptags|truncatechars:140 }}</p>{% endif %}
+        {% if post.tags|length > 0 %}<div>{% for tag in post.tags %}<a class="tag-chip" href="{{ tag.link }}"># {{ tag.name }}</a> {% endfor %}</div>{% endif %}
+    </div>
+</article>

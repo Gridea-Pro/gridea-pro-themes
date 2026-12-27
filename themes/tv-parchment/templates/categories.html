@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}分类 | {{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="container">
+  <header class="page-head">
+    <h1 class="page-title">内容分类</h1>
+    <p class="page-subtitle">共 {{ categories|length }} 个专栏</p>
+  </header>
+  {% if categories|length > 0 %}
+  <div class="post-grid-2">
+    {% for cat in categories %}
+    <a class="card post-row" href="{{ cat.link }}">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 class="post-row__title" style="margin:0;">{{ cat.name }}</h2>
+        <span class="pill">{{ cat.count|default:0 }} 篇</span>
+      </div>
+      {% if cat.description %}<p class="post-row__excerpt">{{ cat.description }}</p>{% endif %}
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">暂无分类。</div>
+  {% endif %}
+</div>
+{% endblock %}

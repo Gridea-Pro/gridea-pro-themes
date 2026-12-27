@@ -1,0 +1,45 @@
+<div class="progress-bar" data-progress-bar aria-hidden="true"></div>
+<header class="site-header header-pill">
+  <div class="container header-inner">
+    <a class="site-brand" href="/">
+      {% if themeConfig.avatar %}
+        <img class="brand-avatar" src="{{ themeConfig.avatar }}" alt="{{ themeConfig.siteName }}">
+      {% else %}
+        <span class="brand-mark" aria-hidden="true">{{ themeConfig.siteName|slice:":1"|default:"B" }}</span>
+      {% endif %}
+      <span>{{ themeConfig.siteName }}</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      {% for menu in menus %}
+        <a class="nav-link" href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ menu.name }}</a>
+      {% endfor %}
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-search-open aria-label="Search posts" title="Search posts">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4.5"></line><line x1="12" y1="19.5" x2="12" y2="22"></line><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"></line><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"></line><line x1="2" y1="12" x2="4.5" y2="12"></line><line x1="19.5" y1="12" x2="22" y2="12"></line><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"></line><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"></line></svg>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" data-menu-open aria-label="Open menu" title="Open menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-drawer" data-mobile-drawer aria-hidden="true">
+  <div class="drawer-backdrop" data-menu-close></div>
+  <div class="drawer-panel" role="dialog" aria-label="Navigation menu">
+    <div class="drawer-head">
+      <span>{{ themeConfig.siteName }}</span>
+      <button class="icon-btn" type="button" data-menu-close aria-label="Close menu" title="Close menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+      </button>
+    </div>
+    {% for menu in menus %}
+      <a class="drawer-link" href="{{ menu.link }}"{% if menu.openType == "External" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ menu.name }}</a>
+    {% endfor %}
+  </div>
+</div>
+{% include "partials/search.html" %}

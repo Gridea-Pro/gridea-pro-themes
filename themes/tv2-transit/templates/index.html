@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <section class="hero">
+    <span class="hero-kicker">TRANSIT INDEX</span>
+    <h1 class="hero-title">{{ themeConfig.siteName }}</h1>
+    <p class="hero-sub">{{ site.customConfig.subtitle|default:themeConfig.siteDescription }}</p>
+  </section>
+  <div class="section-head">
+    <h2 class="section-title">发车时刻 · 最新文章</h2>
+    <a class="section-more" href="{{ themeConfig.domain }}/archives/">全部归档 →</a>
+  </div>
+  {% if posts %}
+  <div class="timetable">
+    {% for post in posts %}
+    <a class="route-row" href="{{ post.link }}">
+      <span class="route-code">L{{ forloop.Counter }}</span>
+      <div>
+        <div class="post-title" style="font-size:1.08rem;">{{ post.title }}</div>
+        {% if post.abstract %}<div class="post-excerpt" style="-webkit-line-clamp:1;font-size:0.86rem;">{{ post.abstract }}</div>{% endif %}
+      </div>
+      <span class="archive-date">{{ post.dateFormat }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">暂时还没有发布文章。</div>
+  {% endif %}
+  {% include "partials/pagination.html" %}
+</div>
+{% endblock %}

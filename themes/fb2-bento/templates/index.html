@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="{{ themeConfig.language|default:'zh-CN' }}">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="main-content">
+    <div class="container">
+      <section class="hero">
+    <div class="eyebrow">Design · Tech · Craft</div>
+    <h1 class="hero-title">{{ themeConfig.siteName }}</h1>
+    <p class="hero-desc">{{ themeConfig.siteDescription }}</p>
+  </section>
+  <div class="bento-shell">
+    <div>
+      {% if posts %}
+        <div class="card-grid">
+          {% for p in posts %}
+            <article class="post-card">
+              {% if p.feature %}<a class="post-card-media" href="{{ p.link }}"><img src="{{ p.feature }}" alt="{{ p.title }}"></a>{% endif %}
+              <div class="post-card-body">
+                <div class="post-meta">
+                  <span class="post-date">{{ p.dateFormat }}</span>
+                  {% for tg in p.tags %}{% if forloop.First %}<a class="chip chip-accent" href="{{ tg.link }}">{{ tg.name }}</a>{% endif %}{% endfor %}
+                </div>
+                <h2 class="post-card-title"><a href="{{ p.link }}">{{ p.title }}</a></h2>
+                {% if p.abstract %}<p class="post-card-excerpt">{{ p.abstract|striptags|truncatechars:100 }}</p>{% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}<div class="empty-state">No posts published yet. Check back soon.</div>{% endif %}
+    </div>
+    <aside class="sticky-rail">
+      <div class="widget-card">
+        <div class="widget-title">Studio Profile</div>
+        <div style="font-family:var(--font-heading);font-weight:700;font-size:1.08rem;">{{ themeConfig.siteName }}</div>
+        <p style="font-size:0.86rem;color:var(--muted);margin:0.4rem 0 0;">{{ themeConfig.siteDescription }}</p>
+        <div class="stats-grid">
+          <div><div class="stat-num">{{ posts|length }}</div><div class="stat-label">Posts</div></div>
+          <div><div class="stat-num">{{ tags|length }}</div><div class="stat-label">Tags</div></div>
+          <div><div class="stat-num">{{ categories|length }}</div><div class="stat-label">Topics</div></div>
+        </div>
+      </div>
+      <div class="widget-card">
+        <div class="widget-title">Activity Rhythm</div>
+        <div class="heatmap" aria-hidden="true">
+          <span class="heat-cell l1"></span><span class="heat-cell"></span><span class="heat-cell l2"></span><span class="heat-cell l3"></span><span class="heat-cell l1"></span><span class="heat-cell l2"></span><span class="heat-cell"></span><span class="heat-cell l3"></span><span class="heat-cell l2"></span><span class="heat-cell l1"></span><span class="heat-cell l2"></span><span class="heat-cell l3"></span><span class="heat-cell l2"></span>
+          <span class="heat-cell"></span><span class="heat-cell l2"></span><span class="heat-cell l1"></span><span class="heat-cell l2"></span><span class="heat-cell l3"></span><span class="heat-cell"></span><span class="heat-cell l2"></span><span class="heat-cell l1"></span><span class="heat-cell l3"></span><span class="heat-cell l2"></span><span class="heat-cell"></span><span class="heat-cell l1"></span><span class="heat-cell l3"></span>
+        </div>
+      </div>
+      {% if tags %}
+        <div class="widget-card">
+          <div class="widget-title">Topics</div>
+          <div class="tag-cloud" style="gap:0.45rem;">
+            {% for tg in tags %}{% if forloop.Counter <= 10 %}<a class="chip" href="{{ tg.link }}">{{ tg.name }}</a>{% endif %}{% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    </aside>
+  </div>
+      {% if pagination and (pagination.prev or pagination.next) %}
+    <nav class="pagination" aria-label="Pagination">
+      {% if pagination.prev %}<a class="btn-ghost" href="{{ pagination.prev }}">← Previous</a>{% endif %}
+      {% if pagination.next %}<a class="btn-ghost" href="{{ pagination.next }}">Next →</a>{% endif %}
+    </nav>
+  {% endif %}
+    </div>
+  </main>
+  {% include "partials/footer.html" %}
+</body>
+</html>

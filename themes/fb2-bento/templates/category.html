@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="{{ themeConfig.language|default:'zh-CN' }}">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="main-content">
+    <div class="container">
+      <header class="page-header">
+        <div class="eyebrow">Category</div>
+        <h1 class="page-title">{{ category.name }}</h1>
+        <p class="page-desc">Articles collected in this category.</p>
+      </header>
+      {% if posts %}
+        <div class="post-list">
+          {% for p in posts %}
+            <article class="post-row">
+              <h2 class="post-row-title"><a href="{{ p.link }}">{{ p.title }}</a></h2>
+              <span class="post-date">{{ p.dateFormat }}</span>
+              {% if p.abstract %}<p class="post-row-excerpt">{{ p.abstract|striptags|truncatechars:140 }}</p>{% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state">No posts in this category yet.</div>
+      {% endif %}
+    </div>
+  </main>
+  {% include "partials/footer.html" %}
+</body>
+</html>

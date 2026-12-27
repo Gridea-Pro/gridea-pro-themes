@@ -1,0 +1,110 @@
+{% if commentSetting.showComment %}
+{% set cp = commentSetting.commentPlatform|lower %}
+<section id="comments" class="comments-section" aria-label="评论区">
+  <div class="comments-header">
+    <h2 class="comments-title">评论交流</h2>
+    <span class="comments-badge">{% if cp == "waline" %}Waline{% elif cp == "twikoo" %}Twikoo{% elif cp == "giscus" %}Giscus{% else %}{{ commentSetting.commentPlatform }}{% endif %}</span>
+  </div>
+
+  {% if cp == "waline" %}
+  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+  <div id="waline" class="waline-mount"></div>
+  <script type="module">
+    import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+    const walineServer = '{{ commentSetting.serverURLs|default:"" }}';
+    if (walineServer) {
+      init({
+        el: '#waline',
+        serverURL: walineServer,
+        lang: '{{ theme_config.language|default:"zh-CN" }}',
+        dark: 'html.dark',
+        pageview: true,
+        comment: true,
+        emoji: ['https://unpkg.com/@waline/emojis@1.2.0/weibo'],
+        locale: {
+          placeholder: '写下你的想法，欢迎理性交流…'
+        }
+      });
+    } else {
+      const mount = document.getElementById('waline');
+      if (mount) mount.innerHTML = '<p class="comment-hint">请在 Gridea Pro 后台配置 Waline Server URL。</p>';
+    }
+  </script>
+
+  {% elif cp == "twikoo" %}
+  <div id="tcomment" class="twikoo-mount"></div>
+  <script src="https://unpkg.com/twikoo@1/dist/twikoo.all.min.js" defer></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function() {
+      var envId = '{{ commentSetting.envId|default:"" }}';
+      var el = document.getElementById('tcomment');
+      if (!el) return;
+      if (!envId) {
+        el.innerHTML = '<p class="comment-hint">请在 Gridea Pro 后台配置 Twikoo envId。</p>';
+        return;
+      }
+      function boot() {
+        if (window.twikoo && typeof window.twikoo.init === 'function') {
+          window.twikoo.init({ envId: envId, el: '#tcomment', lang: '{{ theme_config.language|default:"zh-CN" }}' });
+        } else {
+          setTimeout(boot, 120);
+        }
+      }
+      boot();
+    });
+  </script>
+
+  {% elif cp == "giscus" %}
+  <div id="giscus-mount" class="giscus-mount" data-light-theme="light_high_contrast" data-dark-theme="dark_dimmed">
+    {% if commentSetting.repo %}
+    <script src="https://giscus.app/client.js"
+      data-repo="{{ commentSetting.repo }}"
+      data-repo-id="{{ commentSetting.repoId|default:"" }}"
+      data-category="{{ commentSetting.category|default:"Announcements" }}"
+      data-category-id="{{ commentSetting.categoryId|default:"" }}"
+      data-mapping="pathname"
+      data-strict="0"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="light_high_contrast"
+      data-lang="zh-CN"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async></script>
+    {% else %}
+    <p class="comment-hint">请在 Gridea Pro 后台配置 Giscus 仓库信息。</p>
+    {% endif %}
+  </div>
+  <script>
+    (function() {
+      var box = document.getElementById('giscus-mount');
+      if (!box) return;
+      var lightTheme = box.getAttribute('data-light-theme') || 'light';
+      var darkTheme = box.getAttribute('data-dark-theme') || 'dark';
+      function currentTheme() {
+        return document.documentElement.classList.contains('dark') ? darkTheme : lightTheme;
+      }
+      function syncGiscus() {
+        var frame = document.querySelector('iframe.giscus-frame');
+        if (frame && frame.contentWindow) {
+          frame.contentWindow.postMessage({ giscus: { setConfig: { theme: currentTheme() } } }, 'https://giscus.app');
+        } else {
+          var s = box.querySelector('script[src*="giscus.app/client.js"]');
+          if (s) s.setAttribute('data-theme', currentTheme());
+        }
+      }
+      var s0 = box.querySelector('script[src*="giscus.app/client.js"]');
+      if (s0) s0.setAttribute('data-theme', currentTheme());
+      var observer = new MutationObserver(syncGiscus);
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+      window.addEventListener('message', function(ev) {
+        if (ev.origin === 'https://giscus.app' && ev.data && ev.data.giscus) syncGiscus();
+      });
+    })();
+  </script>
+  {% else %}
+  <p class="comment-hint">当前评论平台（{{ commentSetting.commentPlatform }}）暂未在此主题内建样式，推荐使用 Waline、Twikoo 或 Giscus。</p>
+  {% endif %}
+</section>
+{% endif %}

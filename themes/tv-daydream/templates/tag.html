@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}# {{ tag.name }} | {{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="container">
+  <header class="page-head">
+    <h1 class="page-title"># {{ tag.name }}</h1>
+    <p class="page-subtitle">标签下共 {{ posts|length }} 篇文章</p>
+  </header>
+  {% if posts|length > 0 %}
+  <div class="post-list">
+    {% for post in posts %}
+    <article class="card post-row">
+      <div class="meta-row"><span>{{ post.dateFormat }}</span></div>
+      <h2 class="post-row__title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      {% if post.description %}<p class="post-row__excerpt">{{ post.description }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">该标签下暂无文章。</div>
+  {% endif %}
+</div>
+{% endblock %}

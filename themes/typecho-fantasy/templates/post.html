@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} | {{ theme_config.siteName }}{% endblock %}
+{% block body_class %}post-detail{% endblock %}
+{% block content %}
+<article class="article-wrap">
+    <header style="margin-bottom:1.5rem">
+        <h1 class="article-title">{{ post.title }}</h1>
+        <div class="post-card-meta">
+            <time>{{ post.dateFormat|default:post.date }}</time>
+            {% if post.stats and post.stats.text %}<span>{{ post.stats.text }}</span>{% endif %}
+            {% if post.tags|length > 0 %}{% for tag in post.tags %}<a class="tag-chip" href="{{ tag.link }}"># {{ tag.name }}</a>{% endfor %}{% endif %}
+        </div>
+    </header>
+    {% if post.feature %}<div class="article-cover"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>{% endif %}
+    <div class="prose">
+        {{ post.content|safe }}
+    </div>
+    {% if post.prevPost or post.nextPost %}
+    <nav class="post-nav" aria-label="相邻文章">
+        <div>
+            {% if post.prevPost %}<a href="{{ post.prevPost.link }}"><span class="nav-dir">← 上一篇</span>{{ post.prevPost.title }}</a>{% endif %}
+        </div>
+        <div class="next">
+            {% if post.nextPost %}<a href="{{ post.nextPost.link }}"><span class="nav-dir">下一篇 →</span>{{ post.nextPost.title }}</a>{% endif %}
+        </div>
+    </nav>
+    {% endif %}
+    {% include "partials/comment.html" %}
+</article>
+{% endblock %}

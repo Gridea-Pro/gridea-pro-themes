@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}标签 - {{ config.siteName }}{% endblock %}
+{% block content %}
+<section class="container content-section">
+  <header class="page-header">
+    <h1 class="page-title">标签云</h1>
+    <p class="page-desc">共 {{ tags|length|default:0 }} 个标签</p>
+  </header>
+  {% if tags and tags|length > 0 %}
+  <div class="tag-cloud tag-cloud--lg">
+    {% for tag in tags %}
+    <a class="tag-pill tag-pill--lg" href="{{ tag.link }}">
+      <span># {{ tag.name }}</span>
+      <span class="tag-count">{{ tag.count }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state"><p>暂无标签。</p></div>
+  {% endif %}
+</section>
+{% endblock %}

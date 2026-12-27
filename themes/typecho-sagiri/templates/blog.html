@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}全部文章 - {{ config.siteName }}{% endblock %}
+{% block content %}
+<section class="container content-section">
+  <header class="page-header">
+    <h1 class="page-title">全部文章</h1>
+    <p class="page-desc">共收录 {{ pagination.totalPosts|default:posts|length }} 篇文章</p>
+  </header>
+  {% if posts and posts|length > 0 %}
+  <div class="post-list">
+    {% for post in posts %}
+    <article class="post-card">
+      <div class="post-card-body">
+        <div class="post-meta">
+          <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>
+          {% if post.categories and post.categories|length > 0 %}
+          <span class="meta-dot">·</span>
+          <a class="meta-cat" href="{{ post.categories.0.link }}">{{ post.categories.0.name }}</a>
+          {% endif %}
+          {% if post.stats and post.stats.text %}
+          <span class="meta-dot">·</span>
+          <span>{{ post.stats.text }}</span>
+          {% endif %}
+        </div>
+        <h2 class="post-card-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        {% if post.abstract %}
+        <div class="post-card-excerpt">{{ post.abstract|safe }}</div>
+        {% elif post.description %}
+        <p class="post-card-excerpt">{{ post.description }}</p>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% include "partials/pagination.html" %}
+  {% else %}
+  <div class="empty-state"><p>暂无文章。</p></div>
+  {% endif %}
+</section>
+{% endblock %}
