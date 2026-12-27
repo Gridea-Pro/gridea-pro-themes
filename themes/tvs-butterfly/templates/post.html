@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} · {{ themeConfig.siteName }}{% endblock %}
+{% block content %}
+<article class="article-wrap">
+  <header class="article-header">
+    <h1>{{ post.title }}</h1>
+    <div class="post-meta">
+      <time>{{ post.dateFormat }}</time>
+      {% if post.stats and post.stats.text %}<span>{{ post.stats.text }}</span>{% endif %}
+      {% if post.categories %}
+        {% for c in post.categories %}<a href="{{ c.link }}">{{ c.name }}</a>{% endfor %}
+      {% endif %}
+    </div>
+    {% if post.tags %}
+    <div class="chip-list">
+      {% for tag in post.tags %}<a class="chip" href="{{ tag.link }}"># {{ tag.name }}</a>{% endfor %}
+    </div>
+    {% endif %}
+  </header>
+
+  {% if post.feature %}
+  <img class="post-card-cover" src="{{ post.feature }}" alt="{{ post.title }}">
+  {% endif %}
+
+  <div class="article-content">
+    {{ post.content|safe }}
+  </div>
+</article>
+
+{% if post.prevPost or post.nextPost %}
+<nav class="post-nav" aria-label="Post navigation">
+  {% if post.prevPost %}
+  <a href="{{ post.prevPost.link }}"><small>← Previous</small>{{ post.prevPost.title }}</a>
+  {% endif %}
+  {% if post.nextPost %}
+  <a href="{{ post.nextPost.link }}"><small>Next →</small>{{ post.nextPost.title }}</a>
+  {% endif %}
+</nav>
+{% endif %}
+
+{% include "partials/comment.html" %}
+{% endblock %}

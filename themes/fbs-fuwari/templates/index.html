@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="fuwari-banner">
+  <div class="fuwari-banner-inner">
+    <h1>{{ config.siteName|default:'Independent Blog' }}</h1>
+    <p>{{ theme_config.heroSubtitle|default:config.siteDescription|default:'A quiet digital garden built for slow reading.' }}</p>
+  </div>
+</div>
+<div class="fuwari-grid">
+  <aside class="fuwari-aside">
+    <div class="fuwari-avatar">{{ config.siteName|default:'F'|slice:':1' }}</div>
+    <h2 style="text-align:center;margin:0 0 0.35rem;font-size:1.18rem;">{{ config.siteName|default:'Independent Blog' }}</h2>
+    <p style="text-align:center;color:var(--muted);font-size:0.88rem;margin:0 0 1rem;">{{ config.siteDescription|default:'' }}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:0.4rem;justify-content:center;">
+      {% for cat in categories %}
+      <a class="pill" href="{{ cat.link }}">{{ cat.name }}</a>
+      {% endfor %}
+    </div>
+  </aside>
+  <section class="post-list">
+    {% for post in posts %}
+    <article class="post-card" data-search-title="{{ post.title }}" data-search-url="{{ post.link }}">
+      {% if post.feature %}<img class="post-cover" src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <h2 class="post-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      <p class="post-excerpt">{{ post.description|default:'' }}</p>
+      <div class="post-meta">
+        <span>{{ post.dateFormat }}</span>
+        {% if post.stats %}<span>{{ post.stats.minutes }} min read</span>{% endif %}
+        {% for cat in post.categories %}<a class="pill" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}
+      </div>
+    </article>
+    {% empty %}
+    <div class="empty-state">No posts yet.</div>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

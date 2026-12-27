@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="stack-grid">
+  <aside class="stack-left">
+    <div class="stack-widget">
+      <div class="hero-avatar" style="width:68px;height:68px;font-size:1.5rem;">{{ config.siteName|default:'S'|slice:':1' }}</div>
+      <div style="font-weight:700;color:var(--heading);margin-bottom:0.25rem;">{{ config.siteName|default:'Independent Blog' }}</div>
+      <div style="font-size:0.82rem;color:var(--muted);margin-bottom:0.9rem;">{{ theme_config.heroSubtitle|default:config.siteDescription|default:'' }}</div>
+      <nav class="stack-left-nav">
+        {% for menu in menus %}<a href="{{ menu.link }}">{{ menu.name }}</a>{% endfor %}
+      </nav>
+    </div>
+  </aside>
+  <section class="post-list">
+    {% for post in posts %}
+    <article class="post-card" data-search-title="{{ post.title }}" data-search-url="{{ post.link }}">
+      {% if post.feature %}<img class="post-cover" src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <div class="post-meta" style="margin-bottom:0.5rem;">
+        {% for cat in post.categories %}<a class="pill" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}
+      </div>
+      <h2 class="post-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      <p class="post-excerpt">{{ post.description|default:'' }}</p>
+      <div class="post-meta">
+        <span>{{ post.dateFormat }}</span>
+        {% if post.stats %}<span>{{ post.stats.minutes }} min</span>{% endif %}
+      </div>
+    </article>
+    {% empty %}
+    <div class="empty-state">No posts yet.</div>
+    {% endfor %}
+  </section>
+  <aside class="stack-right">
+    <div class="stack-widget">
+      <h3>Categories</h3>
+      <div class="chip-cloud">
+        {% for cat in categories %}<a class="pill" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}
+      </div>
+    </div>
+    <div class="stack-widget">
+      <h3>Tags</h3>
+      <div class="chip-cloud">
+        {% for tag in tags %}<a class="pill" href="{{ tag.link }}">#{{ tag.name }}</a>{% endfor %}
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

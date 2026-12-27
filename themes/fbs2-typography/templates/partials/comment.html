@@ -1,0 +1,75 @@
+{% if commentSetting.showComment %}
+<section class="comments-section" id="comments">
+  <h2 class="comments-title">Comments</h2>
+  {% if commentSetting.commentPlatform|lower == "waline" %}
+    {% if commentSetting.serverURLs %}
+      <div id="waline"></div>
+      <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+      <script type="module">
+        import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+        init({
+          el: '#waline',
+          serverURL: '{{ commentSetting.serverURLs }}',
+          dark: 'html[data-theme="dark"], html.dark',
+          lang: 'zh-CN'
+        });
+      </script>
+    {% else %}
+      <div class="comment-fallback">Waline server URL is not configured yet.</div>
+    {% endif %}
+  {% elif commentSetting.commentPlatform|lower == "twikoo" %}
+    {% if commentSetting.envId %}
+      <div id="twikoo"></div>
+      <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js"></script>
+      <script>
+        if (window.twikoo) {
+          twikoo.init({
+            envId: '{{ commentSetting.envId }}',
+            el: '#twikoo'
+          });
+        }
+      </script>
+    {% else %}
+      <div class="comment-fallback">Twikoo environment ID is not configured yet.</div>
+    {% endif %}
+  {% elif commentSetting.commentPlatform|lower == "giscus" %}
+    {% if commentSetting.repo %}
+      <div id="giscus-container" class="giscus"></div>
+      <script>
+        (function() {
+          var isDark = document.documentElement.getAttribute('data-theme') === 'dark' || document.documentElement.classList.contains('dark');
+          var s = document.createElement('script');
+          s.src = 'https://giscus.app/client.js';
+          s.setAttribute('data-repo', '{{ commentSetting.repo }}');
+          s.setAttribute('data-repo-id', '{{ commentSetting.repoId }}');
+          s.setAttribute('data-category', '{{ commentSetting.category }}');
+          s.setAttribute('data-category-id', '{{ commentSetting.categoryId }}');
+          s.setAttribute('data-mapping', '{{ commentSetting.mapping|default:"pathname" }}');
+          s.setAttribute('data-strict', '0');
+          s.setAttribute('data-reactions-enabled', '1');
+          s.setAttribute('data-emit-metadata', '0');
+          s.setAttribute('data-input-position', 'bottom');
+          s.setAttribute('data-theme', isDark ? 'dark' : 'light');
+          s.setAttribute('data-lang', '{{ commentSetting.lang|default:"zh-CN" }}');
+          s.crossOrigin = 'anonymous';
+          s.async = true;
+          document.getElementById('giscus-container').appendChild(s);
+
+          function syncGiscusTheme() {
+            var iframe = document.querySelector('iframe.giscus-frame');
+            if (!iframe) return;
+            var dark = document.documentElement.getAttribute('data-theme') === 'dark' || document.documentElement.classList.contains('dark');
+            iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: dark ? 'dark' : 'light' } } }, 'https://giscus.app');
+          }
+          var observer = new MutationObserver(syncGiscusTheme);
+          observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+        })();
+      </script>
+    {% else %}
+      <div class="comment-fallback">Giscus repository is not configured yet.</div>
+    {% endif %}
+  {% else %}
+    <div class="comment-fallback">Comments are enabled ({{ commentSetting.commentPlatform }}).</div>
+  {% endif %}
+</section>
+{% endif %}

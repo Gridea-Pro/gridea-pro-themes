@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="tp-page-head">
+  <h1 class="tp-page-title">友情链接</h1>
+  <p class="tp-page-sub">值得常来逛逛的独立博客与朋友们。</p>
+</header>
+{% if site.customConfig.friends %}
+<div class="tp-links-grid">
+  {% for link in site.customConfig.friends %}
+  <a class="tp-link-card" href="{{ link.siteLink }}" target="_blank" rel="noopener">
+    <div class="tp-link-avatar">
+      {% if link.siteLogo %}
+      <img src="{{ link.siteLogo }}" alt="{{ link.siteName }}">
+      {% else %}
+      {{ link.siteName|slice:":1" }}
+      {% endif %}
+    </div>
+    <div>
+      <p class="tp-link-name">{{ link.siteName }}</p>
+      <p class="tp-link-desc">{{ link.description }}</p>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="tp-empty">暂无友链，可在主题配置中添加。</div>
+{% endif %}
+{% endblock %}

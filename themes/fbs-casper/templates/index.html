@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="casper-hero">
+  <h1>{{ config.siteName|default:'Independent Blog' }}</h1>
+  <p>{{ theme_config.heroSubtitle|default:config.siteDescription|default:'Stories, notes, and quiet essays.' }}</p>
+</section>
+<div class="container" style="padding-bottom:2rem;">
+  <div class="post-grid">
+    {% for post in posts %}
+    <article class="post-card" data-search-title="{{ post.title }}" data-search-url="{{ post.link }}">
+      <div>
+        {% if post.feature %}<img class="post-cover" src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+        <div class="post-meta" style="margin-bottom:0.45rem;">
+          {% for cat in post.categories %}<a class="pill" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}
+        </div>
+        <h2 class="post-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p class="post-excerpt">{{ post.description|default:'' }}</p>
+        <div class="post-meta">
+          <span>{{ post.dateFormat }}</span>
+          {% if post.stats %}<span>{{ post.stats.minutes }} min read</span>{% endif %}
+        </div>
+      </div>
+    </article>
+    {% empty %}
+    <div class="empty-state" style="grid-column:1/-1;">No posts yet.</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

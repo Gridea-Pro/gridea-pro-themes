@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block hero %}
+<section class="tp-hero">
+  <div class="tp-container tp-hero-inner">
+    <h1 class="tp-hero-title">{{ site.siteName }}</h1>
+    <p class="tp-hero-desc">{{ site.customConfig.heroTagline|default:site.siteDescription }}</p>
+    <div class="tp-hero-meta">
+      <span>文章 {{ posts|length }}</span>
+      <span>分类 {{ categories|length }}</span>
+      <span>标签 {{ tags|length }}</span>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block content %}
+<section class="tp-post-list">
+  {% for post in posts %}
+    {% include "partials/post-card.html" %}
+  {% empty %}
+    <div class="tp-empty">暂无文章，发布第一篇内容后将在此显示。</div>
+  {% endfor %}
+</section>
+{% include "partials/pagination.html" %}
+{% endblock %}
