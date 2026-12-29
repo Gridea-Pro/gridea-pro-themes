@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}分类 · {{ config.siteName }}{% endblock %}
+{% block content %}
+<main id="main" class="wrap page-main">
+  <p class="eyebrow">CATEGORIES</p><h1 class="page-title">分类</h1>
+  {% if categories and categories|length > 0 %}
+  <div class="series-grid">
+    {% for category in categories %}
+    <article class="series-card">
+      <a class="series-cover" href="{{ category.link }}">{% if category.cover %}<img src="{{ category.cover }}" alt="{{ category.name }}" loading="lazy">{% else %}<span class="cover-placeholder"></span>{% endif %}</a>
+      <h3><a href="{{ category.link }}">{{ category.name }}</a></h3>
+      <p class="meta-line">{{ category.count }} 篇</p>
+      {% if category.description %}<p class="series-desc">{{ category.description }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}<p class="empty-text">暂无分类。</p>{% endif %}
+</main>
+{% endblock %}

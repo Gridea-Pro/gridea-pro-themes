@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block body_class %}home{% endblock %}
+{% block content %}
+<main id="main">
+  <section class="hero wrap">
+    <p class="eyebrow">{{ theme_config.heroEyebrow|default:"摄影师 · 工程师 · 写作者" }}</p>
+    <p class="hero-brand">{{ config.siteName }} / 影像与生活札记</p>
+    <h1 class="hero-title">{{ theme_config.heroTitle|default:"Where light meets words." }}</h1>
+    <p class="hero-sub">{{ theme_config.heroSubtitle|default:"一些影像，一些生活片段，以及那些值得被慢慢记住的时刻。" }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="/photos/">浏览摄影作品</a>
+      <a class="btn btn-outline" href="/post/">阅读随笔</a>
+    </div>
+    <p class="hero-meta">{{ theme_config.heroMeta|default:"Photographer · Engineer · Writer" }}</p>
+    <figure class="hero-cover">
+      {% if theme_config.heroCover %}<img src="{{ theme_config.heroCover }}" alt="首页封面">
+      {% elif posts and posts|length > 0 and posts.0.feature %}<img src="{{ posts.0.feature }}" alt="首页封面">
+      {% else %}<div class="cover-placeholder" role="img" aria-label="首页封面占位"></div>{% endif %}
+      <figcaption><span>影像选页</span><a href="/photos/">浏览摄影作品 →</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="section wrap" aria-labelledby="sec-photo">
+    <div class="section-head">
+      <p class="section-kicker">01 / PHOTOGRAPHY</p>
+      <div class="section-head-row"><h2 id="sec-photo">摄影作品</h2><a class="section-more" href="/photos/">查看全部摄影作品 →</a></div>
+      <p class="section-desc">记录光影与生活。</p>
+    </div>
+    {% if posts and posts|length > 0 %}
+    <div class="series-grid">
+      {% for post in posts %}{% if loop.index <= 3 %}
+      <article class="series-card">
+        <a class="series-cover" href="{{ post.link }}">{% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy">{% else %}<span class="cover-placeholder"></span>{% endif %}</a>
+        <p class="series-kicker">摄影专题 / 00{{ loop.index }}</p>
+        <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+        <p class="meta-line"><time datetime="{{ post.date }}">{{ post.dateFormat }}</time>{% if post.categories and post.categories|length > 0 %} · {{ post.categories.0.name }}{% endif %}</p>
+        {% if post.description %}<p class="series-desc">{{ post.description }}</p>{% endif %}
+        <a class="read-more" href="{{ post.link }}">查看专题 ↗</a>
+      </article>
+      {% endif %}{% endfor %}
+    </div>
+    {% else %}<p class="empty-text">还没有摄影作品，去<a href="/photos/">摄影页</a>看看。</p>{% endif %}
+  </section>
+
+  <section class="section wrap" aria-labelledby="sec-journal">
+    <div class="section-head">
+      <p class="section-kicker">02 / JOURNAL</p>
+      <div class="section-head-row"><h2 id="sec-journal">最新随笔</h2><a class="section-more" href="/post/">查看全部随笔 →</a></div>
+      <p class="section-desc">记录影像之外的生活。</p>
+    </div>
+    {% if posts and posts|length > 0 %}
+    <div class="journal-list">
+      {% for post in posts %}{% if loop.index <= 5 %}{% include "partials/post-card.html" %}{% endif %}{% endfor %}
+    </div>
+    {% else %}<p class="empty-text">暂无随笔。</p>{% endif %}
+    {% include "partials/pagination.html" %}
+  </section>
+
+  <section class="section wrap about-teaser" aria-labelledby="sec-about">
+    <p class="section-kicker">03 / ABOUT</p>
+    <h2 id="sec-about">{{ config.siteName }}</h2>
+    <p class="about-teaser-text">{% if config.siteDescription %}{{ config.siteDescription }}{% else %}记录影像，也记录影像之外的生活。{% endif %}</p>
+    <a class="read-more" href="/about/">关于我 →</a>
+  </section>
+</main>
+{% endblock %}
