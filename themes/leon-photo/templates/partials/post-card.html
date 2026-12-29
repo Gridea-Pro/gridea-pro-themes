@@ -1,0 +1,12 @@
+<article class="journal-card">
+  {% if post.feature %}<a class="journal-cover" href="{{ post.link }}"><img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy"></a>{% endif %}
+  <div class="journal-body">
+    <p class="meta-line">
+      {% if post.categories and post.categories|length > 0 %}{% for cat in post.categories %}<a href="{{ cat.link }}">{{ cat.name }}</a>{% if not forloop.Last %} · {% endif %}{% endfor %} · {% endif %}
+      <time datetime="{{ post.date }}">{{ post.dateFormat }}</time>{% if post.stats %} · {{ post.stats.text }}{% endif %}{% if post.isTop %} · 置顶{% endif %}
+    </p>
+    <h3 class="journal-title"><a href="{{ post.link }}">{{ post.title }}</a></h3>
+    {% if post.description %}<p class="journal-desc">{{ post.description }}</p>{% elif post.abstract %}<div class="journal-desc">{{ post.abstract|striptags|truncatechars:120 }}</div>{% endif %}
+    <a class="read-more" href="{{ post.link }}">阅读全文 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
