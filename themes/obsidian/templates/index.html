@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ theme_config.siteName|default:'知予札记' }}</title>
+  <title>{{ site.site.siteName|default:"知予札记" }}</title>
   <meta name="description" content="{{ site.customConfig.siteDescription|default:site.siteDescription|default:'缓慢记录、阅读与城市散步。' }}">
   <link rel="stylesheet" href="/styles/main.css">
   <script>
@@ -23,20 +23,20 @@
 </head>
 <body>
   {% include "partials/header.html" %}
-  {% set lead = posts[0] %}
+  {% set lead = posts.0 %}
   <section class="obs-hero">
     {% if lead and lead.feature %}<img src="{{ lead.feature }}" alt="{{ lead.title }}" class="obs-hero-bg">{% endif %}
     <div class="obs-hero-mask"></div>
     <div class="obs-hero-content">
-      <span class="obs-badge">{{ lead.dateFormat|default:'2026-12-28' }} · 卷首精选</span>
-      <h1><a href="{{ lead.link|default:'/' }}">{{ lead.title|default:'雨天午后的慢读练习' }}</a></h1>
-      <p>{{ lead.abstract|default:'在深色纸面上，让光影与文字保持恰好的距离。' }}</p>
+      <span class="obs-badge">{{ lead.dateFormat|default:"2026-12-28" }} · 卷首精选</span>
+      <h1><a href="{{ lead.link|default:"/" }}">{{ lead.title|default:"雨天午后的慢读练习" }}</a></h1>
+      <p>{{ lead.abstract|default:"在深色纸面上，让光影与文字保持恰好的距离。" }}</p>
     </div>
   </section>
   <main class="obs-container">
     <div class="obs-stagger">
       {% for post in posts|slice:"1:4" %}
-      <article class="obs-row {% if loop.index|divisibleby:2 %}is-rev{% endif %}">
+      <article class="obs-row {% if forloop.Counter|divisibleby:2 %}is-rev{% endif %}">
         <div class="obs-row-media">
           {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
         </div>
