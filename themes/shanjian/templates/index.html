@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
 {% include "partials/header.html" %}
 <section class="sj-wrap">
-  <hgroup class="sj-hd"><em>山涧 · SHANJIAN</em><h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1><p>{% if theme_config and theme_config.siteDescription %}{{ theme_config.siteDescription }}{% else %}{{ "安静读一篇文章，记下一阵风。" }}{% endif %}</p></hgroup>
+  <hgroup class="sj-hd"><em>山涧 · SHANJIAN</em><h1>{{ site.siteName|default:"知予札记" }}</h1><p>{{ site.siteDescription|default:"安静读一篇文章，记下一阵风。" }}</p></hgroup>
   <dl class="sj-list">
     {% for post in posts|slice:":4" %}
     <div class="sj-row">
       <dt class="sj-img"><picture><img src="{{ post.feature }}" alt="{{ post.title }}"></picture></dt>
-      <dd class="sj-txt"><span class="sj-chip">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span><h3><a href="{{ post.link }}">{{ post.title }}</a></h3><blockquote>{{ post.abstract }}</blockquote><time class="sj-meta">{{ post.dateFormat }}</time></dd>
+      <dd class="sj-txt"><span class="sj-chip">{{ post.categories.0.name|default:"随笔" }}</span><h3><a href="{{ post.link }}">{{ post.title }}</a></h3><blockquote>{{ post.abstract }}</blockquote><time class="sj-meta">{{ post.dateFormat }}</time></dd>
     </div>
     {% endfor %}
   </dl>
 </section>
 <footer class="sj-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Shanjian by Shanjian · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · Shanjian by Shanjian · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>关于 - {{ theme_config.siteName|default:site.siteName }}</title>
+  <title>关于 - {{ site.site.siteName|default:site.siteName }}</title>
   <meta name="description" content="{{ site.customConfig.siteDescription|default:site.siteDescription|default:'缓慢记录、阅读与城市散步。' }}">
   <link rel="stylesheet" href="/styles/main.css">
   <script>
@@ -27,13 +27,13 @@
     <section class="word-article">
       <h1>关于</h1>
       <div class="word-prose">
-        <p>{{ site.customConfig.siteDescription|default:'你好，这里是陈知予 (Chloe) 的独立博客空间，记录缓慢阅读、城市光影与日常随记。' }}</p>
+        <p>{{ site.customConfig.siteDescription|default:"你好，这里是陈知予 (Chloe) 的独立博客空间，记录缓慢阅读、城市光影与日常随记。" }}</p>
         <p>特色展示数据已外置至 <code>assets/data/changelog.json</code>，可根据你的习惯随时替换。</p>
       </div>
       <div id="word-special-list" class="word-special-box"></div>
     </section>
     <script>
-      fetch('/assets/data/changelog.json').then(r => r.json()).then(d => {
+      fetch('/data/changelog.json').then(r => r.json()).then(d => {
         const box = document.getElementById('word-special-list');
         if (!box || !d.items) return;
         box.innerHTML = '<h2>' + d.title + '</h2><p>' + (d.description || '') + '</p>' +

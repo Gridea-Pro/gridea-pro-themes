@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
 {% include "partials/header.html" %}
 <section class="tp-portal">
-  <mark class="tp-ribbon"><span>最新更新</span> · {% if theme_config and theme_config.siteDescription %}{{ theme_config.siteDescription }}{% else %}{{ "慢读、纸墨、雨天与独立博客之间安静真诚的往来。" }}{% endif %}</mark>
+  <mark class="tp-ribbon"><span>最新更新</span> · {{ site.siteDescription|default:"慢读、纸墨、雨天与独立博客之间安静真诚的往来。" }}</mark>
   <section class="tp-cols">
     <main class="tp-feed">
       {% for post in posts|slice:":4" %}
-      <article class="tp-row"><figure style="margin:0;"><img src="{{ post.feature }}" alt="{{ post.title }}"></figure><section><small class="tp-chip">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</small><h3><a href="{{ post.link }}">{{ post.title }}</a></h3><p>{{ post.abstract }}</p></section></article>
+      <article class="tp-row"><figure style="margin:0;"><img src="{{ post.feature }}" alt="{{ post.title }}"></figure><section><small class="tp-chip">{{ post.categories.0.name|default:"随笔" }}</small><h3><a href="{{ post.link }}">{{ post.title }}</a></h3><p>{{ post.abstract }}</p></section></article>
       {% endfor %}
     </main>
     <aside class="tp-side">
@@ -23,7 +23,7 @@
   </section>
 </section>
 <footer class="tp-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · TwoPro by idcxen · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · TwoPro by idcxen · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>

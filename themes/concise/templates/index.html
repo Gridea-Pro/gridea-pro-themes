@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
@@ -11,9 +11,9 @@
 <div class="cc-layout">
   <aside class="cc-rail">
     <div class="cc-rbox">
-      <h2>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h2>
-      <p>{% if theme_config and theme_config.siteDescription %}{{ theme_config.siteDescription }}{% else %}{{ "慢读、纸墨、雨天与独立博客。" }}{% endif %}</p>
-      <div class="cc-rsec"><strong>分类目录</strong><ul>{% for cat in categories|slice:":5" %}<li><span>{{ cat.name }}</span><span>{% if cat.count %}{{ cat.count }}{% else %}{{ 2 }}{% endif %}</span></li>{% endfor %}</ul></div>
+      <h2>{{ site.siteName|default:"知予札记" }}</h2>
+      <p>{{ site.siteDescription|default:"慢读、纸墨、雨天与独立博客。" }}</p>
+      <div class="cc-rsec"><strong>分类目录</strong><ul>{% for cat in categories|slice:":5" %}<li><span>{{ cat.name }}</span><span>{{ cat.count|default:2 }}</span></li>{% endfor %}</ul></div>
       <div class="cc-rsec"><strong>常用标签</strong><div class="cc-tags">{% for tg in tags|slice:":6" %}<span class="cc-chip">{{ tg.name }}</span>{% endfor %}</div></div>
     </div>
   </aside>
@@ -22,13 +22,13 @@
     <article class="cc-item">
       <div class="cc-irow"><h3><a href="{{ post.link }}">{{ post.title }}</a></h3><span class="cc-time">{{ post.dateFormat }}</span></div>
       <p>{{ post.abstract }}</p>
-      <div class="cc-meta">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %} · {{ post.stats.text }}</div>
+      <div class="cc-meta">{{ post.categories.0.name|default:"随笔" }} · {{ post.stats.text }}</div>
     </article>
     {% endfor %}
   </main>
 </div>
 <footer class="cc-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Concise by SurGarfield · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · Concise by SurGarfield · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>

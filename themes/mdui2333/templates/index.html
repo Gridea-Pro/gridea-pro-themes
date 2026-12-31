@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
@@ -15,16 +15,16 @@
       <strong>分类目录</strong>
       <ul>
         {% for cat in categories|slice:":5" %}
-        <li><a href="{{ cat.link }}">{{ cat.name }}</a><em>{% if cat.count %}{{ cat.count }}{% else %}{{ 2 }}{% endif %}</em></li>
+        <li><a href="{{ cat.link }}">{{ cat.name }}</a><em>{{ cat.count|default:2 }}</em></li>
         {% endfor %}
       </ul>
     </nav>
     <div class="md-quote">读一页纸书，留一行安静的备注。</div>
   </aside>
   <section class="md-cards">
-    {% macro render_row(row) %}
+
     <div class="md-row">
-      {% for post in row %}
+      {% for post in posts|slice:"0:2" %}
       <article class="md-tile">
         <img src="{{ post.feature }}" alt="{{ post.title }}">
         <div class="md-tpad">
@@ -35,13 +35,24 @@
       </article>
       {% endfor %}
     </div>
-    {% endmacro %}
-    {{ render_row(posts|slice:"0:2") }}
-    {{ render_row(posts|slice:"2:4") }}
+
+    <div class="md-row">
+      {% for post in posts|slice:"2:4" %}
+      <article class="md-tile">
+        <img src="{{ post.feature }}" alt="{{ post.title }}">
+        <div class="md-tpad">
+          <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          <p>{{ post.abstract }}</p>
+          <span class="md-meta">{{ post.dateFormat }}</span>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
   </section>
 </main>
 <footer class="md-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · MDUI2333 by ZigZagK · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · MDUI2333 by ZigZagK · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>

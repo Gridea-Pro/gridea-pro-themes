@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ theme_config.siteName }} · Golog</title>
+  <title>{{ site.siteName }} · Golog</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body class="gl-body">
@@ -12,7 +12,7 @@
     <section class="gl-profile-strip">
       <div>
         <h1>知予札记 · 技术与慢读索引</h1>
-        <p>{{ theme_config.siteDescription }}</p>
+        <p>{{ site.siteDescription }}</p>
       </div>
       <div class="gl-counts">
         <span><b>10</b> 篇记录</span>
@@ -24,7 +24,7 @@
       <div class="gl-row">
         <code class="gl-date">{{ post.dateFormat }}</code>
         <a class="gl-title" href="{{ post.link }}">{{ post.title }}</a>
-        <span class="gl-cat">{% if post.tags %}{{ post.tags.0.name }}{% else %}{{ "随笔" }}{% endif %}</span>
+        <span class="gl-cat">{{ post.tags.0.name|default:"随笔" }}</span>
       </div>
       {% endfor %}
     </div>
@@ -39,7 +39,7 @@
 <script>
 window.__SEARCH_INDEX__ = [
   {% for p in posts %}
-  {"title": "{{ p.title | escapejs }}", "link": "{{ p.link }}", "date": "{{ p.dateFormat }}"}{% if not loop.last %},{% endif %}
+  {"title": "{{ p.title|escapejs }}", "link": "{{ p.link }}", "date": "{{ p.dateFormat }}"}{% if not forloop.Last %},{% endif %}
   {% endfor %}
 ];
 </script>

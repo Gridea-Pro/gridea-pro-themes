@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
 {% include "partials/header.html" %}
 <div class="cv-wrap">
   <div class="cv-mast">
-    <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+    <h1>{{ site.siteName|default:"知予札记" }}</h1>
     <p>黑白极简画册 · 慢读与器物的日常记录</p>
   </div>
   <nav class="cv-cats" aria-label="栏目筛选"><a href="/">全部</a>{% for cat in categories|slice:":4" %}<a href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</nav>
   {% for post in posts|slice:"0:4" %}
   <article class="cv-item">
-    <div class="cv-dt">{{ post.dateFormat }} / {% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</div>
+    <div class="cv-dt">{{ post.dateFormat }} / {{ post.categories.0.name|default:"随笔" }}</div>
     <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
     <p>{{ post.abstract }}</p>
   </article>
   {% endfor %}
-  <nav class="cv-pager" aria-label="分页"><span>PAGE 01</span><a href="/blog/">ALL POSTS →</a></nav>
+  <nav class="cv-pager" aria-label="分页"><span>PAGE 01</span><a href="/{{ theme_config.postPath|default:"post" }}/">ALL POSTS →</a></nav>
 </div>
 <footer class="cv-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · CovEar by David Deng · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · CovEar by David Deng · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>

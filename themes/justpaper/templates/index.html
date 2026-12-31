@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
 {% include "partials/header.html" %}
 <section class="jp-desk">
   <article class="jp-paper">
-    <hgroup class="jp-ph"><span>MANUSCRIPT · 2026</span><h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1><p>{% if theme_config and theme_config.siteDescription %}{{ theme_config.siteDescription }}{% else %}{{ "一页暖纸，几行字迹。" }}{% endif %}</p></hgroup>
+    <hgroup class="jp-ph"><span>MANUSCRIPT · 2026</span><h1>{{ site.siteName|default:"知予札记" }}</h1><p>{{ site.siteDescription|default:"一页暖纸，几行字迹。" }}</p></hgroup>
     {% if posts %}
     <figure class="jp-pfig" style="margin:0 0 18px;"><img src="{{ posts.0.feature }}" alt="{{ posts.0.title }}"><figcaption><a href="{{ posts.0.link }}">{{ posts.0.title }}</a> · <time>{{ posts.0.dateFormat }}</time></figcaption></figure>
     <table class="jp-idx">
       <tbody>
       {% for post in posts|slice:"1:6" %}
-        <tr><td><a href="{{ post.link }}">{{ post.title }}</a></td><td>{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</td><td><time>{{ post.dateFormat }}</time></td></tr>
+        <tr><td><a href="{{ post.link }}">{{ post.title }}</a></td><td>{{ post.categories.0.name|default:"随笔" }}</td><td><time>{{ post.dateFormat }}</time></td></tr>
       {% endfor %}
       </tbody>
     </table>
@@ -24,7 +24,7 @@
   </article>
 </section>
 <footer class="jp-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · JustPaper by Pascyia · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · JustPaper by Pascyia · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>

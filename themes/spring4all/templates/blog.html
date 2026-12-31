@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ "文章 · " }}{{ (site.siteName|default:"春野") }}</title>
+  <title>文章 · {{ site.siteName|default:"春野" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
@@ -14,21 +14,21 @@
         <h1>在缓慢的阅读里，留住值得重逢的句子</h1>
         <p>{{ site.siteDescription|default:"专注内容、清晰导航、舒适阅读的中文独立博客空间。" }}</p>
         <div class="sp-btn-row">
-          <a class="sp-btn-primary" href="/blog/">浏览全部文章</a>
+          <a class="sp-btn-primary" href="/{{ theme_config.postPath|default:"post" }}/">浏览全部文章</a>
           <a href="/archives/" style="font-size:14px;font-weight:600;color:var(--green)">查看归档 →</a>
         </div>
       </div>
-      {% set feat = posts[0] %}
-      <a class="sp-featured-card" href="{% if feat %}{% if feat.link %}{{ feat.link }}{% else %}/post/{{ feat.fileName }}/{% endif %}{% else %}{{ '/blog/' }}{% endif %}">
+      {% set feat = posts.0 %}
+      <a class="sp-featured-card" href="{{ feat.link }}">
         <div class="sp-orbit-ring" aria-hidden="true"></div>
         <div class="sp-featured-meta"><span>精选推荐</span><span>ISSUE 01</span></div>
-        <h2>{% if feat %}{{ feat.title }}{% else %}{{ "雨天午后的慢读练习" }}{% endif %}</h2>
-        <div class="sp-featured-meta"><span>{% if feat %}{{ feat.category }}{% else %}{{ "慢读札记" }}{% endif %}</span><span>{% if feat %}{{ feat.dateFormat|default:feat.date }}{% else %}{{ "2026-12-23" }}{% endif %}</span></div>
+        <h2>{{ feat.title|default:"雨天午后的慢读练习" }}</h2>
+        <div class="sp-featured-meta"><span>{{ feat.category|default:"慢读札记" }}</span><span>{{ feat.dateFormat|default:feat.date|default:"2026-12-23" }}</span></div>
       </a>
     </section>
 
     <div class="sp-topic-rail">
-      <a href="/blog/"><strong>全部专栏</strong><small>{{ posts | length }} 篇文章</small></a>
+      <a href="/{{ theme_config.postPath|default:"post" }}/"><strong>全部专栏</strong><small>{{ posts|length }} 篇文章</small></a>
       {% for cat in categories|slice:":4" %}
       <a href="/category/{{ cat.slug }}/"><strong>{{ cat.name }}</strong><small>{{ cat.count|default:0 }} 篇</small></a>
       {% endfor %}
@@ -40,11 +40,11 @@
         <article class="sp-post-row">
           <div class="sp-post-body">
             <div class="sp-post-label"><span>{{ p.category|default:"随笔" }}</span><span style="color:var(--muted);font-weight:400">{{ p.dateFormat|default:p.date }}</span></div>
-            <h2><a href="{% if p.link %}{{ p.link }}{% else %}/post/{{ p.fileName }}/{% endif %}">{{ p.title }}</a></h2>
+            <h2><a href="{{ p.link }}">{{ p.title }}</a></h2>
             <p>{{ p.abstract|default:"" }}</p>
           </div>
           {% if p.feature %}
-          <a class="sp-post-thumb" href="{% if p.link %}{{ p.link }}{% else %}/post/{{ p.fileName }}/{% endif %}"><img src="{{ p.feature }}" alt="{{ p.title }}" loading="lazy"></a>
+          <a class="sp-post-thumb" href="{{ p.link }}"><img src="{{ p.feature }}" alt="{{ p.title }}" loading="lazy"></a>
           {% endif %}
         </article>
         {% endfor %}

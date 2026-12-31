@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
   {% if posts %}
   <article class="pf-focus">
     <section class="pf-fleft">
-      <mark class="pf-badge">今日焦点 · {% if posts.0.categories %}{{ posts.0.categories.0.name }}{% else %}{{ "札记" }}{% endif %}</mark>
+      <mark class="pf-badge">今日焦点 · {{ posts.0.categories.0.name|default:"札记" }}</mark>
       <h1><a href="{{ posts.0.link }}">{{ posts.0.title }}</a></h1>
       <p>{{ posts.0.abstract }}</p>
       <small class="pf-meta"><time>{{ posts.0.dateFormat }}</time> · {{ posts.0.stats.text }}</small>
@@ -23,7 +23,7 @@
     {% for post in posts|slice:"1:4" %}
     <article class="pf-tile">
       <figure style="margin:0;"><img src="{{ post.feature }}" alt="{{ post.title }}"><figcaption class="pf-tbody">
-        <em class="pf-chip" style="font-style:normal;">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</em>
+        <em class="pf-chip" style="font-style:normal;">{{ post.categories.0.name|default:"随笔" }}</em>
         <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
         <p>{{ post.abstract }}</p>
       </figcaption></figure>
@@ -33,7 +33,7 @@
   {% endif %}
 </section>
 <footer class="pf-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · PomeloFlow by Yangsh888 · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · PomeloFlow by Yangsh888 · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>

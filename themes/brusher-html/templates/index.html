@@ -3,30 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
 {% include "partials/header.html" %}
 <div class="br-wrap">
   <div class="br-mast">
-    <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+    <h1>{{ site.siteName|default:"知予札记" }}</h1>
     <p>素灰纸墨 · 安静的中文随笔与阅读切片</p>
   </div>
   {% for post in posts|slice:"0:4" %}
   <article class="br-entry">
-    <div class="br-dt">{{ post.dateFormat }} · {% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</div>
+    <div class="br-dt">{{ post.dateFormat }} · {{ post.categories.0.name|default:"随笔" }}</div>
     <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
     <p>{{ post.abstract }}</p>
   </article>
   {% endfor %}
   <nav class="br-more" aria-label="归档入口">
-    <a href="/blog/">全部文章</a>
+    <a href="/{{ theme_config.postPath|default:"post" }}/">全部文章</a>
     <a href="/archives/">时间归档</a>
   </nav>
 </div>
 <footer class="br-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Brusher by 老赵 · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · Brusher by 老赵 · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>

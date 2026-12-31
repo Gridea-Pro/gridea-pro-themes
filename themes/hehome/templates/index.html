@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
 {% include "partials/header.html" %}
 <section class="hh-mast">
   <p class="hh-eyebrow">知予札记 · 家庭与慢读年鉴</p>
-  <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
-  <p class="hh-sub">{% if theme_config and theme_config.siteDescription %}{{ theme_config.siteDescription }}{% else %}{{ "慢读、纸墨、雨天与独立博客之间安静真诚的往来。" }}{% endif %}</p>
+  <h1>{{ site.siteName|default:"知予札记" }}</h1>
+  <p class="hh-sub">{{ site.siteDescription|default:"慢读、纸墨、雨天与独立博客之间安静真诚的往来。" }}</p>
   <div class="hh-pills">{% for cat in categories|slice:":5" %}<span class="hh-chip">{{ cat.name }}</span>{% endfor %}</div>
 </section>
 <section class="hh-wrap">
@@ -19,7 +19,7 @@
   <div class="hh-lead">
     <div class="hh-lead-img"><img src="{{ posts.0.feature }}" alt="{{ posts.0.title }}"></div>
     <div class="hh-lead-body">
-      <span class="hh-chip">{% if posts.0.categories %}{{ posts.0.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span>
+      <span class="hh-chip">{{ posts.0.categories.0.name|default:"随笔" }}</span>
       <h2><a href="{{ posts.0.link }}">{{ posts.0.title }}</a></h2>
       <p>{{ posts.0.abstract }}</p>
       <div class="hh-meta">{{ posts.0.dateFormat }} · {{ posts.0.stats.text }}</div>
@@ -33,7 +33,7 @@
   {% endif %}
 </section>
 <footer class="hh-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Hehome by he0119 · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · Hehome by he0119 · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>

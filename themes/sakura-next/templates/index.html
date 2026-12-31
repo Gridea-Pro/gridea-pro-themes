@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
 {% include "partials/header.html" %}
 <section class="sk-hero">
-  <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+  <h1>{{ site.siteName|default:"知予札记" }}</h1>
   <p>慢读、纸墨、雨天与独立博客之间安静真诚的往来</p>
 </section>
 <main class="sk-wrap">
   {% for post in posts|slice:":4" %}
   <article class="sk-story">
-    {% if loop.index|divisibleby:2 == false %}
+    {% if not forloop.Counter|divisibleby:2 %}
     {% if post.feature %}<div class="sk-story-img"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>{% endif %}
     <div class="sk-story-body">
       <div class="sk-meta">发布于 {{ post.dateFormat }}</div>
@@ -34,7 +34,7 @@
   {% endfor %}
 </main>
 <footer class="sk-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Sakura by Mashiro, Spirit, Louie, Fuzzz · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · Sakura by Mashiro, Spirit, Louie, Fuzzz · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>

@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
 {% include "partials/header.html" %}
 <main class="ez-ez">
   <div class="ez-banner">
-    <strong>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</strong>
+    <strong>{{ site.siteName|default:"知予札记" }}</strong>
     <span>轻盈、舒展、专注阅读</span>
   </div>
   <nav class="ez-tags" aria-label="快捷标签">
@@ -19,7 +19,7 @@
   <section class="ez-list">
     {% for post in posts|slice:":6" %}
     <article class="ez-row">
-      <var>0{{ loop.index }}</var>
+      <var>0{{ forloop.Counter }}</var>
       <div class="ez-rtx">
         <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
         <p>{{ post.abstract }}</p>
@@ -30,7 +30,7 @@
   </section>
 </main>
 <footer class="ez-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Easy by LanGong · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · Easy by LanGong · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>

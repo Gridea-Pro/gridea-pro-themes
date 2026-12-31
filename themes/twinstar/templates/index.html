@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ theme_config.siteName }}</title>
+  <title>{{ site.siteName }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body class="ts-body">
   <header class="ts-topbar">
   <div class="ts-topbar-in">
-    <a class="ts-brand" href="/"><span class="ts-orb-pair" aria-hidden="true"><i></i><i></i></span><span>双星记 · {{ theme_config.siteName }}</span></a>
+    <a class="ts-brand" href="/"><span class="ts-orb-pair" aria-hidden="true"><i></i><i></i></span><span>双星记 · {{ site.siteName }}</span></a>
     <nav class="ts-menu" data-mobile-nav aria-label="主导航">
       {% for menu in menus %}<a href="{{ menu.link }}">{{ menu.name }}</a>{% endfor %}
     </nav>
@@ -37,20 +37,20 @@
   <section class="ts-strip">
     <div class="ts-strip-inner">
       <span class="ts-kicker">对页信流</span>
-      <h1>{{ theme_config.siteName }}</h1>
-      <p class="ts-sub">{{ theme_config.siteDescription }}</p>
+      <h1>{{ site.siteName }}</h1>
+      <p class="ts-sub">{{ site.siteDescription }}</p>
       <div class="ts-day-count">共藏信笺 <b>{{ posts|length }}</b> 封</div>
     </div>
   </section>
   <main class="ts-main">
     <div class="ts-spread">
       {% for post in posts|slice:":4" %}
-      <article class="ts-letter {% if loop.index|divisibleby:2 == false %}is-left{% else %}is-right{% endif %}">
+      <article class="ts-letter {% if not forloop.Counter|divisibleby:2 %}is-left{% else %}is-right{% endif %}">
         {% if post.feature %}
         <figure class="ts-frame"><img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy"></figure>
         {% endif %}
         <div class="ts-letter-body">
-          <div class="ts-stamp"><span>NO.0{{ loop.index }}</span><time>{{ post.dateFormat }}</time></div>
+          <div class="ts-stamp"><span>NO.0{{ forloop.Counter }}</span><time>{{ post.dateFormat }}</time></div>
           <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
           <p>{{ post.abstract }}</p>
           <div class="ts-sign">{% if post.categories %}{{ post.categories.0.name }}{% endif %}</div>
@@ -61,7 +61,7 @@
   </main>
   <footer class="ts-footer">
   <p class="ts-footer-slogan">纸短情长 · 与光影同行</p>
-  <p>{{ theme_config.footerInfo }} · 上游 子青雨 (Twinstar) · 移植 <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></p>
+  <p>{{ site.footerInfo }} · 上游 子青雨 (Twinstar) · 移植 <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></p>
 </footer>
   <script src="/js/main.js" defer></script>
 </body>

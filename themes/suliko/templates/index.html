@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
@@ -11,13 +11,13 @@
 <div class="sk-wrap">
   <div class="sk-head">
     <div class="sk-eyebrow">SULIKO · NOTES</div>
-    <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+    <h1>{{ site.siteName|default:"知予札记" }}</h1>
     <p>慢读、纸墨、雨天与独立博客之间安静真诚的往来。</p>
     <div class="sk-stats"><span>2026 卷</span><span>·</span><span>收录 {{ posts|length }} 篇</span></div>
   </div>
   {% for post in posts|slice:"0:4" %}
   <article class="sk-row">
-    <div class="sk-meta">{{ post.dateFormat }} / {% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</div>
+    <div class="sk-meta">{{ post.dateFormat }} / {{ post.categories.0.name|default:"随笔" }}</div>
     <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
     <p>{{ post.abstract }}</p>
     <div class="sk-more"><a href="{{ post.link }}">阅读全文 →</a></div>
@@ -26,7 +26,7 @@
   <div class="sk-colophon">静水流深 · 写于独立角落</div>
 </div>
 <footer class="sk-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Suliko by George Mamadashvili · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · Suliko by George Mamadashvili · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>
