@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="cf-box">
+  <div class="cf-banner">
+    {% if posts %}<img src="{{ posts.0.feature }}" alt="{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ '知予札记' }}{% endif %}">{% endif %}
+    <div class="cf-scrim"><h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1><p>{% if theme_config and theme_config.siteDescription %}{{ theme_config.siteDescription }}{% else %}{{ "清风徐来，安静记录生活与阅读。" }}{% endif %}</p></div>
+  </div>
+  <div class="cf-pairs">
+    {% macro render_row(row) %}
+    <div class="cf-prow">
+      {% for post in row %}
+      <article class="cf-pcard">
+        <img src="{{ post.feature }}" alt="{{ post.title }}">
+        <div class="cf-pbody"><span class="cf-chip">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span><h3><a href="{{ post.link }}">{{ post.title }}</a></h3><div class="cf-meta">{{ post.dateFormat }}</div></div>
+      </article>
+      {% endfor %}
+    </div>
+    {% endmacro %}
+    {{ render_row(posts|slice:"0:2") }}
+    {{ render_row(posts|slice:"2:4") }}
+  </div>
+</div>
+<footer class="cf-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Chingfung by seahore · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

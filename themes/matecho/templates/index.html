@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<main class="mt-m3">
+  <section class="mt-top">
+    <img src="{{ posts.0.feature }}" alt="{{ posts.0.title }}">
+    <div class="mt-copy">
+      <span class="mt-chip">精选 · MD3</span>
+      <h1><a href="{{ posts.0.link }}">{{ posts.0.title }}</a></h1>
+      <blockquote>{{ posts.0.abstract }}</blockquote>
+      <small class="mt-meta">{{ posts.0.dateFormat }} · {{ posts.0.stats.text }}</small>
+    </div>
+  </section>
+  <dl class="mt-stack">
+    {% for post in posts|slice:"1:4" %}
+    <div class="mt-item">
+      <dt><figure><img src="{{ post.feature }}" alt="{{ post.title }}"></figure></dt>
+      <dd><h3><a href="{{ post.link }}">{{ post.title }}</a></h3><p>{{ post.abstract }}</p><span class="mt-meta">{{ post.dateFormat }}</span></dd>
+    </div>
+    {% endfor %}
+  </dl>
+</main>
+<footer class="mt-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Matecho by Zapic · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

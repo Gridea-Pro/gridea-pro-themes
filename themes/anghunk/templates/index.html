@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="ah-ah">
+  <nav class="ah-rail" aria-label="栏目索引">
+    <b>栏目</b>
+    {% for cat in categories|slice:":6" %}
+    <a href="{{ cat.link }}">{{ cat.name }}</a>
+    {% endfor %}
+    <hr style="border:0;border-top:1px solid var(--border);margin:14px 0;">
+    <small>陈知予 · 暖石色手记</small>
+  </nav>
+  <main class="ah-content">
+    <figure style="margin:0 0 16px;">
+      <img src="{{ posts.0.feature }}" alt="{{ posts.0.title }}">
+    </figure>
+    <table class="ah-tbl">
+      <tbody>
+        {% for post in posts|slice:":5" %}
+        <tr>
+          <td class="ah-date"><time>{{ post.dateFormat }}</time></td>
+          <td><a href="{{ post.link }}">{{ post.title }}</a><p>{{ post.abstract }}</p></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </main>
+</div>
+<footer class="ah-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Anghunk by anghunk · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

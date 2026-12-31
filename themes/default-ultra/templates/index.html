@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>{{ theme_config.siteName }}</title><link rel="stylesheet" href="/styles/main.css"></head>
+<body class="du-body">
+  {% include "partials/header.html" %}
+  <div class="du-grid">
+    <main class="du-main">
+      {% for post in posts|slice:":4" %}
+      <article class="du-post">
+        <h2 class="du-h2"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <div class="du-meta">作者：陈知予 · 时间：{{ post.dateFormat }} · 分类：{% if post.categories %}{{ post.categories.0.name }}{% else %}随笔{% endif %}</div>
+        <p class="du-abs">{{ post.abstract }}</p>
+      </article>
+      {% endfor %}
+    </main>
+    <aside class="du-side">
+      <div class="du-widget">
+        <h3>最新文章</h3>
+        <ul>{% for post in posts|slice:":5" %}<li><a href="{{ post.link }}">{{ post.title }}</a></li>{% endfor %}</ul>
+      </div>
+      <div class="du-widget">
+        <h3>分类</h3>
+        <ul>{% for c in categories|slice:":5" %}<li><a href="{{ c.link }}">{{ c.name }} ({{ c.count }})</a></li>{% endfor %}</ul>
+      </div>
+      <div class="du-widget">
+        <h3>标签</h3>
+        <div class="du-tags">{% for t in tags|slice:":8" %}<a href="{{ t.link }}">{{ t.name }}</a>{% endfor %}</div>
+      </div>
+    </aside>
+  </div>
+  <footer class="site-footer">© 2026 {{ theme_config.siteName }} · Default Ultra by <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
+  <script src="/media/scripts/ui.js"></script>
+</body></html>

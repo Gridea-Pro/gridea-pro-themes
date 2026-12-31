@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>{{ theme_config.siteName }}</title><link rel="stylesheet" href="/styles/main.css"></head>
+<body class="im-body">
+  {% include "partials/header.html" %}
+  <main class="im-wrap">
+    <section class="im-split">
+      <div class="im-split-text">
+        <span class="im-tag">{% if posts.0.categories %}{{ posts.0.categories.0.name }}{% else %}精选{% endif %}</span>
+        <h1><a href="{{ posts.0.link }}">{{ posts.0.title }}</a></h1>
+        <p>{{ posts.0.abstract }}</p>
+        <time>{{ posts.0.dateFormat }} · {{ posts.0.stats.text }}</time>
+      </div>
+      <div class="im-split-img"><img src="{{ posts.0.feature }}" alt="{{ posts.0.title }}"></div>
+    </section>
+    <ol class="im-shelf">
+      {% for post in posts|slice:"1:4" %}
+      <li class="im-card">
+        <figure class="im-fig">
+          <img src="{{ post.feature }}" alt="{{ post.title }}">
+          <figcaption class="im-pad"><time>{{ post.dateFormat }}</time><h3><a href="{{ post.link }}">{{ post.title }}</a></h3><p>{{ post.abstract }}</p></figcaption>
+        </figure>
+      </li>
+      {% endfor %}
+    </ol>
+  </main>
+  <footer class="site-footer">© 2026 {{ theme_config.siteName }} · IMDWQ 2026 by <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
+  <script src="/media/scripts/ui.js"></script>
+</body></html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<main class="bu-wrap">
+  <div class="bu-top"><b>FRUCTOSE LITE</b> · <span>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</span></div>
+  {% macro render_row(row) %}
+  <table class="bu-grid">
+    <tr>
+      {% for post in row %}
+      <td>
+        <img src="{{ post.feature }}" alt="{{ post.title }}">
+        <div class="bu-pad">
+          <em>{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</em>
+          <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+          <blockquote>{{ post.abstract }}</blockquote>
+          <small class="bu-meta">{{ post.dateFormat }}</small>
+        </div>
+      </td>
+      {% endfor %}
+    </tr>
+  </table>
+  {% endmacro %}
+  {{ render_row(posts|slice:"0:2") }}
+  {{ render_row(posts|slice:"2:4") }}
+</main>
+<footer class="bu-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Fructose Lite by Stapx Steve [林槐] · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

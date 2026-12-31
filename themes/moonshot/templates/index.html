@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<section class="ms-sky">
+  <blockquote class="ms-epi"><strong>月相日志</strong> — {% if theme_config and theme_config.siteDescription %}{{ theme_config.siteDescription }}{% else %}{{ "在安静的夜色里记录文字与星光。" }}{% endif %}</blockquote>
+  <article class="ms-orb">
+    <section class="ms-orb-t">
+      <mark class="ms-mtag">FEATURED</mark>
+      <h1><a href="{{ posts.0.link }}">{{ posts.0.title }}</a></h1>
+      <p>{{ posts.0.abstract }}</p>
+      <time class="ms-meta">{{ posts.0.dateFormat }} · {{ posts.0.stats.text }}</time>
+    </section>
+    <figure class="ms-orb-i"><img src="{{ posts.0.feature }}" alt="{{ posts.0.title }}"></figure>
+  </article>
+  <section class="ms-moons">
+    {% for post in posts|slice:"1:4" %}
+    <article class="ms-mcard"><figure><img src="{{ post.feature }}" alt="{{ post.title }}"><figcaption><time class="ms-meta">{{ post.dateFormat }}</time><h3><a href="{{ post.link }}">{{ post.title }}</a></h3></figcaption></figure></article>
+    {% endfor %}
+  </section>
+</section>
+<footer class="ms-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Moonshot by acumina · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

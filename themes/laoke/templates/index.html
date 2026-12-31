@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<main class="lk-paper">
+  <hgroup class="lk-mh"><h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1><p>素纸、墨痕与慢节奏的长短句。</p></hgroup>
+  <table class="lk-rows">
+    <tbody>
+      {% for post in posts|slice:":7" %}
+      <tr>
+        <td class="lk-d">{{ post.dateFormat }}</td>
+        <td class="lk-t"><a href="{{ post.link }}">{{ post.title }}</a><p>{{ post.abstract }}</p></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</main>
+<footer class="lk-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · LaoKe by zlemoni · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

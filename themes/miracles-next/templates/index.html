@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<section class="mr-mr">
+  <div class="mr-split">
+    <div class="mr-main">
+      <article class="mr-feat">
+        <img src="{{ posts.0.feature }}" alt="{{ posts.0.title }}">
+        <div class="mr-fpad"><em>MIRACLES · 书页志</em><h1><a href="{{ posts.0.link }}">{{ posts.0.title }}</a></h1><p>{{ posts.0.abstract }}</p></div>
+      </article>
+    </div>
+    <div class="mr-side">
+      {% for post in posts|slice:"1:5" %}
+      <div class="mr-sitem"><time>{{ post.dateFormat }}</time><h4><a href="{{ post.link }}">{{ post.title }}</a></h4></div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="mr-bar">
+    {% for post in posts|slice:"5:8" %}
+    <span class="mr-bitem"><a href="{{ post.link }}">{{ post.title }}</a></span>
+    {% endfor %}
+  </div>
+</section>
+<footer class="mr-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Miracles by Eltrac · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

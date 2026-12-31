@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<section class="gf-page">
+  <hgroup class="gf-hd">
+    <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+    <p>{% if theme_config and theme_config.siteDescription %}{{ theme_config.siteDescription }}{% else %}{{ "温暖克制的琥珀色文字空间。" }}{% endif %}</p>
+  </hgroup>
+  <article class="gf-lead">
+    <img src="{{ posts.0.feature }}" alt="{{ posts.0.title }}">
+    <div class="gf-lbox">
+      <span class="gf-chip">{% if posts.0.categories %}{{ posts.0.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span>
+      <h2><a href="{{ posts.0.link }}">{{ posts.0.title }}</a></h2>
+      <p>{{ posts.0.abstract }}</p>
+    </div>
+  </article>
+  <ol class="gf-ol">
+    {% for post in posts|slice:"1:6" %}
+    <li><time>{{ post.dateFormat }}</time><h3><a href="{{ post.link }}">{{ post.title }}</a></h3><span>{{ post.stats.text }}</span></li>
+    {% endfor %}
+  </ol>
+</section>
+<footer class="gf-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Garfield Next by 森木志 · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>
