@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ theme_config.siteName }} · Ideaflow</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="ifw-body">
+  {% include "partials/header.html" %}
+  <div class="ifw-container">
+    {% for post in posts|slice:":1" %}
+    <header class="ifw-split-hero">
+      <div class="ifw-hero-text">
+        <span class="ifw-kicker">FEATURED ESSAY</span>
+        <h1><a href="{{ post.link }}">{{ post.title }}</a></h1>
+        <p>{{ post.abstract }}</p>
+        <div class="ifw-hero-cta"><a href="{{ post.link }}">阅读全文 →</a><time>{{ post.dateFormat }}</time></div>
+      </div>
+      <div class="ifw-hero-visual"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>
+    </header>
+    {% endfor %}
+    <section class="ifw-grid">
+      {% for post in posts|slice:"1:5" %}
+      <article class="ifw-tile">
+        <img src="{{ post.feature }}" alt="{{ post.title }}">
+        <div class="ifw-tile-body">
+          <time>{{ post.dateFormat }}</time>
+          <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          <p>{{ post.abstract }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+  </div>
+  <footer class="ifw-footer"><span>© 2026 知予札记 · 思流</span><span>theme-Ideaflow · GPL-3.0 · 陈知予 (Chloe)</span></footer>
+  
+<script>
+window.__SEARCH_INDEX__ = [
+  {% for p in posts %}
+  {"title": "{{ p.title | escapejs }}", "link": "{{ p.link }}", "date": "{{ p.dateFormat }}"}{% if not loop.last %},{% endif %}
+  {% endfor %}
+];
+</script>
+<script src="/js/main.js" defer></script>
+
+</body>
+</html>

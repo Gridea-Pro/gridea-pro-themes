@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<main class="pm-vox">
+  <hgroup class="pm-st"><h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1><p>共 {{ posts|length }} 篇 · {{ categories|length }} 分类 · {{ tags|length }} 标签</p></hgroup>
+  {% macro render_row(row) %}
+  <section class="pm-vrow">
+    {% for post in row %}
+    <figure class="pm-vtile" style="margin:0 2% 0 0;">
+      <img src="{{ post.feature }}" alt="{{ post.title }}">
+      <figcaption><span>{{ post.dateFormat }}</span><h3><a href="{{ post.link }}">{{ post.title }}</a></h3></figcaption>
+    </figure>
+    {% endfor %}
+  </section>
+  {% endmacro %}
+  {{ render_row(posts|slice:"0:3") }}
+  {{ render_row(posts|slice:"3:6") }}
+</main>
+<footer class="pm-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · PureMC by JiuXia2025 · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

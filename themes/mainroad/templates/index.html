@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ theme_config.siteName }} · Mainroad</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="mr-body">
+  <div class="mr-frame">
+    {% include "partials/header.html" %}
+    <div class="mr-main-grid">
+      <main class="mr-feed">
+        {% for post in posts|slice:":4" %}
+        <article class="mr-post">
+          <img class="mr-thumb" src="{{ post.feature }}" alt="{{ post.title }}">
+          <div class="mr-post-copy">
+            <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+            <div class="mr-meta">{{ post.dateFormat }} · 陈知予</div>
+            <p>{{ post.abstract }}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </main>
+      <aside class="mr-sidebar">
+        <div class="mr-box">
+          <h4>近期文章</h4>
+          <ul>{% for post in posts|slice:"4:8" %}<li><a href="{{ post.link }}">{{ post.title }}</a></li>{% endfor %}</ul>
+        </div>
+        <div class="mr-box">
+          <h4>专栏分类</h4>
+          <div class="mr-tags">{% for cat in categories|slice:":6" %}<a href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</div>
+        </div>
+      </aside>
+    </div>
+    <footer class="mr-footer"><span>© 2026 知予札记 · 主干道</span><span>theme-mainroad · GPL-2.0 · 陈知予 (Chloe)</span></footer>
+  </div>
+  
+<script>
+window.__SEARCH_INDEX__ = [
+  {% for p in posts %}
+  {"title": "{{ p.title | escapejs }}", "link": "{{ p.link }}", "date": "{{ p.dateFormat }}"}{% if not loop.last %},{% endif %}
+  {% endfor %}
+];
+</script>
+<script src="/js/main.js" defer></script>
+
+</body>
+</html>

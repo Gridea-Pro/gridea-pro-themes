@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ theme_config.siteName }} — 纸页</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  
+</head>
+<body class="theme-simpleprower">
+
+{% include 'partials/header.html' %}
+<div class="sp-sheet">
+  <div class="sp-grid">
+    <div class="sp-primary">
+      {% for post in posts %}{% if loop.index <= 6 %}
+      <article class="sp-post">
+        {% if post.feature %}<div class="sp-thumb"><a href="{{ post.link }}"><img src="{{ post.feature }}" alt="{{ post.title }}"></a></div>{% endif %}
+        <div class="sp-body">
+          <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          <p class="sp-meta">{{ post.dateFormat }} · {{ post.stats.text }}{% if post.categories %} · {{ post.categories.0.name }}{% endif %}</p>
+          <p class="sp-excerpt">{{ post.abstract }}</p>
+        </div>
+      </article>
+      {% endif %}{% endfor %}
+      <div class="sp-pagination"><a href="/blog">更多文章 »</a></div>
+    </div>
+    <aside class="sp-sidebar">
+      <section class="sp-widget">
+        <h3>关于本站</h3>
+        <p>{{ theme_config.siteDescription }}</p>
+      </section>
+      <section class="sp-widget">
+        <h3>文章分类</h3>
+        <ul>
+          {% for cat in categories %}<li><a href="{{ cat.link }}">{{ cat.name }}</a><span>({{ cat.count }})</span></li>{% endfor %}
+        </ul>
+      </section>
+      <section class="sp-widget">
+        <h3>近期更新</h3>
+        <ul>
+          {% for post in posts %}{% if loop.index <= 5 %}<li><a href="{{ post.link }}">{{ post.title }}</a></li>{% endif %}{% endfor %}
+        </ul>
+      </section>
+      <section class="sp-widget">
+        <h3>标签云</h3>
+        <div class="sp-tags">{% for tag in tags %}<a href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+      </section>
+    </aside>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="ftr-inner">
+    <p>{{ theme_config.footerInfo|default:theme_config.siteName }}</p>
+    <p class="ftr-credit">Theme <strong>SimplePrower 纸页</strong> · Upstream by CHN-STUDENT (MIT) · Ported by <a href="https://chloe-card.vercel.app/" target="_blank" rel="noopener">陈知予 (Chloe)</a></p>
+  </div>
+</footer>
+<script src="/media/scripts/theme.js"></script>
+</body>
+</html>

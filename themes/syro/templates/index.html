@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<main class="sy-wrap">
+  {% for post in posts|slice:":4" %}
+  <article class="sy-node">
+    <span class="sy-tag-lbl">[LOG // {{ post.dateFormat }}]</span>
+    <h2 style="margin:2px 0 6px;font-size:18px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+    {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+    <p style="margin:0;font-size:13px;">{{ post.abstract }}</p>
+  </article>
+  {% endfor %}
+</main>
+<footer class="sy-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Syro by 0xsyr0 · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

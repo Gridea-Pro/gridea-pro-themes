@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="mw-wrap">
+  <div class="mw-mast">
+    <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+    <p>一页素纸，数行短句，安静记录慢生活的切片。</p>
+  </div>
+  {% for post in posts|slice:"0:4" %}
+  <article class="mw-item">
+    <div class="mw-meta">{{ post.dateFormat }} — {% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</div>
+    <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+    <p>{{ post.abstract }}</p>
+  </article>
+  {% endfor %}
+  <nav class="mw-pager" aria-label="分页">
+    <span>← 上一页</span>
+    <a href="/blog/">阅读更多文章 →</a>
+  </nav>
+</div>
+<footer class="mw-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Minimalist WP by Jose Guerra · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

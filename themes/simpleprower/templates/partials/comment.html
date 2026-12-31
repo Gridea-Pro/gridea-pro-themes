@@ -1,0 +1,72 @@
+{% if commentSetting and commentSetting.showComment %}
+<section class="comments-panel comments-simpleprower" id="comments" aria-label="评论区">
+  <h2 class="comments-heading">留言与回应</h2>
+  {% set _platform = commentSetting.commentPlatform|default:''|lower %}
+  {% if _platform == 'waline' %}
+    {% if commentSetting.serverURLs %}
+      <div id="waline-mount"></div>
+      <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+      <script type="module">
+        import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+        const wlInstance = init({
+          el: '#waline-mount',
+          serverURL: '{{ commentSetting.serverURLs|escapejs }}',
+          dark: 'html[data-theme="dark"]',
+          lang: 'zh-CN',
+        });
+        new MutationObserver(() => {
+          if (wlInstance && typeof wlInstance.update === 'function') wlInstance.update();
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      </script>
+    {% else %}
+      <p class="comment-setup-hint">当前已选择 Waline v3，请在后台填写 <code>serverURLs</code> 后即可启用实时评论。</p>
+    {% endif %}
+  {% elif _platform == 'twikoo' %}
+    {% if commentSetting.envId %}
+      <div id="twikoo"></div>
+      <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js"></script>
+      <script>
+        twikoo.init({ envId: '{{ commentSetting.envId|escapejs }}', el: '#twikoo' });
+        new MutationObserver(() => {
+          const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+          const el = document.getElementById('twikoo');
+          if (el) el.setAttribute('data-theme', dark ? 'dark' : 'light');
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      </script>
+    {% else %}
+      <p class="comment-setup-hint">当前已选择 Twikoo，请在后台填写 <code>envId</code> 后即可启用实时评论。</p>
+    {% endif %}
+  {% elif _platform == 'giscus' %}
+    {% if commentSetting.repo %}
+      <div id="giscus-mount"></div>
+      <script>
+        (function(){
+          const getTheme = () => document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          const s = document.createElement('script');
+          s.src = 'https://giscus.app/client.js';
+          s.setAttribute('data-repo', '{{ commentSetting.repo|escapejs }}');
+          s.setAttribute('data-repo-id', '{{ commentSetting.repoId|default:""|escapejs }}');
+          s.setAttribute('data-category', '{{ commentSetting.category|default:""|escapejs }}');
+          s.setAttribute('data-category-id', '{{ commentSetting.categoryId|default:""|escapejs }}');
+          s.setAttribute('data-mapping', 'pathname');
+          s.setAttribute('data-theme', getTheme());
+          s.setAttribute('data-lang', 'zh-CN');
+          s.crossOrigin = 'anonymous';
+          s.async = true;
+          document.getElementById('giscus-mount').appendChild(s);
+          new MutationObserver(() => {
+            const iframe = document.querySelector('iframe.giscus-frame');
+            if (iframe && iframe.contentWindow) {
+              iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: getTheme() } } }, 'https://giscus.app');
+            }
+          }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        })();
+      </script>
+    {% else %}
+      <p class="comment-setup-hint">当前已选择 Giscus，请在后台填写仓库参数后即可启用 GitHub Discussions 评论。</p>
+    {% endif %}
+  {% else %}
+    <p class="comment-setup-hint">尚未启用评论平台，可在后台配置 Waline v3、Twikoo 或 Giscus。</p>
+  {% endif %}
+</section>
+{% endif %}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="qw-wrap">
+  <div class="qw-tbl">
+    <main class="qw-cell-main">
+      {% for post in posts|slice:":4" %}
+      <article class="qw-qcard">
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+        <h2 style="margin:0 0 4px;font-size:20px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+        <div class="qw-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+        <p style="margin:0;">{{ post.abstract }}</p>
+      </article>
+      {% endfor %}
+    </main>
+    <aside class="qw-cell-side">
+      <div class="qw-qside"><h3>编者按</h3><p class="qw-meta" style="margin:0;">慢读、纸墨、雨天与独立博客之间安静真诚的往来。</p></div>
+      <div class="qw-qside"><h3>文章分类</h3>{% for cat in categories|slice:":6" %}<div style="margin-bottom:6px;"><a href="{{ cat.link }}">{{ cat.name }}</a></div>{% endfor %}</div>
+      <div class="qw-qside"><h3>标签索引</h3>{% for tag in tags|slice:":8" %}<a class="qw-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+    </aside>
+  </div>
+</div>
+<footer class="qw-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Quillwork by thisismyurl · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

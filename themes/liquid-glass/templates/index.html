@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>{{ theme_config.siteName }} · Liquid Glass</title><link rel="stylesheet" href="/styles/main.css"></head>
+<body class="lg-body">{% include "partials/header.html" %}
+<main class="lg-wall">
+  <section class="lg-intro">
+    <h1>慢读、暮色与液态玻璃纸页</h1>
+    <p>{{ theme_config.siteDescription }}</p>
+  </section>
+  <section class="lg-stack">
+    {% for post in posts|slice:":3" %}
+    <article class="lg-glass-card">
+      <img src="{{ post.feature }}" alt="{{ post.title }}">
+      <div class="lg-glass-copy">
+        <time>{{ post.dateFormat }}</time>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p>{{ post.abstract }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+</main>
+<footer class="lg-footer"><span>© 2026 Liquid Glass · 知予札记</span><span>theme-liquid-glass · GPL-3.0 · 陈知予 (Chloe)</span></footer>
+
+<script>
+window.__SEARCH_INDEX__ = [
+  {% for p in posts %}
+  {"title": "{{ p.title | escapejs }}", "link": "{{ p.link }}", "date": "{{ p.dateFormat }}"}{% if not loop.last %},{% endif %}
+  {% endfor %}
+];
+</script>
+<script src="/js/main.js" defer></script>
+</body></html>

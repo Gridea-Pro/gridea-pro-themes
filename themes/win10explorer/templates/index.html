@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>{{ theme_config.siteName }}</title><link rel="stylesheet" href="/styles/main.css"></head>
+<body class="w10-body">
+  {% include "partials/header.html" %}
+  <div class="w10-frame">
+    <aside class="w10-tree">
+      <div class="w10-tree-title">快速访问</div>
+      <ul>
+        <li class="active"><a href="/">全部文章 ({{ posts|length }})</a></li>
+        <li><a href="/archives/">时间归档</a></li>
+        <li><a href="/categories/">分类目录</a></li>
+        <li><a href="/tags/">标签索引</a></li>
+        <li><a href="/memos/">随记文档</a></li>
+        <li><a href="/links/">友情链接</a></li>
+        <li><a href="/pages/about/">关于此站</a></li>
+        <li><a href="/pages/guestbook/">留言板</a></li>
+      </ul>
+      <div class="w10-tree-title" style="margin-top:16px;">分类文件夹</div>
+      <ul>
+        {% for c in categories|slice:":5" %}<li><a href="{{ c.link }}">{{ c.name }} ({{ c.count }})</a></li>{% endfor %}
+      </ul>
+    </aside>
+    <main class="w10-pane">
+      <table class="w10-table">
+        <thead><tr><th>名称</th><th>分类</th><th>修改日期</th><th>阅读</th></tr></thead>
+        <tbody>
+        {% for post in posts|slice:":7" %}
+        <tr>
+          <td class="w10-name-cell"><img src="{{ post.feature }}" alt="{{ post.title }}"><a href="{{ post.link }}">{{ post.title }}</a></td>
+          <td>{% if post.categories %}{{ post.categories.0.name }}{% else %}随笔{% endif %}</td>
+          <td>{{ post.dateFormat }}</td>
+          <td>{{ post.stats.text }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </main>
+  </div>
+  <footer class="site-footer">{{ posts|length }} 个项目 · © 2026 {{ theme_config.siteName }} · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
+  <script src="/media/scripts/ui.js"></script>
+</body></html>

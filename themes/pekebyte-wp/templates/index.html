@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="pk-wrap">
+  <div class="pk-intro">
+    <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+    <p>清透岩灰单栏卡片流，记录慢读、器物与独立博客的日常。</p>
+  </div>
+  {% for post in posts|slice:"0:4" %}
+  <article class="pk-card">
+    <div class="pk-top"><span class="pk-pill">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span>{{ post.dateFormat }} · {{ post.stats.text }}</div>
+    <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+    <p>{{ post.abstract }}</p>
+  </article>
+  {% endfor %}
+</div>
+<footer class="pk-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Pekebyte One by Jeffrey van Rossum · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

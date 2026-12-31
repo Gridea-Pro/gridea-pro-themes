@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>{{ theme_config.siteName }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="dx-body">
+  {% include "partials/header.html" %}
+  <div class="dx-container">
+    <main class="dx-main">
+      <div class="dx-featured-pair">
+        {% for post in posts|slice:":2" %}
+        <a class="dx-feat-card" href="{{ post.link }}">
+          <img src="{{ post.feature }}" alt="{{ post.title }}">
+          <div class="dx-feat-overlay">
+            <span class="dx-pill">精选</span>
+            <h2>{{ post.title }}</h2>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+      <section class="dx-list-panel">
+        <div class="dx-panel-head"><span>最新发布</span><small>共 {{ posts|length }} 篇</small></div>
+        {% for post in posts|slice:"2:7" %}
+        <article class="dx-row">
+          <div class="dx-thumb"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>
+          <div class="dx-row-info">
+            <div class="dx-row-top">
+              <span class="dx-cat">{% if post.categories %}{{ post.categories.0.name }}{% else %}随笔{% endif %}</span>
+              <time>{{ post.dateFormat }}</time>
+            </div>
+            <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+            <p>{{ post.abstract }}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </section>
+    </main>
+    <aside class="dx-sidebar">
+      <div class="dx-box">
+        <h4>站点公告</h4>
+        <p class="dx-notice">{{ theme_config.siteDescription }}</p>
+      </div>
+      <div class="dx-box">
+        <h4>近期文章</h4>
+        <ul class="dx-mini-list">
+          {% for post in posts|slice:":5" %}<li><a href="{{ post.link }}">{{ post.title }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      <div class="dx-box">
+        <h4>常用标签</h4>
+        <div class="dx-tags">{% for t in tags|slice:":10" %}<a href="{{ t.link }}">{{ t.name }}</a>{% endfor %}</div>
+      </div>
+    </aside>
+  </div>
+  <footer class="site-footer">© 2026 {{ theme_config.siteName }} · DUX Modernized by <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
+  <script src="/media/scripts/ui.js"></script>
+</body>
+</html>

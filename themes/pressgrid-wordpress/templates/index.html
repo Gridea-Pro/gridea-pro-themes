@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="pg-mast">
+  <div class="pg-edition">PRESSGRID DAILY &nbsp;|&nbsp; 2026 年 12 月</div>
+  <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+</div>
+<div class="pg-grid">
+  <div class="pg-col-lead">
+    <div class="pg-kicker">头版 · LEAD</div>
+    <img src="{{ posts.0.feature }}" alt="{{ posts.0.title }}">
+    <h2><a href="{{ posts.0.link }}">{{ posts.0.title }}</a></h2>
+    <p>{{ posts.0.abstract }}</p>
+  </div>
+  <div class="pg-col-mid">
+    <div class="pg-kicker">专栏 · COLUMNS</div>
+    {% for post in posts|slice:"1:4" %}
+    <div class="pg-brief">
+      <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+      <div class="pg-m">{{ post.dateFormat }}</div>
+      <p>{{ post.abstract }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="pg-col-side">
+    <div class="pg-kicker">简讯 · INDEX</div>
+    {% for post in posts|slice:"3:7" %}
+    <div class="pg-line"><a href="{{ post.link }}">{{ post.title }}</a><span>{{ post.dateFormat }}</span></div>
+    {% endfor %}
+  </div>
+</div>
+<footer class="pg-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · PressGrid by Stanchev Digital · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

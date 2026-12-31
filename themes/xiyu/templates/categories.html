@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分类 · {{ theme_config.siteName }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <header class="xy-nav">
+  <div class="xy-nav-inner">
+    <a class="xy-brand" href="/"><span class="xy-isle" aria-hidden="true">屿</span><span>{{ theme_config.siteName }}</span></a>
+    <nav class="xy-links" data-mobile-nav aria-label="主导航">
+      {% for menu in menus %}<a href="{{ menu.link }}">{{ menu.name }}</a>{% endfor %}
+    </nav>
+    <div class="xy-tools">
+      <button type="button" class="icon-btn" data-search-open aria-label="搜索文章" title="搜索"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg></button>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="切换明暗主题" title="切换主题"><svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      <button type="button" class="icon-btn mobile-menu-btn" data-menu-toggle aria-label="打开菜单" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+    </div>
+  </div>
+</header>
+<dialog id="search-modal" class="search-dialog" aria-label="站内搜索">
+  <div class="search-box">
+    <div class="search-row">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+      <input type="search" placeholder="搜索文章标题或摘要…" aria-label="搜索文章">
+      <button type="button" class="icon-btn" data-search-close aria-label="关闭搜索">×</button>
+    </div>
+    <ul class="search-results" data-search-results>
+      {% for post in posts|slice:":12" %}
+      <li data-search-item><a href="{{ post.link }}"><span>{{ post.title }}</span><time>{{ post.dateFormat }}</time></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</dialog>
+  <main class="subpage-shell">
+    <section class="page-intro"><h1>分类</h1><p>按主题整理的专栏索引。</p></section>
+<div class="category-grid">{% for cat in categories %}<a class="category-card" href="{{ cat.link }}"><strong>{{ cat.name }}</strong><span>{{ cat.count }} 篇</span></a>{% endfor %}</div>
+  </main>
+  <footer class="xy-footer">
+  <div class="xy-footer-inner">
+    <p>{{ theme_config.footerInfo }}</p>
+    <p>熹屿 Xiyu · 上游 拥抱日出 · 移植 <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></p>
+  </div>
+</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

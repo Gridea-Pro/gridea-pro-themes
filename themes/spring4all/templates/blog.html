@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-color-scheme="light" data-theme-key="spring4all-mode" data-theme-modes="light,dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ "文章 · " }}{{ (site.siteName|default:"春野") }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="sp-wrap"><section class="sp-hero">
+      <div>
+        <span class="sp-eyebrow"><span class="sp-brand-dot"></span><span>专栏与长文笔记</span></span>
+        <h1>在缓慢的阅读里，留住值得重逢的句子</h1>
+        <p>{{ site.siteDescription|default:"专注内容、清晰导航、舒适阅读的中文独立博客空间。" }}</p>
+        <div class="sp-btn-row">
+          <a class="sp-btn-primary" href="/blog/">浏览全部文章</a>
+          <a href="/archives/" style="font-size:14px;font-weight:600;color:var(--green)">查看归档 →</a>
+        </div>
+      </div>
+      {% set feat = posts[0] %}
+      <a class="sp-featured-card" href="{% if feat %}{% if feat.link %}{{ feat.link }}{% else %}/post/{{ feat.fileName }}/{% endif %}{% else %}{{ '/blog/' }}{% endif %}">
+        <div class="sp-orbit-ring" aria-hidden="true"></div>
+        <div class="sp-featured-meta"><span>精选推荐</span><span>ISSUE 01</span></div>
+        <h2>{% if feat %}{{ feat.title }}{% else %}{{ "雨天午后的慢读练习" }}{% endif %}</h2>
+        <div class="sp-featured-meta"><span>{% if feat %}{{ feat.category }}{% else %}{{ "慢读札记" }}{% endif %}</span><span>{% if feat %}{{ feat.dateFormat|default:feat.date }}{% else %}{{ "2026-12-23" }}{% endif %}</span></div>
+      </a>
+    </section>
+
+    <div class="sp-topic-rail">
+      <a href="/blog/"><strong>全部专栏</strong><small>{{ posts | length }} 篇文章</small></a>
+      {% for cat in categories|slice:":4" %}
+      <a href="/category/{{ cat.slug }}/"><strong>{{ cat.name }}</strong><small>{{ cat.count|default:0 }} 篇</small></a>
+      {% endfor %}
+    </div>
+
+    <div class="sp-grid">
+      <section>
+        {% for p in posts %}
+        <article class="sp-post-row">
+          <div class="sp-post-body">
+            <div class="sp-post-label"><span>{{ p.category|default:"随笔" }}</span><span style="color:var(--muted);font-weight:400">{{ p.dateFormat|default:p.date }}</span></div>
+            <h2><a href="{% if p.link %}{{ p.link }}{% else %}/post/{{ p.fileName }}/{% endif %}">{{ p.title }}</a></h2>
+            <p>{{ p.abstract|default:"" }}</p>
+          </div>
+          {% if p.feature %}
+          <a class="sp-post-thumb" href="{% if p.link %}{{ p.link }}{% else %}/post/{{ p.fileName }}/{% endif %}"><img src="{{ p.feature }}" alt="{{ p.title }}" loading="lazy"></a>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </section>
+      <aside>
+        <div class="sp-community-box">
+          <span class="sp-eyebrow">关于本站</span>
+          <h3>与远方站长真诚往来</h3>
+          <p>欢迎订阅 RSS、逛逛友链，或在留言板聊起某篇具体文章。</p>
+          <a href="/guestbook/" style="font-size:13px;font-weight:700;color:var(--green)">前往留言板 →</a>
+        </div>
+        <div style="border-top:1px solid var(--line);padding-top:18px">
+          <h3 style="font-size:14px;margin:0 0 12px">常用标签</h3>
+          <div class="sp-tag-list">{% for tag in tags %}<a href="/tag/{{ tag.slug }}/"># {{ tag.name }}</a>{% endfor %}</div>
+        </div>
+      </aside>
+    </div></main>
+  <footer class="sp-footer">
+    <div class="sp-wrap sp-footer-inner">
+      <span>{{ site.footerInfo|default:"© 2026 陈知予 (Chloe)" }}</span>
+      <span>春野 Spring4All · 移植自 dyc87112/halo-theme-spring4all (MIT) · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></span>
+    </div>
+  </footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

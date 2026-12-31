@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="hl-wrap">
+  <div class="hl-cols">
+    <div class="hl-main">
+      {% for post in posts|slice:"0:4" %}
+      <article class="hl-post">
+        <span class="hl-mark">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <div class="hl-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+        <p>{{ post.abstract }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <aside class="hl-side">
+      <div class="hl-note">
+        <strong>荧光便签</strong>
+        <p>把值得反复重读的段落标出来，留给以后那个慢一点的自己。</p>
+      </div>
+      <div class="hl-sbox">
+        <div class="hl-st">文章分类</div>
+        {% for cat in categories|slice:":5" %}<a class="hl-sl" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}
+      </div>
+    </aside>
+  </div>
+</div>
+<footer class="hl-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Highlight by Abdullah AL Imran · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

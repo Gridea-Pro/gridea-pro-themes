@@ -1,0 +1,208 @@
+{# sagittarius — 主题化原生评论组件 (Waline v3 / Twikoo / Giscus) #}
+{% set cs = commentSetting %}
+{% set platform = cs.commentPlatform|default:"" | lower %}
+{% set has_waline = platform == "waline" and cs.serverURLs %}
+{% set has_twikoo = platform == "twikoo" and cs.envId %}
+{% set has_giscus = platform == "giscus" and cs.repo %}
+
+<style data-comment-theme="sagittarius">
+  .sagittarius-comments {
+    margin-top: 2.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid #dfe6ef;
+    color: #1c2633;
+  }
+  .sagittarius-comments-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0 0 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #1c2633;
+  }
+  .sagittarius-comment-hint {
+    padding: 1rem 1.25rem;
+    border-radius: 14px;
+    border: 1px dashed #dfe6ef;
+    background: #ffffff;
+    color: #607085;
+    font-size: 0.92rem;
+    line-height: 1.75;
+  }
+
+  /* Waline v3 主题定制 */
+  #sagittarius-waline {
+    --waline-font-size: 15px;
+    --waline-white: #ffffff;
+    --waline-light-grey: #607085;
+    --waline-dark-grey: #1c2633;
+    --waline-color: #1c2633;
+    --waline-bg-color: #ffffff;
+    --waline-bg-color-light: #f3f6fa;
+    --waline-bg-color-hover: #e8f0fe;
+    --waline-border-color: #dfe6ef;
+    --waline-theme-color: #2563eb;
+    --waline-active-color: #2563eb;
+    --waline-border: 1px solid #dfe6ef;
+  }
+  #sagittarius-waline .wl-panel,
+  #sagittarius-waline .wl-card {
+    background: #ffffff;
+    border-radius: 14px;
+    border-color: #dfe6ef;
+  }
+  #sagittarius-waline .wl-btn.primary {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
+    border-radius: 14px;
+  }
+  #sagittarius-waline .wl-header input {
+    color: #1c2633;
+  }
+
+  /* Twikoo 主题定制 */
+  #sagittarius-twikoo .tk-input,
+  #sagittarius-twikoo .tk-comment {
+    background: #ffffff;
+    border: 1px solid #dfe6ef;
+    border-radius: 14px;
+    color: #1c2633;
+  }
+  #sagittarius-twikoo .tk-submit.el-button--primary {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
+    border-radius: 14px;
+  }
+  #sagittarius-twikoo .tk-meta-input,
+  #sagittarius-twikoo .tk-content {
+    color: #1c2633;
+  }
+
+  /* Giscus 容器 */
+  #sagittarius-giscus {
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  /* 深色模式同步覆盖 */
+  html[data-theme="dark"] .sagittarius-comments {
+    border-top-color: #283446;
+    color: #eef3f8;
+  }
+  html[data-theme="dark"] .sagittarius-comments-title {
+    color: #eef3f8;
+  }
+  html[data-theme="dark"] .sagittarius-comment-hint {
+    border-color: #283446;
+    background: #171f2b;
+    color: #93a3b8;
+  }
+  html[data-theme="dark"] #sagittarius-waline {
+    --waline-white: #171f2b;
+    --waline-light-grey: #93a3b8;
+    --waline-dark-grey: #eef3f8;
+    --waline-color: #eef3f8;
+    --waline-bg-color: #171f2b;
+    --waline-bg-color-light: #0f141b;
+    --waline-bg-color-hover: #192847;
+    --waline-border-color: #283446;
+    --waline-theme-color: #6ea0ff;
+    --waline-active-color: #6ea0ff;
+    --waline-border: 1px solid #283446;
+  }
+  html[data-theme="dark"] #sagittarius-waline .wl-panel,
+  html[data-theme="dark"] #sagittarius-waline .wl-card {
+    background: #171f2b;
+    border-color: #283446;
+  }
+  html[data-theme="dark"] #sagittarius-twikoo .tk-input,
+  html[data-theme="dark"] #sagittarius-twikoo .tk-comment {
+    background: #171f2b;
+    border-color: #283446;
+    color: #eef3f8;
+  }
+</style>
+
+<section class="sagittarius-comments" id="comments" aria-label="评论区">
+  <h2 class="sagittarius-comments-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>留言交流</span>
+  </h2>
+
+  {% if has_waline %}
+  <div id="sagittarius-waline"></div>
+  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+  <script type="module">
+    import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+    const isDark = () => document.documentElement.getAttribute("data-theme") === "dark"
+      || document.documentElement.getAttribute("data-color-scheme") === "dark"
+      || document.documentElement.classList.contains("dark");
+    const walineInst = init({
+      el: "#sagittarius-waline",
+      serverURL: "{{ cs.serverURLs | escapejs }}",
+      path: window.location.pathname,
+      lang: "zh-CN",
+      dark: isDark()
+    });
+    const obs = new MutationObserver(() => {
+      if (walineInst && typeof walineInst.update === "function") {
+        walineInst.update({ dark: isDark() });
+      }
+    });
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-color-scheme", "class"] });
+  </script>
+  {% elif has_twikoo %}
+  <div id="sagittarius-twikoo"></div>
+  <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js" defer></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.twikoo) {
+        window.twikoo.init({
+          envId: "{{ cs.envId | escapejs }}",
+          el: "#sagittarius-twikoo",
+          path: window.location.pathname,
+          lang: "zh-CN"
+        });
+      }
+    });
+  </script>
+  {% elif has_giscus %}
+  <div id="sagittarius-giscus"></div>
+  <script>
+    (function () {
+      const isDark = () => document.documentElement.getAttribute("data-theme") === "dark"
+        || document.documentElement.getAttribute("data-color-scheme") === "dark"
+        || document.documentElement.classList.contains("dark");
+      const script = document.createElement("script");
+      script.src = "https://giscus.app/client.js";
+      script.async = true;
+      script.crossOrigin = "anonymous";
+      script.setAttribute("data-repo", "{{ cs.repo | escapejs }}");
+      script.setAttribute("data-repo-id", "{{ cs.repoId|default:'' | escapejs }}");
+      script.setAttribute("data-category", "{{ cs.category|default:'Announcements' | escapejs }}");
+      script.setAttribute("data-category-id", "{{ cs.categoryId|default:'' | escapejs }}");
+      script.setAttribute("data-mapping", "pathname");
+      script.setAttribute("data-lang", "zh-CN");
+      script.setAttribute("data-theme", isDark() ? "dark_dimmed" : "light");
+      document.getElementById("sagittarius-giscus").appendChild(script);
+      const obs = new MutationObserver(() => {
+        const frame = document.querySelector("iframe.giscus-frame");
+        if (frame && frame.contentWindow) {
+          frame.contentWindow.postMessage(
+            { giscus: { setConfig: { theme: isDark() ? "dark_dimmed" : "light" } } },
+            "https://giscus.app"
+          );
+        }
+      });
+      obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-color-scheme", "class"] });
+    })();
+  </script>
+  {% else %}
+  <div class="sagittarius-comment-hint">
+    尚未配置评论服务。请在 Gridea Pro 后台「评论设置」中填入 Waline（<code>serverURLs</code>）、Twikoo（<code>envId</code>）或 Giscus 参数，保存后此区域将自动启用原生评论交互。
+  </div>
+  {% endif %}
+</section>

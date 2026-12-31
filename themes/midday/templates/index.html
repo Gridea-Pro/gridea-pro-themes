@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="my-shell">
+  <div class="my-cols">
+    <aside class="my-rail">
+      <div class="my-rail-tag">MIDDAY · JOURNAL</div>
+      <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+      <p>午夜蓝侧栏与绯红竖线，保留利落清晰的独立博客阅读节奏。</p>
+      <div class="my-rail-nav">
+        {% for cat in categories|slice:":5" %}
+        <a href="{{ cat.link }}">{{ cat.name }}</a>
+        {% endfor %}
+      </div>
+    </aside>
+    <div class="my-feed">
+      {% for post in posts|slice:"0:4" %}
+      <article class="my-item">
+        <div class="my-imeta">{{ post.dateFormat }} · {% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</div>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p>{{ post.abstract }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<footer class="my-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Midday by LebCit · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

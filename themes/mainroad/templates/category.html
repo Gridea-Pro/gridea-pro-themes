@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ category.name }} · {{ theme_config.siteName }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="mr-body">
+  {% include "partials/header.html" %}
+  <main class="mr-sub-main">
+    <h1 class="mr-sub-title">分类：{{ category.name }}</h1>
+        <ul class="mr-archive-list">
+          {% for post in posts %}<li><time>{{ post.dateFormat }}</time><a href="{{ post.link }}">{{ post.title }}</a></li>{% endfor %}
+        </ul>
+    
+  </main>
+  <footer class="mr-footer">
+    <span>© 2026 {{ theme_config.siteName }}</span>
+    <span>移植自 <a href="https://github.com/liuchangfitcloud/theme-mainroad" target="_blank" rel="noopener">mainroad</a> · 陈知予 (Chloe)</span>
+  </footer>
+  
+<script>
+window.__SEARCH_INDEX__ = [
+  {% for p in posts %}
+  {"title": "{{ p.title | escapejs }}", "link": "{{ p.link }}", "date": "{{ p.dateFormat }}"}{% if not loop.last %},{% endif %}
+  {% endfor %}
+];
+</script>
+<script src="/js/main.js" defer></script>
+
+</body>
+</html>

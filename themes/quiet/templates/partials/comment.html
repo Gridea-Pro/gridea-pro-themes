@@ -1,0 +1,234 @@
+<section class="qt-comments" id="comments" aria-label="评论区">
+  <div class="qt-comments-head">
+    <h2 class="qt-comments-title">评论交流</h2>
+    <p class="qt-comments-sub">欢迎围绕文章中的具体细节留下想法。</p>
+  </div>
+
+  <style>
+    .qt-comments {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #e7e5e4;
+    }
+    .qt-comments-head {
+      margin-bottom: 1.5rem;
+    }
+    .qt-comments-title {
+      font-size: 1.25rem;
+      margin: 0 0 .35rem;
+      color: #1c1917;
+    }
+    .qt-comments-sub {
+      font-size: .92rem;
+      color: #78716c;
+      margin: 0;
+    }
+    .qt-comment-hint {
+      padding: 1rem 1.2rem;
+      border-radius: 10px;
+      border: 1px dashed #e7e5e4;
+      background: #ffffff;
+      color: #78716c;
+      font-size: .92rem;
+    }
+
+    /* Waline v3 theme overrides — Quiet */
+    :root {
+      --waline-font-size: 0.95rem;
+      --waline-white: #ffffff;
+      --waline-light-grey: #78716c;
+      --waline-dark-grey: #1c1917;
+      --waline-theme-color: #2563eb;
+      --waline-active-color: #2563eb;
+      --waline-color: #1c1917;
+      --waline-bg-color: #fafaf9;
+      --waline-bg-color-light: #ffffff;
+      --waline-bg-color-hover: #ffffff;
+      --waline-border-color: #e7e5e4;
+      --waline-border: 1px solid #e7e5e4;
+      --waline-info-bg-color: #ffffff;
+      --waline-info-color: #78716c;
+      --waline-box-shadow: none;
+    }
+    .wl-panel, .wl-card-item {
+      border-radius: 10px;
+      border-color: #e7e5e4;
+      background: #ffffff;
+    }
+    .wl-btn.primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      border-radius: calc(10px - 2px);
+    }
+
+    /* Twikoo theme overrides — Quiet */
+    #twikoo .tk-input,
+    #twikoo .tk-meta-input input,
+    #twikoo textarea {
+      background: #ffffff;
+      border: 1px solid #e7e5e4;
+      border-radius: 10px;
+      color: #1c1917;
+    }
+    #twikoo .tk-submit {
+      background: #2563eb;
+      border-color: #2563eb;
+      border-radius: calc(10px - 2px);
+    }
+    #twikoo .tk-comment {
+      border-top: 1px solid #e7e5e4;
+      padding-top: 1rem;
+    }
+
+    /* Dark mode overrides — Quiet */
+    html[data-theme="dark"] .qt-comments,
+    html[data-color-scheme="dark"] .qt-comments {
+      border-top-color: #2e2d29;
+    }
+    html[data-theme="dark"] .qt-comments-title,
+    html[data-color-scheme="dark"] .qt-comments-title {
+      color: #f5f5f4;
+    }
+    html[data-theme="dark"] .qt-comments-sub,
+    html[data-color-scheme="dark"] .qt-comments-sub {
+      color: #a8a29e;
+    }
+    html[data-theme="dark"] .qt-comment-hint,
+    html[data-color-scheme="dark"] .qt-comment-hint {
+      border-color: #2e2d29;
+      background: #1f1f1c;
+      color: #a8a29e;
+    }
+    html[data-theme="dark"],
+    html[data-color-scheme="dark"] {
+      --waline-white: #1f1f1c;
+      --waline-light-grey: #a8a29e;
+      --waline-dark-grey: #f5f5f4;
+      --waline-theme-color: #60a5fa;
+      --waline-active-color: #60a5fa;
+      --waline-color: #f5f5f4;
+      --waline-bg-color: #141413;
+      --waline-bg-color-light: #1f1f1c;
+      --waline-bg-color-hover: #1f1f1c;
+      --waline-border-color: #2e2d29;
+      --waline-border: 1px solid #2e2d29;
+      --waline-info-bg-color: #1f1f1c;
+      --waline-info-color: #a8a29e;
+    }
+    html[data-theme="dark"] .wl-panel,
+    html[data-color-scheme="dark"] .wl-panel,
+    html[data-theme="dark"] .wl-card-item,
+    html[data-color-scheme="dark"] .wl-card-item {
+      border-color: #2e2d29;
+      background: #1f1f1c;
+    }
+    html[data-theme="dark"] #twikoo .tk-input,
+    html[data-color-scheme="dark"] #twikoo .tk-input,
+    html[data-theme="dark"] #twikoo .tk-meta-input input,
+    html[data-color-scheme="dark"] #twikoo .tk-meta-input input,
+    html[data-theme="dark"] #twikoo textarea,
+    html[data-color-scheme="dark"] #twikoo textarea {
+      background: #1f1f1c;
+      border-color: #2e2d29;
+      color: #f5f5f4;
+    }
+    html[data-theme="dark"] #twikoo .tk-comment,
+    html[data-color-scheme="dark"] #twikoo .tk-comment {
+      border-top-color: #2e2d29;
+    }
+  </style>
+
+  {% set comment_platform = commentSetting.commentPlatform|lower %}
+  {% if commentSetting.showComment and comment_platform == 'waline' %}
+    {% if commentSetting.serverURLs %}
+      <div id="waline"></div>
+      <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+      <script type="module">
+        import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+        const isDark = () =>
+          document.documentElement.getAttribute('data-theme') === 'dark' ||
+          document.documentElement.getAttribute('data-color-scheme') === 'dark';
+        const walineInst = init({
+          el: '#waline',
+          serverURL: '{{ commentSetting.serverURLs|escapejs }}',
+          lang: 'zh-CN',
+          dark: isDark(),
+          pageview: false,
+          comment: true,
+        });
+        const mo = new MutationObserver(() => {
+          if (walineInst && typeof walineInst.update === 'function') {
+            walineInst.update({ dark: isDark() });
+          }
+        });
+        mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-color-scheme'] });
+      </script>
+    {% else %}
+      <p class="qt-comment-hint">尚未配置 Waline 服务端地址（serverURLs），请在 Gridea Pro 后台评论设置中填写。</p>
+    {% endif %}
+  {% elif commentSetting.showComment and comment_platform == 'twikoo' %}
+    {% if commentSetting.envId %}
+      <div id="twikoo"></div>
+      <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js" defer></script>
+      <script>
+        window.addEventListener('DOMContentLoaded', () => {
+          if (window.twikoo) {
+            window.twikoo.init({
+              envId: '{{ commentSetting.envId|escapejs }}',
+              el: '#twikoo',
+              lang: 'zh-CN'
+            });
+          }
+        });
+      </script>
+    {% else %}
+      <p class="qt-comment-hint">尚未配置 Twikoo 环境 ID（envId），请在 Gridea Pro 后台评论设置中填写。</p>
+    {% endif %}
+  {% elif commentSetting.showComment and comment_platform == 'giscus' %}
+    {% if commentSetting.repo %}
+      <div id="giscus-container"></div>
+      <script>
+        (function () {
+          const container = document.getElementById('giscus-container');
+          const currentTheme = () =>
+            (document.documentElement.getAttribute('data-theme') === 'dark' ||
+             document.documentElement.getAttribute('data-color-scheme') === 'dark')
+              ? 'dark_dimmed' : 'light';
+          const script = document.createElement('script');
+          script.src = 'https://giscus.app/client.js';
+          script.setAttribute('data-repo', '{{ commentSetting.repo|escapejs }}');
+          script.setAttribute('data-repo-id', '{{ commentSetting.repoId|default:""|escapejs }}');
+          script.setAttribute('data-category', '{{ commentSetting.category|default:"Announcements"|escapejs }}');
+          script.setAttribute('data-category-id', '{{ commentSetting.categoryId|default:""|escapejs }}');
+          script.setAttribute('data-mapping', 'pathname');
+          script.setAttribute('data-strict', '0');
+          script.setAttribute('data-reactions-enabled', '1');
+          script.setAttribute('data-emit-metadata', '0');
+          script.setAttribute('data-input-position', 'bottom');
+          script.setAttribute('data-theme', currentTheme());
+          script.setAttribute('data-lang', 'zh-CN');
+          script.crossOrigin = 'anonymous';
+          script.async = true;
+          container.appendChild(script);
+          const syncGiscus = () => {
+            const iframe = document.querySelector('iframe.giscus-frame');
+            if (iframe && iframe.contentWindow) {
+              iframe.contentWindow.postMessage(
+                { giscus: { setConfig: { theme: currentTheme() } } },
+                'https://giscus.app'
+              );
+            }
+          };
+          new MutationObserver(syncGiscus).observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme', 'data-color-scheme']
+          });
+        })();
+      </script>
+    {% else %}
+      <p class="qt-comment-hint">尚未配置 Giscus 仓库（repo），请在 Gridea Pro 后台评论设置中填写。</p>
+    {% endif %}
+  {% else %}
+    <p class="qt-comment-hint">评论系统尚未启用。可在 Gridea Pro 后台配置 Waline v3、Twikoo 或 Giscus。</p>
+  {% endif %}
+</section>

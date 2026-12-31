@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<section class="ab-banner">
+  <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+  <p>唯品秀风格个人前端与生活札记 · 记录设计与日常</p>
+</section>
+<div class="ab-wrap">
+  <div class="ab-tbl">
+    <main class="ab-cell-main">
+      {% for post in posts|slice:":4" %}
+      <article class="ab-art">
+        {% if post.feature %}<div class="ab-art-pic"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>{% endif %}
+        <div class="ab-art-txt">
+          <h2 style="margin:0 0 6px;font-size:17px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+          <div class="ab-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+          <p style="margin:0;font-size:13.5px;">{{ post.abstract }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </main>
+    <aside class="ab-cell-side">
+      <div class="ab-art-side"><h3>站长寄语</h3><p class="ab-meta" style="margin:0;">保持好奇，认真排版每一篇文章。</p></div>
+      <div class="ab-art-side"><h3>归档与分类</h3>{% for cat in categories|slice:":6" %}<a class="ab-chip" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</div>
+      <div class="ab-art-side"><h3>友链客厅</h3>{% for lk in links|slice:":4" %}<div style="margin-bottom:5px;font-size:13px;"><a href="{% if lk.siteLink %}{{ lk.siteLink }}{% else %}{{ lk.url }}{% endif %}">{% if lk.siteName %}{{ lk.siteName }}{% else %}{{ lk.name }}{% endif %}</a></div>{% endfor %}</div>
+    </aside>
+  </div>
+</div>
+<footer class="ab-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Art Blog by weipxiu · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

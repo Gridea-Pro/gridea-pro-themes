@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>{{ theme_config.siteName }} · Earthquake</title><link rel="stylesheet" href="/styles/main.css"></head>
+<body class="eq-body">{% include "partials/header.html" %}
+<main class="eq-wrap">
+  {% for post in posts|slice:":1" %}
+  <header class="eq-lead">
+    <div class="eq-lead-txt"><span class="eq-tag">FEATURED · {{ post.dateFormat }}</span><h1><a href="{{ post.link }}">{{ post.title }}</a></h1><p>{{ post.abstract }}</p></div>
+    <img src="{{ post.feature }}" alt="{{ post.title }}">
+  </header>
+  {% endfor %}
+  <section class="eq-ruled">
+    {% for post in posts|slice:"1:5" %}
+    <article class="eq-row">
+      <div class="eq-num">0{{ loop.index }}</div>
+      <div class="eq-body-txt"><h2><a href="{{ post.link }}">{{ post.title }}</a></h2><p>{{ post.abstract }}</p></div>
+      <img src="{{ post.feature }}" alt="{{ post.title }}">
+    </article>
+    {% endfor %}
+  </section>
+</main>
+<footer class="eq-footer"><span>© 2026 Earthquake · 知予札记</span><span>theme-earthquake · GPL-3.0 · 陈知予 (Chloe)</span></footer>
+<script>window.__SEARCH_INDEX__ = [{% for p in posts %}{"title":"{{ p.title | escapejs }}","link":"{{ p.link }}","date":"{{ p.dateFormat }}"}{% if not loop.last %},{% endif %}{% endfor %}];</script>
+<script src="/js/main.js" defer></script></body></html>

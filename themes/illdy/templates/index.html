@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<section class="il-hero">
+  <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+  <p>慢读、纸墨、雨天与独立博客之间安静真诚的往来</p>
+</section>
+<main class="il-wrap">
+  <div class="il-trio">
+    {% for post in posts|slice:":3" %}
+    <div class="il-trio-cell">
+      <article class="il-tile">
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+        <div class="il-tile-pad">
+          <h2 style="margin:0 0 4px;font-size:15px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+          <div class="il-meta">{{ post.dateFormat }}</div>
+        </div>
+      </article>
+    </div>
+    {% endfor %}
+  </div>
+  {% for post in posts|slice:"3:6" %}
+  <article class="il-strip">
+    <h3 style="margin:0 0 4px;font-size:16px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h3>
+    <div class="il-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+    <p style="margin:0;">{{ post.abstract }}</p>
+  </article>
+  {% endfor %}
+</main>
+<footer class="il-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Illdy by ColorlibHQ · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

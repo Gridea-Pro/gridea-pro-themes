@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="mz-wrap">
+  <div class="mz-tbl">
+    <main class="mz-cell-main">
+      {% for post in posts|slice:":4" %}
+      <article class="mz-card-post">
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+        <div class="mz-card-pad">
+          <h2 style="margin:0 0 4px;font-size:18px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+          <div class="mz-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+          <p style="margin:0;">{{ post.abstract }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </main>
+    <aside class="mz-cell-side">
+      <div class="mz-side-w"><h3>个人简介</h3><p class="mz-meta" style="margin:0;">陈知予 (Chloe) · 喜欢安静阅读与排版。</p></div>
+      <div class="mz-side-w"><h3>文章分类</h3>{% for cat in categories|slice:":6" %}<a class="mz-chip" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</div>
+      <div class="mz-side-w"><h3>热门标签</h3>{% for tag in tags|slice:":10" %}<a class="mz-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+    </aside>
+  </div>
+</div>
+<footer class="mz-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Mizuki by wananOwO · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

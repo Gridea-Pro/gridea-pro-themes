@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="mv-lay">
+  <div class="mv-feed">
+    {% for post in posts|slice:":3" %}
+    <section class="mv-cardm">
+      <div class="mv-pic"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>
+      <div class="mv-txt"><span class="mv-chip">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span><h3><a href="{{ post.link }}">{{ post.title }}</a></h3><p>{{ post.abstract }}</p><small class="mv-meta">{{ post.dateFormat }}</small></div>
+    </section>
+    {% endfor %}
+  </div>
+  <aside class="mv-rail">
+    <div class="mv-box"><b>知予札记</b><p>陈知予 (Chloe) 的轻量博客角落。</p></div>
+    <div class="mv-box"><b>标签云</b><div>{% for tg in tags|slice:":8" %}<span class="mv-chip" style="margin-bottom:5px;">{{ tg.name }}</span>{% endfor %}</div></div>
+  </aside>
+</div>
+<footer class="mv-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · MioV4 by 鼠子(ShuShuicu) · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

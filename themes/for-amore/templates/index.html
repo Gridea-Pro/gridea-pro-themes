@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<main class="fa-mag">
+  <div class="fa-split">
+    <figure class="fa-lead">
+      <img src="{{ posts.0.feature }}" alt="{{ posts.0.title }}">
+      <figcaption>
+        <span class="fa-chip">封面故事</span>
+        <h1><a href="{{ posts.0.link }}">{{ posts.0.title }}</a></h1>
+        <p>{{ posts.0.abstract }}</p>
+      </figcaption>
+    </figure>
+    <aside class="fa-rail">
+      <h2>近期精读</h2>
+      <ul>
+        {% for post in posts|slice:"1:5" %}
+        <li>
+          <time>{{ post.dateFormat }}</time>
+          <h4><a href="{{ post.link }}">{{ post.title }}</a></h4>
+        </li>
+        {% endfor %}
+      </ul>
+    </aside>
+  </div>
+  <div class="fa-trio">
+    {% for post in posts|slice:"5:8" %}
+    <section class="fa-mini">
+      <img src="{{ post.feature }}" alt="{{ post.title }}">
+      <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+    </section>
+    {% endfor %}
+  </div>
+</main>
+<footer class="fa-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · For Amore by Amore · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

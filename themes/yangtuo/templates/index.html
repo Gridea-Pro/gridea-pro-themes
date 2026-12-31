@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ theme_config.siteName }} — 羊驼</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  
+</head>
+<body class="theme-yangtuo">
+
+{% include 'partials/header.html' %}
+<div class="yt-split">
+  <aside class="yt-brand-col">
+    <div class="yt-brand-box">
+      <div class="yt-avatar" aria-hidden="true">知</div>
+      <h1>{{ theme_config.siteName }}</h1>
+      <p>{{ theme_config.siteDescription }}</p>
+      <div class="yt-pill-nav">
+        {% for menu in menus %}<a href="{{ menu.link }}">{{ menu.name }}</a>{% endfor %}
+      </div>
+      <div class="yt-brand-stats">
+        <span>{{ posts|length }} 篇</span>
+        <span>·</span>
+        <span>{{ categories|length }} 分类</span>
+      </div>
+    </div>
+  </aside>
+  <div class="yt-content-col">
+    {% for post in posts %}{% if loop.first %}
+    <section class="yt-section-pinned">
+      <span class="yt-sec-label">PINNED</span>
+      <article class="yt-lead-card">
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+        <div class="yt-lead-info">
+          <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          <p>{{ post.abstract }}</p>
+          <div class="yt-tag-row">
+            <span class="yt-date">{{ post.dateFormat }}</span>
+            {% for tag in post.tags %}<a class="yt-tag" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}
+          </div>
+        </div>
+      </article>
+    </section>
+    {% endif %}{% endfor %}
+    <section class="yt-section-recent">
+      <span class="yt-sec-label">RECENT POSTS</span>
+      {% for post in posts %}{% if not loop.first and loop.index <= 5 %}
+      <article class="yt-post-row">
+        <div class="yt-post-main">
+          <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+          <p>{{ post.abstract }}</p>
+          <div class="yt-tag-row">
+            <span class="yt-date">{{ post.dateFormat }} · {{ post.stats.text }}</span>
+            {% if post.categories %}<a class="yt-cat-pill" href="{{ post.categories.0.link }}">{{ post.categories.0.name }}</a>{% endif %}
+          </div>
+        </div>
+        {% if post.feature %}<img class="yt-row-thumb" src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      </article>
+      {% endif %}{% endfor %}
+    </section>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="ftr-inner">
+    <p>{{ theme_config.footerInfo|default:theme_config.siteName }}</p>
+    <p class="ftr-credit">Theme <strong>Yangtuo 羊驼</strong> · Upstream by wangbuhui (MIT) · Ported by <a href="https://chloe-card.vercel.app/" target="_blank" rel="noopener">陈知予 (Chloe)</a></p>
+  </div>
+</footer>
+<script src="/media/scripts/theme.js"></script>
+</body>
+</html>

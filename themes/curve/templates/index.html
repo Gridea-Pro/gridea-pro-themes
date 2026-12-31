@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="cv-wrap">
+  <div class="cv-top-strip">
+    <div class="cv-hello">你好，这里是 <b>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</b></div>
+    <div class="cv-sub">记录慢读、器物与独立博客的日常切片</div>
+  </div>
+  <div class="cv-cols">
+    <div class="cv-left">
+      <div class="cv-grid">
+        {% macro render_row(row) %}
+        <div class="cv-row">
+          {% for post in row %}
+          <div class="cv-item">
+            <div class="cv-item-in">
+              <img src="{{ post.feature }}" alt="{{ post.title }}">
+              <div class="cv-itxt">
+                <div class="cv-icat">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</div>
+                <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+                <div class="cv-idate">{{ post.dateFormat }}</div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endmacro %}
+        {{ render_row(posts|slice:"0:2") }}
+        {{ render_row(posts|slice:"2:4") }}
+      </div>
+    </div>
+    <div class="cv-right">
+      <div class="cv-me">
+        <div class="cv-me-tag">CURVE</div>
+        <div class="cv-me-name">陈知予 (Chloe)</div>
+        <p>纸墨、雨天与安静真诚的文字往来。</p>
+      </div>
+      <div class="cv-catbox">
+        <div class="cv-ct">分类归档</div>
+        {% for cat in categories|slice:":5" %}
+        <div class="cv-crow"><span>{{ cat.name }}</span><span>{% if cat.count %}{{ cat.count }}{% else %}{{ 2 }}{% endif %}</span></div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="cv-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Curve by imsyy / deershark · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="kz-wrap">
+  <div class="kz-tbl">
+    <aside class="kz-cell-left">
+      <div class="kz-rail">
+        <div class="kz-rail-title">{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</div>
+        <div class="kz-meta">慢读、纸墨、雨天与独立博客</div>
+        <nav>
+          <a href="/">首页</a><a href="/blog">文章</a><a href="/archives">归档</a><a href="/tags">标签</a><a href="/links">友链</a><a href="/pages/about">关于</a><a href="/pages/guestbook">留言</a>
+        </nav>
+        <div style="margin-top:12px;">
+          <button class="kz-tool-btn" data-theme-toggle style="margin-left:0;">亮/暗</button>
+          <button class="kz-tool-btn" data-search-open>搜索</button>
+        </div>
+      </div>
+    </aside>
+    <main class="kz-cell-right">
+      {% for post in posts|slice:":4" %}
+      <article class="kz-post">
+        {% if post.feature %}<div class="kz-pic"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>{% endif %}
+        <div class="kz-txt">
+          <h2 style="margin:0 0 4px;font-size:17px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+          <div class="kz-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+          <p style="margin:0;font-size:13px;">{{ post.abstract }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </main>
+  </div>
+</div>
+<footer class="kz-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Kizumi by 松坂有希 · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

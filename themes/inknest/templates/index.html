@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-color-scheme="light" data-default-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ site.siteName|default:"知予札记" }} — InkNest</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="in-body">
+  {% include "partials/header.html" %}
+  <section class="in-hero">
+    {% for p in posts %}{% if loop.first and p.feature %}<img class="in-hero-bg" src="{{ p.feature }}" alt="{{ site.siteName }}" />{% endif %}{% endfor %}
+    <div class="in-hero-scrim"></div>
+    <div class="in-hero-content">
+      <span class="in-hero-kicker">INKNEST · EDITORIAL JOURNAL</span>
+      <h1 class="in-hero-title">{{ site.siteName|default:"知予札记" }}</h1>
+      <p class="in-hero-sub">{{ site.siteDescription|default:"慢读、暖纸、雨天与独立博客之间安静真诚的往来。" }}</p>
+    </div>
+  </section>
+  <main class="in-main">
+    <div class="in-wrap">
+      <div class="in-section-bar"><h2>近期文章</h2><span>共 {{ posts|length }} 篇 · 慢慢读</span></div>
+      <div class="in-mag-grid">
+        {% for p in posts %}{% if loop.index <= 4 %}
+        <article class="in-mag-card">
+          <a class="in-mag-cover" href="{{ p.link }}">{% if p.feature %}<img src="{{ p.feature }}" alt="{{ p.title }}" loading="lazy" />{% endif %}</a>
+          <div class="in-mag-body">
+            <span class="in-cat">{{ p.category|default:"随笔" }}</span>
+            <h3 class="in-mag-title"><a href="{{ p.link }}">{{ p.title }}</a></h3>
+            <p class="in-mag-excerpt">{{ p.abstract }}</p>
+            <div class="in-mag-meta"><time>{{ p.dateFormat }}</time><span>{{ p.readingTime|default:"4 分钟" }}</span></div>
+          </div>
+        </article>
+        {% endif %}{% endfor %}
+      </div>
+    </div>
+  </main>
+  {% include "partials/footer.html" %}
+</body>
+</html>

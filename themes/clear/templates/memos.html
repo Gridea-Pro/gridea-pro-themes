@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-theme-key="clear-theme-mode" data-theme-modes="light,dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ "随记 · " }}{{ (site.siteName|default:"知予札记") }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="clear-shell--single"><section class="clear-article">
+    <h1>日常随记</h1>
+    <div id="clear-memos-list">{% for m in memos %}<div class="clear-memo-item"><div class="clear-card-meta"><span>{{ m.date }}</span></div><p>{{ m.content }}</p></div>{% endfor %}</div>
+    <script>fetch("/assets/data/moments.json").then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.items)return;const box=document.getElementById("clear-memos-list");if(box&&!box.children.length){box.innerHTML=d.items.map(i=>`<div class="clear-memo-item"><div class="clear-card-meta"><span>${i.date}</span></div><p>${i.content}</p></div>`).join("");}}).catch(()=>{});</script>
+  </section></main>
+  <footer class="clear-footer">
+    <div class="clear-footer-inner">
+      <span>{{ site.footerInfo|default:"© 2026 陈知予 (Chloe)" }}</span>
+      <span>清简 Clear · 移植自 imasheep4869/halo-theme-clear (MIT) · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></span>
+    </div>
+  </footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<section class="az-box">
+  <figure class="az-hero" style="margin:0 0 18px;">
+    <img src="{{ posts.0.feature }}" alt="{{ posts.0.title }}">
+    <figcaption><mark>AMAZA · 2026</mark><h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1><p>{% if theme_config and theme_config.siteDescription %}{{ theme_config.siteDescription }}{% else %}{{ "慢读、纸墨、雨天与独立博客。" }}{% endif %}</p></figcaption>
+  </figure>
+  <dl class="az-pairs">
+    {% macro render_row(row) %}
+    <section class="az-prow">
+      {% for post in row %}
+      <dd class="az-cardx"><img src="{{ post.feature }}" alt="{{ post.title }}"><h3><a href="{{ post.link }}">{{ post.title }}</a></h3><time class="az-meta">{{ post.dateFormat }}</time></dd>
+      {% endfor %}
+    </section>
+    {% endmacro %}
+    {{ render_row(posts|slice:"0:2") }}
+    {{ render_row(posts|slice:"2:4") }}
+  </dl>
+</section>
+<footer class="az-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Amaze by spiritree · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<section class="ar-ar">
+  <div class="ar-banner">
+    <div class="ar-bt"><span>ARIA · 咏叹调</span><h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1><p>书写属于自己的篇章。</p></div>
+  </div>
+  <ol class="ar-list">
+    {% for post in posts|slice:":3" %}
+    <li>
+      <figure><img src="{{ post.feature }}" alt="{{ post.title }}"></figure>
+      <div class="ar-c"><h2><a href="{{ post.link }}">{{ post.title }}</a></h2><p>{{ post.abstract }}</p><small class="ar-meta">{{ post.dateFormat }} · {% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</small></div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+<footer class="ar-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Aria by Siphils · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

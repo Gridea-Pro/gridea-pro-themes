@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="rs-wrap">
+  <div class="rs-cols">
+    <div class="rs-main">
+      <div class="rs-shuo"><strong>说说 · </strong>午后窗边有风吹过书页，先泡一杯热茶，再慢慢读完剩下两章。</div>
+      {% for post in posts|slice:"0:4" %}
+      <article class="rs-post">
+        <div class="rs-meta"><span class="rs-cat">[{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}]</span>{{ post.dateFormat }}</div>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p>{{ post.abstract }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <aside class="rs-side">
+      <div class="rs-sbox">
+        <div class="rs-st">关于站长</div>
+        <p style="margin:0;font-size:12.5px;color:var(--muted);">陈知予 (Chloe) · 保留经典中文独立博客的说说与文章双栏节奏。</p>
+      </div>
+      <div class="rs-sbox">
+        <div class="rs-st">文章分类</div>
+        {% for cat in categories|slice:":5" %}<a class="rs-sl" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}
+      </div>
+    </aside>
+  </div>
+</div>
+<footer class="rs-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Rising by Rising Sun · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

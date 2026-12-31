@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="fm-shell">
+  <div class="fm-top">
+    <div class="fm-top-kicker">EDITION · FICTIONEER</div>
+    <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+    <p>慢读、纸墨、雨天与独立博客之间安静真诚的往来。</p>
+  </div>
+  {% for post in posts|slice:"0:4" %}
+  <article class="fm-chapter">
+    <div class="fm-ch-meta">{{ post.dateFormat }} · {% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</div>
+    <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+    <p>{{ post.abstract }}</p>
+  </article>
+  {% endfor %}
+</div>
+<footer class="fm-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Fictioneer Minimalist by Tetrakern · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-color-scheme="light" data-default-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ site.siteName|default:"知予札记" }} — Quiet</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="qt-body">
+  {% include "partials/header.html" %}
+  <main class="qt-container">
+    <section class="qt-intro">
+      <div>
+        <h1>{{ site.siteName|default:"知予札记" }}</h1>
+        <p>{{ site.siteDescription|default:"慢读、暖纸、雨天与独立博客之间安静真诚的往来。" }}</p>
+      </div>
+      <div class="qt-intro-note">{{ posts|length }} 篇文章 · {{ categories|length }} 个专栏</div>
+    </section>
+    <div class="qt-layout">
+      <section class="qt-stream" aria-label="文章列表">
+        {% for p in posts %}{% if loop.index <= 4 %}
+        <article class="qt-entry">
+          <div>
+            <span class="qt-entry-cat">{{ p.category|default:"随笔" }}</span>
+            <h2 class="qt-entry-title"><a href="{{ p.link }}">{{ p.title }}</a></h2>
+            <p class="qt-entry-desc">{{ p.abstract }}</p>
+            <div class="qt-entry-meta"><time>{{ p.dateFormat }}</time><span>{{ p.readingTime|default:"4 分钟阅读" }}</span></div>
+          </div>
+          {% if p.feature %}<a class="qt-entry-thumb" href="{{ p.link }}"><img src="{{ p.feature }}" alt="{{ p.title }}" loading="lazy" /></a>{% endif %}
+        </article>
+        {% endif %}{% endfor %}
+      </section>
+      <aside class="qt-aside" aria-label="侧栏信息">
+        <div class="qt-widget">
+          <div class="qt-profile">
+            {% if site.avatar %}<img class="qt-avatar" src="{{ site.avatar }}" alt="{{ site.author }}" />{% endif %}
+            <div><strong>{{ site.author|default:"陈知予 (Chloe)" }}</strong><span>长期写作者 / 独立博客读者</span></div>
+          </div>
+          <p style="margin:0;font-size:0.86rem;color:var(--qt-text-2);">{{ site.footerInfo|default:"以缓慢的阅读节奏，留住独立网络里值得重逢的句子。" }}</p>
+        </div>
+        <div class="qt-widget">
+          <h3 class="qt-widget-title">分类目录</h3>
+          <ul class="qt-cat-list">
+            {% for c in categories %}<li><a href="{{ c.link }}"><span>{{ c.name }}</span><span>{{ c.count|default:2 }}</span></a></li>{% endfor %}
+          </ul>
+        </div>
+        <div class="qt-widget">
+          <h3 class="qt-widget-title">常用标签</h3>
+          <div class="qt-chip-row">
+            {% for t in tags %}{% if loop.index <= 10 %}<a class="qt-chip" href="{{ t.link }}"># {{ t.name }}</a>{% endif %}{% endfor %}
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  {% include "partials/footer.html" %}
+</body>
+</html>

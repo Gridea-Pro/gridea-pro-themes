@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<main class="db-wrap">
+  <section style="background:var(--accent-soft);border:1px dashed var(--accent);border-radius:10px;padding:14px 18px;margin-bottom:16px;text-align:center;"><strong>本季拼布 · 知予札记</strong><div class="db-meta" style="margin:2px 0 0;">每一篇文章都是一块温暖的节日拼布，记录日常与传统</div></section>
+  <div class="db-quilt">
+    <div class="db-qcol">
+      {% for post in posts|slice:":3" %}
+      <article class="db-patch">
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+        <div class="db-ppad">
+          <h2 style="margin:0 0 4px;font-size:17px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+          <div class="db-meta">{{ post.dateFormat }}</div>
+          <p style="margin:0;font-size:13px;">{{ post.abstract }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="db-qcol">
+      {% for post in posts|slice:"3:6" %}
+      <article class="db-patch" style="border-top-color:#0284c7;">
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+        <div class="db-ppad">
+          <h2 style="margin:0 0 4px;font-size:17px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+          <div class="db-meta">{{ post.dateFormat }}</div>
+          <p style="margin:0;font-size:13px;">{{ post.abstract }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</main>
+<footer class="db-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Daybunting by Faisal Ahammad · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

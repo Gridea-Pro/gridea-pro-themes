@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ theme_config.siteName|default:'知予札记' }}</title>
+  <meta name="description" content="{{ site.customConfig.siteDescription|default:site.siteDescription|default:'缓慢记录、阅读与城市散步。' }}">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('higan-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var mode = saved || (prefersDark ? 'dark' : 'light');
+        if ('data-color-scheme' === 'class') {
+          if (mode === 'dark') document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.setAttribute('data-color-scheme', mode);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="hg-page">
+    {% include "partials/header.html" %}
+    <main class="hg-main">
+      <section class="hg-about">
+        <p>{{ site.customConfig.siteDescription|default:'生死为此岸，留白为彼岸。这里是陈知予的纯文本缓慢写作索引，没有冗余装饰，只留日期、标题与真诚的对话。' }}</p>
+      </section>
+      <section class="hg-writing" aria-label="文章列表">
+        <h2 class="hg-h2">Writing</h2>
+        <ul class="hg-post-list">
+          {% for post in posts %}
+          <li>
+            <time datetime="{{ post.dateFormat|default:post.date }}">{{ post.dateFormat|default:post.date }}</time>
+            <a href="{{ post.link }}">{{ post.title }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      <section class="hg-projects">
+        <h2 class="hg-h2">Notes &amp; Index</h2>
+        <div class="hg-mini-row">
+          {% for post in posts|slice:":3" %}
+          <a href="{{ post.link }}" class="hg-mini-card">
+            {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+            <span>{{ post.title }}</span>
+          </a>
+          {% endfor %}
+        </div>
+      </section>
+    </main>
+    <footer class="hg-footer"><span>彼岸 · 缓慢写作索引</span><a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
+  </div>
+  <script src="/js/main.js"></script>
+</body>
+</html>

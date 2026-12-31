@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ theme_config.siteName|default:'知予札记' }}</title>
+  <meta name="description" content="{{ site.customConfig.siteDescription|default:site.siteDescription|default:'慢读、纸墨、雨天与独立博客之间安静真诚的往来。' }}">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('github-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var mode = saved || (prefersDark ? 'dark' : 'light');
+        if ('data-theme' === 'class') {
+          if (mode === 'dark') document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', mode);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="gh-wrap">
+    <div class="gh-layout">
+      <aside class="gh-profile">
+        <div class="gh-avatar">C</div>
+        <h1>陈知予 (Chloe)</h1>
+        <p class="gh-handle">@chloe-notes</p>
+        <p class="gh-bio">{{ site.customConfig.siteDescription|default:'慢读、纸墨、雨天与独立博客之间安静真诚的往来。' }}</p>
+        <div class="gh-stat"><strong>{{ posts | length }}</strong> articles · <strong>{{ tags | length }}</strong> tags</div>
+      </aside>
+      <section class="gh-content">
+        <h2 class="gh-sec">Pinned Articles</h2>
+        <div class="gh-pins">
+          {% for post in posts|slice:":6" %}
+          <article class="gh-pin">
+            <div class="gh-pin-top"><a href="{{ post.link }}">{{ post.title }}</a><span class="gh-pill">Public</span></div>
+            <p>{{ post.abstract }}</p>
+            <div class="gh-pin-meta"><span class="gh-dot"></span><span>{{ post.dateFormat|default:post.date }}</span></div>
+          </article>
+          {% endfor %}
+        </div>
+        <div class="gh-heat">
+          <div class="gh-heat-lbl">Writing activity in 2026</div>
+          <div class="gh-cells">
+            <span class="l1"></span><span class="l2"></span><span class="l0"></span><span class="l3"></span><span class="l2"></span><span class="l4"></span><span class="l1"></span><span class="l2"></span><span class="l3"></span><span class="l1"></span><span class="l0"></span><span class="l2"></span><span class="l4"></span><span class="l3"></span><span class="l1"></span><span class="l2"></span><span class="l2"></span><span class="l3"></span><span class="l4"></span><span class="l1"></span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="gh-foot"><span>GitHub-style Indie Blog · GPL-3.0</span><a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
+  <script src="/js/main.js"></script>
+</body></html>

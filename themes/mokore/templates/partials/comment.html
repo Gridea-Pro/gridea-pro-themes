@@ -1,0 +1,74 @@
+{# mokore — 主题化原生评论组件 (Waline v3 / Twikoo / Giscus) #}
+{% set cs = commentSetting %}
+{% set platform = cs.commentPlatform|default:"" | lower %}
+{% set has_waline = platform == "waline" and cs.serverURLs %}
+{% set has_twikoo = platform == "twikoo" and cs.envId %}
+{% set has_giscus = platform == "giscus" and cs.repo %}
+
+<style data-comment-theme="mokore">
+  .mokore-comments, #mokore-waline, #mokore-twikoo, #mokore-giscus { width: 100%; max-width: 100%; box-sizing: border-box; }
+  .mokore-comments { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #dddddd; color: #2d2d2d; }
+  .mokore-comments-title { font-size: 1.1rem; font-weight: 700; margin: 0 0 1rem; display: flex; align-items: center; gap: 0.5rem; color: #2d2d2d; }
+  .mokore-comment-hint { padding: 1rem 1.25rem; border-radius: 4px; border: 1px dashed #dddddd; background: #f4f4f4; color: #676767; font-size: 0.92rem; }
+  #mokore-waline *, #mokore-twikoo * { box-sizing: border-box; }
+  #mokore-waline {
+    --waline-font-size: 15px; --waline-white: #ffffff; --waline-light-grey: #676767;
+    --waline-dark-grey: #2d2d2d; --waline-color: #2d2d2d; --waline-bg-color: #ffffff;
+    --waline-bg-color-light: #f4f4f4; --waline-bg-color-hover: #ffefef;
+    --waline-border-color: #dddddd; --waline-theme-color: #e04444; --waline-active-color: #e04444;
+    --waline-border: 1px solid #dddddd;
+  }
+  #mokore-waline .wl-panel { width: 100%; padding: 14px 16px 16px; border-radius: 4px; border: 1px solid #dddddd; background: #ffffff; }
+  #mokore-waline .wl-header { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed #dddddd; }
+  #mokore-waline .wl-header-item { display: table-cell; width: 33.3333%; vertical-align: top; padding: 0 6px; }
+  #mokore-waline .wl-header-item:first-child { padding-left: 0; }
+  #mokore-waline .wl-header-item:last-child { padding-right: 0; }
+  #mokore-waline .wl-header-item label { display: block; font-size: 12px; font-weight: 600; margin: 0 0 5px; line-height: 1.3; color: #2d2d2d; }
+  #mokore-waline .wl-header input { display: block; width: 100%; height: 36px; line-height: 34px; padding: 0 10px; font-size: 13px; color: #2d2d2d; background: #f4f4f4; border: 1px solid #dddddd; border-radius: 4px; box-sizing: border-box; }
+  #mokore-waline .wl-editor { display: block; width: 100%; min-height: 82px; padding: 10px 12px; font-size: 13.5px; line-height: 1.55; color: #2d2d2d; background: #f4f4f4; border: 1px solid #dddddd; border-radius: 4px; box-sizing: border-box; margin: 0 0 10px; }
+  #mokore-waline .wl-footer { display: table; width: 100%; margin-top: 4px; }
+  #mokore-waline .wl-actions { display: table-cell; vertical-align: middle; }
+  #mokore-waline .wl-info { display: table-cell; vertical-align: middle; text-align: right; }
+  #mokore-waline .wl-btn.primary { display: inline-block; height: 34px; line-height: 32px; padding: 0 20px; font-size: 13px; font-weight: 600; color: #ffffff; background: #e04444; border: 1px solid #e04444; border-radius: 4px; vertical-align: middle; text-align: center; }
+  #mokore-waline .wl-card { background: #ffffff; border-radius: 4px; border-color: #dddddd; }
+  html[data-theme="dark"] .mokore-comments { border-top-color: #363032; color: #f2edee; }
+  html[data-theme="dark"] .mokore-comments-title { color: #f2edee; }
+  html[data-theme="dark"] .mokore-comment-hint { border-color: #363032; background: #141213; color: #a89fa2; }
+  html[data-theme="dark"] #mokore-waline {
+    --waline-white: #1f1c1d; --waline-light-grey: #a89fa2; --waline-dark-grey: #f2edee;
+    --waline-color: #f2edee; --waline-bg-color: #1f1c1d; --waline-bg-color-light: #141213;
+    --waline-bg-color-hover: #3a1b1d; --waline-border-color: #363032;
+    --waline-theme-color: #ff7878; --waline-active-color: #ff7878; --waline-border: 1px solid #363032;
+  }
+  html[data-theme="dark"] #mokore-waline .wl-panel, html[data-theme="dark"] #mokore-waline .wl-card { background: #1f1c1d; border-color: #363032; }
+  html[data-theme="dark"] #mokore-waline .wl-header { border-bottom-color: #363032; }
+  html[data-theme="dark"] #mokore-waline .wl-header-item label { color: #f2edee; }
+  html[data-theme="dark"] #mokore-waline .wl-header input, html[data-theme="dark"] #mokore-waline .wl-editor { color: #f2edee; background: #141213; border-color: #363032; }
+  html[data-theme="dark"] #mokore-waline .wl-btn.primary { background: #ff7878; border-color: #ff7878; color: #240d0f; }
+</style>
+
+<section class="mokore-comments" id="comments" aria-label="评论区">
+  <h2 class="mokore-comments-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>留言交流</span>
+  </h2>
+  {% if has_waline %}
+  <div id="mokore-waline"></div>
+  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+  <script type="module">
+    import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+    const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+    const inst = init({ el: "#mokore-waline", serverURL: "{{ cs.serverURLs | escapejs }}", path: window.location.pathname, lang: "zh-CN", dark: isDark() });
+    new MutationObserver(() => { if (inst && inst.update) inst.update({ dark: isDark() }); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+  </script>
+  {% elif has_twikoo %}
+  <div id="mokore-twikoo"></div>
+  <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js" defer></script>
+  <script>window.addEventListener("DOMContentLoaded", () => { if (window.twikoo) window.twikoo.init({ envId: "{{ cs.envId | escapejs }}", el: "#mokore-twikoo", path: window.location.pathname, lang: "zh-CN" }); });</script>
+  {% elif has_giscus %}
+  <div id="mokore-giscus"></div>
+  <script>(function(){const s=document.createElement("script");s.src="https://giscus.app/client.js";s.async=true;s.crossOrigin="anonymous";s.setAttribute("data-repo","{{ cs.repo | escapejs }}");s.setAttribute("data-mapping","pathname");s.setAttribute("data-lang","zh-CN");document.getElementById("mokore-giscus").appendChild(s);})();</script>
+  {% else %}
+  <div class="mokore-comment-hint">尚未配置评论服务。请在 Gridea Pro 后台「评论设置」中填入 Waline、Twikoo 或 Giscus 参数。</div>
+  {% endif %}
+</section>

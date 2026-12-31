@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ theme_config.siteName }} — 简读</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  
+</head>
+<body class="theme-imm">
+
+{% include 'partials/header.html' %}
+<div class="im-shell">
+  <div class="im-banner">
+    <div class="im-banner-inner">
+      <p class="im-kicker">INDIE BLOG · JOURNAL</p>
+      <h1>{{ theme_config.siteName }}</h1>
+      <p class="im-desc">{{ theme_config.siteDescription }}</p>
+    </div>
+  </div>
+  {% for post in posts %}{% if loop.first %}
+  <section class="im-pin-card">
+    {% if post.feature %}<img class="im-pin-cover" src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+    <div class="im-pin-body">
+      <span class="im-pin-badge">置顶推荐</span>
+      <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      <p>{{ post.abstract }}</p>
+      <div class="im-meta-row"><span>{{ post.dateFormat }}</span><span>·</span><span>{{ post.stats.text }}</span></div>
+    </div>
+  </section>
+  {% endif %}{% endfor %}
+  <div class="im-feed">
+    {% for post in posts %}{% if not loop.first and loop.index <= 6 %}
+    <article class="im-item">
+      <div class="im-item-text">
+        <div class="im-item-meta"><span>{{ post.dateFormat }}</span><span>{{ post.stats.text }}</span></div>
+        <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+        <p>{{ post.abstract }}</p>
+      </div>
+      {% if post.feature %}<img class="im-item-thumb" src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+    </article>
+    {% endif %}{% endfor %}
+  </div>
+  <nav class="im-pager" aria-label="分页导航"><a href="/blog">查看全部 {{ posts|length }} 篇文章 →</a></nav>
+</div>
+<footer class="site-footer">
+  <div class="ftr-inner">
+    <p>{{ theme_config.footerInfo|default:theme_config.siteName }}</p>
+    <p class="ftr-credit">Theme <strong>iMM 简读</strong> · Upstream by airinghost / ZhangJet (GPL-3.0) · Ported by <a href="https://chloe-card.vercel.app/" target="_blank" rel="noopener">陈知予 (Chloe)</a></p>
+  </div>
+</footer>
+<script src="/media/scripts/theme.js"></script>
+</body>
+</html>

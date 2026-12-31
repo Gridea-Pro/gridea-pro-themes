@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="dw-wrap">
+  <div class="dw-cols">
+    <div class="dw-main">
+      {% for post in posts|slice:"0:4" %}
+      <article class="dw-post">
+        <div class="dw-meta"><span class="dw-tag">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span>{{ post.dateFormat }} · {{ post.stats.text }}</div>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p>{{ post.abstract }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <aside class="dw-side">
+      <div class="dw-sbox">
+        <div class="dw-st">专栏简介</div>
+        <p style="margin:0;font-size:12.5px;color:var(--muted);">青碧与琥珀双栏日志，记录秩序井然的阅读与随想。</p>
+      </div>
+      <div class="dw-sbox">
+        <div class="dw-st">分类目录</div>
+        {% for cat in categories|slice:":5" %}<a class="dw-sl" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}
+        <nav class="dw-tags" aria-label="热门标签"><a href="/tags/">全部标签</a><a href="/archives/">时间归档</a></nav>
+      </div>
+    </aside>
+  </div>
+</div>
+<footer class="dw-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · DRO Web Trader by Younes DRO · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

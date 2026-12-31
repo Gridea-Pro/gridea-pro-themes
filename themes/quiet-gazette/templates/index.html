@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="qg-wrap">
+  <div class="qg-tbl">
+    <main class="qg-cell-main">
+      {% for post in posts|slice:":4" %}
+      <article class="qg-art">
+        <span class="qg-rubric">札记专刊</span>
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+        <h2 style="margin:0 0 4px;font-size:20px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+        <div class="qg-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+        <p style="margin:0;">{{ post.abstract }}</p>
+      </article>
+      {% endfor %}
+    </main>
+    <aside class="qg-cell-side">
+      <div class="qg-col-box"><h3>栏目索引</h3>{% for cat in categories|slice:":6" %}<div style="margin-bottom:6px;"><a href="{{ cat.link }}">{{ cat.name }}</a></div>{% endfor %}</div>
+      <div class="qg-col-box"><h3>近期短讯</h3>{% for m in memos|slice:":3" %}<div class="qg-meta" style="margin-bottom:6px;">{{ m.content }}</div>{% endfor %}</div>
+    </aside>
+  </div>
+</div>
+<footer class="qg-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Quiet Gazette by acidtmn · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

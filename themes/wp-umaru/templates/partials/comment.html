@@ -1,0 +1,74 @@
+{# wp-umaru — 主题化原生评论组件 (Waline v3 / Twikoo / Giscus) #}
+{% set cs = commentSetting %}
+{% set platform = cs.commentPlatform|default:"" | lower %}
+{% set has_waline = platform == "waline" and cs.serverURLs %}
+{% set has_twikoo = platform == "twikoo" and cs.envId %}
+{% set has_giscus = platform == "giscus" and cs.repo %}
+
+<style data-comment-theme="wp-umaru">
+  .wp-umaru-comments, #wp-umaru-waline, #wp-umaru-twikoo, #wp-umaru-giscus { width: 100%; max-width: 100%; box-sizing: border-box; }
+  .wp-umaru-comments { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #dfcdbf; color: #4a382b; }
+  .wp-umaru-comments-title { font-size: 1.1rem; font-weight: 700; margin: 0 0 1rem; display: flex; align-items: center; gap: 0.5rem; color: #4a382b; }
+  .wp-umaru-comment-hint { padding: 1rem 1.25rem; border-radius: 10px; border: 1px dashed #dfcdbf; background: #fbf5ef; color: #746c66; font-size: 0.92rem; }
+  #wp-umaru-waline *, #wp-umaru-twikoo * { box-sizing: border-box; }
+  #wp-umaru-waline {
+    --waline-font-size: 15px; --waline-white: #fffdf9; --waline-light-grey: #746c66;
+    --waline-dark-grey: #4a382b; --waline-color: #4a382b; --waline-bg-color: #fffdf9;
+    --waline-bg-color-light: #fbf5ef; --waline-bg-color-hover: #ffede6;
+    --waline-border-color: #dfcdbf; --waline-theme-color: #d94114; --waline-active-color: #d94114;
+    --waline-border: 1px solid #dfcdbf;
+  }
+  #wp-umaru-waline .wl-panel { width: 100%; padding: 14px 16px 16px; border-radius: 10px; border: 1px solid #dfcdbf; background: #fffdf9; }
+  #wp-umaru-waline .wl-header { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed #dfcdbf; }
+  #wp-umaru-waline .wl-header-item { display: table-cell; width: 33.3333%; vertical-align: top; padding: 0 6px; }
+  #wp-umaru-waline .wl-header-item:first-child { padding-left: 0; }
+  #wp-umaru-waline .wl-header-item:last-child { padding-right: 0; }
+  #wp-umaru-waline .wl-header-item label { display: block; font-size: 12px; font-weight: 600; margin: 0 0 5px; line-height: 1.3; color: #4a382b; }
+  #wp-umaru-waline .wl-header input { display: block; width: 100%; height: 36px; line-height: 34px; padding: 0 10px; font-size: 13px; color: #4a382b; background: #fbf5ef; border: 1px solid #dfcdbf; border-radius: 10px; box-sizing: border-box; }
+  #wp-umaru-waline .wl-editor { display: block; width: 100%; min-height: 82px; padding: 10px 12px; font-size: 13.5px; line-height: 1.55; color: #4a382b; background: #fbf5ef; border: 1px solid #dfcdbf; border-radius: 10px; box-sizing: border-box; margin: 0 0 10px; }
+  #wp-umaru-waline .wl-footer { display: table; width: 100%; margin-top: 4px; }
+  #wp-umaru-waline .wl-actions { display: table-cell; vertical-align: middle; }
+  #wp-umaru-waline .wl-info { display: table-cell; vertical-align: middle; text-align: right; }
+  #wp-umaru-waline .wl-btn.primary { display: inline-block; height: 34px; line-height: 32px; padding: 0 20px; font-size: 13px; font-weight: 600; color: #ffffff; background: #d94114; border: 1px solid #d94114; border-radius: 10px; vertical-align: middle; text-align: center; }
+  #wp-umaru-waline .wl-card { background: #fffdf9; border-radius: 10px; border-color: #dfcdbf; }
+  html[data-theme="dark"] .wp-umaru-comments { border-top-color: #3a352c; color: #f4ede6; }
+  html[data-theme="dark"] .wp-umaru-comments-title { color: #f4ede6; }
+  html[data-theme="dark"] .wp-umaru-comment-hint { border-color: #3a352c; background: #171713; color: #ad9f92; }
+  html[data-theme="dark"] #wp-umaru-waline {
+    --waline-white: #22211b; --waline-light-grey: #ad9f92; --waline-dark-grey: #f4ede6;
+    --waline-color: #f4ede6; --waline-bg-color: #22211b; --waline-bg-color-light: #171713;
+    --waline-bg-color-hover: #3b2117; --waline-border-color: #3a352c;
+    --waline-theme-color: #ff875e; --waline-active-color: #ff875e; --waline-border: 1px solid #3a352c;
+  }
+  html[data-theme="dark"] #wp-umaru-waline .wl-panel, html[data-theme="dark"] #wp-umaru-waline .wl-card { background: #22211b; border-color: #3a352c; }
+  html[data-theme="dark"] #wp-umaru-waline .wl-header { border-bottom-color: #3a352c; }
+  html[data-theme="dark"] #wp-umaru-waline .wl-header-item label { color: #f4ede6; }
+  html[data-theme="dark"] #wp-umaru-waline .wl-header input, html[data-theme="dark"] #wp-umaru-waline .wl-editor { color: #f4ede6; background: #171713; border-color: #3a352c; }
+  html[data-theme="dark"] #wp-umaru-waline .wl-btn.primary { background: #ff875e; border-color: #ff875e; color: #261108; }
+</style>
+
+<section class="wp-umaru-comments" id="comments" aria-label="评论区">
+  <h2 class="wp-umaru-comments-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>留言交流</span>
+  </h2>
+  {% if has_waline %}
+  <div id="wp-umaru-waline"></div>
+  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+  <script type="module">
+    import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+    const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+    const inst = init({ el: "#wp-umaru-waline", serverURL: "{{ cs.serverURLs | escapejs }}", path: window.location.pathname, lang: "zh-CN", dark: isDark() });
+    new MutationObserver(() => { if (inst && inst.update) inst.update({ dark: isDark() }); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+  </script>
+  {% elif has_twikoo %}
+  <div id="wp-umaru-twikoo"></div>
+  <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js" defer></script>
+  <script>window.addEventListener("DOMContentLoaded", () => { if (window.twikoo) window.twikoo.init({ envId: "{{ cs.envId | escapejs }}", el: "#wp-umaru-twikoo", path: window.location.pathname, lang: "zh-CN" }); });</script>
+  {% elif has_giscus %}
+  <div id="wp-umaru-giscus"></div>
+  <script>(function(){const s=document.createElement("script");s.src="https://giscus.app/client.js";s.async=true;s.crossOrigin="anonymous";s.setAttribute("data-repo","{{ cs.repo | escapejs }}");s.setAttribute("data-mapping","pathname");s.setAttribute("data-lang","zh-CN");document.getElementById("wp-umaru-giscus").appendChild(s);})();</script>
+  {% else %}
+  <div class="wp-umaru-comment-hint">尚未配置评论服务。请在 Gridea Pro 后台「评论设置」中填入 Waline、Twikoo 或 Giscus 参数。</div>
+  {% endif %}
+</section>

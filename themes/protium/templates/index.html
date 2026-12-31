@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ theme_config.siteName }} — Protium</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  
+</head>
+<body class="theme-protium">
+
+{% include 'partials/header.html' %}
+<div class="pt-app">
+  <div class="pt-topbar">
+    <div class="pt-topbar-inner">
+      <h1>{{ theme_config.siteName }}</h1>
+      <p>{{ theme_config.siteDescription }}</p>
+    </div>
+  </div>
+  <aside class="pt-chip-bar" aria-label="分类筛选">
+    <a class="pt-chip is-active" href="/">全部</a>
+    {% for cat in categories %}<a class="pt-chip" href="{{ cat.link }}">{{ cat.name }} ({{ cat.count }})</a>{% endfor %}
+  </aside>
+  <div class="pt-masonry">
+    {% for post in posts %}{% if loop.index <= 6 %}
+    <div class="pt-card">
+      {% if post.feature %}
+      <a class="pt-media" href="{{ post.link }}">
+        <img src="{{ post.feature }}" alt="{{ post.title }}">
+        <span class="pt-media-title">{{ post.title }}</span>
+      </a>
+      {% endif %}
+      <div class="pt-card-content">
+        {% if not post.feature %}<h2><a href="{{ post.link }}">{{ post.title }}</a></h2>{% endif %}
+        <p>{{ post.abstract }}</p>
+        <div class="pt-card-actions">
+          <span>{{ post.dateFormat }} · {{ post.stats.text }}</span>
+          <a href="{{ post.link }}">OPEN</a>
+        </div>
+      </div>
+    </div>
+    {% endif %}{% endfor %}
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="ftr-inner">
+    <p>{{ theme_config.footerInfo|default:theme_config.siteName }}</p>
+    <p class="ftr-credit">Theme <strong>Protium 氕读</strong> · Upstream by link9596 (MIT) · Ported by <a href="https://chloe-card.vercel.app/" target="_blank" rel="noopener">陈知予 (Chloe)</a></p>
+  </div>
+</footer>
+<script src="/media/scripts/theme.js"></script>
+</body>
+</html>

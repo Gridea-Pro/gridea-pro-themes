@@ -1,0 +1,74 @@
+{# gleam — 主题化原生评论组件 (Waline v3 / Twikoo / Giscus) #}
+{% set cs = commentSetting %}
+{% set platform = cs.commentPlatform|default:"" | lower %}
+{% set has_waline = platform == "waline" and cs.serverURLs %}
+{% set has_twikoo = platform == "twikoo" and cs.envId %}
+{% set has_giscus = platform == "giscus" and cs.repo %}
+
+<style data-comment-theme="gleam">
+  .gleam-comments, #gleam-waline, #gleam-twikoo, #gleam-giscus { width: 100%; max-width: 100%; box-sizing: border-box; }
+  .gleam-comments { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ddd6cb; color: #34312e; }
+  .gleam-comments-title { font-size: 1.1rem; font-weight: 700; margin: 0 0 1rem; display: flex; align-items: center; gap: 0.5rem; color: #34312e; }
+  .gleam-comment-hint { padding: 1rem 1.25rem; border-radius: 8px; border: 1px dashed #ddd6cb; background: #f6f1e9; color: #7a7267; font-size: 0.92rem; }
+  #gleam-waline *, #gleam-twikoo * { box-sizing: border-box; }
+  #gleam-waline {
+    --waline-font-size: 15px; --waline-white: #fffdf9; --waline-light-grey: #7a7267;
+    --waline-dark-grey: #34312e; --waline-color: #34312e; --waline-bg-color: #fffdf9;
+    --waline-bg-color-light: #f6f1e9; --waline-bg-color-hover: #efe8dd;
+    --waline-border-color: #ddd6cb; --waline-theme-color: #6b5d4d; --waline-active-color: #6b5d4d;
+    --waline-border: 1px solid #ddd6cb;
+  }
+  #gleam-waline .wl-panel { width: 100%; padding: 14px 16px 16px; border-radius: 8px; border: 1px solid #ddd6cb; background: #fffdf9; }
+  #gleam-waline .wl-header { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed #ddd6cb; }
+  #gleam-waline .wl-header-item { display: table-cell; width: 33.3333%; vertical-align: top; padding: 0 6px; }
+  #gleam-waline .wl-header-item:first-child { padding-left: 0; }
+  #gleam-waline .wl-header-item:last-child { padding-right: 0; }
+  #gleam-waline .wl-header-item label { display: block; font-size: 12px; font-weight: 600; margin: 0 0 5px; line-height: 1.3; color: #34312e; }
+  #gleam-waline .wl-header input { display: block; width: 100%; height: 36px; line-height: 34px; padding: 0 10px; font-size: 13px; color: #34312e; background: #f6f1e9; border: 1px solid #ddd6cb; border-radius: 8px; box-sizing: border-box; }
+  #gleam-waline .wl-editor { display: block; width: 100%; min-height: 82px; padding: 10px 12px; font-size: 13.5px; line-height: 1.55; color: #34312e; background: #f6f1e9; border: 1px solid #ddd6cb; border-radius: 8px; box-sizing: border-box; margin: 0 0 10px; }
+  #gleam-waline .wl-footer { display: table; width: 100%; margin-top: 4px; }
+  #gleam-waline .wl-actions { display: table-cell; vertical-align: middle; }
+  #gleam-waline .wl-info { display: table-cell; vertical-align: middle; text-align: right; }
+  #gleam-waline .wl-btn.primary { display: inline-block; height: 34px; line-height: 32px; padding: 0 20px; font-size: 13px; font-weight: 600; color: #ffffff; background: #6b5d4d; border: 1px solid #6b5d4d; border-radius: 8px; vertical-align: middle; text-align: center; }
+  #gleam-waline .wl-card { background: #fffdf9; border-radius: 8px; border-color: #ddd6cb; }
+  html[data-theme="dark"] .gleam-comments { border-top-color: #383430; color: #f0ebe3; }
+  html[data-theme="dark"] .gleam-comments-title { color: #f0ebe3; }
+  html[data-theme="dark"] .gleam-comment-hint { border-color: #383430; background: #171513; color: #b3aa9d; }
+  html[data-theme="dark"] #gleam-waline {
+    --waline-white: #232120; --waline-light-grey: #b3aa9d; --waline-dark-grey: #f0ebe3;
+    --waline-color: #f0ebe3; --waline-bg-color: #232120; --waline-bg-color-light: #171513;
+    --waline-bg-color-hover: #2d2823; --waline-border-color: #383430;
+    --waline-theme-color: #d8c3a5; --waline-active-color: #d8c3a5; --waline-border: 1px solid #383430;
+  }
+  html[data-theme="dark"] #gleam-waline .wl-panel, html[data-theme="dark"] #gleam-waline .wl-card { background: #232120; border-color: #383430; }
+  html[data-theme="dark"] #gleam-waline .wl-header { border-bottom-color: #383430; }
+  html[data-theme="dark"] #gleam-waline .wl-header-item label { color: #f0ebe3; }
+  html[data-theme="dark"] #gleam-waline .wl-header input, html[data-theme="dark"] #gleam-waline .wl-editor { color: #f0ebe3; background: #171513; border-color: #383430; }
+  html[data-theme="dark"] #gleam-waline .wl-btn.primary { background: #d8c3a5; border-color: #d8c3a5; color: #1a1612; }
+</style>
+
+<section class="gleam-comments" id="comments" aria-label="评论区">
+  <h2 class="gleam-comments-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>留言交流</span>
+  </h2>
+  {% if has_waline %}
+  <div id="gleam-waline"></div>
+  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+  <script type="module">
+    import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+    const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+    const inst = init({ el: "#gleam-waline", serverURL: "{{ cs.serverURLs | escapejs }}", path: window.location.pathname, lang: "zh-CN", dark: isDark() });
+    new MutationObserver(() => { if (inst && inst.update) inst.update({ dark: isDark() }); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+  </script>
+  {% elif has_twikoo %}
+  <div id="gleam-twikoo"></div>
+  <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js" defer></script>
+  <script>window.addEventListener("DOMContentLoaded", () => { if (window.twikoo) window.twikoo.init({ envId: "{{ cs.envId | escapejs }}", el: "#gleam-twikoo", path: window.location.pathname, lang: "zh-CN" }); });</script>
+  {% elif has_giscus %}
+  <div id="gleam-giscus"></div>
+  <script>(function(){const s=document.createElement("script");s.src="https://giscus.app/client.js";s.async=true;s.crossOrigin="anonymous";s.setAttribute("data-repo","{{ cs.repo | escapejs }}");s.setAttribute("data-mapping","pathname");s.setAttribute("data-lang","zh-CN");document.getElementById("gleam-giscus").appendChild(s);})();</script>
+  {% else %}
+  <div class="gleam-comment-hint">尚未配置评论服务。请在 Gridea Pro 后台「评论设置」中填入 Waline、Twikoo 或 Giscus 参数。</div>
+  {% endif %}
+</section>

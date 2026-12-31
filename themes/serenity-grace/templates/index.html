@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ theme_config.siteName }} · Serenity Grace</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="sg-body">
+  {% include "partials/header.html" %}
+  <div class="sg-banner">
+    <div class="sg-banner-pill">SERENITY GRACE · 慢读与随笔</div>
+    <h1>在柔和的纸页里，安放雨天与句子</h1>
+    <p>{{ theme_config.siteDescription }}</p>
+  </div>
+  <main class="sg-canvas">
+    <section class="sg-duo">
+      {% for post in posts|slice:":2" %}
+      <article class="sg-feature">
+        <div class="sg-feature-pic"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>
+        <div class="sg-feature-body">
+          <span class="sg-badge">{{ post.dateFormat }}</span>
+          <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          <p>{{ post.abstract }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+    <section class="sg-trio">
+      {% for post in posts|slice:"2:5" %}
+      <article class="sg-mini">
+        <img src="{{ post.feature }}" alt="{{ post.title }}">
+        <div class="sg-mini-text">
+          <time>{{ post.dateFormat }}</time>
+          <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+  </main>
+  <footer class="sg-footer"><span>© 2026 知予札记 · 樱粉/晴空双主题</span><span>Serenity-Grace · GPL-3.0 · 陈知予 (Chloe)</span></footer>
+  
+<script>
+window.__SEARCH_INDEX__ = [
+  {% for p in posts %}
+  {"title": "{{ p.title | escapejs }}", "link": "{{ p.link }}", "date": "{{ p.dateFormat }}"}{% if not loop.last %},{% endif %}
+  {% endfor %}
+];
+</script>
+<script src="/js/main.js" defer></script>
+
+</body>
+</html>

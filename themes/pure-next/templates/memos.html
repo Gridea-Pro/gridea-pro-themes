@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>随记 · {{ theme_config.siteName }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="pn-body">
+  {% include "partials/header.html" %}
+  <main class="pn-sub-main">
+    <h1 class="pn-sub-title">随记</h1><div class="pn-memo-stack">{% for memo in memos %}<article class="pn-memo-item"><time>{{ memo.dateFormat }}</time><p>{{ memo.content }}</p></article>{% endfor %}</div><section data-json="/assets/data/projects.json"><h2>项目列表</h2><p class="pn-sub-desc">示例数据外置于 <code>/assets/data/projects.json</code>。</p></section>
+    
+  </main>
+  <footer class="pn-footer"><span>© 2026 {{ theme_config.siteName }}</span><span>移植自 <a href="https://github.com/DanielZhangyc/astro-pure-halo" target="_blank" rel="noopener">pure-next</a> · 陈知予 (Chloe)</span></footer>
+  
+<script>
+window.__SEARCH_INDEX__ = [
+  {% for p in posts %}
+  {"title": "{{ p.title | escapejs }}", "link": "{{ p.link }}", "date": "{{ p.dateFormat }}"}{% if not loop.last %},{% endif %}
+  {% endfor %}
+];
+</script>
+<script src="/js/main.js" defer></script>
+
+</body>
+</html>

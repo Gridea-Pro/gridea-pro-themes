@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全部文章 - {{ theme_config.siteName|default:'知予札记' }}</title>
+  <meta name="description" content="{{ site.customConfig.siteDescription|default:site.siteDescription|default:'慢读、纸墨、雨天与独立博客之间安静真诚的往来。' }}">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('orin-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var mode = saved || (prefersDark ? 'dark' : 'light');
+        if ('data-theme' === 'class') {
+          if (mode === 'dark') document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', mode);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="or-wrap"><section class="orin-subhead"><h1>全部文章</h1><p>共 {{ posts | length }} 篇</p></section><div class="orin-list">{% for post in posts %}<article class="orin-sub-item"><time>{{ post.dateFormat|default:post.date }}</time><a href="{{ post.link }}">{{ post.title }}</a></article>{% endfor %}</div></main>
+  <footer class="or-footer"><span>橙隅 · 一方安静的文字角落</span><a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer><script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="fw-wrap">
+  <div class="fw-cols">
+    <aside class="fw-rail">
+      <div class="fw-prof">
+        <strong>陈知予 (Chloe)</strong>
+        <p>冷峻岩灰与清冽纸白，整理关于阅读、器物与数字生活的手记。</p>
+      </div>
+      <div class="fw-rbox">
+        <div class="fw-rt">主题分类</div>
+        {% for cat in categories|slice:":5" %}<a class="fw-rl" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}
+      </div>
+    </aside>
+    <div class="fw-main">
+      {% for post in posts|slice:"0:4" %}
+      <article class="fw-item">
+        <div class="fw-meta">{{ post.dateFormat }} · {% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %} · {{ post.stats.text }}</div>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p>{{ post.abstract }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<footer class="fw-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · FWERKOR Blog by FWERKOR · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

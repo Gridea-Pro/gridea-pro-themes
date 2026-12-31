@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<section class="wb-wb">
+  <div class="wb-cols">
+    <div class="wb-left">
+      <table class="wb-tbl">
+        <thead>
+          <tr><th>日期</th><th>标题与摘要</th><th>分类</th></tr>
+        </thead>
+        <tbody>
+          {% for post in posts|slice:":6" %}
+          <tr>
+            <td class="wb-d"><samp>{{ post.dateFormat }}</samp></td>
+            <td class="wb-t"><a href="{{ post.link }}">{{ post.title }}</a><p>{{ post.abstract }}</p></td>
+            <td class="wb-c"><span>{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <aside class="wb-right">
+      <div class="wb-cardr">
+        <b>知予札记 · WiBlog</b>
+        <img src="{{ posts.0.feature }}" alt="{{ posts.0.title }}">
+        <p>琥珀石板灰双栏索引，沉稳高效的中文阅读体验。</p>
+      </div>
+      <div class="wb-cardr">
+        <b>近期标签</b>
+        <div>{% for tg in tags|slice:":8" %}<span class="wb-chip" style="margin-bottom:5px;">{{ tg.name }}</span>{% endfor %}</div>
+      </div>
+    </aside>
+  </div>
+</section>
+<footer class="wb-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · WiBlog by William-Z0314 · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

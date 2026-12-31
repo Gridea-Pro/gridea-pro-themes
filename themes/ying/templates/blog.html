@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全部文章 - {{ theme_config.siteName|default:site.siteName }}</title>
+  <meta name="description" content="{{ site.customConfig.siteDescription|default:site.siteDescription|default:'缓慢记录、阅读与城市散步。' }}">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('ying-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var mode = saved || (prefersDark ? 'dark' : 'light');
+        if ('class' === 'class') {
+          if (mode === 'dark') document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.setAttribute('class', mode);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="ying-container">
+    <section class="ying-subhead">
+      <h1>全部文章</h1>
+      <p>共 {{ posts | length }} 篇写作记录</p>
+    </section>
+    <div class="ying-post-list">
+      {% for post in posts %}
+      <article class="ying-sub-item">
+        <time datetime="{{ post.dateFormat|default:post.date }}">{{ post.dateFormat|default:post.date }}</time>
+        <a href="{{ post.link }}" class="ying-sub-title">{{ post.title }}</a>
+        {% if post.abstract %}<p class="ying-sub-desc">{{ post.abstract }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </main>
+  <footer class="ying-footer"><span>知予札记 · 简约而不简单</span><a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer><script src="/js/main.js"></script>
+</body>
+</html>

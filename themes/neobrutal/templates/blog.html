@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-theme-key="neobrutal-mode" data-theme-modes="light,dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ "文章 · 新野" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="neo-wrap"><section class="neo-marquee">
+      <h1>{{ site.siteName|default:"知予札记" }} · 纸墨档案</h1>
+      <span class="neo-stamp">ISSUE {{ posts | length }}</span>
+    </section>
+    <section class="neo-grid">
+      {% for p in posts %}
+      <article class="neo-card">
+        {% if p.feature %}
+        <a class="neo-card-cover" href="{% if p.link %}{{ p.link }}{% else %}/post/{{ p.fileName }}/{% endif %}"><img src="{{ p.feature }}" alt="{{ p.title }}" loading="lazy"></a>
+        {% endif %}
+        <div class="neo-card-body">
+          <div class="neo-tag-row">
+            <span class="neo-badge">{{ p.category|default:"档案" }}</span>
+            <span class="neo-date">{{ p.dateFormat|default:p.date }}</span>
+          </div>
+          <h2><a href="{% if p.link %}{{ p.link }}{% else %}/post/{{ p.fileName }}/{% endif %}">{{ p.title }}</a></h2>
+          <p>{{ p.abstract|default:"" }}</p>
+          <a class="neo-read-link" href="{% if p.link %}{{ p.link }}{% else %}/post/{{ p.fileName }}/{% endif %}">翻阅此篇 →</a>
+        </div>
+      </article>
+      {% endfor %}
+    </section></main>
+  <footer class="neo-footer">
+    <div class="neo-wrap neo-footer-inner">
+      <span>{{ site.footerInfo|default:"© 2026 陈知予 (Chloe)" }}</span>
+      <span>新野-粗犷主义 · 移植自 losterichero/NeoBrutal (MIT) · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></span>
+    </div>
+  </footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

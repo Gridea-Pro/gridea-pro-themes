@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="um2-wrap">
+  <div class="um2-cols">
+    <div class="um2-main">
+      <div class="um2-mood"><strong>今日心情 · </strong>窝在窗边喝热茶，顺手整理这一周读过的好句子。</div>
+      {% for post in posts|slice:"0:4" %}
+      <article class="um2-post">
+        <span class="um2-pill">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p>{{ post.abstract }}</p>
+        <div class="um2-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      </article>
+      {% endfor %}
+    </div>
+    <aside class="um2-side">
+      <div class="um2-bio">
+        <strong>暖橙日记屋</strong>
+        <p>把午后茶香、旧书折页与柔软的心情都装进这一页圆角札记里。</p>
+      </div>
+      <div class="um2-sbox">
+        <div class="um2-st">分类目录</div>
+        {% for cat in categories|slice:":5" %}<a class="um2-sl" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}
+      </div>
+    </aside>
+  </div>
+</div>
+<footer class="um2-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Umaru.log by Umaru.log · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

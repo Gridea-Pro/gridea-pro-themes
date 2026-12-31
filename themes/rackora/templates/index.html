@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ theme_config.siteName|default:'知予札记' }}</title>
+  <meta name="description" content="{{ site.customConfig.siteDescription|default:site.siteDescription|default:'慢读、纸墨、雨天与独立博客之间安静真诚的往来。' }}">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('rackora-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var mode = saved || (prefersDark ? 'dark' : 'light');
+        if ('data-theme' === 'class') {
+          if (mode === 'dark') document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', mode);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="rk-shell">
+    <aside class="rk-aside">
+      <div class="rk-aside-lbl">分类目录</div>
+      <ul>{% for cat in categories %}<li><a href="{{ cat.link }}">{{ cat.name }}</a></li>{% endfor %}</ul>
+      <div class="rk-aside-lbl">热门标签</div>
+      <div class="rk-chips">{% for tag in tags|slice:":6" %}<a href="{{ tag.link }}" class="rk-chip">{{ tag.name }}</a>{% endfor %}</div>
+    </aside>
+    <main class="rk-main">
+      <div class="rk-intro"><h1>出版目录</h1><p>{{ site.customConfig.siteDescription|default:'克制排版、清晰索引与长期可维护的独立出版物。' }}</p></div>
+      <div class="rk-table">
+        {% for post in posts|slice:":7" %}
+        <article class="rk-row">
+          <span class="rk-idx">{{ loop.index|stringformat:"%02d" }}</span>
+          <div class="rk-row-b"><h2><a href="{{ post.link }}">{{ post.title }}</a></h2><p>{{ post.abstract }}</p></div>
+          <time class="rk-dt">{{ post.dateFormat|default:post.date }}</time>
+        </article>
+        {% endfor %}
+      </div>
+    </main>
+  </div>
+  <footer class="rk-foot"><span>RACKORA · INDEPENDENT PUBLISHING</span><a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
+  <script src="/js/main.js"></script>
+</body></html>

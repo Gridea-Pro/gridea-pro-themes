@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>{{ theme_config.siteName }} · Wing</title><link rel="stylesheet" href="/styles/main.css"></head>
+<body class="wg-body">{% include "partials/header.html" %}
+<main class="wg-stream">
+  {% for post in posts|slice:":4" %}
+  <article class="wg-row">
+    <img src="{{ post.feature }}" alt="{{ post.title }}">
+    <div class="wg-info">
+      <span class="wg-date">{{ post.dateFormat }}</span>
+      <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      <p>{{ post.abstract }}</p>
+    </div>
+  </article>
+  {% endfor %}
+</main>
+<footer class="wg-footer"><span>© 2026 Wing · 知予札记</span><span>halo-theme-Wing · GPL-3.0 · 陈知予 (Chloe)</span></footer>
+
+<script>
+window.__SEARCH_INDEX__ = [
+  {% for p in posts %}
+  {"title": "{{ p.title | escapejs }}", "link": "{{ p.link }}", "date": "{{ p.dateFormat }}"}{% if not loop.last %},{% endif %}
+  {% endfor %}
+];
+</script>
+<script src="/js/main.js" defer></script>
+</body></html>

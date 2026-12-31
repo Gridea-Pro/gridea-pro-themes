@@ -1,0 +1,74 @@
+{# level-up — 主题化原生评论组件 (Waline v3 / Twikoo / Giscus) #}
+{% set cs = commentSetting %}
+{% set platform = cs.commentPlatform|default:"" | lower %}
+{% set has_waline = platform == "waline" and cs.serverURLs %}
+{% set has_twikoo = platform == "twikoo" and cs.envId %}
+{% set has_giscus = platform == "giscus" and cs.repo %}
+
+<style data-comment-theme="level-up">
+  .level-up-comments, #level-up-waline, #level-up-twikoo, #level-up-giscus { width: 100%; max-width: 100%; box-sizing: border-box; }
+  .level-up-comments { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #dce2e0; color: #2c3e50; }
+  .level-up-comments-title { font-size: 1.1rem; font-weight: 700; margin: 0 0 1rem; display: flex; align-items: center; gap: 0.5rem; color: #2c3e50; }
+  .level-up-comment-hint { padding: 1rem 1.25rem; border-radius: 4px; border: 1px dashed #dce2e0; background: #f2f2f2; color: #607080; font-size: 0.92rem; }
+  #level-up-waline *, #level-up-twikoo * { box-sizing: border-box; }
+  #level-up-waline {
+    --waline-font-size: 15px; --waline-white: #ffffff; --waline-light-grey: #607080;
+    --waline-dark-grey: #2c3e50; --waline-color: #2c3e50; --waline-bg-color: #ffffff;
+    --waline-bg-color-light: #f2f2f2; --waline-bg-color-hover: #e5f4ed;
+    --waline-border-color: #dce2e0; --waline-theme-color: #2c3e50; --waline-active-color: #2c3e50;
+    --waline-border: 1px solid #dce2e0;
+  }
+  #level-up-waline .wl-panel { width: 100%; padding: 14px 16px 16px; border-radius: 4px; border: 1px solid #dce2e0; background: #ffffff; }
+  #level-up-waline .wl-header { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed #dce2e0; }
+  #level-up-waline .wl-header-item { display: table-cell; width: 33.3333%; vertical-align: top; padding: 0 6px; }
+  #level-up-waline .wl-header-item:first-child { padding-left: 0; }
+  #level-up-waline .wl-header-item:last-child { padding-right: 0; }
+  #level-up-waline .wl-header-item label { display: block; font-size: 12px; font-weight: 600; margin: 0 0 5px; line-height: 1.3; color: #2c3e50; }
+  #level-up-waline .wl-header input { display: block; width: 100%; height: 36px; line-height: 34px; padding: 0 10px; font-size: 13px; color: #2c3e50; background: #f2f2f2; border: 1px solid #dce2e0; border-radius: 4px; box-sizing: border-box; }
+  #level-up-waline .wl-editor { display: block; width: 100%; min-height: 82px; padding: 10px 12px; font-size: 13.5px; line-height: 1.55; color: #2c3e50; background: #f2f2f2; border: 1px solid #dce2e0; border-radius: 4px; box-sizing: border-box; margin: 0 0 10px; }
+  #level-up-waline .wl-footer { display: table; width: 100%; margin-top: 4px; }
+  #level-up-waline .wl-actions { display: table-cell; vertical-align: middle; }
+  #level-up-waline .wl-info { display: table-cell; vertical-align: middle; text-align: right; }
+  #level-up-waline .wl-btn.primary { display: inline-block; height: 34px; line-height: 32px; padding: 0 20px; font-size: 13px; font-weight: 600; color: #ffffff; background: #2c3e50; border: 1px solid #2c3e50; border-radius: 4px; vertical-align: middle; text-align: center; }
+  #level-up-waline .wl-card { background: #ffffff; border-radius: 4px; border-color: #dce2e0; }
+  html[data-theme="dark"] .level-up-comments { border-top-color: #2a373d; color: #e8f0f2; }
+  html[data-theme="dark"] .level-up-comments-title { color: #e8f0f2; }
+  html[data-theme="dark"] .level-up-comment-hint { border-color: #2a373d; background: #0f1417; color: #95a7b0; }
+  html[data-theme="dark"] #level-up-waline {
+    --waline-white: #171f24; --waline-light-grey: #95a7b0; --waline-dark-grey: #e8f0f2;
+    --waline-color: #e8f0f2; --waline-bg-color: #171f24; --waline-bg-color-light: #0f1417;
+    --waline-bg-color-hover: #163026; --waline-border-color: #2a373d;
+    --waline-theme-color: #7fc6a6; --waline-active-color: #7fc6a6; --waline-border: 1px solid #2a373d;
+  }
+  html[data-theme="dark"] #level-up-waline .wl-panel, html[data-theme="dark"] #level-up-waline .wl-card { background: #171f24; border-color: #2a373d; }
+  html[data-theme="dark"] #level-up-waline .wl-header { border-bottom-color: #2a373d; }
+  html[data-theme="dark"] #level-up-waline .wl-header-item label { color: #e8f0f2; }
+  html[data-theme="dark"] #level-up-waline .wl-header input, html[data-theme="dark"] #level-up-waline .wl-editor { color: #e8f0f2; background: #0f1417; border-color: #2a373d; }
+  html[data-theme="dark"] #level-up-waline .wl-btn.primary { background: #7fc6a6; border-color: #7fc6a6; color: #0b1e16; }
+</style>
+
+<section class="level-up-comments" id="comments" aria-label="评论区">
+  <h2 class="level-up-comments-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>留言交流</span>
+  </h2>
+  {% if has_waline %}
+  <div id="level-up-waline"></div>
+  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+  <script type="module">
+    import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+    const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+    const inst = init({ el: "#level-up-waline", serverURL: "{{ cs.serverURLs | escapejs }}", path: window.location.pathname, lang: "zh-CN", dark: isDark() });
+    new MutationObserver(() => { if (inst && inst.update) inst.update({ dark: isDark() }); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+  </script>
+  {% elif has_twikoo %}
+  <div id="level-up-twikoo"></div>
+  <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js" defer></script>
+  <script>window.addEventListener("DOMContentLoaded", () => { if (window.twikoo) window.twikoo.init({ envId: "{{ cs.envId | escapejs }}", el: "#level-up-twikoo", path: window.location.pathname, lang: "zh-CN" }); });</script>
+  {% elif has_giscus %}
+  <div id="level-up-giscus"></div>
+  <script>(function(){const s=document.createElement("script");s.src="https://giscus.app/client.js";s.async=true;s.crossOrigin="anonymous";s.setAttribute("data-repo","{{ cs.repo | escapejs }}");s.setAttribute("data-mapping","pathname");s.setAttribute("data-lang","zh-CN");document.getElementById("level-up-giscus").appendChild(s);})();</script>
+  {% else %}
+  <div class="level-up-comment-hint">尚未配置评论服务。请在 Gridea Pro 后台「评论设置」中填入 Waline、Twikoo 或 Giscus 参数。</div>
+  {% endif %}
+</section>

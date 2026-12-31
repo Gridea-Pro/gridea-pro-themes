@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>{{ theme_config.siteName }} · Hao</title><link rel="stylesheet" href="/styles/main.css"></head>
+<body class="ho-body">{% include "partials/header.html" %}
+<div class="ho-wrap">
+  <section class="ho-bento">
+    <div class="ho-bento-left">
+      <span class="ho-kicker">BENTO · 知予札记</span>
+      <h1>记录慢读、器物与独立博客的日常</h1>
+      <div class="ho-pills">{% for c in categories|slice:":4" %}<span>{{ c.name }}</span>{% endfor %}</div>
+    </div>
+    {% for post in posts|slice:":1" %}<div class="ho-bento-right"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>{% endfor %}
+  </section>
+  <section class="ho-trio">
+    {% for post in posts|slice:"1:4" %}
+    <article class="ho-card">
+      <img src="{{ post.feature }}" alt="{{ post.title }}">
+      <div class="ho-card-txt"><time>{{ post.dateFormat }}</time><h2><a href="{{ post.link }}">{{ post.title }}</a></h2><p>{{ post.abstract }}</p></div>
+    </article>
+    {% endfor %}
+  </section>
+</div>
+<footer class="ho-footer"><span>© 2026 Hao · 知予札记</span><span>halo-theme-hao · GPL-3.0 · 陈知予 (Chloe)</span></footer>
+<script>window.__SEARCH_INDEX__ = [{% for p in posts %}{"title":"{{ p.title | escapejs }}","link":"{{ p.link }}","date":"{{ p.dateFormat }}"}{% if not loop.last %},{% endif %}{% endfor %}];</script>
+<script src="/js/main.js" defer></script></body></html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="rb-hero">
+  <div class="rb-hero-in">
+    <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+    <p>绛红横幅与双栏手记 · 记录值得停留的句子与时刻</p>
+  </div>
+</div>
+<div class="rb-wrap">
+  <div class="rb-cols">
+    <div class="rb-main">
+      {% for post in posts|slice:"0:4" %}
+      <article class="rb-post">
+        <div class="rb-meta">{{ post.dateFormat }} · {% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</div>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p>{{ post.abstract }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <aside class="rb-side">
+      <div class="rb-sbox">
+        <div class="rb-st">关于本站</div>
+        <p style="margin:0;font-size:12.5px;color:var(--muted);">陈知予 (Chloe) · 绛红线条与厚重纸感的个人日志。</p>
+      </div>
+      <div class="rb-sbox">
+        <div class="rb-st">文章分类</div>
+        {% for cat in categories|slice:":5" %}<a class="rb-sl" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}
+      </div>
+    </aside>
+  </div>
+</div>
+<footer class="rb-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Rebellion by Araz Gray · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

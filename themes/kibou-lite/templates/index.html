@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<section class="kb-paper">
+  <hgroup class="kb-title">
+    <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+    <p>{% if theme_config and theme_config.siteDescription %}{{ theme_config.siteDescription }}{% else %}{{ "安静、克制、像翻开一本旧笔记本。" }}{% endif %}</p>
+  </hgroup>
+  {% if posts %}
+  <div class="kb-cover"><img src="{{ posts.0.feature }}" alt="{{ posts.0.title }}"></div>
+  {% endif %}
+  <table class="kb-tbl">
+    <tbody>
+      {% for post in posts|slice:":7" %}
+      <tr>
+        <td class="kb-dt"><time>{{ post.dateFormat }}</time></td>
+        <td class="kb-ln"><a href="{{ post.link }}">{{ post.title }}</a></td>
+        <td class="kb-ct"><em>{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</em></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+<footer class="kb-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Kibou Lite by metheno · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

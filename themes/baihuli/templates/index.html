@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<section class="bh-hero">
+  <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+  <p>天空封面 · 毛玻璃文章列表 · 昼夜配色</p>
+</section>
+<div class="bh-wrap">
+  <div class="bh-tbl">
+    <main class="bh-cell-main">
+      {% for post in posts|slice:":4" %}
+      <article class="bh-bcard">
+        {% if post.feature %}<div class="bh-bpic"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>{% endif %}
+        <div class="bh-btxt">
+          <h2 style="margin:0 0 4px;font-size:17px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+          <div class="bh-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+          <p style="margin:0;font-size:13px;">{{ post.abstract }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </main>
+    <aside class="bh-cell-side">
+      <div class="bh-bside"><h3>分类目录</h3>{% for cat in categories|slice:":6" %}<a class="bh-chip" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</div>
+      <div class="bh-bside"><h3>随记动态</h3>{% for m in memos|slice:":3" %}<div class="bh-meta" style="margin-bottom:6px;">{{ m.content }}</div>{% endfor %}</div>
+    </aside>
+  </div>
+</div>
+<footer class="bh-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · 白狐狸 by 白狐狸 (baihulis) · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<main class="pa-wrap">
+  <div class="pa-cols">
+    <div class="pa-col">
+      {% for post in posts|slice:":3" %}
+      <article class="pa-blk">
+        <span class="pa-stamp">札记</span>
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+        <h2 style="margin:0 0 4px;font-size:18px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+        <div class="pa-meta">{{ post.dateFormat }}</div>
+        <p style="margin:0;font-size:13.5px;">{{ post.abstract }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="pa-col">
+      {% for post in posts|slice:"3:6" %}
+      <article class="pa-blk">
+        <span class="pa-stamp">片段</span>
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+        <h2 style="margin:0 0 4px;font-size:18px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+        <div class="pa-meta">{{ post.dateFormat }}</div>
+        <p style="margin:0;font-size:13.5px;">{{ post.abstract }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</main>
+<footer class="pa-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Patch by Pixelgrade · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

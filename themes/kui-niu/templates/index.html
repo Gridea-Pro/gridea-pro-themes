@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-color-scheme="light" data-default-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ site.siteName|default:"知予札记" }} — Kui Niu</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="kn-body">
+  {% include "partials/header.html" %}
+  <main class="kn-wrap">
+    <section class="kn-hero">
+      <h1 class="kn-hero-title">{{ site.siteName|default:"知予札记" }}</h1>
+      <div class="kn-hero-side">
+        <p>{{ site.siteDescription|default:"慢读、暖纸、雨天与独立博客之间安静真诚的往来。" }}</p>
+        <button type="button" class="kn-search-trigger" data-search-open><svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg><span>检索站内文章、标签或关键词…</span></button>
+      </div>
+    </section>
+
+    <section class="kn-bento-row" aria-label="精选文章">
+      {% for p in posts %}{% if loop.first %}
+      <article class="kn-large-card">
+        <a class="kn-large-cover" href="{{ p.link }}">{% if p.feature %}<img src="{{ p.feature }}" alt="{{ p.title }}" />{% endif %}</a>
+        <div><span class="kn-tag-pill">{{ p.category|default:"随笔" }}</span></div>
+        <h2 class="kn-large-title"><a href="{{ p.link }}">{{ p.title }}</a></h2>
+        <p class="kn-large-desc">{{ p.abstract }}</p>
+        <div class="kn-meta">{{ p.dateFormat }} · {{ p.readingTime|default:"4 分钟阅读" }}</div>
+      </article>
+      {% endif %}{% endfor %}
+
+      <div class="kn-stack">
+        {% for p in posts %}{% if loop.index >= 2 and loop.index <= 4 %}
+        <article class="kn-small-card">
+          <a class="kn-small-cover" href="{{ p.link }}">{% if p.feature %}<img src="{{ p.feature }}" alt="{{ p.title }}" loading="lazy" />{% endif %}</a>
+          <div>
+            <span class="kn-tag-pill">{{ p.category|default:"笔记" }}</span>
+            <h3 class="kn-small-title"><a href="{{ p.link }}">{{ p.title }}</a></h3>
+            <p class="kn-small-desc">{{ p.abstract }}</p>
+          </div>
+        </article>
+        {% endif %}{% endfor %}
+      </div>
+    </section>
+  </main>
+  {% include "partials/footer.html" %}
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="il-sheet">
+  <div class="il-banner">
+    <div class="il-site-title">{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</div>
+    <div class="il-site-desc">iLite 经典纸盒式双栏日志 · 2011–2026</div>
+  </div>
+  <div class="il-cols">
+    <div class="il-main">
+      {% for post in posts|slice:":4" %}
+      <div class="il-entry">
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <div class="il-meta-mono">[{{ post.dateFormat }}] · {% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</div>
+        <p>{{ post.abstract }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="il-side">
+      <div class="il-w">
+        <div class="il-wt">Archives / 分类</div>
+        {% for cat in categories|slice:":6" %}
+        <a href="{{ cat.link }}">» {{ cat.name }}</a>
+        {% endfor %}
+      </div>
+      <div class="il-w">
+        <div class="il-wt">Tags / 标签</div>
+        <div class="il-tags">{% for tg in tags|slice:":8" %}<span>{{ tg.name }}</span>{% endfor %}</div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="il-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · iLite by Leo Cao · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

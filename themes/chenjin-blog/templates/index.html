@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="cj-wrap">
+  <div class="cj-tbl">
+    <main class="cj-cell-main">
+      <section class="cj-epigraph">
+        <blockquote>"读书如草木滋长，静夜灯火下，一页纸便是一方庭院。"</blockquote>
+        <cite>— 沉思札记 · 岁时摘录</cite>
+      </section>
+      {% for post in posts|slice:":4" %}
+      <article class="cj-entry">
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+        <h2 style="margin:0 0 4px;font-size:20px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+        <div class="cj-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+        <p style="margin:0;">{{ post.abstract }}</p>
+      </article>
+      {% endfor %}
+    </main>
+    <aside class="cj-cell-side">
+      <div class="cj-side"><h3>沉思随笔</h3><p class="cj-meta" style="margin:0;">慢读、纸墨、雨天与独立博客之间安静真诚的往来。</p></div>
+      <div class="cj-side"><h3>近期篇目</h3><ul class="cj-recent">{% for r in posts|slice:":3" %}<li><a href="{{ r.link }}">{{ r.title }}</a></li>{% endfor %}</ul></div>
+      <div class="cj-side"><h3>分类目录</h3>{% for cat in categories|slice:":6" %}<a class="cj-chip" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</div>
+      <div class="cj-side"><h3>标签云</h3>{% for tag in tags|slice:":10" %}<a class="cj-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+    </aside>
+  </div>
+</div>
+<footer class="cj-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Chenjin Blog by wobuyaoquminga · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="kr-hero">
+  <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+  <p>Kratos 经典晴蓝横幅与双栏卡片博客</p>
+</div>
+<div class="kr-wrap">
+  <div class="kr-cols">
+    <div class="kr-main">
+      {% for post in posts|slice:"0:4" %}
+      <article class="kr-card">
+        <div class="kr-meta"><span class="kr-tag">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span>{{ post.dateFormat }} · {{ post.stats.text }}</div>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p>{{ post.abstract }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <aside class="kr-side">
+      <div class="kr-sbox">
+        <div class="kr-st">个人名片</div>
+        <p style="margin:0;font-size:12.5px;color:var(--muted);">陈知予 (Chloe) · 经典中文个人博客 Kratos 移植版。</p>
+      </div>
+      <div class="kr-sbox">
+        <div class="kr-st">栏目分类</div>
+        {% for cat in categories|slice:":5" %}<a class="kr-sl" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}
+      </div>
+    </aside>
+  </div>
+</div>
+<footer class="kr-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Kratos by Vtrois · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="gs-masthead">
+  <div class="gs-mh-in">
+    <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+    <p>慢读、纸墨、雨天与独立博客之间安静真诚的往来。</p>
+  </div>
+</div>
+<div class="gs-feed">
+  <div class="gs-row">
+    {% for post in posts|slice:"0:3" %}
+    <div class="gs-cardg">
+      <div class="gs-cardg-in">
+        <img src="{{ post.feature }}" alt="{{ post.title }}">
+        <div class="gs-cg-in">
+          <div class="gs-tag">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</div>
+          <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+          <p>{{ post.abstract }}</p>
+          <div class="gs-foot">陈知予 · {{ post.dateFormat }}</div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+<footer class="gs-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Geist (Casper 2.0) by christophery · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

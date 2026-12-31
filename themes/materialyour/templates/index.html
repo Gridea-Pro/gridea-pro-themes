@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-default-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.siteName }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+<div class="md-shell">
+  <aside class="md-drawer" data-mobile-nav aria-label="侧边导航">
+    <div class="md-drawer-brand">
+      <strong>{{ site.siteName }}</strong>
+      <span>{{ site.siteDescription }}</span>
+    </div>
+    <nav class="md-drawer-nav">
+      {% for menu in menus %}<a href="{{ menu.link }}">{{ menu.name }}</a>{% endfor %}
+    </nav>
+    <div class="md-drawer-foot">{{ site.copyright }}</div>
+  </aside>
+  <div class="md-content-wrap">
+    {% include "partials/header.html" %}
+    <main class="md-feed">
+      {% if posts and posts|length > 0 %}
+        {% set lead = posts[0] %}
+        <article class="md-banner-card">
+          <div class="md-banner-media">{% if lead.feature %}<img src="{{ lead.feature }}" alt="{{ lead.title }}">{% endif %}</div>
+          <div class="md-banner-info">
+            <span class="md-chip">{{ lead.category|default:"置顶" }}</span>
+            <h1><a href="{{ lead.link }}">{{ lead.title }}</a></h1>
+            <p>{{ lead.abstract }}</p>
+            <span style="font-size:0.8rem;color:var(--md-muted);">{{ lead.dateFormat }} · {{ lead.stats.text|default:"3 分钟" }}</span>
+          </div>
+        </article>
+        <section class="md-card-grid" aria-label="文章卡片">
+          {% for post in posts|slice:"1:7" %}
+            <article class="md-post-card">
+              {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+              <div class="md-post-card-body">
+                <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+                <p>{{ post.abstract }}</p>
+                <div class="md-post-meta">
+                  <span>{{ post.category|default:"随笔" }}</span>
+                  <span>{{ post.dateFormat }}</span>
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        </section>
+      {% endif %}
+    </main>
+    <footer class="md-footer">{{ site.copyright }} · Ported by <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
+  </div>
+</div>
+</body>
+</html>

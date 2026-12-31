@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="tf-shell">
+  <div class="tf-sidebar">
+    <div class="tf-s-title">{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</div>
+    <div class="tf-s-desc">慢读、纸墨、雨天与独立博客之间安静真诚的往来。</div>
+    <div class="tf-s-nav">
+      <a href="/">首页</a>
+      <a href="/blog/">全部文章</a>
+      <a href="/archives/">时间归档</a>
+      <a href="/categories/">分类目录</a>
+      <a href="/memos/">随记碎片</a>
+      <a href="/about/">关于陈知予</a>
+    </div>
+  </div>
+  <div class="tf-content">
+    {% for post in posts|slice:":3" %}
+    <div class="tf-sheet">
+      <img src="{{ post.feature }}" alt="{{ post.title }}">
+      <div class="tf-in">
+        <div class="tf-dt">{{ post.dateFormat }} · {% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</div>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p>{{ post.abstract }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+<footer class="tf-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Twenty Fifteen Personal by mkrdip / WordPress Team · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

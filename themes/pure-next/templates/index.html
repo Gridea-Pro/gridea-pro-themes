@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>{{ theme_config.siteName }} · Pure Next</title><link rel="stylesheet" href="/styles/main.css"></head>
+<body class="pn-body">{% include "partials/header.html" %}
+<div class="pn-layout">
+  <aside class="pn-aside">
+    <div class="pn-avatar">予</div>
+    <h1>陈知予</h1>
+    <p>{{ theme_config.siteDescription }}</p>
+    <div class="pn-chips">{% for cat in categories|slice:":4" %}<span>{{ cat.name }}</span>{% endfor %}</div>
+    <div class="pn-metrics"><div><b>10</b>文章</div><div><b>4</b>专栏</div><div><b>2026</b>年份</div></div>
+  </aside>
+  <section class="pn-feed">
+    <div class="pn-sec-label">RECENT WRITING</div>
+    {% for post in posts|slice:":4" %}
+    <article class="pn-entry">
+      <div class="pn-entry-text">
+        <time>{{ post.dateFormat }}</time>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p>{{ post.abstract }}</p>
+      </div>
+      <img src="{{ post.feature }}" alt="{{ post.title }}">
+    </article>
+    {% endfor %}
+  </section>
+</div>
+<footer class="pn-footer"><span>© 2026 知予札记 · Pure Next</span><span>astro-pure-halo · Apache-2.0 · 陈知予 (Chloe)</span></footer>
+
+<script>
+window.__SEARCH_INDEX__ = [
+  {% for p in posts %}
+  {"title": "{{ p.title | escapejs }}", "link": "{{ p.link }}", "date": "{{ p.dateFormat }}"}{% if not loop.last %},{% endif %}
+  {% endfor %}
+];
+</script>
+<script src="/js/main.js" defer></script>
+</body></html>

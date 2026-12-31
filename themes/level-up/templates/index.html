@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="lu-wrap">
+  <div class="lu-cols">
+    <div class="lu-main">
+      {% for post in posts|slice:"0:4" %}
+      <article class="lu-post">
+        <span class="lu-mint">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p>{{ post.abstract }}</p>
+        <div class="lu-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      </article>
+      {% endfor %}
+    </div>
+    <aside class="lu-side">
+      <div class="lu-sbox">
+        <strong>薄荷与岩青</strong>
+        <p>轻快清爽的阅读体验，保留慢读、器物与独立博客的每一篇长文。</p>
+      </div>
+      <div class="lu-catbox">
+        <div class="lu-st">栏目索引</div>
+        {% for cat in categories|slice:":5" %}<a class="lu-sl" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}
+      </div>
+    </aside>
+  </div>
+</div>
+<footer class="lu-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Level UP by Ahmed Kaludi · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

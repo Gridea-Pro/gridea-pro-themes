@@ -1,0 +1,38 @@
+<section class="proton-comments" id="comments" aria-label="评论区">
+  {% set plat = commentSetting.commentPlatform|lower %}
+  {% if plat == "waline" and commentSetting.serverURLs and commentSetting.serverURLs %}
+  <div id="waline"></div>
+  <script type="module">
+    import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+    init({
+      el: '#waline',
+      serverURL: '{{ commentSetting.serverURLs|escapejs }}',
+      dark: 'html[data-theme="dark"]'
+    });
+    new MutationObserver(() => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  </script>
+  {% elif plat == "twikoo" and commentSetting.envId and commentSetting.envId %}
+  <div id="twikoo"></div>
+  <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js" defer></script>
+  <script>
+    window.addEventListener('load', function () {
+      if (window.twikoo) twikoo.init({ envId: '{{ commentSetting.envId|escapejs }}', el: '#twikoo' });
+    });
+  </script>
+  {% elif plat == "giscus" and commentSetting.repo and commentSetting.repo %}
+  <div id="giscus"></div>
+  <script src="https://giscus.app/client.js"
+    data-repo="{{ commentSetting.repo }}"
+    data-repo-id="{{ commentSetting.repoId }}"
+    data-category="{{ commentSetting.category }}"
+    data-category-id="{{ commentSetting.categoryId }}"
+    data-mapping="pathname"
+    data-theme="preferred_color_scheme"
+    crossorigin="anonymous" async></script>
+  {% else %}
+  <div class="proton-comment-hint">尚未配置评论服务。请在 Gridea Pro 后台「评论设置」中填入 Waline、Twikoo 或 Giscus 参数。</div>
+  {% endif %}
+</section>

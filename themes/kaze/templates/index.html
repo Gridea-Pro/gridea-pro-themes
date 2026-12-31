@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ theme_config.siteName }} · Kaze</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="kz-body">
+  {% include "partials/header.html" %}
+  <div class="kz-shell">
+    <section class="kz-stream">
+      <div class="kz-eyebrow"><span>WIND &amp; PAPER</span><small>10 篇慢读记录</small></div>
+      <div class="kz-lead-row">
+        {% for post in posts|slice:":1" %}
+        <article class="kz-hero-post">
+          <img class="kz-hero-img" src="{{ post.feature }}" alt="{{ post.title }}">
+          <div class="kz-hero-copy">
+            <time>{{ post.dateFormat }}</time>
+            <h1><a href="{{ post.link }}">{{ post.title }}</a></h1>
+            <p>{{ post.abstract }}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <div class="kz-list-stack">
+        {% for post in posts|slice:"1:5" %}
+        <article class="kz-item">
+          <div class="kz-item-meta">
+            <time>{{ post.dateFormat }}</time>
+            <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+            <p>{{ post.abstract }}</p>
+          </div>
+          <img class="kz-item-thumb" src="{{ post.feature }}" alt="{{ post.title }}">
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    <aside class="kz-rail">
+      <div class="kz-card kz-profile">
+        <strong>陈知予 (Chloe)</strong>
+        <p>{{ theme_config.siteDescription }}</p>
+        <div class="kz-stats"><span><b>10</b> 文章</span><span><b>4</b> 专栏</span><span><b>2026</b> 归档</span></div>
+      </div>
+      <div class="kz-card kz-photos-box">
+        <h3>摄影与瞬息</h3>
+        <div class="kz-mini-grid">
+          {% for post in posts|slice:"5:9" %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endfor %}
+        </div>
+      </div>
+      <div class="kz-card kz-tags-box">
+        <h3>常用标签</h3>
+        <div class="kz-tag-row">
+          {% for tg in tags|slice:":6" %}<a href="{{ tg.link }}">#{{ tg.name }}</a>{% endfor %}
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer class="kz-footer"><span>© 2026 知予札记</span><span>Kaze · GPL-3.0 · 陈知予 (Chloe)</span></footer>
+  
+<script>
+window.__SEARCH_INDEX__ = [
+  {% for p in posts %}
+  {"title": "{{ p.title | escapejs }}", "link": "{{ p.link }}", "date": "{{ p.dateFormat }}"}{% if not loop.last %},{% endif %}
+  {% endfor %}
+];
+</script>
+<script src="/js/main.js" defer></script>
+
+</body>
+</html>

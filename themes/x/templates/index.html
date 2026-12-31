@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-theme-key="x-theme-mode" data-theme-modes="dark,dim,light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <div class="x-layout">
+    {% include "partials/header.html" %}
+    <main class="x-main"><div class="x-sticky-head">
+      <a href="/" class="is-current">推荐阅读</a>
+      <a href="/memos/">最新随记</a>
+    </div>
+    {% for p in posts %}
+    <article class="x-tweet">
+      <div class="x-avatar" aria-hidden="true">予</div>
+      <div>
+        <div class="x-tweet-head">
+          <strong>{{ site.author|default:"陈知予" }}</strong>
+          <svg class="x-verified" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>
+          <span class="x-handle">@chloe · {{ p.dateFormat|default:p.date }}</span>
+        </div>
+        <div class="x-tweet-title"><a href="{% if p.link %}{{ p.link }}{% else %}/post/{{ p.fileName }}/{% endif %}">{{ p.title }}</a></div>
+        <p class="x-tweet-body">{{ p.abstract|default:"" }}</p>
+        {% if p.feature %}
+        <a class="x-media-box" href="{% if p.link %}{{ p.link }}{% else %}/post/{{ p.fileName }}/{% endif %}"><img src="{{ p.feature }}" alt="{{ p.title }}" loading="lazy"></a>
+        {% endif %}
+        <div class="x-tweet-foot">
+          <span class="x-pill-cat"># {{ p.category|default:"随笔" }}</span>
+          <span>{{ p.readingTime|default:"4 分钟" }}</span>
+          <a href="{% if p.link %}{{ p.link }}{% else %}/post/{{ p.fileName }}/{% endif %}#comments">回复</a>
+        </div>
+      </div>
+    </article>
+    {% endfor %}</main>
+    <aside class="x-right" aria-label="发现栏">
+      <button type="button" class="x-search-pill" data-search-open aria-label="搜索时间线"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>搜索</span></button>
+      <div class="x-card-box">
+        <h3>关于作者</h3>
+        <p style="margin:0;color:var(--x-dim);font-size:13.5px;line-height:1.65">{{ site.siteDescription|default:"慢读、纸墨与独立博客时间线。" }}</p>
+      </div>
+      <div class="x-card-box">
+        <h3>正在讨论</h3>
+        {% for tag in tags|slice:":5" %}
+        <a class="x-trend-item" href="/tag/{{ tag.slug }}/"><small>专栏话题</small><strong># {{ tag.name }}</strong><small>{{ tag.count|default:0 }} 篇</small></a>
+        {% endfor %}
+      </div>
+      <div class="x-footer-note">
+        X 主题 · 移植自 IFIAnder/halo-theme-X (MIT) · <a href="https://chloe-card.vercel.app/" style="color:var(--x-blue)">陈知予 (Chloe)</a>
+      </div>
+    </aside>
+  </div>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

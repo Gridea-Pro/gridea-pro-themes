@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="gn-wrap">
+  <div class="gn-tbl">
+    <main class="gn-cell-main">
+      {% for post in posts|slice:":4" %}
+      <article class="gn-poster">
+        <span class="gn-flag">焦点</span>
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+        <h2 style="margin:0 0 4px;font-size:20px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+        <div class="gn-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+        <p style="margin:0;">{{ post.abstract }}</p>
+      </article>
+      {% endfor %}
+    </main>
+    <aside class="gn-cell-side">
+      <div class="gn-aside"><h3>热门标签</h3>{% for tag in tags|slice:":10" %}<a class="gn-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+      <div class="gn-aside"><h3>友情链接</h3>{% for lk in links|slice:":4" %}<div style="margin-bottom:5px;font-size:13px;"><a href="{% if lk.siteLink %}{{ lk.siteLink }}{% else %}{{ lk.url }}{% endif %}">{% if lk.siteName %}{{ lk.siteName }}{% else %}{{ lk.name }}{% endif %}</a></div>{% endfor %}</div>
+    </aside>
+  </div>
+</div>
+<footer class="gn-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Gunnr by Thomas Guillot · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

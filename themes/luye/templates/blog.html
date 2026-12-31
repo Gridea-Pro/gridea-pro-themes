@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-color-scheme="dark" data-default-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>文章 — {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="ly-body">
+  <canvas id="lyWeatherCanvas" class="ly-weather-canvas" aria-hidden="true"></canvas>
+  <div class="ly-shell">
+    {% include "partials/header.html" %}
+    <main class="ly-wrap">
+      <section class="ly-hero"><div class="ly-eyebrow">ALL ARTICLES</div><h1 class="ly-hero-title">全部文章</h1></section>
+      <section class="ly-grid">
+        {% for p in posts %}
+        <article class="ly-card">
+          <a class="ly-card-cover" href="{{ p.link }}">{% if p.feature %}<img src="{{ p.feature }}" alt="{{ p.title }}" loading="lazy" />{% endif %}</a>
+          <div class="ly-card-body">
+            <div><span class="ly-pill">{{ p.category|default:"随笔" }}</span></div>
+            <h2 class="ly-card-title"><a href="{{ p.link }}">{{ p.title }}</a></h2>
+            <p class="ly-card-excerpt">{{ p.abstract }}</p>
+            <div class="ly-card-foot"><time>{{ p.dateFormat }}</time><span>{{ p.readingTime|default:"4 分钟" }}</span></div>
+          </div>
+        </article>
+        {% endfor %}
+      </section>
+    </main>
+    {% include "partials/footer.html" %}
+  </div>
+</body>
+</html>

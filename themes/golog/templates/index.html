@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ theme_config.siteName }} · Golog</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="gl-body">
+  {% include "partials/header.html" %}
+  <div class="gl-wrap">
+    <section class="gl-profile-strip">
+      <div>
+        <h1>知予札记 · 技术与慢读索引</h1>
+        <p>{{ theme_config.siteDescription }}</p>
+      </div>
+      <div class="gl-counts">
+        <span><b>10</b> 篇记录</span>
+        <span><b>4</b> 个分类</span>
+      </div>
+    </section>
+    <div class="gl-index-table">
+      {% for post in posts|slice:":8" %}
+      <div class="gl-row">
+        <code class="gl-date">{{ post.dateFormat }}</code>
+        <a class="gl-title" href="{{ post.link }}">{{ post.title }}</a>
+        <span class="gl-cat">{% if post.tags %}{{ post.tags.0.name }}{% else %}{{ "随笔" }}{% endif %}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <section class="gl-strip-covers">
+      {% for post in posts|slice:":4" %}
+      <figure class="gl-mini-shot"><img src="{{ post.feature }}" alt="{{ post.title }}"><figcaption>{{ post.title|slice:":10" }}...</figcaption></figure>
+      {% endfor %}
+    </section>
+  </div>
+  <footer class="gl-footer"><span>© 2026 golog · 知予札记</span><span>go-halo-theme · GPL-3.0 · 陈知予 (Chloe)</span></footer>
+  
+<script>
+window.__SEARCH_INDEX__ = [
+  {% for p in posts %}
+  {"title": "{{ p.title | escapejs }}", "link": "{{ p.link }}", "date": "{{ p.dateFormat }}"}{% if not loop.last %},{% endif %}
+  {% endfor %}
+];
+</script>
+<script src="/js/main.js" defer></script>
+
+</body>
+</html>

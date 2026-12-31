@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>{{ theme_config.siteName }} · 晚灯小屋</title><link rel="stylesheet" href="/styles/main.css"></head>
+<body class="ak-body">{% include "partials/header.html" %}
+<main class="ak-main">
+  {% for post in posts|slice:":1" %}
+  <section class="ak-story">
+    <div class="ak-story-pic"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>
+    <div class="ak-story-copy">
+      <span class="ak-kicker">晚灯推荐 · {{ post.dateFormat }}</span>
+      <h1><a href="{{ post.link }}">{{ post.title }}</a></h1>
+      <p>{{ post.abstract }}</p>
+    </div>
+  </section>
+  {% endfor %}
+  <section class="ak-shelf">
+    {% for post in posts|slice:"1:4" %}
+    <article class="ak-book">
+      <img src="{{ post.feature }}" alt="{{ post.title }}">
+      <div class="ak-book-body">
+        <time>{{ post.dateFormat }}</time>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p>{{ post.abstract }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+</main>
+<footer class="ak-footer"><span>© 2026 晚灯小屋 · 知予札记</span><span>theme-akari · GPL-3.0 · 陈知予 (Chloe)</span></footer>
+
+<script>
+window.__SEARCH_INDEX__ = [
+  {% for p in posts %}
+  {"title": "{{ p.title | escapejs }}", "link": "{{ p.link }}", "date": "{{ p.dateFormat }}"}{% if not loop.last %},{% endif %}
+  {% endfor %}
+];
+</script>
+<script src="/js/main.js" defer></script>
+</body></html>

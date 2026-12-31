@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="sp-hero">
+  <div class="sp-hero-in">
+    <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+    <p>慢读、纸墨、雨天与独立博客之间安静真诚的往来。</p>
+  </div>
+</div>
+<div class="sp-wrap">
+  <div class="sp-main">
+    {% for post in posts|slice:":3" %}
+    <div class="sp-post">
+      <div class="sp-pimg"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>
+      <div class="sp-pb">
+        <div class="sp-pcat">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %} · {{ post.dateFormat }}</div>
+        <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+        <p>{{ post.abstract }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="sp-side">
+    <div class="sp-cardp">
+      <div class="sp-av">知</div>
+      <div class="sp-pn">陈知予 (Chloe)</div>
+      <p>安静写作，慢速归档。</p>
+    </div>
+    <div class="sp-cardp">
+      <div class="sp-ct">分类</div>
+      {% for cat in categories|slice:":5" %}<div class="sp-cl">{{ cat.name }}</div>{% endfor %}
+    </div>
+  </div>
+</div>
+<footer class="sp-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Sapphire by ITCharge · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="cb-wrap">
+  <nav class="cb-strip">
+    <b>CB</b>
+    <span>文</span>
+    <span>档</span>
+    <span>签</span>
+    <span>记</span>
+  </nav>
+  <section class="cb-stream">
+    {% for post in posts|slice:":3" %}
+    <dl class="cb-item">
+      <dt><img src="{{ post.feature }}" alt="{{ post.title }}"></dt>
+      <dd><small>{{ post.dateFormat }} · {{ post.stats.text }}</small><h2><a href="{{ post.link }}">{{ post.title }}</a></h2><p>{{ post.abstract }}</p></dd>
+    </dl>
+    {% endfor %}
+  </section>
+</div>
+<footer class="cb-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · ComBox by aijun · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

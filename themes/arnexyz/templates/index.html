@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="ax-wrap">
+  <div class="ax-cols">
+    <div class="ax-main">
+      {% for post in posts|slice:"0:4" %}
+      <article class="ax-post">
+        <div class="ax-meta">{{ post.dateFormat }} · {% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</div>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p>{{ post.abstract }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <aside class="ax-side">
+      <div class="ax-st">ABOUT</div>
+      <div class="ax-bio"><strong>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</strong><br>克制清晰的文字排印，保留最安静的阅读视线。</div>
+      <div class="ax-st">CATEGORIES</div>
+      {% for cat in categories|slice:":5" %}<a class="ax-sl" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}
+    </aside>
+  </div>
+</div>
+<footer class="ax-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · ArneXYZ by Arne Kamola · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

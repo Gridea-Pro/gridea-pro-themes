@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ theme_config.siteName|default:'知予札记' }}</title>
+  <meta name="description" content="{{ site.customConfig.siteDescription|default:site.siteDescription|default:'慢读、纸墨、雨天与独立博客之间安静真诚的往来。' }}">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('tinye-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var mode = saved || (prefersDark ? 'dark' : 'light');
+        if ('data-theme' === 'class') {
+          if (mode === 'dark') document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', mode);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="ty-shell">
+    <section class="ty-banner">
+      <div>
+        <h1>{{ theme_config.siteName|default:'知予札记' }}</h1>
+        <p>{{ site.customConfig.siteDescription|default:'浅蓝灰纸面、克制排版与安静真诚的技术写作。' }}</p>
+      </div>
+      <div class="ty-metrics">
+        <span><strong>{{ posts | length }}</strong> 篇</span>
+        <span><strong>{{ categories | length }}</strong> 栏</span>
+        <span><strong>{{ tags | length }}</strong> 签</span>
+      </div>
+    </section>
+    <section class="ty-grid">
+      {% for post in posts|slice:":6" %}
+      <article class="ty-card">
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}" class="ty-cover">{% endif %}
+        <div class="ty-card-b">
+          <div class="ty-card-meta"><span>{{ post.dateFormat|default:post.date }}</span></div>
+          <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          <p>{{ post.abstract }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+  </main>
+  <footer class="ty-footer"><span>Tinye · 浅蓝灰极简博客</span><a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+{# adipa — 主题化原生评论组件 (Waline v3 / Twikoo / Giscus) #}
+{% set cs = commentSetting %}
+{% set platform = cs.commentPlatform|default:"" | lower %}
+{% set has_waline = platform == "waline" and cs.serverURLs %}
+{% set has_twikoo = platform == "twikoo" and cs.envId %}
+{% set has_giscus = platform == "giscus" and cs.repo %}
+
+<style data-comment-theme="adipa">
+  .adipa-comments, #adipa-waline, #adipa-twikoo, #adipa-giscus { width: 100%; max-width: 100%; box-sizing: border-box; }
+  .adipa-comments { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #d5dce0; color: #212b31; }
+  .adipa-comments-title { font-size: 1.1rem; font-weight: 700; margin: 0 0 1rem; display: flex; align-items: center; gap: 0.5rem; color: #212b31; }
+  .adipa-comment-hint { padding: 1rem 1.25rem; border-radius: 4px; border: 1px dashed #d5dce0; background: #eef1f4; color: #5d6a72; font-size: 0.92rem; }
+  #adipa-waline *, #adipa-twikoo * { box-sizing: border-box; }
+  #adipa-waline {
+    --waline-font-size: 15px; --waline-white: #ffffff; --waline-light-grey: #5d6a72;
+    --waline-dark-grey: #212b31; --waline-color: #212b31; --waline-bg-color: #ffffff;
+    --waline-bg-color-light: #eef1f4; --waline-bg-color-hover: #fdecef;
+    --waline-border-color: #d5dce0; --waline-theme-color: #d92041; --waline-active-color: #d92041;
+    --waline-border: 1px solid #d5dce0;
+  }
+  #adipa-waline .wl-panel { width: 100%; padding: 14px 16px 16px; border-radius: 4px; border: 1px solid #d5dce0; background: #ffffff; }
+  #adipa-waline .wl-header { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed #d5dce0; }
+  #adipa-waline .wl-header-item { display: table-cell; width: 33.3333%; vertical-align: top; padding: 0 6px; }
+  #adipa-waline .wl-header-item:first-child { padding-left: 0; }
+  #adipa-waline .wl-header-item:last-child { padding-right: 0; }
+  #adipa-waline .wl-header-item label { display: block; font-size: 12px; font-weight: 600; margin: 0 0 5px; line-height: 1.3; color: #212b31; }
+  #adipa-waline .wl-header input { display: block; width: 100%; height: 36px; line-height: 34px; padding: 0 10px; font-size: 13px; color: #212b31; background: #eef1f4; border: 1px solid #d5dce0; border-radius: 4px; box-sizing: border-box; }
+  #adipa-waline .wl-editor { display: block; width: 100%; min-height: 82px; padding: 10px 12px; font-size: 13.5px; line-height: 1.55; color: #212b31; background: #eef1f4; border: 1px solid #d5dce0; border-radius: 4px; box-sizing: border-box; margin: 0 0 10px; }
+  #adipa-waline .wl-footer { display: table; width: 100%; margin-top: 4px; }
+  #adipa-waline .wl-actions { display: table-cell; vertical-align: middle; }
+  #adipa-waline .wl-info { display: table-cell; vertical-align: middle; text-align: right; }
+  #adipa-waline .wl-btn.primary { display: inline-block; height: 34px; line-height: 32px; padding: 0 20px; font-size: 13px; font-weight: 600; color: #ffffff; background: #d92041; border: 1px solid #d92041; border-radius: 4px; vertical-align: middle; text-align: center; }
+  #adipa-waline .wl-card { background: #ffffff; border-radius: 4px; border-color: #d5dce0; }
+  html[data-theme="dark"] .adipa-comments { border-top-color: #2b373e; color: #ebf0f3; }
+  html[data-theme="dark"] .adipa-comments-title { color: #ebf0f3; }
+  html[data-theme="dark"] .adipa-comment-hint { border-color: #2b373e; background: #111619; color: #95a4ad; }
+  html[data-theme="dark"] #adipa-waline {
+    --waline-white: #192126; --waline-light-grey: #95a4ad; --waline-dark-grey: #ebf0f3;
+    --waline-color: #ebf0f3; --waline-bg-color: #192126; --waline-bg-color-light: #111619;
+    --waline-bg-color-hover: #3b1c22; --waline-border-color: #2b373e;
+    --waline-theme-color: #fc7c84; --waline-active-color: #fc7c84; --waline-border: 1px solid #2b373e;
+  }
+  html[data-theme="dark"] #adipa-waline .wl-panel, html[data-theme="dark"] #adipa-waline .wl-card { background: #192126; border-color: #2b373e; }
+  html[data-theme="dark"] #adipa-waline .wl-header { border-bottom-color: #2b373e; }
+  html[data-theme="dark"] #adipa-waline .wl-header-item label { color: #ebf0f3; }
+  html[data-theme="dark"] #adipa-waline .wl-header input, html[data-theme="dark"] #adipa-waline .wl-editor { color: #ebf0f3; background: #111619; border-color: #2b373e; }
+  html[data-theme="dark"] #adipa-waline .wl-btn.primary { background: #fc7c84; border-color: #fc7c84; color: #240d11; }
+</style>
+
+<section class="adipa-comments" id="comments" aria-label="评论区">
+  <h2 class="adipa-comments-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>留言交流</span>
+  </h2>
+  {% if has_waline %}
+  <div id="adipa-waline"></div>
+  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+  <script type="module">
+    import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+    const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+    const inst = init({ el: "#adipa-waline", serverURL: "{{ cs.serverURLs | escapejs }}", path: window.location.pathname, lang: "zh-CN", dark: isDark() });
+    new MutationObserver(() => { if (inst && inst.update) inst.update({ dark: isDark() }); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+  </script>
+  {% elif has_twikoo %}
+  <div id="adipa-twikoo"></div>
+  <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js" defer></script>
+  <script>window.addEventListener("DOMContentLoaded", () => { if (window.twikoo) window.twikoo.init({ envId: "{{ cs.envId | escapejs }}", el: "#adipa-twikoo", path: window.location.pathname, lang: "zh-CN" }); });</script>
+  {% elif has_giscus %}
+  <div id="adipa-giscus"></div>
+  <script>(function(){const s=document.createElement("script");s.src="https://giscus.app/client.js";s.async=true;s.crossOrigin="anonymous";s.setAttribute("data-repo","{{ cs.repo | escapejs }}");s.setAttribute("data-mapping","pathname");s.setAttribute("data-lang","zh-CN");document.getElementById("adipa-giscus").appendChild(s);})();</script>
+  {% else %}
+  <div class="adipa-comment-hint">尚未配置评论服务。请在 Gridea Pro 后台「评论设置」中填入 Waline、Twikoo 或 Giscus 参数。</div>
+  {% endif %}
+</section>

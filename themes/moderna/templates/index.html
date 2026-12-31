@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-default-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.siteName }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+{% include "partials/header.html" %}
+<section class="mod-hero">
+  <div class="mod-hero-inner">
+    <div>
+      <span class="mod-hero-kicker">EDITORIAL JOURNAL</span>
+      <h1>{{ site.siteName }}</h1>
+      <p>{{ site.siteDescription }}。在克制的网格与留白里，记录慢读、器物与前端排版笔记。</p>
+      <a class="mod-cta" href="/blog">浏览全部文章</a>
+    </div>
+    {% if posts and posts|length > 0 %}
+      <div class="mod-hero-frame">{% if posts.0.feature %}<img src="{{ posts.0.feature }}" alt="{{ posts.0.title }}">{% endif %}</div>
+    {% endif %}
+  </div>
+</section>
+<section class="mod-pillars" aria-label="内容栏目">
+  <div class="mod-pillar-box"><h3>慢读与写作</h3><p>保留停顿感的长文摘记与阅读随笔。</p></div>
+  <div class="mod-pillar-box"><h3>器物与日常</h3><p>书桌、纸笔、光影与城市散步观察。</p></div>
+  <div class="mod-pillar-box"><h3>设计与技术</h3><p>中文排版、暗色皮肤与静态博客工作流。</p></div>
+</section>
+<main class="mod-layout">
+  <section aria-label="最新刊文">
+    {% for post in posts|slice:"0:5" %}
+      <article class="mod-article-row">
+        <div>{% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}</div>
+        <div>
+          <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          <p>{{ post.abstract }}</p>
+          <div class="mod-meta">
+            <span>{{ post.dateFormat }}</span>
+            <span>{{ post.category|default:"专栏" }}</span>
+            <span>{{ post.stats.text|default:"3 分钟" }}</span>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+  <aside>
+    <div class="mod-side-box">
+      <h3>专栏目录</h3>
+      <ul class="mod-side-list">
+        {% for cat in categories %}<li><a href="{{ cat.link }}">{{ cat.name }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    <div class="mod-side-box">
+      <h3>关于作者</h3>
+      <p style="margin:0;font-size:0.88rem;color:var(--mod-muted);">{{ site.authorBio|default:site.siteDescription }}</p>
+    </div>
+  </aside>
+</main>
+<footer class="mod-footer">{{ site.copyright }} · Ported by <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
+</body>
+</html>

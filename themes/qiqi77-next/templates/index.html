@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="qq-wrap">
+  <div class="qq-main">
+    {% for post in posts|slice:":3" %}
+    <div class="qq-cardp">
+      <div class="qq-thumb"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>
+      <div class="qq-body">
+        <div class="qq-meta-row"><span class="qq-pill">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span><span>{{ post.dateFormat }}</span></div>
+        <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+        <p>{{ post.abstract }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="qq-side">
+    <div class="qq-box">
+      <div class="qq-prof-name">{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</div>
+      <p>陈知予 (Chloe) 的毛玻璃卡片笔记本。</p>
+      <div class="qq-stat"><span>文章 <b>{{ posts|length }}</b></span><span>标签 <b>{{ tags|length }}</b></span></div>
+    </div>
+    <div class="qq-box">
+      <div class="qq-box-t">热门标签</div>
+      <div class="qq-tlist">{% for tg in tags|slice:":8" %}<span class="qq-tpill">{{ tg.name }}</span>{% endfor %}</div>
+    </div>
+  </div>
+</div>
+<footer class="qq-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · qiqi77 by qiqi77 · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ theme_config.siteName|default:'知予札记' }}</title>
+  <meta name="description" content="{{ site.customConfig.siteDescription|default:site.siteDescription|default:'缓慢记录、阅读与城市散步。' }}">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('moesora-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var mode = saved || (prefersDark ? 'dark' : 'light');
+        if ('class' === 'class') {
+          if (mode === 'dark') document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.setAttribute('class', mode);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <section class="moe-hero">
+    <div class="moe-hero-inner">
+      <p class="moe-kicker">AS LOVELY AS SORA</p>
+      <h1>{{ theme_config.siteName|default:'知予札记' }}</h1>
+      <p>{{ site.customConfig.siteDescription|default:'把慢读、晴天与温柔的日常留在云朵一样的卡片里。' }}</p>
+    </div>
+    <svg class="moe-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#fdf4f8" d="M0,40 C240,85 480,0 720,42 C960,84 1200,12 1440,46 L1440,80 L0,80 Z"></path>
+    </svg>
+  </section>
+  <main class="moe-shell">
+    <div class="moe-grid">
+      <section class="moe-feed" aria-label="最新文章">
+        {% for post in posts|slice:":4" %}
+        <article class="moe-card">
+          {% if post.feature %}<a href="{{ post.link }}" class="moe-cover-link"><img src="{{ post.feature }}" alt="{{ post.title }}" class="moe-cover"></a>{% endif %}
+          <div class="moe-card-body">
+            <span class="moe-date">{{ post.dateFormat|default:post.date }}</span>
+            <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+            <p>{{ post.abstract }}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </section>
+      <aside class="moe-aside">
+        <div class="moe-profile-card">
+          <div class="moe-avatar">知</div>
+          <h3>陈知予 (Chloe)</h3>
+          <p>缓慢阅读 · 城市散步 · 独立博客往来</p>
+          <div class="moe-stats">
+            <div><strong>{{ posts | length }}</strong><span>文章</span></div>
+            <div><strong>{{ categories | length }}</strong><span>分类</span></div>
+            <div><strong>{{ tags | length }}</strong><span>标签</span></div>
+          </div>
+        </div>
+        <div class="moe-side-card">
+          <h4>标签云</h4>
+          <div class="moe-tag-list">
+            {% for tag in tags %}<a href="{{ tag.link }}" class="moe-pill">#{{ tag.name }}</a>{% endfor %}
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="moe-footer"><span>© 2026 知予札记 · Moesora</span><a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
+  <script src="/js/main.js"></script>
+</body>
+</html>

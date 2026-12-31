@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ theme_config.siteName }} · Twenty Twelve</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="tt-body">
+  <div class="tt-sheet">
+    {% include "partials/header.html" %}
+    <div class="tt-columns">
+      <main class="tt-primary">
+        {% for post in posts|slice:":3" %}
+        <article class="tt-entry">
+          <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          <div class="tt-meta">发布于 {{ post.dateFormat }} · 陈知予</div>
+          <div class="tt-entry-flex">
+            <img src="{{ post.feature }}" alt="{{ post.title }}">
+            <p>{{ post.abstract }}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </main>
+      <aside class="tt-secondary">
+        <div class="tt-widget">
+          <h3>近期随记</h3>
+          <ul>
+            {% for post in posts|slice:"3:7" %}<li><a href="{{ post.link }}">{{ post.title }}</a></li>{% endfor %}
+          </ul>
+        </div>
+        <div class="tt-widget">
+          <h3>专栏分类</h3>
+          <p class="tt-cat-list">{% for cat in categories|slice:":5" %}<a href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</p>
+        </div>
+        <div class="tt-widget">
+          <h3>关于素笺</h3>
+          <p>双栏白页与外衬浅灰纸边，致敬经典博客阅读秩序。</p>
+        </div>
+      </aside>
+    </div>
+    <footer class="tt-footer"><span>© 2026 知予札记 · 素笺</span><span>halo-theme-twentytwelve · GPL-2.0 · 陈知予 (Chloe)</span></footer>
+  </div>
+  
+<script>
+window.__SEARCH_INDEX__ = [
+  {% for p in posts %}
+  {"title": "{{ p.title | escapejs }}", "link": "{{ p.link }}", "date": "{{ p.dateFormat }}"}{% if not loop.last %},{% endif %}
+  {% endfor %}
+];
+</script>
+<script src="/js/main.js" defer></script>
+
+</body>
+</html>
