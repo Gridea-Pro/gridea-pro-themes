@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-theme="{{ site.customConfig.defaultMode|default:"light" }}">
+<head>
+  {% set page_title = tag.name %}
+  {% include "partials/head.html" %}
+</head>
+<body class="cabinet-inner">
+  {% include "partials/header.html" %}
+
+  <main class="cabinet-main">
+    <header class="drawer-plate">
+      <span class="brass-label-plaque">CAB-04 · COPPER INDEX</span>
+      <h1 class="drawer-title"># {{ tag.name }}</h1>
+      <p class="drawer-subtitle">检索到 {{ posts|length }} 枚系有此红铜签牌的馆藏标本。</p>
+    </header>
+
+    <section class="felt-drawer" aria-label="标签文章列表">
+      <div class="drawer-pull-decor" aria-hidden="true"></div>
+      <div class="specimen-grid">
+        {% for post in posts %}
+        <a class="specimen-card" href="{{ post.link }}">
+          <div class="specimen-meta">
+            <span>TAG · {{ tag.name }}</span>
+            <span>{{ post.dateFormat }}</span>
+          </div>
+          <h2 class="specimen-card-title">{{ post.title }}</h2>
+          <p class="specimen-card-excerpt">{{ post.description|default:"" }}</p>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+  {% include "partials/overlays.html" %}
+  <script src="{{ site.domain|default:"" }}/js/cabinet-ui.js"></script>
+</body>
+</html>

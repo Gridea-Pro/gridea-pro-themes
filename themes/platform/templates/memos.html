@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>车票随记 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {% include "partials/chrome.html" %}
+  {% include "partials/station-map.html" %}
+  {% include "partials/search.html" %}
+
+  <main class="metro-main metro-main--narrow">
+    <header class="station-header">
+      <p class="station-eyebrow">PERFORATED TICKET STUBS · 打孔存根</p>
+      <h1 class="station-title">车票随记</h1>
+      <p class="station-subtitle">留在雨夜长椅上的黄色打孔车票便签，盖着时间戳与月台号。</p>
+    </header>
+
+    <div class="ticket-stream">
+      {% for m in memos %}
+      <article class="ticket-stub">
+        <div class="ticket-stub-left">
+          <div>
+            <div class="ticket-plat">P{% if forloop.Counter|divisibleby:2 %}02{% else %}01{% endif %}</div>
+            <div class="ticket-time">{{ m.dateFormat|default:m.date }}</div>
+          </div>
+          <div class="ticket-serial">NO. {{ forloop.Counter|add:800 }}</div>
+        </div>
+        <div class="ticket-stub-right">
+          <div class="ticket-body">{{ m.content|safe }}</div>
+          {% if m.tags %}
+          <div class="ticket-tags">
+            {% for t in m.tags %}<span>#{{ t }}</span>{% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="station-endmark">
+      <span>{{ site.customConfig.stationCode|default:"ZY-08" }} · TICKET PUNCH</span>
+      <a href="/">← 返回雨夜月台</a>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-theme="{{ site.customConfig.defaultMode|default:"light" }}">
+<head>
+  {% set page_title = '时序归档' %}
+  {% include "partials/head.html" %}
+</head>
+<body class="cabinet-inner">
+  {% include "partials/header.html" %}
+
+  <main class="cabinet-main narrow">
+    <header class="drawer-plate">
+      <span class="brass-label-plaque">CAB-02 · FIELD LEDGER</span>
+      <h1 class="drawer-title">野外科考时序日志</h1>
+      <p class="drawer-subtitle">按年份装订入册的全部文章条目，以钢笔细线标明日期与卷别。</p>
+    </header>
+
+    <section class="ledger-spread" aria-label="按年归档">
+      <div class="ledger-ribbon" aria-hidden="true"></div>
+      {% for year, year_posts in posts|group_by:"year" %}
+          <div class="ledger-year-group">
+            <h2 class="ledger-year">
+              <span>{{ year }} 年</span>
+              <span class="ledger-count">LEDGER · {{ year }}</span>
+            </h2>
+            <ul class="ledger-list">
+              {% for post in year_posts %}
+              <li class="ledger-row">
+                <span class="ledger-date">{{ post.dateFormat }}</span>
+                <a class="ledger-entry-title" href="{{ post.link }}">{{ post.title }}</a>
+                <span class="ledger-cat">{% if post.categories and post.categories|length > 0 %}{{ post.categories.0.name }}{% else %}随笔{% endif %}</span>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/overlays.html" %}
+  <script src="{{ site.domain|default:"" }}/js/cabinet-ui.js"></script>
+</body>
+</html>

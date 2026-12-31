@@ -1,0 +1,48 @@
+{% set pageTitle = "邻站信号中继" %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="bm-inner">
+  {% include "partials/header.html" %}
+  <main class="bm-wrap">
+    <header class="bm-instrument-header">
+      <p class="bm-eyebrow">SIGNAL-FLAG RELAY · 邻站中继板</p>
+      <h1 class="bm-page-title">邻站观测中继</h1>
+      <p class="bm-page-sub">彼此互通晴雨信号与气压读数的独立站点。</p>
+    </header>
+
+    <section class="bm-relay-grid" aria-label="邻站友链">
+      {% if site.customConfig.links|length > 0 %}
+        {% for item in site.customConfig.links %}
+        <a class="bm-relay-card" href="{{ item.siteLink }}" target="_blank" rel="noopener noreferrer">
+          <div class="bm-relay-top">
+            {% if item.avatar %}
+              <img class="bm-relay-avatar" src="{{ item.avatar }}" alt="{{ item.siteName }}">
+            {% else %}
+              <div class="bm-relay-avatar">{{ item.siteName|slice:":1" }}</div>
+            {% endif %}
+            <div>
+              <h2 class="bm-relay-name">{{ item.siteName }}</h2>
+              <span class="bm-relay-pressure" data-station-pressure>1013.2 hPa</span>
+            </div>
+          </div>
+          {% if item.description %}
+            <p class="bm-relay-desc">{{ item.description }}</p>
+          {% endif %}
+        </a>
+        {% endfor %}
+      {% else %}
+        <p>暂未登记邻站信号源。</p>
+      {% endif %}
+    </section>
+  </main>
+
+  <footer class="bm-colophon">
+    <span>{{ site.footerInfo }}</span>
+    <a href="/">← 返回控制台</a>
+  </footer>
+  <script src="/js/barometer-inner.js"></script>
+</body>
+</html>

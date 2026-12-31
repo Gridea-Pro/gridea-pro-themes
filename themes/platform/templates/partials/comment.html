@@ -1,0 +1,67 @@
+<section class="metro-comments" aria-label="留言与回应">
+  <h2 class="comments-head">
+    <span class="chrome-amber-dot" aria-hidden="true"></span>
+    <span>站台留言簿 · PASSENGER LOG</span>
+  </h2>
+
+  {% if commentSetting and commentSetting.commentPlatform|lower == "waline" and commentSetting.serverURLs %}
+    <div id="waline-comments"></div>
+    <script type="module">
+      import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+      const dark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+      const instance = init({
+        el: '#waline-comments',
+        serverURL: '{{ commentSetting.serverURLs|escapejs }}',
+        dark: dark(),
+        lang: 'zh-CN',
+        placeholder: '在雨夜站台留下一句话…'
+      });
+      new MutationObserver(() => {
+        instance.update({ dark: dark() });
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    </script>
+  {% elif commentSetting and commentSetting.commentPlatform|lower == "twikoo" and commentSetting.envId %}
+    <div id="twikoo"></div>
+    <script src="https://unpkg.com/twikoo@1.6.39/dist/twikoo.all.min.js" defer></script>
+    <script>
+      window.addEventListener('load', function () {
+        if (window.twikoo) {
+          window.twikoo.init({
+            envId: '{{ commentSetting.envId|escapejs }}',
+            el: '#twikoo'
+          });
+        }
+      });
+    </script>
+  {% elif commentSetting and commentSetting.commentPlatform|lower == "giscus" and commentSetting.repo %}
+    <div id="giscus-comments"></div>
+    <script>
+      (function () {
+        var el = document.getElementById('giscus-comments');
+        var s = document.createElement('script');
+        s.src = 'https://giscus.app/client.js';
+        s.async = true;
+        s.crossOrigin = 'anonymous';
+        s.setAttribute('data-repo', '{{ commentSetting.repo|escapejs }}');
+        s.setAttribute('data-repo-id', '{{ commentSetting.repoId|default:""|escapejs }}');
+        s.setAttribute('data-category', '{{ commentSetting.category|default:"Announcements"|escapejs }}');
+        s.setAttribute('data-category-id', '{{ commentSetting.categoryId|default:""|escapejs }}');
+        s.setAttribute('data-mapping', 'pathname');
+        s.setAttribute('data-lang', 'zh-CN');
+        s.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+        el.appendChild(s);
+        new MutationObserver(function () {
+          var iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({
+            giscus: { setConfig: { theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light' } }
+          }, 'https://giscus.app');
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      })();
+    </script>
+  {% else %}
+    <div id="waline-comments">
+      <div class="comment-hint">评论系统尚未配置。在 Gridea Pro 后台填入 Waline v3 <code>serverURLs</code>、Twikoo <code>envId</code> 或 Giscus <code>repo</code> 即可启用原生雨夜月台留言板。</div>
+    </div>
+  {% endif %}
+</section>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ site.site.siteName|default:"知予札记" }}</title>
+  <meta name="description" content="{{ site.site.siteDescription|default:"红光安全灯下的模拟摄影暗房" }}" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="is-darkroom-home">
+  {% include "partials/header.html" %}
+
+  <main class="darkroom-stage" aria-label="暗房">
+    {# Real-time WebGL GLSL red-safelight & glossy liquid developer tray shader #}
+    <canvas
+      id="darkroom-canvas"
+      aria-hidden="true"
+      data-safelight="{{ site.customConfig.safelightIntensity|default:"0.88" }}"
+      data-grain="{{ site.customConfig.filmGrain|default:"0.35" }}"
+    ></canvas>
+
+    {# Overhead crimson-amber safelight dome fixture #}
+    <div class="safelight-fixture" aria-hidden="true">
+      <div class="safelight-cord"></div>
+      <div class="safelight-cap"></div>
+      <div class="safelight-shade">
+        <div class="safelight-bulb-lens"></div>
+      </div>
+    </div>
+
+    {# Tensioned drying cord with hanging wet glossy photographic prints (= posts) #}
+    <section class="drying-line-wrap" aria-label="晾片绳">
+      <svg class="drying-cord-svg" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="cordGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#1a0d0a" />
+            <stop offset="28%" stop-color="#6e3f30" />
+            <stop offset="50%" stop-color="#b56948" />
+            <stop offset="72%" stop-color="#6e3f30" />
+            <stop offset="100%" stop-color="#1a0d0a" />
+          </linearGradient>
+        </defs>
+        <path d="M0,14 Q600,52 1200,14" fill="none" stroke="rgba(0,0,0,0.68)" stroke-width="4.5" transform="translate(0,3)" />
+        <path d="M0,14 Q600,52 1200,14" fill="none" stroke="url(#cordGrad)" stroke-width="2.6" />
+      </svg>
+
+      <div class="drying-prints">
+        {% for post in posts|slice:":6" %}
+        <a class="wet-print" href="{{ post.link }}" aria-label="{{ post.title }}">
+          <div class="metal-clip" aria-hidden="true">
+            <span class="clip-wire"></span>
+            <span class="clip-body"></span>
+          </div>
+          <div class="print-sheet">
+            <div class="print-emulsion">
+              {% if post.feature %}
+              <img src="{{ post.feature }}" alt="" loading="lazy" />
+              {% endif %}
+            </div>
+            <div class="print-caption">
+              <span class="print-title">{{ post.title }}</span>
+              <span class="print-date">{{ post.dateFormat }}</span>
+            </div>
+            <span class="print-drip" aria-hidden="true"></span>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    {# Left vertical enlarger light column -> /about/ #}
+    <a class="obj-enlarger" href="/about/" aria-label="关于与放大机校准卡" title="关于">
+      <span class="enlarger-rail" aria-hidden="true"></span>
+      <span class="enlarger-head" aria-hidden="true"></span>
+      <span class="enlarger-bellows" aria-hidden="true"></span>
+      <span class="enlarger-lens" aria-hidden="true"></span>
+      <svg class="enlarger-beam-svg" viewBox="0 0 110 180" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="enlBeamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="rgba(255,172,96,0.52)" />
+            <stop offset="55%" stop-color="rgba(232,88,38,0.22)" />
+            <stop offset="100%" stop-color="rgba(220,74,34,0.03)" />
+          </linearGradient>
+        </defs>
+        <polygon points="44,0 66,0 108,180 2,180" fill="url(#enlBeamGrad)" />
+      </svg>
+      <span class="enlarger-easel" aria-hidden="true"></span>
+    </a>
+
+    {# Lower-left red luminous analog darkroom timer dial -> /archives/ #}
+    <a class="obj-timer" href="/archives/" aria-label="暗房定时器与归档年表" title="归档">
+      <span class="timer-face" aria-hidden="true">
+        <span class="timer-ticks"></span>
+        <span class="timer-ticks-minor"></span>
+        <svg class="timer-hand-svg" viewBox="0 0 124 124" aria-hidden="true">
+          <g class="timer-hand" data-timer-hand style="transform-origin: 62px 62px; transform: rotate(38deg);">
+            <line x1="62" y1="62" x2="62" y2="18" stroke="#ff5b36" stroke-width="2.6" stroke-linecap="round" />
+            <line x1="62" y1="62" x2="62" y2="24" stroke="#ffd2a6" stroke-width="1" stroke-linecap="round" />
+          </g>
+          <circle cx="62" cy="62" r="5.5" fill="#9a644b" stroke="#2a1410" stroke-width="1.5" />
+          <circle cx="60.5" cy="60.5" r="1.8" fill="#ffe2c8" />
+        </svg>
+        <span class="timer-led" data-timer-readout>09:30</span>
+      </span>
+    </a>
+
+    {# Center-bottom open developer basin / wash sink -> /guestbook/ #}
+    <a class="obj-basin" href="/guestbook/" aria-label="显影水洗槽与留言板" title="留言板">
+      <svg class="basin-rim-svg" viewBox="0 0 504 180" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="48,2 456,2 502,178 2,178" fill="none" stroke="rgba(255,172,118,0.28)" stroke-width="2.2" />
+        <polygon points="56,9 448,9 492,170 12,170" fill="none" stroke="rgba(255,120,62,0.16)" stroke-width="1.2" />
+      </svg>
+    </a>
+
+    {# Right edge shelf glass amber chemical bottles -> /tags/ #}
+    <a class="obj-bottles" href="/tags/" aria-label="琥珀药水瓶架与标签索引" title="标签">
+      <span class="amber-bottle b1" aria-hidden="true"></span>
+      <span class="amber-bottle b2" aria-hidden="true"></span>
+      <span class="amber-bottle b3" aria-hidden="true"></span>
+      <span class="shelf-plank" aria-hidden="true"></span>
+    </a>
+
+    {# Lower-right backlit contact-sheet light table -> /links/ #}
+    <a class="obj-lighttable" href="/links/" aria-label="背光接触灯箱台与友链" title="友链">
+      <span class="lt-pane" aria-hidden="true">
+        <span class="lt-frame"></span>
+        <span class="lt-frame"></span>
+        <span class="lt-frame"></span>
+        <span class="lt-frame"></span>
+        <span class="lt-frame"></span>
+        <span class="lt-frame"></span>
+      </span>
+    </a>
+  </main>
+
+  <script src="/js/darkroom-shader.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

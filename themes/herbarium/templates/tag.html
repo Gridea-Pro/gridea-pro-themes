@@ -1,0 +1,44 @@
+{%- set site_name = site.siteName|default:"知予札记" -%}
+{%- set domain = site.domain|default:"" -%}
+{%- set default_theme = site.customConfig.defaultAppearance|default:"light" -%}
+{%- set tag_posts = tag.posts -%}
+{%- set is_home = false -%}
+<!doctype html>
+<html lang="zh-CN" data-default-theme="{{ default_theme }}" data-theme="{{ default_theme }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title># {{ tag.name }} · {{ site_name }}</title>
+  <link rel="stylesheet" href="{{ domain }}/styles/main.css" />
+</head>
+<body class="herb-inner">
+  {% include "partials/header.html" %}
+
+  <main class="herb-page herb-page-narrow">
+    <div class="herb-eyebrow">Taxonomy Branch · 标签索引</div>
+    <h1 class="herb-title"># {{ tag.name }}</h1>
+    <p class="herb-subtitle">归属该脉络的压制标本共 {{ tag_posts|length }} 份。</p>
+
+    <div class="herb-folio">
+      <span class="herb-tape herb-tape-top" aria-hidden="true"></span>
+      <ul class="herb-ledger-list">
+        {%- for p in tag_posts -%}
+        <li>
+          <a href="{{ p.link }}">
+            <span>{{ p.title }}</span>
+            <span class="herb-ledger-date">{{ p.dateFormat|default:"" }}</span>
+          </a>
+        </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    <div class="herb-colophon-mark">
+      <a href="{{ domain }}/tags/">← 返回叶脉标签板</a>
+    </div>
+  </main>
+
+  <script src="{{ domain }}/js/herbarium-specimens.js"></script>
+  <script src="{{ domain }}/js/herbarium-app.js"></script>
+</body>
+</html>

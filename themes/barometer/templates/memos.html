@@ -1,0 +1,45 @@
+{% set pageTitle = "自记纸鼓随记" %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="bm-inner">
+  {% include "partials/header.html" %}
+  <main class="bm-wrap-narrow">
+    <header class="bm-instrument-header">
+      <p class="bm-eyebrow">BAROGRAPH DRUM STRIP · 连续墨线随记</p>
+      <h1 class="bm-page-title">自记纸鼓随记</h1>
+      <p class="bm-page-sub">以红褐色墨水持续描记的日常波动，共 {{ memos|length|default:0 }} 条记录。</p>
+    </header>
+
+    <section class="bm-barograph-strip" aria-label="随记纸带">
+      <svg class="bm-barograph-wave" viewBox="0 0 800 76" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path d="M0,44 C45,26 85,62 135,38 C185,14 230,58 290,42 C350,24 410,60 470,34 C530,10 580,54 645,40 C710,26 755,50 800,32" stroke="#7e261f" stroke-width="2.2"/>
+        <circle cx="645" cy="40" r="4" fill="#7e261f"/>
+      </svg>
+      {% if memos|length > 0 %}
+        {% for m in memos %}
+        <article class="bm-memo-item">
+          <div class="bm-memo-meta">
+            <span>{{ m.dateFormat }}</span>
+            {% if m.tags|length > 0 %}
+              <span>{% for t in m.tags %}#{{ t }} {% endfor %}</span>
+            {% endif %}
+          </div>
+          <div class="bm-memo-body">{{ m.content|safe }}</div>
+        </article>
+        {% endfor %}
+      {% else %}
+        <p class="bm-memo-item">纸鼓尚无墨迹。</p>
+      {% endif %}
+    </section>
+  </main>
+
+  <footer class="bm-colophon">
+    <span>{{ site.footerInfo }}</span>
+    <a href="/">← 返回控制台</a>
+  </footer>
+  <script src="/js/barometer-inner.js"></script>
+</body>
+</html>

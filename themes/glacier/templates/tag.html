@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-scheme="{{ site.customConfig.defaultScheme|default:"light" }}" data-shader-motion="true">
+<head>
+  {% include "partials/head.html" %}
+  <title># {{ tag.name }} · {{ theme_config.siteName|default:"知予札记" }}</title>
+</head>
+<body class="glacier-inner">
+  {% include "partials/header.html" with isHome=False %}
+
+  <main class="gl-chamber gl-chamber-wide">
+    <header class="gl-chamber-head">
+      <div class="gl-chamber-kicker">CRYSTAL STRATUM · TAG</div>
+      <h1 class="gl-chamber-title"># {{ tag.name }}</h1>
+      <p class="gl-chamber-lead">同一晶体特征下检出的 {{ posts|length }} 枚封存记录。</p>
+    </header>
+
+    <section class="gl-glass-panel">
+      <div class="gl-specimen-list">
+        {% for post in posts %}
+        <a class="gl-specimen-row" href="{{ post.link }}">
+          <span class="gl-specimen-depth">-{{ forloop.Counter|stringformat:"%03d" }} m</span>
+          <span class="gl-specimen-bubble" aria-hidden="true"></span>
+          <div class="gl-specimen-main">
+            <h2 class="gl-specimen-title">{{ post.title }}</h2>
+            {% if post.abstract %}
+            <p class="gl-specimen-excerpt">{{ post.abstract|strip_html|truncatechars:100 }}</p>
+            {% endif %}
+          </div>
+          <span class="gl-specimen-date">{{ post.dateFormat }}</span>
+        </a>
+        {% empty %}
+        <p class="gl-search-empty">此冰晶层下暂无记录。</p>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/glacier-shader.js"></script>
+  <script src="/js/glacier-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{% set pageTitle = "雨量计归档" %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="bm-inner">
+  {% include "partials/header.html" %}
+  <main class="bm-wrap">
+    <header class="bm-instrument-header">
+      <p class="bm-eyebrow">GRADUATED RAIN-GAUGE · 年度降水与编年</p>
+      <h1 class="bm-page-title">雨量计归档</h1>
+      <p class="bm-page-sub">累计记录 {{ posts|length }} 篇观测报文，按年份刻录于玻璃量筒旁。</p>
+    </header>
+
+    <div class="bm-archive-layout">
+      <div class="bm-rain-scale" aria-hidden="true">
+        <span>200mm</span>
+        <div class="bm-rain-ticks"></div>
+        <span>0mm</span>
+      </div>
+      <div>
+        {% for year, year_posts in posts|group_by:"year" %}
+            <h2 class="bm-archive-year">{{ year }} 年度</h2>
+            <ul class="bm-archive-list">
+              {% for p in year_posts %}
+              <li>
+                <a href="{{ p.link }}">{{ p.title }}</a>
+                <time>{{ p.dateFormat }}</time>
+              </li>
+              {% endfor %}
+            </ul>
+        {% endfor %}
+      </div>
+    </div>
+  </main>
+
+  <footer class="bm-colophon">
+    <span>{{ site.footerInfo }}</span>
+    <a href="/">← 返回控制台</a>
+  </footer>
+  <script src="/js/barometer-inner.js"></script>
+</body>
+</html>

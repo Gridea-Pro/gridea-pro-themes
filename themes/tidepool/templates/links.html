@@ -1,0 +1,43 @@
+{% set _cfg = themeConfig %}
+{% set _custom = site.customConfig %}
+{% set _default_theme = _custom.defaultScheme|default:"light" %}
+{% set _links = links %}
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-theme="{{ _default_theme }}" data-theme="{{ _default_theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>叠石路标 · {{ _cfg.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/inner-world.css">
+</head>
+<body class="page-inner page-links">
+  <canvas id="tidepool-canvas" data-mode="ambient" aria-hidden="true"></canvas>
+  <div class="inner-scrim" aria-hidden="true"></div>
+  {% include "partials/header.html" %}
+
+  <main class="inner-stage stage-narrow">
+    <header class="tide-etch">
+      <span class="tide-etch-code">BALANCED STONE CAIRN</span>
+      <h1 class="tide-etch-title">叠石路标</h1>
+      <p class="tide-etch-sub">层层平衡的平滑溪石立于涟漪之上，指向另一片值得停留的水域。</p>
+    </header>
+
+    <section class="stone-cairn-stack" aria-label="友情链接"{% if not _links %} data-links-json="/data/links.json"{% endif %}>
+      {% for lk in _links %}
+      <a class="cairn-pebble" href="{{ lk.siteLink|default:lk.url|default:"#" }}" target="_blank" rel="noopener noreferrer">
+        <span class="cairn-pebble-name">{{ lk.siteName|default:lk.siteName|default:"友人" }}</span>
+        <span class="cairn-pebble-desc">{{ lk.description|default:lk.desc|default:"" }}</span>
+      </a>
+      {% endfor %}
+      <div class="cairn-water-ring" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+  {% include "partials/search-modal.html" %}
+  <script src="/js/tidepool-shader.js"></script>
+  <script src="/js/tidepool-app.js"></script>
+  <script src="/js/search.js"></script>
+</body>
+</html>

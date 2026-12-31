@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>发车时刻 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {% include "partials/chrome.html" %}
+  {% include "partials/station-map.html" %}
+  {% include "partials/search.html" %}
+
+  <main class="metro-main">
+    <header class="station-header">
+      <p class="station-eyebrow">SOLARI DEPARTURE BOARD · {{ site.customConfig.stationCode|default:"ZY-08" }}</p>
+      <h1 class="station-title">发车时刻表</h1>
+      <p class="station-subtitle">全部已发布班次与随笔记录，点击任意翻牌行直达站台正文。</p>
+    </header>
+
+    <section class="flap-board" aria-label="机械翻牌文章时刻表">
+      <div class="flap-board-top">
+        <strong>{{ site.siteName|default:"知予札记" }} · DEPARTURES</strong>
+        <span>{{ posts|length }} 班次</span>
+      </div>
+      <div class="flap-cols" aria-hidden="true">
+        <span>车次</span>
+        <span>目的地 / 文章标题</span>
+        <span>线路 / 分类</span>
+        <span>月台</span>
+        <span style="text-align:right">发车日期</span>
+      </div>
+      {% for p in posts %}
+      <a href="{{ p.link|default:"/post/" }}" class="flap-row">
+        <span class="flap-code">L1-{% if forloop.Counter < 10 %}0{% endif %}{{ forloop.Counter }}</span>
+        <span class="flap-dest">{{ p.title|default:"未命名班次" }}</span>
+        <span class="flap-cat">{% if p.categories %}{% for c in p.categories %}{% if forloop.First %}{{ c.name }}{% endif %}{% endfor %}{% else %}主线{% endif %}</span>
+        <span class="flap-plat">{% if forloop.Counter|divisibleby:2 %}02{% else %}01{% endif %}</span>
+        <span class="flap-date">{{ p.dateFormat|default:p.date }}</span>
+      </a>
+      {% endfor %}
+    </section>
+
+    <div class="station-endmark">
+      <span>{{ site.customConfig.stationNameEn|default:"ZHIYU STATION" }} · {{ site.customConfig.lineLabel|default:"1 号线 · 琥珀线" }}</span>
+      <a href="/archives/">查看隧道归档 →</a>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

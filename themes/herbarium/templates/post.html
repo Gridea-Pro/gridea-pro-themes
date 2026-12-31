@@ -1,0 +1,88 @@
+{%- set site_name = site.siteName|default:"知予札记" -%}
+{%- set domain = site.domain|default:"" -%}
+{%- set default_theme = site.customConfig.defaultAppearance|default:"light" -%}
+{%- set is_home = false -%}
+<!doctype html>
+<html lang="zh-CN" data-default-theme="{{ default_theme }}" data-theme="{{ default_theme }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ post.title }} · {{ site_name }}</title>
+  <link rel="stylesheet" href="{{ domain }}/styles/main.css" />
+</head>
+<body class="herb-inner">
+  {% include "partials/header.html" %}
+
+  <!-- Delicate vertical botanical stem scroll progress gauge -->
+  <div class="herb-stem-gauge" aria-hidden="true">
+    <div id="herb-stem-fill" class="herb-stem-fill"></div>
+    <div id="herb-stem-bud" class="herb-stem-bud"></div>
+  </div>
+
+  <main class="herb-page herb-page-narrow">
+    <article class="herb-reading-folio">
+      <span class="herb-tape herb-tape-tl" aria-hidden="true"></span>
+      <span class="herb-tape herb-tape-tr" aria-hidden="true"></span>
+
+      <div class="herb-glassine-margin">
+        <header class="herb-post-header">
+          <div>
+            <div class="herb-eyebrow">Mounted Reading Folio</div>
+            <h1 class="herb-post-title">{{ post.title }}</h1>
+            <div class="herb-post-meta">
+              <span>{{ post.dateFormat|default:"" }}</span>
+              {%- if post.stats.text and post.stats.text -%}
+              <span>{{ post.stats.text }}</span>
+              {%- endif -%}
+              {%- if post.categories -%}
+                {%- for c in post.categories -%}
+                <a href="{{ c.link }}">{{ c.name }}</a>
+                {%- endfor -%}
+              {%- endif -%}
+            </div>
+          </div>
+          <canvas data-specimen="ginkgo" data-width="92" data-height="92" data-size="52" data-seed="712" aria-hidden="true"></canvas>
+        </header>
+
+        <div class="herb-prose">
+          {{ post.content|safe }}
+        </div>
+
+        {%- if post.tags -%}
+        <div class="herb-spec-meta" style="margin-top: 28px;">
+          {%- for t in post.tags -%}
+          <a class="herb-tag-chip" href="{{ t.link }}"># {{ t.name }}</a>
+          {%- endfor -%}
+        </div>
+        {%- endif -%}
+      </div>
+
+      {%- if (post.prevPost) or (post.nextPost) -%}
+      <nav class="herb-post-nav" aria-label="相邻标本">
+        {%- if post.prevPost -%}
+        <a href="{{ post.prevPost.link }}">
+          <span class="herb-post-nav-label">← PREVIOUS SPECIMEN</span>
+          {{ post.prevPost.title }}
+        </a>
+        {%- else -%}<div></div>{%- endif -%}
+        {%- if post.nextPost -%}
+        <a href="{{ post.nextPost.link }}" style="text-align:right;">
+          <span class="herb-post-nav-label">NEXT SPECIMEN →</span>
+          {{ post.nextPost.title }}
+        </a>
+        {%- endif -%}
+      </nav>
+      {%- endif -%}
+
+      {% include "partials/comment.html" %}
+    </article>
+
+    <div class="herb-colophon-mark">
+      <a href="{{ domain }}/{{ theme_config.postPath|default:"post" }}/">← 全部标本卷页</a>
+    </div>
+  </main>
+
+  <script src="{{ domain }}/js/herbarium-specimens.js"></script>
+  <script src="{{ domain }}/js/herbarium-app.js"></script>
+</body>
+</html>

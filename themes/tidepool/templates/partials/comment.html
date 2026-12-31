@@ -1,0 +1,119 @@
+{% set _cs = commentSetting %}
+{% set _show = _cs.showComment|default:false %}
+{% set _plat = _cs.commentPlatform|default:""|lower %}
+{% set _url = _cs.serverURLs|default:"" %}
+{% set _env = _cs.envId|default:_cs.appId|default:"" %}
+{% set _repo = _cs.repo|default:"" %}
+{% set _repo_id = _cs.repoId|default:"" %}
+{% set _cat = _cs.category|default:"" %}
+{% set _cat_id = _cs.categoryId|default:"" %}
+
+<section class="tide-comment-wrap" id="comments" aria-label="评论回声">
+  {% if _show and _plat == 'waline' and _url %}
+    <div id="waline"></div>
+    <script>
+    (function () {
+      var serverURL = {{ _url|to_json }};
+      var container = document.getElementById('waline');
+      if (!container || !serverURL) return;
+
+      function isDark() {
+        return document.documentElement.getAttribute('data-theme') === 'dark';
+      }
+
+      var walineInst = null;
+      function mount() {
+        if (window.Waline && typeof window.Waline.init === 'function') {
+          walineInst = window.Waline.init({
+            el: '#waline',
+            serverURL: serverURL,
+            lang: 'zh-CN',
+            dark: isDark(),
+            meta: ['nick', 'mail', 'link'],
+            requiredMeta: ['nick', 'mail'],
+            pageview: false
+          });
+          var mo = new MutationObserver(function () {
+            if (walineInst && typeof walineInst.update === 'function') {
+              walineInst.update({ dark: isDark() });
+            }
+          });
+          mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        }
+      }
+
+      if (window.Waline) {
+        mount();
+      } else {
+        var s = document.createElement('script');
+        s.src = serverURL.replace(/\/$/, '') + '/client.js';
+        s.defer = true;
+        s.onload = mount;
+        document.head.appendChild(s);
+      }
+    })();
+    </script>
+  {% elif _show and _plat == 'twikoo' and _env %}
+    <div id="twikoo"></div>
+    <script>
+    (function () {
+      var envId = {{ _env|to_json }};
+      var el = document.getElementById('twikoo');
+      if (!el || !envId) return;
+
+      function mount() {
+        if (window.twikoo && typeof window.twikoo.init === 'function') {
+          window.twikoo.init({ envId: envId, el: '#twikoo', lang: 'zh-CN' });
+        }
+      }
+
+      if (window.twikoo) {
+        mount();
+      } else if (envId.indexOf('http') === 0) {
+        var s = document.createElement('script');
+        s.src = envId.replace(/\/$/, '') + '/twikoo.all.min.js';
+        s.defer = true;
+        s.onload = mount;
+        document.head.appendChild(s);
+      }
+    })();
+    </script>
+  {% elif _show and _plat == 'giscus' and _repo and _repo_id and _cat_id %}
+    <div id="giscus-container"></div>
+    <script>
+    (function () {
+      var host = document.getElementById('giscus-container');
+      if (!host) return;
+      function themeName() {
+        return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      }
+      var s = document.createElement('script');
+      s.src = '/js/giscus-local.js';
+      s.setAttribute('data-repo', {{ _repo|to_json }});
+      s.setAttribute('data-repo-id', {{ _repo_id|to_json }});
+      s.setAttribute('data-category', {{ _cat|to_json }});
+      s.setAttribute('data-category-id', {{ _cat_id|to_json }});
+      s.setAttribute('data-mapping', 'pathname');
+      s.setAttribute('data-theme', themeName());
+      s.setAttribute('data-lang', 'zh-CN');
+      s.async = true;
+      host.appendChild(s);
+
+      var mo = new MutationObserver(function () {
+        var frame = document.querySelector('iframe.giscus-frame');
+        if (frame && frame.contentWindow) {
+          frame.contentWindow.postMessage(
+            { giscus: { setConfig: { theme: themeName() } } },
+            '*'
+          );
+        }
+      });
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    })();
+    </script>
+  {% else %}
+    <div class="tide-comment-hint">
+      贝壳回声谷尚未接入评论服务。在 Gridea Pro 设置中填写 Waline、Twikoo 或 Giscus 参数即可开启留言。
+    </div>
+  {% endif %}
+</section>

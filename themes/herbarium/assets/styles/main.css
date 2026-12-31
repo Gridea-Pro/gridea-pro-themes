@@ -1,0 +1,1230 @@
+/* ============================================================================
+   herbarium（《标本室》）— Heavy Cotton-Rag / Glassine / Linen-Tape Stylesheet
+   Author: 陈知予 (Chloe) — https://chloe-card.vercel.app/
+   Zero external CDN. 100% local tokens matching Chloe's warm paper & umber DNA.
+   ============================================================================ */
+
+:root {
+  --bg: #f3ede3;
+  --bg-edge: #e5dccd;
+  --paper: #fcfaf5;
+  --paper-aged: #ece4d6;
+  --glassine: rgba(255, 253, 248, 0.64);
+  --glassine-line: rgba(186, 174, 156, 0.44);
+  --ink: #2c2824;
+  --ink-soft: #5f574f;
+  --ink-muted: #8c8378;
+  --line: #ded5c7;
+  --accent: #7a6652;
+  --accent-soft: #ece5d8;
+  --sage: #67735a;
+  --sage-soft: rgba(103, 115, 90, 0.14);
+  --wax: #8f4a3c;
+  --wax-soft: rgba(143, 74, 60, 0.12);
+  --tape: rgba(232, 222, 200, 0.78);
+  --tape-edge: rgba(168, 152, 128, 0.36);
+  --wood: #6e5642;
+  --wood-light: #8d735c;
+  --brass: #a98a52;
+  --shadow: 0 18px 46px -26px rgba(44, 40, 36, 0.22);
+  --shadow-soft: 0 10px 26px -14px rgba(44, 40, 36, 0.16);
+  --font-serif: "Noto Serif CJK SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --font-latin: Georgia, "Times New Roman", serif;
+}
+
+[data-theme="dark"] {
+  --bg: #181614;
+  --bg-edge: #110f0d;
+  --paper: #221f1b;
+  --paper-aged: #2a2621;
+  --glassine: rgba(40, 36, 31, 0.68);
+  --glassine-line: rgba(196, 176, 150, 0.22);
+  --ink: #eae3da;
+  --ink-soft: #bdb3a7;
+  --ink-muted: #8e857a;
+  --line: #37312b;
+  --accent: #c4aa8f;
+  --accent-soft: #2c2722;
+  --sage: #93a184;
+  --sage-soft: rgba(147, 161, 132, 0.16);
+  --wax: #c07362;
+  --wax-soft: rgba(192, 115, 98, 0.16);
+  --tape: rgba(196, 174, 144, 0.28);
+  --tape-edge: rgba(218, 198, 170, 0.22);
+  --wood: #4f3e30;
+  --wood-light: #6d5744;
+  --brass: #c4a46b;
+  --shadow: 0 22px 52px -24px rgba(0, 0, 0, 0.58);
+  --shadow-soft: 0 12px 28px -14px rgba(0, 0, 0, 0.48);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.88;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--bg);
+}
+
+/* Tactile unbleached cotton rag subtle grain background for inner pages */
+body.herb-inner {
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 24% 12%, rgba(255, 251, 242, 0.35), transparent 58%),
+    radial-gradient(ellipse at 85% 88%, rgba(122, 102, 82, 0.08), transparent 54%),
+    repeating-linear-gradient(28deg, rgba(122, 102, 82, 0.018) 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(-62deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 13px);
+}
+
+[data-theme="dark"] body.herb-inner {
+  background-image:
+    radial-gradient(ellipse at 24% 12%, rgba(196, 170, 143, 0.055), transparent 58%),
+    radial-gradient(ellipse at 85% 88%, rgba(0, 0, 0, 0.35), transparent 54%),
+    repeating-linear-gradient(28deg, rgba(255, 248, 236, 0.012) 0 1px, transparent 1px 12px);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── HOMEPAGE: ZERO-SKELETON 100vw × 100vh OVERHEAD TABLE ────────────────── */
+body.herb-home {
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+#herbarium-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Whisper-light hover tooltip on specimen table */
+.herb-tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  pointer-events: none;
+  padding: 8px 13px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: var(--shadow-soft);
+  opacity: 0;
+  transition: opacity 0.16s ease;
+  max-width: 240px;
+}
+.herb-tooltip.is-visible {
+  opacity: 1;
+}
+.herb-tooltip-title {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.herb-tooltip-sub {
+  font-family: var(--font-latin);
+  font-style: italic;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* Tiny discreet pressed seed/dot marker at bottom corner */
+.herb-seed-dot {
+  position: fixed;
+  right: 20px;
+  bottom: 18px;
+  z-index: 50;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid var(--glassine-line);
+  background: var(--glassine);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  color: var(--accent);
+  box-shadow: 0 4px 12px -4px rgba(44, 40, 36, 0.25);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.herb-seed-dot::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--wax);
+  opacity: 0.78;
+}
+.herb-seed-dot:hover {
+  transform: scale(1.12);
+  background: var(--paper);
+}
+
+/* Visually hidden accessible table nav links */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── DISCREET FLOATING INNER CHROME (NO NAVBAR, NO FOOTER) ────────────────── */
+.herb-float-chrome {
+  position: fixed;
+  top: 18px;
+  left: 22px;
+  right: 22px;
+  z-index: 60;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.herb-chrome-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.herb-seal-btn,
+.herb-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  background: var(--glassine);
+  backdrop-filter: blur(8px);
+  color: var(--ink-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 6px 16px -10px rgba(44, 40, 36, 0.22);
+}
+
+.herb-seal-btn:hover,
+.herb-icon-btn:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: var(--paper);
+  transform: translateY(-1px);
+}
+
+.herb-seal-mark {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--wax);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f6ede2;
+  font-family: var(--font-serif);
+  font-size: 9px;
+  line-height: 1;
+}
+
+.herb-icon-btn svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-icon-sun { display: none; }
+.theme-icon-moon { display: block; }
+[data-theme="dark"] .theme-icon-sun { display: block; }
+[data-theme="dark"] .theme-icon-moon { display: none; }
+
+.herb-mobile-only {
+  display: none;
+}
+
+/* Mobile drawer */
+.herb-mobile-drawer {
+  position: fixed;
+  top: 60px;
+  right: 22px;
+  z-index: 65;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: var(--shadow);
+  padding: 12px 16px;
+  min-width: 160px;
+}
+.herb-mobile-drawer a {
+  display: block;
+  padding: 6px 4px;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  border-bottom: 1px dashed var(--line);
+}
+.herb-mobile-drawer a:last-child { border-bottom: none; }
+.herb-mobile-drawer a:hover { color: var(--ink); }
+
+/* ── BLUEPRINT INDEX OVERLAY (Space or corner seed dot) ──────────────────── */
+.herb-blueprint {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(242, 236, 225, 0.90);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+[data-theme="dark"] .herb-blueprint {
+  background: rgba(22, 20, 17, 0.92);
+}
+.herb-blueprint.is-open {
+  opacity: 1;
+}
+.herb-blueprint-sheet {
+  width: min(860px, 100%);
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  padding: 36px 40px;
+  position: relative;
+}
+.herb-blueprint-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--line);
+  opacity: 0.65;
+  pointer-events: none;
+}
+.herb-bp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+}
+.herb-bp-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  letter-spacing: 0.08em;
+}
+.herb-bp-latin {
+  font-family: var(--font-latin);
+  font-style: italic;
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.herb-bp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+.herb-bp-col h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-latin);
+  font-style: italic;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.herb-bp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.herb-bp-list li {
+  border-bottom: 1px dashed var(--line);
+}
+.herb-bp-list a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 4px;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  color: var(--ink);
+  transition: color 0.16s ease, padding-left 0.16s ease;
+}
+.herb-bp-list a:hover {
+  color: var(--wax);
+  padding-left: 8px;
+}
+.herb-bp-meta {
+  font-family: var(--font-latin);
+  font-style: italic;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.herb-bp-close {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  padding: 3px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.herb-bp-close:hover { border-color: var(--accent); color: var(--ink); }
+
+/* ── SEARCH DIALOG ────────────────────────────────────────────────────────── */
+.herb-search-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  background: rgba(34, 30, 26, 0.34);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: start center;
+  padding: 88px 20px 24px;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.herb-search-dialog.is-open { opacity: 1; }
+.herb-search-box {
+  width: min(580px, 100%);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  padding: 20px 22px;
+}
+.herb-search-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.herb-search-top input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 15px;
+  outline: none;
+}
+.herb-search-results {
+  max-height: 52vh;
+  overflow-y: auto;
+  margin-top: 12px;
+}
+.herb-search-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 6px;
+  border-bottom: 1px dashed var(--line);
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+}
+.herb-search-item:hover { color: var(--wax); background: var(--accent-soft); }
+.herb-search-empty {
+  padding: 18px 6px;
+  color: var(--ink-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ── INNER PAGE CONTAINER & TACTILE MOTIFS ────────────────────────────────── */
+.herb-page {
+  width: min(940px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 88px 0 84px;
+  position: relative;
+}
+
+.herb-page-narrow {
+  width: min(720px, calc(100% - 40px));
+}
+
+.herb-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-latin);
+  font-style: italic;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.herb-eyebrow::after {
+  content: "";
+  height: 1px;
+  width: 56px;
+  background: var(--line);
+}
+
+.herb-title {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3.6vw, 34px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.herb-subtitle {
+  margin: 0 0 38px;
+  font-size: 14px;
+  color: var(--ink-muted);
+  max-width: 58ch;
+}
+
+/* Linen mounting tape CSS strip */
+.herb-tape {
+  position: absolute;
+  width: 58px;
+  height: 14px;
+  background: var(--tape);
+  border: 1px solid var(--tape-edge);
+  box-shadow: 0 2px 6px -2px rgba(44, 40, 36, 0.18);
+  pointer-events: none;
+  z-index: 3;
+}
+.herb-tape-tl { top: -7px; left: 22px; transform: rotate(-6deg); }
+.herb-tape-tr { top: -7px; right: 24px; transform: rotate(5deg); }
+.herb-tape-top { top: -7px; left: 50%; transform: translateX(-50%) rotate(-1.5deg); }
+
+/* Mounted folio card */
+.herb-folio {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: var(--shadow);
+  padding: 36px 40px;
+}
+
+.herb-folio::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--line);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Return seal subtle bottom ornament (not a footer!) */
+.herb-colophon-mark {
+  margin-top: 56px;
+  text-align: center;
+  font-family: var(--font-latin);
+  font-style: italic;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+.herb-colophon-mark a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  background: var(--glassine);
+  border-radius: 2px;
+}
+.herb-colophon-mark a:hover { border-color: var(--accent); color: var(--ink); }
+
+/* ── BLOG.HTML: MOUNTED SPECIMEN FOLIO SHEETS ─────────────────────────────── */
+.herb-folio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px 28px;
+}
+
+.herb-spec-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 26px 26px 22px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+.herb-spec-card:nth-child(even) {
+  transform: rotate(0.55deg);
+}
+.herb-spec-card:nth-child(odd) {
+  transform: rotate(-0.45deg);
+}
+.herb-spec-card:hover {
+  transform: translateY(-4px) rotate(0deg);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+.herb-spec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.herb-spec-num {
+  font-family: var(--font-latin);
+  font-style: italic;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+.herb-spec-date {
+  font-family: var(--font-latin);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+.herb-spec-visual {
+  height: 112px;
+  display: grid;
+  place-items: center;
+  background: var(--glassine);
+  border: 1px dashed var(--glassine-line);
+  margin-bottom: 16px;
+}
+.herb-spec-title {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.herb-spec-excerpt {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.78;
+  color: var(--ink-soft);
+}
+.herb-spec-meta {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+.herb-tag-chip {
+  padding: 1px 7px;
+  background: var(--sage-soft);
+  color: var(--sage);
+  border-radius: 2px;
+  font-size: 11px;
+}
+
+.herb-pagination {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 44px;
+  font-family: var(--font-serif);
+  font-size: 13px;
+}
+.herb-pagination a {
+  padding: 6px 16px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.herb-pagination a:hover { border-color: var(--accent); }
+
+/* ── POST.HTML: SERENE COTTON READING FOLIO + STEM GAUGE ──────────────────── */
+.herb-stem-gauge {
+  position: fixed;
+  left: max(18px, calc(50% - 418px));
+  top: 22vh;
+  height: 52vh;
+  width: 2px;
+  background: var(--line);
+  z-index: 30;
+}
+.herb-stem-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--sage);
+  transform-origin: top center;
+  transform: scaleY(0);
+}
+.herb-stem-bud {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--wax);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 3px var(--paper);
+}
+
+.herb-reading-folio {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  padding: 48px 54px;
+}
+.herb-glassine-margin {
+  position: relative;
+  border-left: 3px solid var(--glassine-line);
+  background: linear-gradient(90deg, var(--glassine), transparent 16%);
+  padding-left: 24px;
+  margin-left: -24px;
+}
+.herb-post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 24px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.herb-post-title {
+  margin: 6px 0 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 3.2vw, 31px);
+  line-height: 1.38;
+  font-weight: 600;
+}
+.herb-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+.herb-prose {
+  font-size: 16px;
+  line-height: 1.92;
+  color: var(--ink);
+}
+.herb-prose h2, .herb-prose h3 {
+  font-family: var(--font-serif);
+  margin: 2em 0 0.7em;
+  line-height: 1.4;
+}
+.herb-prose p { margin: 0 0 1.25em; }
+.herb-prose blockquote {
+  margin: 1.5em 0;
+  padding: 12px 20px;
+  border-left: 2px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink-soft);
+}
+.herb-prose img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  padding: 6px;
+  background: var(--paper);
+}
+.herb-prose pre, .herb-prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+.herb-prose pre {
+  padding: 16px 18px;
+  background: var(--paper-aged);
+  border: 1px solid var(--line);
+  overflow-x: auto;
+}
+.herb-post-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px dashed var(--line);
+}
+.herb-post-nav a {
+  padding: 14px 16px;
+  background: var(--glassine);
+  border: 1px solid var(--line);
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+}
+.herb-post-nav a:hover { border-color: var(--accent); }
+.herb-post-nav-label {
+  display: block;
+  font-family: var(--font-latin);
+  font-style: italic;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+/* ── ARCHIVES.HTML: WAX-STAMPED HERBARIUM BOX LEDGER ──────────────────────── */
+.herb-archive-year {
+  margin-bottom: 34px;
+  position: relative;
+}
+.herb-wax-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 32% 30%, #b36655, var(--wax) 58%, #653126 100%);
+  color: #f6ede2;
+  font-family: var(--font-latin);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 6px 16px -6px rgba(80, 32, 22, 0.45);
+  margin-bottom: 14px;
+}
+.herb-ledger-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.herb-ledger-list li {
+  border-bottom: 1px dashed var(--line);
+}
+.herb-ledger-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 13px 6px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  transition: padding-left 0.16s ease, color 0.16s ease;
+}
+.herb-ledger-list a:hover { padding-left: 10px; color: var(--wax); }
+.herb-ledger-date {
+  font-family: var(--font-latin);
+  font-size: 12px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+/* ── MEMOS.HTML: LINEN-TIED SEED-PACKET NOTES ─────────────────────────────── */
+.herb-seed-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.herb-seed-note {
+  position: relative;
+  background: var(--paper-aged);
+  border: 1px solid var(--line);
+  padding: 26px 24px 22px;
+  box-shadow: var(--shadow-soft);
+}
+.herb-seed-note::before {
+  content: "";
+  display: block;
+  height: 1px;
+  border-top: 1.5px dashed var(--accent);
+  opacity: 0.48;
+  margin: -8px -24px 16px;
+}
+.herb-seed-date {
+  font-family: var(--font-latin);
+  font-style: italic;
+  font-size: 11.5px;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.herb-seed-body {
+  font-size: 14.5px;
+  line-height: 1.82;
+  color: var(--ink);
+}
+
+/* ── TAGS.HTML: LEAF-VEIN TAXONOMY BOARD ──────────────────────────────────── */
+.herb-taxonomy-board {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.herb-vein-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--glassine);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  box-shadow: 0 4px 12px -8px rgba(44, 40, 36, 0.22);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.herb-vein-tag::before {
+  content: "";
+  width: 14px;
+  height: 1px;
+  background: var(--sage);
+}
+.herb-vein-tag:hover {
+  transform: translateY(-2px);
+  border-color: var(--sage);
+  color: var(--sage);
+}
+.herb-vein-count {
+  font-family: var(--font-latin);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* ── CATEGORIES.HTML: WOODEN SPECIMEN FOLDER TABS ─────────────────────────── */
+.herb-drawer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.herb-drawer-card {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 22px solid var(--wood);
+  padding: 24px 26px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease;
+}
+.herb-drawer-card:hover {
+  transform: translateY(-3px);
+}
+.herb-drawer-brass {
+  position: absolute;
+  top: -17px;
+  left: 20px;
+  padding: 1px 12px;
+  background: linear-gradient(180deg, #dfd0a8, var(--brass));
+  color: #261e16;
+  font-family: var(--font-latin);
+  font-style: italic;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  border-radius: 1px;
+}
+.herb-drawer-name {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 20px;
+}
+.herb-drawer-count {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+/* ── LINKS.HTML: PRESSED POSTAL-MOUNT EXCHANGE SHEETS ─────────────────────── */
+.herb-stamp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.herb-stamp-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--paper);
+  border: 1px dashed var(--accent);
+  outline: 4px solid var(--paper);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease;
+}
+.herb-stamp-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--wax);
+}
+.herb-stamp-emblem {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--line);
+  background: var(--glassine);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--accent);
+}
+.herb-stamp-name {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 600;
+}
+.herb-stamp-desc {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* ── 404.HTML: MISSING SPECIMEN GHOST SHEET ───────────────────────────────── */
+.herb-missing-sheet {
+  text-align: center;
+  padding: 64px 36px;
+}
+.herb-ghost-code {
+  font-family: var(--font-latin);
+  font-style: italic;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+
+/* ── COMMENT WIDGET (WALINE v3 / TWIKOO / GISCUS) DEEP THEMING ────────────── */
+.herb-comments {
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  box-sizing: border-box;
+}
+.herb-comments-head {
+  font-family: var(--font-latin);
+  font-style: italic;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.herb-comment-hint {
+  padding: 18px 20px;
+  border: 1px dashed var(--line);
+  background: var(--glassine);
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+/* Waline v3 complete exact-width, stacked, centered cotton-paper styling */
+:root {
+  --waline-font-size: 14px;
+  --waline-white: var(--paper);
+  --waline-light-grey: var(--line);
+  --waline-dark-grey: var(--ink-muted);
+  --waline-theme-color: var(--accent);
+  --waline-active-color: var(--wax);
+  --waline-color: var(--ink);
+  --waline-bg-color: var(--paper);
+  --waline-bg-color-light: var(--paper-aged);
+  --waline-bg-color-hover: var(--accent-soft);
+  --waline-border-color: var(--line);
+  --waline-border: 1px solid var(--line);
+  --waline-box-shadow: none;
+}
+
+#waline,
+#twikoo,
+#giscus-container,
+.wl-panel,
+.wl-comment {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.wl-panel {
+  background: var(--paper) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 2px !important;
+  margin: 0 0 22px !important;
+  padding: 0 !important;
+}
+
+.wl-header {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+  padding: 0 !important;
+}
+.wl-header-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 10px 14px !important;
+  border-right: 1px solid var(--line) !important;
+}
+.wl-header-item:last-child { border-right: none !important; }
+.wl-header-item label {
+  font-size: 12px !important;
+  color: var(--ink-muted) !important;
+  white-space: nowrap !important;
+}
+.wl-header-item input,
+.wl-editor {
+  width: 100% !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+  border: none !important;
+  outline: none !important;
+  font-family: var(--font-sans) !important;
+  font-size: 13.5px !important;
+}
+.wl-editor {
+  min-height: 112px !important;
+  padding: 14px 16px !important;
+  box-sizing: border-box !important;
+  resize: vertical !important;
+}
+.wl-footer {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 10px 14px !important;
+  border-top: 1px dashed var(--line) !important;
+  background: var(--paper-aged) !important;
+}
+.wl-btn {
+  border: 1px solid var(--line) !important;
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border-radius: 2px !important;
+  padding: 6px 16px !important;
+  font-family: var(--font-serif) !important;
+  font-size: 13px !important;
+  cursor: pointer !important;
+}
+.wl-btn.primary {
+  background: var(--wax) !important;
+  border-color: var(--wax) !important;
+  color: #f7efe5 !important;
+}
+.wl-card {
+  display: flex !important;
+  gap: 12px !important;
+  padding: 16px 0 !important;
+  border-bottom: 1px dashed var(--line) !important;
+}
+.wl-card .wl-card {
+  border-bottom: none !important;
+  padding: 14px 0 0 18px !important;
+  margin-top: 10px !important;
+  border-left: 2px solid var(--glassine-line) !important;
+}
+.wl-user-avatar {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 2px !important;
+  background: var(--accent-soft) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--accent) !important;
+  display: grid !important;
+  place-items: center !important;
+  font-family: var(--font-serif) !important;
+  font-size: 13px !important;
+  flex-shrink: 0 !important;
+}
+.wl-card-item { flex: 1; min-width: 0; }
+.wl-head {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-bottom: 4px !important;
+  font-size: 12.5px !important;
+}
+.wl-nick { font-family: var(--font-serif) !important; font-weight: 600 !important; color: var(--ink) !important; }
+.wl-time { color: var(--ink-muted) !important; font-family: var(--font-latin) !important; font-size: 11.5px !important; }
+.wl-reply {
+  margin-left: auto !important;
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink-soft) !important;
+  font-size: 11.5px !important;
+  padding: 2px 8px !important;
+  cursor: pointer !important;
+}
+.wl-content {
+  font-size: 14px !important;
+  line-height: 1.78 !important;
+  color: var(--ink-soft) !important;
+}
+
+/* Twikoo overrides */
+#twikoo .tk-input,
+#twikoo .el-input__inner,
+#twikoo .el-textarea__inner {
+  background: var(--paper) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+  border-radius: 2px !important;
+}
+#twikoo .tk-submit {
+  background: var(--wax) !important;
+  border-color: var(--wax) !important;
+  color: #f7efe5 !important;
+}
+
+/* ── RESPONSIVE ───────────────────────────────────────────────────────────── */
+@media (max-width: 780px) {
+  .herb-folio-grid,
+  .herb-seed-grid,
+  .herb-drawer-grid,
+  .herb-stamp-grid,
+  .herb-bp-grid,
+  .herb-post-nav {
+    grid-template-columns: 1fr;
+  }
+  .herb-reading-folio,
+  .herb-folio,
+  .herb-blueprint-sheet {
+    padding: 28px 22px;
+  }
+  .herb-stem-gauge {
+    display: none;
+  }
+  .herb-mobile-only {
+    display: inline-flex;
+  }
+  .wl-header {
+    grid-template-columns: 1fr !important;
+  }
+  .wl-header-item {
+    border-right: none !important;
+    border-bottom: 1px solid var(--line) !important;
+  }
+  .wl-header-item:last-child { border-bottom: none !important; }
+}

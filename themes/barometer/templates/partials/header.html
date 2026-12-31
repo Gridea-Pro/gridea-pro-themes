@@ -1,0 +1,93 @@
+<header class="bm-topbar" role="banner">
+  <a class="bm-compass-mark" href="/" aria-label="返回气象站控制台">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.5"/>
+      <polygon points="12,5 14.2,12 12,19 9.8,12" fill="currentColor" fill-opacity="0.22"/>
+      <line x1="12" y1="2.5" x2="12" y2="5"/>
+      <line x1="12" y1="19" x2="12" y2="21.5"/>
+      <line x1="2.5" y1="12" x2="5" y2="12"/>
+      <line x1="19" y1="12" x2="21.5" y2="12"/>
+    </svg>
+    <span>{{ site.siteName }}</span>
+    <span class="bm-station-badge">{% if site.customConfig.stationCode %}{{ site.customConfig.stationCode }}{% else %}ZY-1013{% endif %}</span>
+  </a>
+
+  <div class="bm-tools">
+    <button type="button" class="bm-icon-btn" data-search-toggle aria-label="站内电报检索" title="站内检索">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <line x1="16.2" y1="16.2" x2="20.5" y2="20.5"/>
+      </svg>
+    </button>
+    <button type="button" class="bm-icon-btn" data-theme-toggle aria-label="切换石板夜幕与蓝图昼间" title="切换明暗模式">
+      <svg class="bm-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.5"/>
+        <line x1="12" y1="2.5" x2="12" y2="5"/>
+        <line x1="12" y1="19" x2="12" y2="21.5"/>
+        <line x1="2.5" y1="12" x2="5" y2="12"/>
+        <line x1="19" y1="12" x2="21.5" y2="12"/>
+        <line x1="5.2" y1="5.2" x2="7" y2="7"/>
+        <line x1="17" y1="17" x2="18.8" y2="18.8"/>
+        <line x1="18.8" y1="5.2" x2="17" y2="7"/>
+        <line x1="7" y1="17" x2="5.2" y2="18.8"/>
+      </svg>
+      <svg class="bm-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>
+      </svg>
+    </button>
+    <button type="button" class="bm-icon-btn" data-menu-toggle aria-label="打开仪器导航" title="仪器导航">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7"/>
+        <line x1="4" y1="12" x2="20" y2="12"/>
+        <line x1="4" y1="17" x2="20" y2="17"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<aside id="station-drawer" class="bm-drawer" aria-label="观测站仪器导航">
+  <div class="bm-drawer-panel">
+    <div class="bm-drawer-head">
+      <span>观测台目录</span>
+      <button type="button" class="bm-icon-btn" data-drawer-close aria-label="关闭目录">✕</button>
+    </div>
+    <nav class="bm-drawer-nav">
+      <a href="/">控制台主盘 <span>CONSOLE</span></a>
+      <a href="/{{ theme_config.postPath|default:"post" }}/">等压线发报 <span>DISPATCH</span></a>
+      <a href="/archives/">雨量计归档 <span>ARCHIVES</span></a>
+      <a href="/memos/">自记纸鼓随记 <span>BAROGRAPH</span></a>
+      <a href="/tags/">风玫瑰标签 <span>COMPASS</span></a>
+      <a href="/categories/">海拔层带分类 <span>ALTITUDE</span></a>
+      <a href="/links/">邻站信号中继 <span>STATIONS</span></a>
+      <a href="/about/">台站铭牌规格 <span>ABOUT</span></a>
+      <a href="/guestbook/">电报留言槽 <span>GUESTBOOK</span></a>
+    </nav>
+  </div>
+</aside>
+
+<dialog id="telegraph-search-dialog" class="bm-search-dialog" aria-label="站内电报检索">
+  <div class="bm-search-head">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"/>
+      <line x1="16.2" y1="16.2" x2="20.5" y2="20.5"/>
+    </svg>
+    <input id="telegraph-search-input" type="search" placeholder="检索报文标题、标签或摘要……" autocomplete="off">
+    <button type="button" class="bm-icon-btn" data-search-close aria-label="关闭检索">✕</button>
+  </div>
+  <ul id="telegraph-search-results" class="bm-search-results"></ul>
+</dialog>
+
+<script>
+window.__BAROMETER_SEARCH_INDEX__ = [
+  {% if posts %}{% for p in posts %}
+  {
+    "title": "{{ p.title|escape }}",
+    "link": "{{ p.link }}",
+    "date": "{{ p.dateFormat }}",
+    "words": {{ p.stats.words|default:0 }},
+    "tags": "{{ p.tagsString|default:"" }}",
+    "desc": {{ p.description|default:""|to_json }}
+  }{% if not forloop.Last %},{% endif %}
+  {% endfor %}{% endif %}
+];
+</script>

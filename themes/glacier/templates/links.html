@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-scheme="{{ site.customConfig.defaultScheme|default:"light" }}" data-shader-motion="true">
+<head>
+  {% include "partials/head.html" %}
+  <title>远方石冢 · {{ theme_config.siteName|default:"知予札记" }}</title>
+</head>
+<body class="glacier-inner">
+  {% include "partials/header.html" with isHome=False %}
+
+  <main class="gl-chamber gl-chamber-wide">
+    <header class="gl-chamber-head">
+      <div class="gl-chamber-kicker">HORIZON CAIRNS · LINKS</div>
+      <h1 class="gl-chamber-title">远方石冢</h1>
+      <p class="gl-chamber-lead">地平线彼端彼此守望的独立灯塔与观测站。</p>
+    </header>
+
+    <section class="gl-cairn-grid">
+      {% for link in links %}
+      <a class="gl-cairn-card" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
+        {% if link.avatar %}
+        <img class="gl-cairn-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy">
+        {% else %}
+        <span class="gl-cairn-avatar" aria-hidden="true">{{ link.siteName|slice:":1" }}</span>
+        {% endif %}
+        <div style="min-width: 0;">
+          <div class="gl-cairn-name">{{ link.siteName }}</div>
+          {% if link.description %}
+          <div class="gl-cairn-desc">{{ link.description }}</div>
+          {% endif %}
+        </div>
+      </a>
+      {% empty %}
+      <div class="gl-glass-panel" style="grid-column: 1 / -1;">
+        <p class="gl-search-empty">远方地平线暂未立起石冢。</p>
+      </div>
+      {% endfor %}
+    </section>
+  </main>
+
+  <script src="/js/glacier-shader.js"></script>
+  <script src="/js/glacier-ui.js"></script>
+</body>
+</html>

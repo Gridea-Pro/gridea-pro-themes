@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>线路标签 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {% include "partials/chrome.html" %}
+  {% include "partials/station-map.html" %}
+  {% include "partials/search.html" %}
+
+  <main class="metro-main">
+    <header class="station-header">
+      <p class="station-eyebrow">LINE SCHEMATIC NODES · 线路节点</p>
+      <h1 class="station-title">标签线路图</h1>
+      <p class="station-subtitle">三色轨道节点索引，点击任意站点查看对应主题班次。</p>
+    </header>
+
+    <section class="line-schematic-panel" aria-label="标签线路节点">
+      <div class="schematic-track">
+        {% for t in tags %}
+        <a href="{{ t.link|default:"/tags/" }}" class="schematic-node">
+          <span class="node-ring" aria-hidden="true"></span>
+          <span class="node-name">{{ t.name }}</span>
+          <span class="node-count">{{ t.count|default:0 }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <div class="station-endmark">
+      <span>{{ site.customConfig.lineLabel|default:"1 号线 · 琥珀线" }}</span>
+      <a href="/categories/">前往换乘大厅 →</a>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

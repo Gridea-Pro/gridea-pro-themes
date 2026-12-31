@@ -1,0 +1,45 @@
+{% set is_home = false %}
+{% set _site_name = site.siteName|default:"知予札记" %}
+{% set _scheme = site.customConfig.defaultScheme|default:"light" %}
+{% set _colophon = site.customConfig.footerColophon|default:"活字排印 · 手工校样" %}
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ _scheme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>邻坊印记 · 友链 · {{ _site_name }}</title>
+  <link rel="stylesheet" href="/css/typeset.css">
+</head>
+<body class="is-inner">
+  {% include 'partials/header.html' %}
+
+  <main class="press-sheet">
+    <header class="sheet-header">
+      <span class="sheet-kicker">NEIGHBORING COLOPHONS · LINKS</span>
+      <h1 class="sheet-title">邻坊印记</h1>
+      <p class="sheet-lead">散落在互联网各处的同行印坊与牌记拓片。</p>
+    </header>
+
+    <div class="colophon-grid">
+      {% if links|length > 0 %}
+        {% for lk in links %}
+        <a class="colophon-stamp" href="{{ lk.siteLink|default:lk.url|default:"#" }}" target="_blank" rel="noopener noreferrer">
+          <div class="colophon-chop" aria-hidden="true">{{ lk.siteName|slice:":1"|default:"印" }}</div>
+          <div class="colophon-info">
+            <h2 class="colophon-name">{{ lk.siteName|default:"邻坊印坊" }}</h2>
+            {% if lk.description %}
+            <p class="colophon-desc">{{ lk.description }}</p>
+            {% endif %}
+          </div>
+        </a>
+        {% endfor %}
+      {% else %}
+        <p class="sheet-lead">牌记木架暂空。</p>
+      {% endif %}
+    </div>
+  </main>
+
+  <div class="sheet-colophon"><span class="chop-mark">知</span>© {{ _site_name }} · {{ _colophon }}</div>
+  <script src="/js/typeset-ui.js"></script>
+</body>
+</html>

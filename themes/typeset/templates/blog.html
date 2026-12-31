@@ -1,0 +1,58 @@
+{% set is_home = false %}
+{% set _site_name = site.siteName|default:"知予札记" %}
+{% set _scheme = site.customConfig.defaultScheme|default:"light" %}
+{% set _colophon = site.customConfig.footerColophon|default:"活字排印 · 手工校样" %}
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ _scheme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>校样总目 · {{ _site_name }}</title>
+  <link rel="stylesheet" href="/css/typeset.css">
+</head>
+<body class="is-inner">
+  {% include 'partials/header.html' %}
+
+  <main class="press-sheet">
+    <header class="sheet-header">
+      <span class="sheet-kicker">GALLEY TRAY · PROOF INDEX</span>
+      <h1 class="sheet-title">校样总目</h1>
+      <p class="sheet-lead">中央校样盘内所有铅字篇目，按落盘时序编号排列。</p>
+    </header>
+
+    {% if categories|length > 0 %}
+    <nav class="furniture-tabs" aria-label="木质空铅分类筛选">
+      <a class="furniture-tab is-active" href="/{{ theme_config.postPath|default:"post" }}/">全部 <span class="count">{{ posts|length|default:0 }}</span></a>
+      {% for cat in categories %}
+      <a class="furniture-tab" href="{{ cat.link|default:"/categories/" }}">
+        {{ cat.name }}
+        {% if cat.count %}<span class="count">{{ cat.count }}</span>{% endif %}
+      </a>
+      {% endfor %}
+    </nav>
+    {% endif %}
+
+    <ol class="galley-list">
+      {% if posts %}
+      {% for p in posts %}
+      <li class="galley-row">
+        <a href="{{ p.link|default:"#" }}">
+          <span class="galley-num">No. {{ forloop.Counter|stringformat:"%02d" }}</span>
+          <div>
+            <h2 class="galley-title">{{ p.title }}</h2>
+            {% if p.abstract %}
+            <p class="galley-excerpt">{{ p.abstract }}</p>
+            {% endif %}
+          </div>
+          <time class="galley-date">{{ p.dateFormat|default:"" }}</time>
+        </a>
+      </li>
+      {% endfor %}
+      {% endif %}
+    </ol>
+  </main>
+
+  <div class="sheet-colophon"><span class="chop-mark">知</span>© {{ _site_name }} · {{ _colophon }}</div>
+  <script src="/js/typeset-ui.js"></script>
+</body>
+</html>

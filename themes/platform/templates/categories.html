@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>换乘大厅 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {% include "partials/chrome.html" %}
+  {% include "partials/station-map.html" %}
+  {% include "partials/search.html" %}
+
+  <main class="metro-main">
+    <header class="station-header">
+      <p class="station-eyebrow">LINE TRANSFER BAYS · 换乘站台</p>
+      <h1 class="station-title">分类换乘大厅</h1>
+      <p class="station-subtitle">1 号线 / 2 号线 / 环线 — 按通道换乘不同主题列车。</p>
+    </header>
+
+    <section class="transfer-grid" aria-label="线路分类换乘大厅">
+      {% for c in categories %}
+      <a href="{{ c.link|default:"/categories/" }}" class="transfer-bay">
+        <div>
+          <span class="transfer-line-badge">{% if forloop.Counter|divisibleby:3 %}环线 · 朱砂线{% elif forloop.Counter|divisibleby:2 %}2 号线 · 苍蓝线{% else %}1 号线 · 琥珀线{% endif %}</span>
+          <h2 class="transfer-name">{{ c.name }}</h2>
+        </div>
+        <div class="transfer-meta">{{ c.count|default:0 }} 班次停靠 →</div>
+      </a>
+      {% endfor %}
+    </section>
+
+    <div class="station-endmark">
+      <span>{{ site.customConfig.stationCode|default:"ZY-08" }} · TRANSFER HALL</span>
+      <a href="/tags/">查看线路标签 →</a>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{% set pageTitle = category.name %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="bm-inner">
+  {% include "partials/header.html" %}
+  <main class="bm-wrap">
+    <header class="bm-instrument-header">
+      <p class="bm-eyebrow">ALTITUDE LAYER · 层带报文</p>
+      <h1 class="bm-page-title">{{ category.name }}</h1>
+      <p class="bm-page-sub">{{ category.description|default:"当前海拔层带的全部观测记录。" }}</p>
+    </header>
+
+    <section class="bm-dispatch-board">
+      {% for p in posts %}
+      <a class="bm-dispatch-row" href="{{ p.link }}">
+        <span class="bm-hpa">1013.2 hPa</span>
+        <span class="bm-bearing">{{ category.name }}</span>
+        <div>
+          <h2 class="bm-row-title">{{ p.title }}</h2>
+          <p class="bm-row-desc">{{ p.description|default:"" }}</p>
+        </div>
+        <span class="bm-row-date">{{ p.dateFormat }}</span>
+      </a>
+      {% endfor %}
+    </section>
+  </main>
+
+  <footer class="bm-colophon">
+    <span>{{ site.footerInfo }}</span>
+    <a href="/categories/">← 返回海拔层带</a>
+  </footer>
+  <script src="/js/barometer-inner.js"></script>
+</body>
+</html>

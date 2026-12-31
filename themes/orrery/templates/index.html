@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ site.siteName }}{% if site.siteDescription %} · {{ site.siteDescription }}{% endif %}</title>
+  <meta name="description" content="{{ site.siteDescription|default:"氧化黄铜齿轮行星浑天仪 · 三维独立博客" }}">
+  <link rel="stylesheet" href="{{ site.domain|default:"" }}/css/orrery.css">
+</head>
+<body class="orrery-stage-body" data-default-mode="dark">
+  <main id="orrery-stage" aria-label="{{ site.siteName }} 三维黄铜浑天仪">
+    <canvas id="orrery-canvas" aria-label="{{ site.siteName }} 行星齿轮浑天仪画布"></canvas>
+
+    <!-- Hover-only floating brass tooltip (strictly hidden on first load) -->
+    <div id="orrery-tooltip" class="orrery-tooltip" role="status" aria-live="polite">
+      <span id="orrery-tt-kicker" class="orrery-tooltip-kicker"></span>
+      <span id="orrery-tt-title" class="orrery-tooltip-title"></span>
+      <span id="orrery-tt-meta" class="orrery-tooltip-meta"></span>
+    </div>
+
+    <!-- Graceful high-res vector fallback if WebGL is unavailable -->
+    <div id="orrery-fallback" class="orrery-fallback" aria-label="浑天仪静态矢量图">
+      <svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="300" cy="300" r="260" stroke="#c8a153" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.5"/>
+        <circle cx="300" cy="300" r="215" stroke="#d6b15f" stroke-width="2.5"/>
+        <circle cx="300" cy="300" r="185" stroke="#8c6c2c" stroke-width="1.2"/>
+        <ellipse cx="300" cy="300" rx="215" ry="78" stroke="#d6b15f" stroke-width="1.8" transform="rotate(-18 300 300)"/>
+        <ellipse cx="300" cy="300" rx="78" ry="215" stroke="#c8a153" stroke-width="1.5" transform="rotate(14 300 300)"/>
+        <circle cx="300" cy="300" r="46" fill="#ffdf9a" opacity="0.9"/>
+        <circle cx="300" cy="300" r="88" stroke="#9f1f3a" stroke-width="1.2" stroke-dasharray="2 10"/>
+        <text x="300" y="545" text-anchor="middle" fill="#d6b15f" font-family="Georgia, Songti SC, serif" font-size="18" letter-spacing="6">{{ site.siteName }}</text>
+      </svg>
+    </div>
+
+    <!-- Tiny etched meridian dot trigger (only UI element visible on first load) -->
+    <button type="button" class="meridian-dot-btn" data-manual-toggle aria-label="展开浑天仪星图手册" title="星图手册"></button>
+  </main>
+
+  {% include "partials/manual.html" %}
+
+  <script>
+  window.ORRERY_DATA = {
+    blogUrl: "/{{ theme_config.postPath|default:"post" }}/",
+    siteTitle: "{{ site.siteName|escapejs }}",
+    speedMode: "{{ site.customConfig.autoRotateSpeed|default:'normal'|escapejs }}",
+    memosCount: {{ memos|length|default:0 }},
+    tagsCount: {{ tags|length|default:0 }},
+    categories: [
+      {% if categories %}
+        {% for c in categories|slice:":4" %}
+        { name: "{{ c.name|escapejs }}", slug: "{{ c.slug|default:''|escapejs }}" }{% if not forloop.Last %},{% endif %}
+        {% endfor %}
+      {% endif %}
+    ],
+    links: [
+      {% if links %}
+        {% for l in links|slice:":8" %}
+        { name: "{{ l.name|escapejs }}", url: "{{ l.url|default:'/links/'|escapejs }}" }{% if not forloop.Last %},{% endif %}
+        {% endfor %}
+      {% endif %}
+    ],
+    posts: [
+      {% if posts %}
+        {% for p in posts|slice:":12" %}
+        {
+          title: "{{ p.title|escapejs }}",
+          link: "{{ p.link|escapejs }}",
+          date: "{{ p.dateFormat|default:''|escapejs }}"
+        }{% if not forloop.Last %},{% endif %}
+        {% endfor %}
+      {% endif %}
+    ]
+  };
+  </script>
+
+  <!-- Local Three.js 0.158.0 UMD (loaded ONLY on index.html, zero external CDN) -->
+  <script src="{{ site.domain|default:"" }}/js/vendor/three.min.js"></script>
+  <script src="{{ site.domain|default:"" }}/js/orrery-3d.js"></script>
+  <script src="{{ site.domain|default:"" }}/js/orrery-ui.js"></script>
+</body>
+</html>

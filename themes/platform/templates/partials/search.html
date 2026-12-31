@@ -1,0 +1,30 @@
+<div id="station-search-overlay" class="metro-overlay" role="dialog" aria-modal="true" aria-label="检索文章与车次" hidden>
+  <div class="search-card">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input id="station-search-input" class="search-input" type="search" placeholder="输入标题、关键词或分类…" autocomplete="off" aria-label="搜索内容">
+      <button type="button" class="overlay-close" data-search-close aria-label="关闭搜索">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <ul id="station-search-results" class="search-results"></ul>
+  </div>
+</div>
+<script>
+  window.__SEARCH_INDEX__ = [
+    {% for p in posts %}
+    {
+      title: "{{ p.title|escapejs }}",
+      summary: "{{ p.abstract|escapejs }}",
+      category: "{% for c in p.categories %}{% if forloop.First %}{{ c.name|escapejs }}{% endif %}{% endfor %}",
+      date: "{{ p.dateFormat|default:p.date|escapejs }}",
+      url: "{{ p.link|default:'/post/'|escapejs }}"
+    }{% if not forloop.Last %},{% endif %}
+    {% endfor %}
+  ];
+</script>

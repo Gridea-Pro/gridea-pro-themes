@@ -1,0 +1,45 @@
+{% set _cfg = themeConfig %}
+{% set _custom = site.customConfig %}
+{% set _default_theme = _custom.defaultScheme|default:"light" %}
+{% set _cats = categories %}
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-theme="{{ _default_theme }}" data-theme="{{ _default_theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>潮带分类 · {{ _cfg.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/inner-world.css">
+</head>
+<body class="page-inner page-categories">
+  <canvas id="tidepool-canvas" data-mode="ambient" aria-hidden="true"></canvas>
+  <div class="inner-scrim" aria-hidden="true"></div>
+  {% include "partials/header.html" %}
+
+  <main class="inner-stage">
+    <header class="tide-etch">
+      <span class="tide-etch-code">TIDAL DEPTH ZONES</span>
+      <h1 class="tide-etch-title">潮带分类</h1>
+      <p class="tide-etch-sub">自暖琥珀浅沙至深海青灰，按四层水深等高带收纳札记。</p>
+    </header>
+
+    <section class="depth-bands" aria-label="水深潮带">
+      {% for c in _cats %}
+      <a class="depth-band band-{{ forloop.Counter0 % 4 }}" href="{{ c.link|default:"/categories/" }}">
+        <div class="band-info">
+          <span class="band-label">{% cycle "高潮岩阶 · 0.0m" "浅滩 · 0.4m" "中潮带 · 1.2m" "深水区 · 2.8m" %}</span>
+          <h2 class="band-name">{{ c.name|default:"" }}</h2>
+          <p class="band-desc">{{ c.description|default:"此潮带中的海玻璃与湿石板记录。" }}</p>
+        </div>
+        <span class="band-count-pebble">{{ c.count|default:0 }} 枚 →</span>
+      </a>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+  {% include "partials/search-modal.html" %}
+  <script src="/js/tidepool-shader.js"></script>
+  <script src="/js/tidepool-app.js"></script>
+</body>
+</html>

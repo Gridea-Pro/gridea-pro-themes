@@ -1,0 +1,97 @@
+{% set _cfg = themeConfig %}
+{% set _custom = site.customConfig %}
+{% set _default_theme = _custom.defaultScheme|default:"light" %}
+{% set _p = post %}
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-theme="{{ _default_theme }}" data-theme="{{ _default_theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ _p.title|default:"札记" }} · {{ _cfg.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/inner-world.css">
+</head>
+<body class="page-inner page-post">
+  <canvas id="tidepool-canvas" data-mode="ambient" aria-hidden="true"></canvas>
+  <div class="inner-scrim" aria-hidden="true"></div>
+  {% include "partials/header.html" %}
+
+  <aside id="tide-gauge" class="tide-gauge" aria-hidden="true">
+    <div class="tide-gauge-track">
+      <div class="tide-gauge-fill"></div>
+      <div class="tide-gauge-marker"></div>
+    </div>
+    <span class="tide-gauge-depth">0.0m</span>
+  </aside>
+
+  <main class="inner-stage stage-narrow">
+    <div class="basalt-island">
+      <article class="scroll-sheet">
+        <div class="sheet-meta">
+          <span>{{ _p.dateFormat|default:"" }}</span>
+          {% if _p.categories %}
+          <span>·</span>
+          {% for c in _p.categories|slice:":1" %}
+          <a href="{{ c.link|default:"/categories/" }}">{{ c.name|default:c }}</a>
+          {% endfor %}
+          {% endif %}
+          {% if _p.stats.text %}
+          <span>·</span>
+          <span>{{ _p.stats.text }}</span>
+          {% endif %}
+        </div>
+
+        <h1 class="sheet-title">{{ _p.title|default:"无题札记" }}</h1>
+
+        {% if _p.feature %}
+        <figure class="sheet-cover">
+          <img src="{{ _p.feature }}" alt="{{ _p.title|default:"" }}" loading="eager">
+        </figure>
+        {% endif %}
+
+        <div class="salt-prose">
+          {{ _p.content|default:""|safe }}
+        </div>
+
+        {% if _p.tags %}
+        <div class="sheet-tags">
+          {% for t in _p.tags %}
+          {% if t.name %}
+          <a class="pebble-chip" href="{{ t.link|default:"/tags/" }}"># {{ t.name|default:"" }}</a>
+          {% else %}
+          <span class="pebble-chip"># {{ t }}</span>
+          {% endif %}
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if (_p.prevPost) or (_p.nextPost) %}
+        <nav class="sheet-neighbors" aria-label="相邻潮位">
+          {% if _p.prevPost %}
+          <a class="neighbor-stone" href="{{ _p.prevPost.link|default:"#" }}">
+            <span class="neighbor-label">← 上一枚</span>
+            <span class="neighbor-title">{{ _p.prevPost.title|default:"" }}</span>
+          </a>
+          {% else %}
+          <div></div>
+          {% endif %}
+          {% if _p.nextPost %}
+          <a class="neighbor-stone" href="{{ _p.nextPost.link|default:"#" }}" style="text-align:right;">
+            <span class="neighbor-label">下一枚 →</span>
+            <span class="neighbor-title">{{ _p.nextPost.title|default:"" }}</span>
+          </a>
+          {% endif %}
+        </nav>
+        {% endif %}
+
+        {% include "partials/comment.html" %}
+      </article>
+    </div>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+  {% include "partials/search-modal.html" %}
+  <script src="/js/tidepool-shader.js"></script>
+  <script src="/js/tidepool-app.js"></script>
+</body>
+</html>

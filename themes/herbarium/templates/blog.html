@@ -1,0 +1,64 @@
+{%- set site_name = site.siteName|default:"知予札记" -%}
+{%- set domain = site.domain|default:"" -%}
+{%- set default_theme = site.customConfig.defaultAppearance|default:"light" -%}
+{%- set list_posts = posts|default:site.posts -%}
+{%- set is_home = false -%}
+<!doctype html>
+<html lang="zh-CN" data-default-theme="{{ default_theme }}" data-theme="{{ default_theme }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>全部标本 · {{ site_name }}</title>
+  <link rel="stylesheet" href="{{ domain }}/styles/main.css" />
+</head>
+<body class="herb-inner">
+  {% include "partials/header.html" %}
+
+  <main class="herb-page">
+    <div class="herb-eyebrow">Specimen Folios · 卷页总览</div>
+    <h1 class="herb-title">全部标本</h1>
+    <p class="herb-subtitle">每一篇记录均以亚麻胶带固定在无漂白棉纸之上，附编目序号与采集日期。</p>
+
+    <section class="herb-folio-grid" aria-label="标本卷页列表">
+      {%- for p in list_posts -%}
+      {%- set sk = ginkgo -%}
+      <a class="herb-spec-card" href="{{ p.link }}">
+        <span class="herb-tape {% if forloop.Counter0 % 2 == 0 %}herb-tape-tl{% else %}herb-tape-tr{% endif %}" aria-hidden="true"></span>
+        <div class="herb-spec-head">
+          <span class="herb-spec-num">SPEC. {{ '%03d' % forloop.Counter }}</span>
+          <span class="herb-spec-date">{{ p.dateFormat|default:"" }}</span>
+        </div>
+        <div class="herb-spec-visual">
+          <canvas data-specimen="{{ sk }}" data-width="116" data-height="96" data-size="56" data-seed="{{ 1000 + forloop.Counter * 53 }}" data-rot="{{ ((forloop.Counter0 % 3) - 1) * 0.08 }}"></canvas>
+        </div>
+        <h2 class="herb-spec-title">{{ p.title }}</h2>
+        {%- if p.abstract -%}
+        <p class="herb-spec-excerpt">{{ p.abstract|striptags|truncatechars:72 }}</p>
+        {%- endif -%}
+        <div class="herb-spec-meta">
+          {%- if p.tags -%}
+            {%- for t in p.tags|slice:":3" -%}
+              <span class="herb-tag-chip">{{ t.name }}</span>
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+      </a>
+      {%- endfor -%}
+    </section>
+
+    {%- if pagination -%}
+    <nav class="herb-pagination" aria-label="分页导航">
+      {%- if pagination.prev -%}<a href="{{ pagination.prev }}">← 上一卷</a>{%- endif -%}
+      {%- if pagination.next -%}<a href="{{ pagination.next }}">下一卷 →</a>{%- endif -%}
+    </nav>
+    {%- endif -%}
+
+    <div class="herb-colophon-mark">
+      <a href="{{ domain }}/">← 返回俯视标本台</a>
+    </div>
+  </main>
+
+  <script src="{{ domain }}/js/herbarium-specimens.js"></script>
+  <script src="{{ domain }}/js/herbarium-app.js"></script>
+</body>
+</html>

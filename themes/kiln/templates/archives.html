@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ site.defaultMode|default:"dark" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>窑炉台账 · {{ site.kilnTitle|default:site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="kiln-inner-body">
+  {% include "partials/header.html" %}
+
+  <main class="kiln-page">
+    <header class="kiln-page-head">
+      <p class="kiln-kicker">FIRING LEDGER · 釉试片</p>
+      <h1 class="kiln-title">窑炉烧成台账</h1>
+      <p class="kiln-subtitle">自 1280°C 还原焰峰值缓缓降至 920°C 闷窑出坯，按年记下每一炉文字。</p>
+    </header>
+
+    <section class="kiln-curve-card" aria-label="窑温冷却曲线">
+      <div class="kiln-curve-head">
+        <span>升温 · 还原 · 缓冷曲线</span>
+        <span>1280°C → 920°C</span>
+      </div>
+      <svg class="kiln-curve-svg" viewBox="0 0 800 130" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="kilnCurveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#8eb0a4"/>
+            <stop offset="45%" stop-color="#d47647"/>
+            <stop offset="100%" stop-color="#c9a45f"/>
+          </linearGradient>
+        </defs>
+        <line x1="28" y1="22" x2="772" y2="22" stroke="rgba(201,164,95,0.16)" stroke-dasharray="4 6"/>
+        <line x1="28" y1="68" x2="772" y2="68" stroke="rgba(201,164,95,0.14)" stroke-dasharray="4 6"/>
+        <line x1="28" y1="108" x2="772" y2="108" stroke="rgba(201,164,95,0.2)"/>
+        <path d="M28 106 C140 100, 220 26, 330 22 C430 19, 510 58, 635 80 C700 92, 740 96, 772 98" fill="none" stroke="url(#kilnCurveGrad)" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="330" cy="22" r="4.5" fill="#d47647"/>
+        <text x="342" y="26" fill="#d47647" font-size="11" font-family="monospace">1280°C 峰值</text>
+        <circle cx="635" cy="80" r="3.8" fill="#c9a45f"/>
+        <text x="646" y="78" fill="#c9a45f" font-size="11" font-family="monospace">920°C 缓冷开片</text>
+      </svg>
+    </section>
+
+    <section aria-label="按年归档">
+      <div class="kiln-ledger-year">
+        <div class="kiln-ledger-year-head">
+          <span class="kiln-ledger-year-num">全部窑次</span>
+          <span class="kiln-ledger-year-temp">共 {{ posts|length|default:0 }} 篇</span>
+        </div>
+        {% if posts|length > 0 %}
+          {% for post in posts %}
+          <a class="kiln-ledger-row" href="{{ post.link }}">
+            <span class="kiln-ledger-date">{{ post.dateFormat|default:"" }}</span>
+            <span class="kiln-ledger-title">{{ post.title }}</span>
+            <span class="kiln-ledger-cat">
+              {% if post.categories|length > 0 %}
+                {{ post.categories.0.name }}
+              {% else %}
+                釉烧
+              {% endif %}
+            </span>
+          </a>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </section>
+
+    <div class="kiln-back-whisper">
+      <a href="/">← 返回三维茶碗</a>
+      <span>·</span>
+      <a href="/{{ theme_config.postPath|default:"post" }}/">釉片标本板</a>
+    </div>
+  </main>
+
+  <script src="/js/kiln-app.js"></script>
+</body>
+</html>

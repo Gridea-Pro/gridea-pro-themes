@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ site.kilnTitle|default:site.siteName|default:"知予札记" }} · 瓷窑</title>
+  <meta name="description" content="{{ site.siteDescription|default:"雨过天青 · 金丝铁线" }}">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="kiln-stage-body">
+  <main id="kiln-stage" aria-label="宋代青瓷开片茶碗三维场景">
+    <canvas id="kiln-canvas"></canvas>
+    <div id="kiln-hover-label" class="kiln-hover-label" role="status" aria-live="polite"></div>
+
+    <div id="kiln-fallback" class="kiln-fallback" aria-label="青瓷茶碗静态视图">
+      <svg class="kiln-fallback-bowl" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="fbGlaze" cx="42%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#c3dcd3"/>
+            <stop offset="52%" stop-color="#7c9c91"/>
+            <stop offset="100%" stop-color="#354842"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="210" cy="212" rx="126" ry="20" fill="#070504" opacity="0.65"/>
+        <path d="M98 112 C102 184, 146 210, 210 212 C274 210, 318 184, 322 112 Z" fill="url(#fbGlaze)" stroke="#b89352" stroke-width="1"/>
+        <ellipse cx="210" cy="112" rx="112" ry="24" fill="#5b7269" stroke="#d4b16c" stroke-width="1.2"/>
+        <ellipse cx="210" cy="115" rx="94" ry="17" fill="#3a4c3d" opacity="0.72"/>
+        <path d="M168 112 L182 146 L160 176 M246 112 L238 154 L262 184 M192 146 L238 154" fill="none" stroke="#d9b46c" stroke-width="1" opacity="0.65"/>
+        <ellipse cx="210" cy="212" rx="54" ry="8" fill="#46362b"/>
+      </svg>
+    </div>
+  </main>
+
+  <a class="kiln-foot-dot" href="/about/" title="底款 · 关于" aria-label="关于与底款"></a>
+  <button type="button" class="kiln-seal-trigger" data-kiln-blueprint-toggle title="展开窑图导览" aria-label="展开窑图导览">窑</button>
+
+  {% include "partials/blueprint.html" %}
+
+  <script>
+    window.__KILN_POSTS__ = [
+      {% if posts %}
+      {% for p in posts|slice:":8" %}
+      {
+        title: {{ p.title|default:""|to_json }},
+        url: {{ p.link|to_json }},
+        date: {{ p.dateFormat|default:""|to_json }}
+      }{% if not forloop.Last %},{% endif %}
+      {% endfor %}
+      {% endif %}
+    ];
+    window.__KILN_ROUTES__ = {
+      blog: '/{{ theme_config.postPath|default:"post" }}/',
+      archives: '/archives/',
+      memos: '/memos/',
+      tags: '/tags/',
+      categories: '/categories/',
+      links: '/links/',
+      about: '/about/',
+      guestbook: '/guestbook/'
+    };
+  </script>
+  <script src="/js/vendor/three.min.js"></script>
+  <script src="/js/kiln-scene.js"></script>
+  <script src="/js/kiln-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>邻站灯箱 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {% include "partials/chrome.html" %}
+  {% include "partials/station-map.html" %}
+  {% include "partials/search.html" %}
+
+  <main class="metro-main">
+    <header class="station-header">
+      <p class="station-eyebrow">BACKLIT PLATFORM LIGHTBOX · 邻站灯箱</p>
+      <h1 class="station-title">邻站友链走廊</h1>
+      <p class="station-subtitle">镶嵌在左侧釉面瓷砖墙上的背光灯箱画框，通往相邻站点的灯火。</p>
+    </header>
+
+    <section class="lightbox-gallery" aria-label="邻站灯箱列表">
+      {% for lk in links %}
+      <a href="{{ lk.siteLink|default:lk.url|default:"#" }}" class="lightbox-frame" target="_blank" rel="noopener">
+        <div class="lightbox-header">
+          {% if lk.avatar %}
+          <img src="{{ lk.avatar }}" alt="{{ lk.siteName|default:lk.name }}" class="lightbox-avatar" loading="lazy">
+          {% else %}
+          <span class="lightbox-avatar" aria-hidden="true">{{ lk.siteName|default:"站"|first }}</span>
+          {% endif %}
+          <h2 class="lightbox-name">{{ lk.siteName|default:"邻站" }}</h2>
+        </div>
+        <p class="lightbox-desc">{{ lk.description|default:"相邻轨道上的独立站点。" }}</p>
+        <span class="lightbox-url">{{ lk.siteLink|default:lk.url }}</span>
+      </a>
+      {% endfor %}
+    </section>
+
+    <div class="station-endmark">
+      <span>{{ site.customConfig.stationCode|default:"ZY-08" }} · LIGHTBOX GALLERY</span>
+      <a href="/guestbook/">前往雨窗留言 →</a>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

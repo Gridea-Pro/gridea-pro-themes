@@ -1,0 +1,50 @@
+{% set _cfg = themeConfig %}
+{% set _custom = site.customConfig %}
+{% set _default_theme = _custom.defaultScheme|default:"light" %}
+{% set _memos = memos %}
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-theme="{{ _default_theme }}" data-theme="{{ _default_theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>漂流纸船 · {{ _cfg.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/inner-world.css">
+</head>
+<body class="page-inner page-memos">
+  <canvas id="tidepool-canvas" data-mode="ambient" aria-hidden="true"></canvas>
+  <div class="inner-scrim" aria-hidden="true"></div>
+  {% include "partials/header.html" %}
+
+  <main class="inner-stage stage-narrow">
+    <header class="tide-etch">
+      <span class="tide-etch-code">0.2m · TIDAL INLET</span>
+      <h1 class="tide-etch-title">漂流纸船</h1>
+      <p class="tide-etch-sub">沿微光浅湾缓缓漂动的折纸便笺，每页都激起一圈轻柔涟漪。</p>
+    </header>
+
+    <section class="inlet-channel" aria-label="漂流闪念">
+      {% for m in _memos %}
+      <article class="boat-slip">
+        <div class="boat-slip-text">{{ m.content|default:""|safe }}</div>
+        <div class="boat-slip-foot">
+          <span>{{ m.dateFormat|default:"" }}</span>
+          {% if m.tags %}
+          <div>
+            {% for t in m.tags %}
+            <span class="pebble-chip">{{ t }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+  {% include "partials/search-modal.html" %}
+  <script src="/js/tidepool-shader.js"></script>
+  <script src="/js/tidepool-app.js"></script>
+</body>
+</html>

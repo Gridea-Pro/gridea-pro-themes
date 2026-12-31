@@ -1,0 +1,1774 @@
+/* ============================================================
+   瓷窑 · Kiln — Gridea Pro Flagship Theme (#5 of 10)
+   Author: 陈知予 (Chloe) · https://chloe-card.vercel.app/
+   Aesthetic: Song-dynasty celadon crackle glaze, charred cedar,
+              kiln-ember rim light & Xuan paper folio.
+   ============================================================ */
+
+:root {
+  --font-serif: "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-sans: "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Noto Sans Mono CJK SC", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Default: Dark — 窑夜烧杉 (Warm Darkroom Studio) */
+  --bg-canvas: #14110f;
+  --bg-surface: #1d1916;
+  --bg-elevated: #25201c;
+  --bg-frame: #0c0a09;
+  --bg-folio: #1b1815;
+  --bg-linen: #181613;
+
+  --ink: #eae6dc;
+  --ink-soft: #bcb6a8;
+  --ink-muted: #8a8377;
+
+  --celadon: #8eb0a4;
+  --celadon-bright: #b1cfc4;
+  --celadon-deep: #4e6960;
+  --celadon-mist: rgba(142, 176, 164, 0.13);
+  --celadon-glow: rgba(142, 176, 164, 0.24);
+
+  --gold: #c9a45f;
+  --gold-bright: #e5c37f;
+  --gold-hairline: rgba(201, 164, 95, 0.38);
+
+  --iron: #6d5849;
+  --iron-dark: #3a2e26;
+  --ember: #d47647;
+  --ember-soft: rgba(212, 118, 71, 0.22);
+
+  --border: rgba(234, 230, 220, 0.12);
+  --border-strong: rgba(234, 230, 220, 0.22);
+  --shadow-soft: 0 18px 48px rgba(0, 0, 0, 0.45);
+  --shadow-shard: 0 12px 32px rgba(0, 0, 0, 0.38);
+
+  --radius-shard: 3px;
+  --radius-seal: 2px;
+  --prose-width: 700px;
+}
+
+html[data-theme="light"] {
+  /* Light: 天青素宣 (Celadon Xuan Paper) */
+  --bg-canvas: #e7ebe5;
+  --bg-surface: #f2f4ef;
+  --bg-elevated: #fafbf8;
+  --bg-frame: #211b17;
+  --bg-folio: #f4f6f1;
+  --bg-linen: #dfe4dc;
+
+  --ink: #24211e;
+  --ink-soft: #504b43;
+  --ink-muted: #77736a;
+
+  --celadon: #5e7e73;
+  --celadon-bright: #46655a;
+  --celadon-deep: #3d564e;
+  --celadon-mist: rgba(94, 126, 115, 0.12);
+  --celadon-glow: rgba(94, 126, 115, 0.20);
+
+  --gold: #a9823d;
+  --gold-bright: #c59b4f;
+  --gold-hairline: rgba(169, 130, 61, 0.34);
+
+  --iron: #5d4b3f;
+  --iron-dark: #3f3128;
+  --ember: #bc5d32;
+  --ember-soft: rgba(188, 93, 50, 0.14);
+
+  --border: rgba(58, 46, 38, 0.15);
+  --border-strong: rgba(58, 46, 38, 0.26);
+  --shadow-soft: 0 18px 48px rgba(33, 27, 23, 0.12);
+  --shadow-shard: 0 10px 26px rgba(33, 27, 23, 0.08);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 1.5px solid var(--gold);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--celadon-mist);
+  color: var(--ink);
+}
+
+/* Subtle Xuan paper & crackle backdrop texture for inner pages */
+.kiln-inner-body {
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(circle at 18% 12%, var(--celadon-mist), transparent 42%),
+    radial-gradient(circle at 86% 88%, var(--ember-soft), transparent 45%);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Ambient fine SVG crackle layer on inner pages */
+.kiln-inner-body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='%23b89352' stroke-width='0.9'%3E%3Cpath d='M0 64 L58 88 L94 42 L148 76 L210 52 L268 96 L360 72'/%3E%3Cpath d='M58 88 L46 156 L108 184 L148 76'/%3E%3Cpath d='M210 52 L196 142 L268 178 L268 96'/%3E%3Cpath d='M46 156 L0 218'/%3E%3Cpath d='M108 184 L92 274 L174 298 L196 142'/%3E%3Cpath d='M268 178 L338 228 L360 218'/%3E%3Cpath d='M174 298 L244 360'/%3E%3Cpath d='M92 274 L32 360'/%3E%3C/g%3E%3C/svg%3E");
+  z-index: 0;
+}
+
+/* ============================================================
+   ZERO-SKELETON INDEX.HTML (100vw × 100vh Three.js Stage)
+   ============================================================ */
+body.kiln-stage-body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #100d0b;
+  color: #eae6dc;
+}
+
+#kiln-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+
+#kiln-stage.is-dragging {
+  cursor: grabbing;
+}
+
+#kiln-stage.is-hovering {
+  cursor: pointer;
+}
+
+#kiln-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Tiny hover tooltip — completely invisible at rest */
+.kiln-hover-label {
+  position: fixed;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+  transform: translate(-50%, -140%);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  padding: 6px 12px;
+  background: rgba(20, 17, 15, 0.86);
+  border: 1px solid rgba(201, 164, 95, 0.45);
+  border-radius: 2px;
+  color: #f0ece2;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.kiln-hover-label.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -152%);
+}
+
+.kiln-hover-label .kiln-hover-kind {
+  color: var(--gold-bright);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  margin-right: 6px;
+}
+
+/* Tiny matte clay seal stamp at bottom-right corner — the ONLY visible mark on index */
+.kiln-seal-trigger {
+  position: fixed;
+  right: 26px;
+  bottom: 24px;
+  z-index: 40;
+  width: 34px;
+  height: 34px;
+  border-radius: 2px;
+  border: 1px solid rgba(212, 118, 71, 0.52);
+  background: rgba(122, 54, 34, 0.72);
+  color: #f4ebe1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: inset 0 0 0 1px rgba(244, 235, 225, 0.16), 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  backdrop-filter: blur(6px);
+}
+
+.kiln-seal-trigger:hover {
+  transform: translateY(-2px);
+  background: rgba(154, 66, 40, 0.88);
+  border-color: rgba(229, 195, 127, 0.78);
+}
+
+/* Subtle bottom-left ceramic foot-dot to inspect iron-foot mark (about) */
+.kiln-foot-dot {
+  position: fixed;
+  left: 26px;
+  bottom: 34px;
+  z-index: 40;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 164, 95, 0.55);
+  background: rgba(90, 74, 63, 0.48);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.kiln-foot-dot:hover {
+  transform: scale(1.35);
+  background: rgba(201, 164, 95, 0.8);
+}
+
+/* Graceful WebGL fallback */
+.kiln-fallback {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 44%, #3c4d48 0%, #1c1815 48%, #0c0a09 100%);
+  z-index: 5;
+}
+
+.kiln-fallback.is-active {
+  display: flex;
+}
+
+.kiln-fallback-bowl {
+  width: min(440px, 76vw);
+  height: auto;
+  filter: drop-shadow(0 28px 54px rgba(0, 0, 0, 0.6));
+}
+
+/* ============================================================
+   CHINESE KILN-MAP BLUEPRINT OVERLAY (Seal / M / Space)
+   ============================================================ */
+.kiln-blueprint {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 12, 10, 0.86);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+  padding: 24px;
+}
+
+.kiln-blueprint.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.kiln-blueprint-sheet {
+  width: min(860px, 94vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #171411;
+  border: 1px solid rgba(201, 164, 95, 0.36);
+  border-radius: 3px;
+  padding: 36px 40px 32px;
+  color: #eae6dc;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65);
+  position: relative;
+}
+
+.kiln-blueprint-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(142, 176, 164, 0.16);
+  pointer-events: none;
+}
+
+.kiln-blueprint-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(201, 164, 95, 0.24);
+  margin-bottom: 24px;
+}
+
+.kiln-blueprint-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: #f2eee4;
+}
+
+.kiln-blueprint-sub {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #9f988a;
+  letter-spacing: 0.08em;
+}
+
+.kiln-blueprint-close {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(234, 230, 220, 0.2);
+  border-radius: 2px;
+  color: #d6d0c4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.kiln-blueprint-close:hover {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+.kiln-blueprint-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.kiln-bp-node {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px 16px;
+  border: 1px solid rgba(142, 176, 164, 0.2);
+  background: rgba(142, 176, 164, 0.04);
+  border-radius: 2px;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.kiln-bp-node:hover {
+  border-color: rgba(201, 164, 95, 0.6);
+  background: rgba(201, 164, 95, 0.08);
+  transform: translateY(-2px);
+}
+
+.kiln-bp-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--gold-bright);
+}
+
+.kiln-bp-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: #f0ece2;
+  letter-spacing: 0.06em;
+}
+
+.kiln-bp-desc {
+  font-size: 12px;
+  color: #9e9788;
+}
+
+.kiln-bp-posts-title {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--celadon);
+  margin: 0 0 12px;
+}
+
+.kiln-bp-posts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 20px;
+}
+
+.kiln-bp-post-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px dashed rgba(234, 230, 220, 0.12);
+  font-size: 13.5px;
+  color: #dcd6c9;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.kiln-bp-post-link:hover {
+  color: var(--gold-bright);
+  border-bottom-color: rgba(201, 164, 95, 0.5);
+}
+
+.kiln-bp-post-link span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kiln-bp-post-date {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #847d70;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   DISCREET INNER-PAGE CHROME (Zero Navbar / Zero Footer)
+   ============================================================ */
+.kiln-chrome {
+  position: fixed;
+  top: 22px;
+  left: 24px;
+  right: 24px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.kiln-chrome-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.kiln-seal-home {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-seal);
+  border: 1px solid rgba(212, 118, 71, 0.55);
+  background: rgba(132, 57, 36, 0.85);
+  color: #f6eee4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(246, 238, 228, 0.16), 0 4px 14px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.kiln-seal-home:hover {
+  transform: translateY(-1px);
+  background: rgba(162, 69, 43, 0.94);
+}
+
+.kiln-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--ink-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.kiln-icon-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  transform: translateY(-1px);
+}
+
+.kiln-icon-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kiln-icon-btn .icon-moon { display: none; }
+html[data-theme="light"] .kiln-icon-btn .icon-sun { display: none; }
+html[data-theme="light"] .kiln-icon-btn .icon-moon { display: block; }
+
+/* Hairline Kintsugi golden scroll progress bar */
+.kiln-kintsugi-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--celadon), var(--gold-bright), var(--ember));
+  z-index: 90;
+  pointer-events: none;
+  box-shadow: 0 0 8px rgba(229, 195, 127, 0.55);
+}
+
+/* Search Overlay */
+.kiln-search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 20px 24px;
+  background: rgba(14, 12, 10, 0.72);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.kiln-search-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.kiln-search-panel {
+  width: min(600px, 94vw);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-soft);
+}
+
+.kiln-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--gold-hairline);
+  padding-bottom: 10px;
+}
+
+.kiln-search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  outline: none;
+}
+
+.kiln-search-results {
+  margin-top: 14px;
+  max-height: 52vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kiln-search-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.kiln-search-item:hover {
+  background: var(--celadon-mist);
+  border-color: var(--gold-hairline);
+}
+
+.kiln-search-item-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   SHARED INNER-PAGE LAYOUT SHELL
+   ============================================================ */
+.kiln-page {
+  position: relative;
+  z-index: 1;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 92px 28px 96px;
+}
+
+.kiln-page-head {
+  margin-bottom: 44px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.kiln-page-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 68px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.kiln-kicker {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin: 0 0 10px;
+}
+
+.kiln-title {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.28;
+  color: var(--ink);
+}
+
+.kiln-subtitle {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.78;
+  color: var(--ink-soft);
+  max-width: 620px;
+}
+
+.kiln-back-whisper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--border);
+  font-size: 13px;
+  color: var(--ink-muted);
+  letter-spacing: 0.08em;
+}
+
+.kiln-back-whisper a:hover {
+  color: var(--gold-bright);
+}
+
+/* ============================================================
+   BLOG.HTML — Ceramic Glaze-Shard Specimen Board
+   ============================================================ */
+.kiln-shard-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 34px;
+}
+
+.kiln-shard-board::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--gold-hairline) 12%, var(--gold-hairline) 88%, transparent);
+  pointer-events: none;
+}
+
+.kiln-shard {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--celadon);
+  padding: 24px 26px 22px;
+  box-shadow: var(--shadow-shard);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kiln-shard:nth-child(even) {
+  margin-top: 22px;
+  border-top-color: var(--gold);
+}
+
+.kiln-shard:nth-child(3n) {
+  border-top-color: var(--iron);
+}
+
+.kiln-shard:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-soft);
+}
+
+.kiln-shard-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.kiln-shard-glaze {
+  color: var(--celadon-bright);
+  letter-spacing: 0.08em;
+}
+
+.kiln-shard-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.48;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+.kiln-shard-excerpt {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.kiln-shard-tags {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.kiln-shard-tags span::before {
+  content: "· ";
+  color: var(--gold);
+}
+
+.kiln-pagination {
+  margin-top: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.kiln-pagination a {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--ink-soft);
+}
+
+.kiln-pagination a:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+/* ============================================================
+   POST.HTML — Celadon Xuan Paper Scroll / Folio
+   ============================================================ */
+.kiln-folio-frame {
+  max-width: 920px;
+  margin: 74px auto 72px;
+  padding: 18px;
+  background: var(--bg-frame);
+  border: 1px solid rgba(201, 164, 95, 0.25);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
+  position: relative;
+  z-index: 1;
+}
+
+.kiln-folio {
+  background: var(--bg-folio);
+  padding: 58px clamp(26px, 6vw, 84px) 68px;
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.kiln-folio::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid var(--gold-hairline);
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.kiln-post-head {
+  max-width: var(--prose-width);
+  margin: 0 auto 38px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.kiln-post-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-bottom: 16px;
+}
+
+.kiln-post-cat {
+  color: var(--celadon-bright);
+  border: 1px solid var(--border);
+  padding: 2px 10px;
+  border-radius: 2px;
+}
+
+.kiln-post-title {
+  margin: 0;
+  font-size: clamp(24px, 3.6vw, 34px);
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.kiln-prose {
+  max-width: var(--prose-width);
+  margin: 0 auto;
+  font-size: 16.5px;
+  line-height: 1.92;
+  color: var(--ink);
+}
+
+.kiln-prose p {
+  margin: 0 0 1.35em;
+}
+
+.kiln-prose h2, .kiln-prose h3 {
+  margin: 2em 0 0.8em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  border-left: 2.5px solid var(--gold);
+  padding-left: 12px;
+}
+
+.kiln-prose h2 { font-size: 22px; }
+.kiln-prose h3 { font-size: 18px; border-left-color: var(--celadon); }
+
+.kiln-prose blockquote {
+  margin: 1.6em 0;
+  padding: 14px 20px;
+  background: var(--celadon-mist);
+  border-left: 2px solid var(--celadon);
+  color: var(--ink-soft);
+}
+
+.kiln-prose pre {
+  background: var(--bg-frame);
+  color: #e6e2d6;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.kiln-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: 1px 5px;
+  background: var(--celadon-mist);
+  border-radius: 2px;
+}
+
+.kiln-prose pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.kiln-prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.8em auto;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-shard);
+}
+
+.kiln-post-tags {
+  max-width: var(--prose-width);
+  margin: 40px auto 0;
+  padding-top: 20px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.kiln-post-tags a {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  border: 1px solid var(--border);
+  padding: 4px 12px;
+  border-radius: 2px;
+  background: var(--bg-surface);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.kiln-post-tags a:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+.kiln-post-comment-wrap {
+  max-width: var(--prose-width);
+  margin: 44px auto 0;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+
+/* ============================================================
+   ARCHIVES.HTML — Kiln-Firing Ledger & Cooling Curve
+   ============================================================ */
+.kiln-curve-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  padding: 24px 28px 20px;
+  margin-bottom: 40px;
+  box-shadow: var(--shadow-shard);
+}
+
+.kiln-curve-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.kiln-curve-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.kiln-ledger-year {
+  margin-bottom: 36px;
+}
+
+.kiln-ledger-year-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--gold-hairline);
+  margin-bottom: 12px;
+}
+
+.kiln-ledger-year-num {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  color: var(--gold-bright);
+  letter-spacing: 0.08em;
+}
+
+.kiln-ledger-year-temp {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--celadon-bright);
+}
+
+.kiln-ledger-row {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 12px 6px;
+  border-bottom: 1px dashed var(--border);
+  transition: background 0.18s ease, padding-left 0.18s ease;
+}
+
+.kiln-ledger-row:hover {
+  background: var(--celadon-mist);
+  padding-left: 12px;
+}
+
+.kiln-ledger-date {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.kiln-ledger-title {
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.kiln-ledger-cat {
+  font-size: 12px;
+  color: var(--celadon-bright);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   MEMOS.HTML — Bamboo Tea-Scoop Slips on Dark Linen Mat
+   ============================================================ */
+.kiln-linen-mat {
+  background: var(--bg-linen);
+  border: 1px solid var(--border);
+  padding: 36px 28px;
+  box-shadow: inset 0 0 48px rgba(0, 0, 0, 0.2);
+}
+
+.kiln-slips {
+  columns: 2 300px;
+  column-gap: 24px;
+}
+
+.kiln-slip {
+  break-inside: avoid;
+  margin-bottom: 22px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-shard);
+  position: relative;
+}
+
+.kiln-slip::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-hairline);
+}
+
+.kiln-slip-time {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.kiln-slip-body {
+  font-size: 14.5px;
+  line-height: 1.82;
+  color: var(--ink);
+}
+
+.kiln-slip-body p {
+  margin: 0 0 0.7em;
+}
+
+.kiln-slip-body p:last-child {
+  margin-bottom: 0;
+}
+
+.kiln-slip-body img {
+  max-width: 100%;
+  border-radius: 2px;
+  margin-top: 8px;
+  border: 1px solid var(--border);
+}
+
+.kiln-slip-tags {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--celadon-bright);
+}
+
+/* ============================================================
+   TAGS.HTML / TAG.HTML — Glaze-Test Tile Grid
+   ============================================================ */
+.kiln-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 18px;
+}
+
+.kiln-glaze-tile {
+  aspect-ratio: 4 / 3;
+  padding: 18px 16px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-shard);
+  transition: transform 0.24s ease, border-color 0.24s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.kiln-glaze-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+}
+
+/* Subtle glaze variations across tiles */
+.kiln-glaze-tile[data-glaze="0"] { background: linear-gradient(155deg, rgba(142, 176, 164, 0.22), var(--bg-surface) 78%); }
+.kiln-glaze-tile[data-glaze="1"] { background: linear-gradient(155deg, rgba(201, 164, 95, 0.18), var(--bg-surface) 78%); }
+.kiln-glaze-tile[data-glaze="2"] { background: linear-gradient(155deg, rgba(109, 88, 73, 0.24), var(--bg-surface) 78%); }
+.kiln-glaze-tile[data-glaze="3"] { background: linear-gradient(155deg, rgba(122, 142, 138, 0.24), var(--bg-surface) 78%); }
+
+.kiln-glaze-tile-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.12em;
+}
+
+.kiln-glaze-tile-name {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.kiln-glaze-tile-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--celadon-bright);
+}
+
+/* ============================================================
+   CATEGORIES.HTML / CATEGORY.HTML — Firing Chamber Shelves
+   ============================================================ */
+.kiln-shelves {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.kiln-shelf {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 24px;
+  align-items: center;
+  padding: 26px 28px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-bottom: 4px solid var(--iron);
+  box-shadow: var(--shadow-shard);
+  transition: border-color 0.22s ease, transform 0.22s ease;
+}
+
+.kiln-shelf:hover {
+  border-color: var(--gold);
+  transform: translateX(4px);
+}
+
+.kiln-shelf-chamber {
+  border-right: 1px dashed var(--border);
+  padding-right: 18px;
+}
+
+.kiln-shelf-stage {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ember);
+  letter-spacing: 0.14em;
+}
+
+.kiln-shelf-name {
+  margin: 6px 0 0;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.kiln-shelf-desc {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.75;
+}
+
+.kiln-shelf-count {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--celadon-bright);
+}
+
+/* ============================================================
+   LINKS.HTML — Companion Vessel Shelf
+   ============================================================ */
+.kiln-vessel-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.kiln-vessel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-bottom: 3px solid var(--celadon);
+  box-shadow: var(--shadow-shard);
+  transition: transform 0.24s ease, border-color 0.24s ease;
+}
+
+.kiln-vessel:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+}
+
+.kiln-vessel-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kiln-vessel-stamp {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-hairline);
+  background: var(--celadon-mist);
+  color: var(--celadon-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.kiln-vessel-name {
+  font-size: 16.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.kiln-vessel-url {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kiln-vessel-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+
+/* ============================================================
+   PAGES/ABOUT.HTML — Inverted Iron-Foot Potter's Mark (底款)
+   ============================================================ */
+.kiln-foot-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 0 36px;
+}
+
+.kiln-iron-foot-ring {
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  border: 14px solid var(--iron);
+  background:
+    radial-gradient(circle, rgba(109, 88, 73, 0.24) 0%, rgba(58, 46, 38, 0.56) 100%);
+  box-shadow:
+    inset 0 8px 24px rgba(0, 0, 0, 0.45),
+    0 20px 44px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 34px;
+}
+
+.kiln-potter-stamp {
+  width: 108px;
+  height: 108px;
+  border: 2px solid var(--ember);
+  color: var(--ember);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  justify-items: center;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  padding: 12px;
+  background: rgba(212, 118, 71, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(212, 118, 71, 0.32);
+}
+
+.kiln-about-note {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: left;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  padding: 34px 38px;
+  box-shadow: var(--shadow-shard);
+}
+
+.kiln-about-specs {
+  max-width: 640px;
+  width: 100%;
+  margin: 26px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.kiln-spec-cell {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  padding: 14px 12px;
+}
+
+.kiln-spec-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.12em;
+}
+
+.kiln-spec-val {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--gold-bright);
+}
+
+/* ============================================================
+   PAGES/GUESTBOOK.HTML — Calm Rippling Tea-Basin Bay
+   ============================================================ */
+.kiln-basin-banner {
+  position: relative;
+  height: 150px;
+  margin-bottom: 36px;
+  background: radial-gradient(ellipse at 50% 60%, rgba(142, 176, 164, 0.28), rgba(78, 105, 96, 0.12) 56%, transparent 78%);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kiln-basin-ripple {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(142, 176, 164, 0.35);
+  animation: kiln-ripple 6s ease-out infinite;
+  pointer-events: none;
+}
+
+.kiln-basin-ripple:nth-child(2) { animation-delay: 2s; }
+.kiln-basin-ripple:nth-child(3) { animation-delay: 4s; }
+
+@keyframes kiln-ripple {
+  0% { width: 40px; height: 14px; opacity: 0.65; }
+  100% { width: 520px; height: 160px; opacity: 0; }
+}
+
+.kiln-basin-quote {
+  position: relative;
+  z-index: 1;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+}
+
+.kiln-guestbook-comments {
+  max-width: var(--prose-width);
+  margin: 0 auto;
+}
+
+/* ============================================================
+   404.HTML — Empty Unglazed Clay Shard Hollow (空窑 · 404)
+   ============================================================ */
+.kiln-empty-chamber {
+  min-height: 76vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.kiln-empty-code {
+  font-family: var(--font-mono);
+  font-size: clamp(56px, 10vw, 96px);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: var(--iron);
+  line-height: 1;
+  margin: 0;
+}
+
+.kiln-empty-title {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+
+.kiln-empty-desc {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  max-width: 420px;
+  line-height: 1.85;
+}
+
+.kiln-empty-link {
+  margin-top: 10px;
+  padding: 10px 26px;
+  border: 1px solid var(--gold);
+  color: var(--gold-bright);
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.kiln-empty-link:hover {
+  background: var(--gold);
+  color: #15120f;
+}
+
+/* ============================================================
+   COMMENT WIDGETS — Deeply Themed Waline v3 / Twikoo / Giscus
+   (Exact width match, stacked/centered inputs & buttons, light & dark)
+   ============================================================ */
+.kiln-comment-box {
+  width: 100%;
+  --waline-font-size: 14.5px;
+  --waline-white: var(--bg-surface);
+  --waline-light-grey: var(--ink-muted);
+  --waline-dark-grey: var(--ink-soft);
+  --waline-color: var(--ink);
+  --waline-bg-color: var(--bg-surface);
+  --waline-bg-color-light: var(--bg-elevated);
+  --waline-bg-color-hover: var(--celadon-mist);
+  --waline-border-color: var(--border);
+  --waline-disable-bg-color: var(--bg-linen);
+  --waline-disable-color: var(--ink-muted);
+  --waline-code-bg-color: var(--bg-linen);
+  --waline-theme-color: var(--celadon);
+  --waline-active-color: var(--gold-bright);
+  --waline-badge-color: var(--celadon);
+  --waline-badge-font-size: 11px;
+  --waline-info-bg-color: var(--bg-elevated);
+  --waline-info-color: var(--ink-muted);
+  --waline-border: 1px solid var(--border);
+}
+
+.kiln-comment-heading {
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  margin: 0 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kiln-comment-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold-hairline), transparent);
+}
+
+.kiln-comment-hint {
+  padding: 20px 22px;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+.kiln-comment-box .wl-panel {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 16px 18px;
+}
+
+.kiln-comment-box .wl-header {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  border-bottom: 1px dashed var(--border);
+  padding: 0 0 12px;
+  margin-bottom: 12px;
+}
+
+.kiln-comment-box .wl-header-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.kiln-comment-box .wl-header label {
+  font-size: 12px;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+  padding: 0;
+}
+
+.kiln-comment-box .wl-header input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+}
+
+.kiln-comment-box .wl-editor {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 98px;
+  padding: 10px 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  line-height: 1.75;
+  resize: vertical;
+}
+
+.kiln-comment-box .wl-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 0;
+}
+
+.kiln-comment-box .wl-info {
+  font-size: 12px;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kiln-comment-box .wl-btn.primary {
+  padding: 7px 20px;
+  border: 1px solid var(--celadon);
+  background: var(--celadon);
+  color: #f4f6f3;
+  border-radius: 2px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.kiln-comment-box .wl-btn.primary:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #15120f;
+}
+
+.kiln-comment-box .wl-card {
+  display: flex;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.kiln-comment-box .wl-user-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-hairline);
+  background: var(--celadon-mist);
+  color: var(--celadon-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.kiln-comment-box .wl-card-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.kiln-comment-box .wl-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.kiln-comment-box .wl-nick {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 14.5px;
+}
+
+.kiln-comment-box .wl-badge {
+  font-size: 11px;
+  padding: 1px 6px;
+  border: 1px solid var(--gold-hairline);
+  color: var(--gold-bright);
+  border-radius: 2px;
+}
+
+.kiln-comment-box .wl-time {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.kiln-comment-box .wl-reply {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--celadon-bright);
+  border: 1px solid var(--border);
+  padding: 2px 9px;
+  border-radius: 2px;
+}
+
+.kiln-comment-box .wl-content {
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+.kiln-comment-box .wl-content p {
+  margin: 0;
+}
+
+.kiln-comment-box .wl-quote {
+  margin-top: 12px;
+  padding: 12px 14px 4px;
+  border-left: 2px solid var(--gold-hairline);
+  background: var(--celadon-mist);
+  border-radius: 0 2px 2px 0;
+}
+
+.kiln-comment-box .wl-quote .wl-card {
+  border-bottom: none;
+  padding: 6px 0 8px;
+}
+
+/* Twikoo overrides */
+.kiln-comment-box #twikoo .tk-input,
+.kiln-comment-box #twikoo .el-textarea__inner,
+.kiln-comment-box #twikoo .el-input__inner {
+  background: var(--bg-elevated) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 2px !important;
+}
+
+.kiln-comment-box #twikoo .tk-submit {
+  background: var(--celadon) !important;
+  border-color: var(--celadon) !important;
+  color: #f4f6f3 !important;
+}
+
+/* ============================================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================================ */
+@media (max-width: 780px) {
+  .kiln-blueprint-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kiln-bp-posts { grid-template-columns: 1fr; }
+  .kiln-shard-board { grid-template-columns: 1fr; }
+  .kiln-shard-board::before { display: none; }
+  .kiln-shard:nth-child(even) { margin-top: 0; }
+  .kiln-shelf { grid-template-columns: 1fr; gap: 12px; }
+  .kiln-shelf-chamber { border-right: none; border-bottom: 1px dashed var(--border); padding-right: 0; padding-bottom: 12px; }
+  .kiln-about-specs { grid-template-columns: 1fr; }
+  .kiln-comment-box .wl-header { grid-template-columns: 1fr; }
+  .kiln-ledger-row { grid-template-columns: 82px 1fr; }
+  .kiln-ledger-cat { display: none; }
+  .kiln-folio-frame { margin: 64px 12px 48px; padding: 10px; }
+  .kiln-folio { padding: 36px 20px 44px; }
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-theme="{{ site.customConfig.defaultMode|default:"light" }}">
+<head>
+  {% set page_title = '邻窗友链' %}
+  {% include "partials/head.html" %}
+</head>
+<body class="cabinet-inner">
+  {% include "partials/header.html" %}
+
+  <main class="cabinet-main">
+    <header class="drawer-plate">
+      <span class="brass-label-plaque">CAB-06 · CURIO SHELF</span>
+      <h1 class="drawer-title">玻璃罩珍品架</h1>
+      <p class="drawer-subtitle">上层架陈列着各位邻窗收藏家的站点，各罩一只厚玻璃钟形罩。</p>
+    </header>
+
+    <section class="felt-drawer" aria-label="友情链接列表">
+      <div class="cloche-grid">
+        {% for link in links %}
+        <a class="cloche-card" href="{{ link.siteLink|default:link.url|default:"#" }}" target="_blank" rel="noopener noreferrer">
+          <div class="cloche-pedestal">
+            {% if link.avatar %}
+              <img src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy" />
+            {% else %}
+              <span>{{ link.siteName|default:"友"|slice:":1" }}</span>
+            {% endif %}
+          </div>
+          <h2 class="cloche-name">{{ link.siteName }}</h2>
+          <p class="cloche-desc">{{ link.description|default:"一座安静写字的独立小站。" }}</p>
+          <span class="cloche-plaque">拜访珍品</span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+  {% include "partials/overlays.html" %}
+  <script src="{{ site.domain|default:"" }}/js/cabinet-ui.js"></script>
+</body>
+</html>

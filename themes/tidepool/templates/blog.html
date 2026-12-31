@@ -1,0 +1,59 @@
+{% set _cfg = themeConfig %}
+{% set _custom = site.customConfig %}
+{% set _default_theme = _custom.defaultScheme|default:"light" %}
+{% set _posts = posts %}
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-theme="{{ _default_theme }}" data-theme="{{ _default_theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>浅滩标本 · {{ _cfg.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/inner-world.css">
+</head>
+<body class="page-inner page-blog">
+  <canvas id="tidepool-canvas" data-mode="ambient" aria-hidden="true"></canvas>
+  <div class="inner-scrim" aria-hidden="true"></div>
+  {% include "partials/header.html" %}
+
+  <main class="inner-stage">
+    <header class="tide-etch">
+      <span class="tide-etch-code">0.4m · SPECIMEN BASIN</span>
+      <h1 class="tide-etch-title">浅滩标本</h1>
+      <p class="tide-etch-sub">半透明海玻璃与打磨卵石漂浮于焦散浅水中，轻触即可浮出全文。</p>
+    </header>
+
+    <section class="seaglass-basin" aria-label="海玻璃札记">
+      {% for p in _posts %}
+      <a class="glass-specimen spec-{{ forloop.Counter0 % 4 }}" href="{{ p.link|default:"#" }}">
+        <span class="spec-date">{{ p.dateFormat|default:"" }}</span>
+        <h2 class="spec-title">{{ p.title|default:"无题札记" }}</h2>
+        {% if p.tags %}
+        <div class="spec-tags">
+          {% for t in p.tags|slice:":2" %}
+          <span class="spec-chip">{{ t.name|default:t }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </a>
+      {% endfor %}
+    </section>
+
+    {% if pagination and (pagination.hasPrev or pagination.hasNext) %}
+    <nav class="basin-pager" aria-label="分页">
+      {% if pagination.hasPrev and pagination.prevURL %}
+      <a class="pager-stone" href="{{ pagination.prevURL }}">上一潮</a>
+      {% endif %}
+      {% if pagination.hasNext and pagination.nextURL %}
+      <a class="pager-stone" href="{{ pagination.nextURL }}">下一潮</a>
+      {% endif %}
+    </nav>
+    {% endif %}
+  </main>
+
+  {% include "partials/blueprint.html" %}
+  {% include "partials/search-modal.html" %}
+  <script src="/js/tidepool-shader.js"></script>
+  <script src="/js/tidepool-app.js"></script>
+</body>
+</html>

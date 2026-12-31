@@ -1,0 +1,183 @@
+{% set _cfg = themeConfig %}
+{% set _custom = site.customConfig %}
+{% set _default_theme = _custom.defaultScheme|default:"light" %}
+{% set _posts = posts %}
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-theme="{{ _default_theme }}" data-theme="{{ _default_theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ _cfg.siteName|default:"知予札记" }}</title>
+  <meta name="description" content="{{ _cfg.siteDescription|default:"海岸岩池观测札记" }}">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="page-pool">
+  <canvas id="tidepool-canvas" aria-hidden="true"></canvas>
+
+  <main class="pool-world" aria-label="{{ _cfg.siteName|default:"知予札记" }}">
+    <!-- Submerged Luminous Sea-Glass / Amber Bottle Inclusions (= Posts) -->
+    <div id="seaglass-layer">
+      {% for p in _posts|slice:":14" %}
+      {% set _plen = p.stats.words|default:400 %}
+      {% set _ptags = p.tagsString|default:"" %}
+      <a
+        class="seaglass-item"
+        href="{{ p.link|default:"#" }}"
+        aria-label="{{ p.title|default:"札记" }}"
+        data-title="{{ p.title|default:"无题札记" }}"
+        data-date="{{ p.dateFormat|default:"" }}"
+        data-length="{{ _plen }}"
+        data-tags="{{ _ptags }}"
+      ></a>
+      {% endfor %}
+    </div>
+
+    <!-- Receding Terraced Tide-Line Rock Rings -> /archives/ -->
+    <a class="pool-landmark landmark-archives" href="/archives/" aria-label="潮线年轮 · 归档" data-whisper-title="退潮年轮 · 归档" data-whisper-meta="分层岩环与时间深度图">
+      <svg viewBox="0 0 160 160" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="ring-outer" cx="38%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#87a2a4" stop-opacity="0.46"/>
+            <stop offset="65%" stop-color="#2c494e" stop-opacity="0.42"/>
+            <stop offset="100%" stop-color="#0f2329" stop-opacity="0.12"/>
+          </radialGradient>
+          <radialGradient id="ring-mid" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#9cc6c4" stop-opacity="0.48"/>
+            <stop offset="70%" stop-color="#1e4b52" stop-opacity="0.46"/>
+            <stop offset="100%" stop-color="#0d262d" stop-opacity="0.20"/>
+          </radialGradient>
+          <radialGradient id="ring-core" cx="36%" cy="34%" r="66%">
+            <stop offset="0%" stop-color="#bce4de" stop-opacity="0.62"/>
+            <stop offset="75%" stop-color="#1a5e64" stop-opacity="0.58"/>
+            <stop offset="100%" stop-color="#0b2830" stop-opacity="0.45"/>
+          </radialGradient>
+        </defs>
+        <path d="M80 12C120 14 148 44 146 82C144 122 114 148 76 146C38 144 12 116 14 78C16 40 42 10 80 12Z" fill="url(#ring-outer)" stroke="rgba(220,242,238,0.42)" stroke-width="1.2"/>
+        <path d="M79 27C110 29 132 52 130 82C128 112 105 132 76 130C47 128 28 106 30 78C32 50 50 25 79 27Z" fill="url(#ring-mid)" stroke="rgba(210,240,235,0.46)" stroke-width="1.15"/>
+        <path d="M78 44C99 45 114 61 113 82C112 102 96 116 76 115C56 114 43 99 44 79C45 59 58 43 78 44Z" fill="url(#ring-core)" stroke="rgba(226,248,244,0.52)" stroke-width="1.1"/>
+        <path d="M78 60C90 61 98 70 98 81C97 92 88 100 77 99C66 99 58 90 59 79C60 68 67 59 78 60Z" fill="rgba(16,66,76,0.68)" stroke="rgba(232,250,246,0.62)" stroke-width="1"/>
+        <circle cx="78" cy="79" r="5" fill="rgba(224,248,244,0.72)"/>
+        <!-- Subtle etched tidal tick marks -->
+        <path d="M80 6V12M152 80H146M80 152V146M8 80H14M130 30L125 35M30 130L35 125" stroke="rgba(228,246,242,0.48)" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+    </a>
+
+    <!-- Folded Paper Boat -> /memos/ -->
+    <a class="pool-landmark landmark-memos" href="/memos/" aria-label="折纸小船 · 闪念" data-whisper-title="漂流纸船 · 闪念" data-whisper-meta="浅湾里的短句与碎片">
+      <svg viewBox="0 0 130 92" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="boat-left" x1="15" y1="30" x2="66" y2="68" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fdfaf2"/>
+            <stop offset="100%" stop-color="#e1d9c6"/>
+          </linearGradient>
+          <linearGradient id="boat-right" x1="66" y1="34" x2="112" y2="68" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ece5d4"/>
+            <stop offset="100%" stop-color="#cbc1aa"/>
+          </linearGradient>
+          <linearGradient id="boat-sail" x1="65" y1="12" x2="65" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fffdf8"/>
+            <stop offset="100%" stop-color="#ddd4c0"/>
+          </linearGradient>
+        </defs>
+        <!-- Soft submerged ripple shadow -->
+        <ellipse cx="64" cy="70" rx="46" ry="12" fill="rgba(6,28,34,0.34)"/>
+        <ellipse cx="64" cy="69" rx="52" ry="14" stroke="rgba(232,248,244,0.42)" stroke-width="0.9"/>
+        <!-- Center sail fold -->
+        <path d="M64 12L46 54L82 54L64 12Z" fill="url(#boat-sail)" stroke="rgba(168,156,134,0.5)" stroke-width="0.7"/>
+        <path d="M64 12L64 54L82 54L64 12Z" fill="rgba(154,142,120,0.22)"/>
+        <!-- Left & right hull wings -->
+        <path d="M10 42L64 56L52 70L24 66L10 42Z" fill="url(#boat-left)" stroke="rgba(176,164,142,0.5)" stroke-width="0.7"/>
+        <path d="M118 40L64 56L76 70L104 65L118 40Z" fill="url(#boat-right)" stroke="rgba(148,136,114,0.48)" stroke-width="0.7"/>
+        <!-- Inner hull seam -->
+        <path d="M24 66L52 70L64 56L76 70L104 65" stroke="rgba(128,118,98,0.45)" stroke-width="0.8"/>
+      </svg>
+    </a>
+
+    <!-- Smooth Flat Stone Cairn -> /links/ -->
+    <a class="pool-landmark landmark-links" href="/links/" aria-label="叠石路标 · 友链" data-whisper-title="叠石路标 · 友链" data-whisper-meta="均衡而立的同行者">
+      <svg viewBox="0 0 120 124" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="stone-1" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#8b9492"/>
+            <stop offset="65%" stop-color="#475152"/>
+            <stop offset="100%" stop-color="#222a2c"/>
+          </radialGradient>
+          <radialGradient id="stone-2" cx="34%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#b8aa95"/>
+            <stop offset="68%" stop-color="#6e6354"/>
+            <stop offset="100%" stop-color="#38322a"/>
+          </radialGradient>
+          <radialGradient id="stone-3" cx="36%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#7f9393"/>
+            <stop offset="65%" stop-color="#3a4c4e"/>
+            <stop offset="100%" stop-color="#1b2628"/>
+          </radialGradient>
+          <radialGradient id="stone-4" cx="34%" cy="26%" r="72%">
+            <stop offset="0%" stop-color="#d2c7b4"/>
+            <stop offset="65%" stop-color="#8b7e6b"/>
+            <stop offset="100%" stop-color="#494136"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="62" cy="100" rx="44" ry="15" fill="rgba(4,14,18,0.46)"/>
+        <ellipse cx="60" cy="91" rx="40" ry="16" fill="url(#stone-1)" stroke="rgba(220,232,228,0.28)" stroke-width="0.9"/>
+        <ellipse cx="59" cy="70" rx="30" ry="13" fill="url(#stone-2)" stroke="rgba(240,232,216,0.34)" stroke-width="0.9"/>
+        <ellipse cx="61" cy="51" rx="22" ry="10.5" fill="url(#stone-3)" stroke="rgba(218,236,234,0.36)" stroke-width="0.9"/>
+        <ellipse cx="60" cy="34" rx="14" ry="7.8" fill="url(#stone-4)" stroke="rgba(252,246,234,0.48)" stroke-width="0.9"/>
+        <!-- Wet specular glints -->
+        <ellipse cx="52" cy="31" rx="5" ry="2.1" fill="rgba(255,252,244,0.45)"/>
+        <ellipse cx="52" cy="48" rx="7" ry="2.4" fill="rgba(255,252,244,0.28)"/>
+        <ellipse cx="48" cy="66" rx="9" ry="2.6" fill="rgba(255,252,244,0.26)"/>
+      </svg>
+    </a>
+
+    <!-- Resonant Shell Aperture -> /guestbook/ -->
+    <a class="pool-landmark landmark-guestbook" href="/guestbook/" aria-label="共振贝壳 · 留言板" data-whisper-title="贝壳回声 · 留言板" data-whisper-meta="浅滩里的来信与低语">
+      <svg viewBox="0 0 124 116" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="nacre" cx="38%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#fff7ec"/>
+            <stop offset="46%" stop-color="#e3d5c3"/>
+            <stop offset="76%" stop-color="#8cb3b2"/>
+            <stop offset="100%" stop-color="#2c5358"/>
+          </radialGradient>
+          <radialGradient id="shell-core" cx="45%" cy="42%" r="60%">
+            <stop offset="0%" stop-color="#173840"/>
+            <stop offset="68%" stop-color="#4e797a"/>
+            <stop offset="100%" stop-color="#f2e6d6"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="62" cy="64" rx="46" ry="38" fill="rgba(4,20,24,0.34)"/>
+        <path d="M62 18C90 18 109 39 107 66C105 90 83 102 58 100C32 98 16 80 18 57C20 34 38 18 62 18Z" fill="url(#nacre)" stroke="rgba(255,250,240,0.58)" stroke-width="1.1"/>
+        <!-- Spiral chamber -->
+        <path d="M62 32C80 32 92 46 90 64C88 80 73 88 57 86C42 84 32 72 34 58C36 46 47 38 60 39C71 40 78 49 77 60C76 69 67 75 58 74C51 73 46 66 47 59C48 53 53 49 59 50C64 51 67 55 66 60" stroke="rgba(42,74,78,0.52)" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="62" cy="60" r="10.5" fill="url(#shell-core)" opacity="0.88"/>
+        <!-- Pearlescent rim highlight -->
+        <path d="M36 33C46 25 59 23 72 25" stroke="rgba(255,252,246,0.68)" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </a>
+  </main>
+
+  <!-- Subtle Cursor Hover Whisper (Hidden on first load) -->
+  <div id="pool-tooltip" class="pool-tooltip" role="tooltip" aria-hidden="true">
+    <span class="pool-tooltip-title"></span>
+    <span class="pool-tooltip-meta"></span>
+  </div>
+
+  <!-- Tiny Matte Wet Pebble at Bottom Edge (Click or Hold Space -> Tide-Chart Blueprint) -->
+  <button
+    type="button"
+    class="pebble-trigger"
+    data-blueprint-toggle
+    aria-expanded="false"
+    aria-controls="tide-blueprint"
+    aria-label="展开潮汐蓝图"
+    title="轻点或按住空格展开潮汐图谱"
+  ></button>
+
+  {% include "partials/blueprint.html" %}
+  {% include "partials/search-modal.html" %}
+
+  <script src="/js/tidepool-shader.js"></script>
+  <script src="/js/tidepool-app.js"></script>
+</body>
+</html>

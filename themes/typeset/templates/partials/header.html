@@ -1,0 +1,128 @@
+{% set _is_home = is_home|default:false %}
+{% set _site_name = site.siteName|default:"知予札记" %}
+{% set _subtitle = site.customConfig.blogSubtitle|default:"铅字落盘，慢读慢印" %}
+{% set _home_url = site.domain %}
+
+{% if not _is_home %}
+<div class="corner-chrome corner-chrome--tl" aria-label="返回活字盘">
+  <a class="lead-dot-btn" href="{{ _home_url }}" aria-label="返回活字盘首页" title="返回活字盘首页">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M15 18l-6-6 6-6"/>
+    </svg>
+  </a>
+</div>
+{% endif %}
+
+<div class="corner-chrome corner-chrome--bl" aria-label="活字盘蓝图">
+  <button type="button" class="lead-dot-btn" data-blueprint-toggle aria-label="展开活字盘蓝图（或按住空格）" title="活字盘蓝图">
+    <span class="lead-fist-dot" aria-hidden="true"></span>
+  </button>
+</div>
+
+<div class="corner-chrome corner-chrome--tr" aria-label="印坊工具">
+  <button type="button" class="lead-dot-btn" data-search-toggle aria-label="检索校样" title="检索校样">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"/>
+      <path d="M20 20l-3.5-3.5"/>
+    </svg>
+  </button>
+  <button type="button" class="lead-dot-btn" data-theme-toggle aria-label="切换昼夜光影" title="切换昼夜光影">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+    </svg>
+  </button>
+  {% if not _is_home %}
+  <button type="button" class="lead-dot-btn" data-blueprint-toggle aria-label="展开目录蓝图" title="目录蓝图">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <line x1="4" y1="7" x2="20" y2="7"/>
+      <line x1="4" y1="12" x2="20" y2="12"/>
+      <line x1="4" y1="17" x2="20" y2="17"/>
+    </svg>
+  </button>
+  {% endif %}
+</div>
+
+<dialog id="typeset-blueprint" class="press-dialog" aria-labelledby="bp-title">
+  <div class="dialog-head">
+    <div>
+      <h2 id="bp-title" class="dialog-title">{{ _site_name }} · 活字盘蓝图</h2>
+      <p class="dialog-sub">{{ _subtitle }} · 按住空格或点击左下角铅点随时开合</p>
+    </div>
+    <button type="button" class="dialog-close" data-dialog-close aria-label="关闭蓝图">×</button>
+  </div>
+  <div class="blueprint-grid">
+    <a class="blueprint-cell" href="/">
+      <span class="blueprint-cell-k">HOME · 00</span>
+      <span class="blueprint-cell-name">活字盘首页</span>
+      <span class="blueprint-cell-desc">俯视排版架与可拖拽上墨滚筒</span>
+    </a>
+    <a class="blueprint-cell" href="/{{ theme_config.postPath|default:"post" }}/">
+      <span class="blueprint-cell-k">GALLEY · 01</span>
+      <span class="blueprint-cell-name">校样总目（文章）</span>
+      <span class="blueprint-cell-desc">铅字盘全部文章与凹印编号</span>
+    </a>
+    <a class="blueprint-cell" href="/archives/">
+      <span class="blueprint-cell-k">STICK · 02</span>
+      <span class="blueprint-cell-name">黄铜排版尺（归档）</span>
+      <span class="blueprint-cell-desc">历年铅条编年日志</span>
+    </a>
+    <a class="blueprint-cell" href="/memos/">
+      <span class="blueprint-cell-k">SLIPS · 03</span>
+      <span class="blueprint-cell-name">盖章便笺（随记）</span>
+      <span class="blueprint-cell-desc">朱印短笺与闪念堆叠</span>
+    </a>
+    <a class="blueprint-cell" href="/tags/">
+      <span class="blueprint-cell-k">SORTS · 04</span>
+      <span class="blueprint-cell-name">标点字盒（标签）</span>
+      <span class="blueprint-cell-desc">铜铅标点分类小格</span>
+    </a>
+    <a class="blueprint-cell" href="/categories/">
+      <span class="blueprint-cell-k">FURNITURE · 05</span>
+      <span class="blueprint-cell-name">木质空铅（分类）</span>
+      <span class="blueprint-cell-desc">黄铜铭牌抽屉面板</span>
+    </a>
+    <a class="blueprint-cell" href="/links/">
+      <span class="blueprint-cell-k">COLOPHON · 06</span>
+      <span class="blueprint-cell-name">邻坊印记（友链）</span>
+      <span class="blueprint-cell-desc">周边印坊木戳拓片</span>
+    </a>
+    <a class="blueprint-cell" href="/about/">
+      <span class="blueprint-cell-k">SEAL · 07</span>
+      <span class="blueprint-cell-name">铸铁私印（关于）</span>
+      <span class="blueprint-cell-desc">印坊铭牌与排版规格</span>
+    </a>
+    <a class="blueprint-cell" href="/guestbook/">
+      <span class="blueprint-cell-k">LEDGER · 08</span>
+      <span class="blueprint-cell-name">棉纸校样（留言板）</span>
+      <span class="blueprint-cell-desc">来客签印与回音簿</span>
+    </a>
+  </div>
+</dialog>
+
+<dialog id="typeset-search" class="press-dialog" aria-labelledby="search-title">
+  <div class="dialog-head">
+    <div>
+      <h2 id="search-title" class="dialog-title">检索校样</h2>
+      <p class="dialog-sub">输入标题、摘要或分类关键词</p>
+    </div>
+    <button type="button" class="dialog-close" data-dialog-close aria-label="关闭检索">×</button>
+  </div>
+  <input id="typeset-search-input" class="search-field" type="search" placeholder="搜寻字盘中的某篇校样……" autocomplete="off">
+  <ul id="typeset-search-results" class="search-results"></ul>
+</dialog>
+
+<script id="typeset-search-index" type="application/json">
+[
+{% if posts %}
+{% for p in posts %}
+  {
+    "title": {{ p.title|default:""|to_json }},
+    "date": {{ p.dateFormat|default:""|to_json }},
+    "url": {{ p.link|default:"#"|to_json }},
+    "excerpt": {{ p.abstract|default:""|to_json }},
+    "category": {{ p.categories.0.name|default:""|to_json }}
+  }{% if not forloop.Last %},{% endif %}
+{% endfor %}
+{% endif %}
+]
+</script>

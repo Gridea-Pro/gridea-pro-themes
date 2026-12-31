@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="bm-console-body">
+  <canvas id="barometer-console" aria-label="气象站无液气压计与等压线雷达控制台"></canvas>
+  <button id="calib-trigger" type="button" aria-label="展开气象站图例"></button>
+
+  <div id="synoptic-legend" class="bm-legend-overlay" role="dialog" aria-modal="true" aria-label="气象站观测图例">
+    <div class="bm-legend-sheet">
+      <div class="bm-legend-head">
+        <h2 class="bm-legend-title">{{ site.siteName }} · 观测台图例</h2>
+        <span class="bm-legend-code">{% if site.customConfig.stationCode %}{{ site.customConfig.stationCode }}{% else %}ZY-1013{% endif %}</span>
+      </div>
+      <div class="bm-legend-grid">
+        <a class="bm-legend-item" href="/{{ theme_config.postPath|default:"post" }}/">
+          <div><strong>无液气压表盘</strong><span>等压线发报看板与全文索引</span></div>
+          <em>DISPATCH</em>
+        </a>
+        <a class="bm-legend-item" href="/archives/">
+          <div><strong>玻璃雨量计柱</strong><span>年度降水与编年归档</span></div>
+          <em>ARCHIVES</em>
+        </a>
+        <a class="bm-legend-item" href="/memos/">
+          <div><strong>自记气压纸鼓</strong><span>连续墨线随记带</span></div>
+          <em>MEMOS</em>
+        </a>
+        <a class="bm-legend-item" href="/tags/">
+          <div><strong>风玫瑰罗盘</strong><span>16 方位标签图谱</span></div>
+          <em>TAGS</em>
+        </a>
+        <a class="bm-legend-item" href="/categories/">
+          <div><strong>海拔层带选择器</strong><span>海平面 / 云层 / 平流层 / 急流</span></div>
+          <em>ALTITUDE</em>
+        </a>
+        <a class="bm-legend-item" href="/links/">
+          <div><strong>信号旗站架</strong><span>邻站中继板与气压徽章</span></div>
+          <em>LINKS</em>
+        </a>
+        <a class="bm-legend-item" href="/about/">
+          <div><strong>黄铜湿度表圈</strong><span>台站校准铭牌与规格档案</span></div>
+          <em>ABOUT</em>
+        </a>
+        <a class="bm-legend-item" href="/guestbook/">
+          <div><strong>电报纸带槽</strong><span>电报留言回执簿</span></div>
+          <em>GUESTBOOK</em>
+        </a>
+      </div>
+      <div class="bm-legend-foot">
+        <span>雷达回波点代表文章：距圆心越近气压越低、篇幅越长；方位角由标签决定。长按 Space 或 H 可随时显隐本图例。</span>
+        <button type="button" class="bm-close-btn" data-close-legend>收起</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__BAROMETER_DATA__ = {
+      siteName: "{{ site.siteName|escape }}",
+      stationCode: "{% if site.customConfig.stationCode %}{{ site.customConfig.stationCode|escape }}{% else %}ZY-1013{% endif %}",
+      elevation: "{% if site.customConfig.elevationMeters %}{{ site.customConfig.elevationMeters|escape }} m{% else %}1420 m{% endif %}",
+      coordinates: "{% if site.customConfig.coordinates %}{{ site.customConfig.coordinates|escape }}{% else %}30.67° N · 104.06° E{% endif %}",
+      memosCount: {{ memos|length|default:0 }},
+      tagsCount: {{ tags|length|default:0 }},
+      linksCount: {{ site.customConfig.links|length|default:0 }},
+      blogUrl: "/{{ theme_config.postPath|default:"post" }}/",
+      archivesUrl: "/archives/",
+      memosUrl: "/memos/",
+      tagsUrl: "/tags/",
+      linksUrl: "/links/",
+      aboutUrl: "/about/",
+      guestbookUrl: "/guestbook/",
+      posts: [
+        {% if posts %}{% for p in posts %}
+        {
+          "title": "{{ p.title|escape }}",
+          "link": "{{ p.link }}",
+          "dateFormat": "{{ p.dateFormat }}",
+          "words": {{ p.stats.words|default:400 }},
+          "primaryTag": "{% if p.tags|length > 0 %}{{ p.tags.0.name|escape }}{% else %}观测{% endif %}"
+        }{% if not forloop.Last %},{% endif %}
+        {% endfor %}{% endif %}
+      ]
+    };
+  </script>
+  <script src="/js/barometer-console.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-scheme="{{ site.customConfig.defaultScheme|default:"light" }}" data-shader-motion="true">
+<head>
+  {% include "partials/head.html" %}
+  <title>四时冰架 · {{ theme_config.siteName|default:"知予札记" }}</title>
+</head>
+<body class="glacier-inner">
+  {% include "partials/header.html" with isHome=False %}
+
+  <main class="gl-chamber">
+    <header class="gl-chamber-head">
+      <div class="gl-chamber-kicker">SEASONAL ICE SHELVES · CATEGORIES</div>
+      <h1 class="gl-chamber-title">四时冰架</h1>
+      <p class="gl-chamber-lead">春融、夏光、秋霜、冬凝 —— 沿色温与密度分层的归类体系。</p>
+    </header>
+
+    <section class="gl-shelf-stack">
+      {% for cat in categories %}
+        {% if forloop.Counter == 1 %}
+        <a class="gl-shelf-card" href="{{ cat.link }}" style="--shelf-tint: #9fd3e3;">
+        {% elif forloop.Counter == 2 %}
+        <a class="gl-shelf-card" href="{{ cat.link }}" style="--shelf-tint: #69b0cc;">
+        {% elif forloop.Counter == 3 %}
+        <a class="gl-shelf-card" href="{{ cat.link }}" style="--shelf-tint: #3d7fa1;">
+        {% else %}
+        <a class="gl-shelf-card" href="{{ cat.link }}" style="--shelf-tint: #1f4d6d;">
+        {% endif %}
+          <div>
+            <div class="gl-shelf-name">{{ cat.name }}</div>
+            {% if cat.description %}
+            <div class="gl-shelf-note">{{ cat.description }}</div>
+            {% else %}
+            <div class="gl-shelf-note">极地层带记录</div>
+            {% endif %}
+          </div>
+          <span class="gl-shelf-count">{{ cat.count }} 篇</span>
+        </a>
+      {% empty %}
+      <div class="gl-glass-panel">
+        <p class="gl-search-empty">暂无季节冰架分类。</p>
+      </div>
+      {% endfor %}
+    </section>
+  </main>
+
+  <script src="/js/glacier-shader.js"></script>
+  <script src="/js/glacier-ui.js"></script>
+</body>
+</html>

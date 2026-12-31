@@ -1,0 +1,78 @@
+{% set is_home = false %}
+{% set _site_name = site.siteName|default:"知予札记" %}
+{% set _scheme = site.customConfig.defaultScheme|default:"light" %}
+{% set _colophon = site.customConfig.footerColophon|default:"活字排印 · 手工校样" %}
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ _scheme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ post.title|default:"校样正文" }} · {{ _site_name }}</title>
+  <link rel="stylesheet" href="/css/typeset.css">
+</head>
+<body class="is-inner">
+  {% include 'partials/header.html' %}
+
+  <div class="pica-gauge" aria-hidden="true">
+    <div class="pica-gauge-fill" data-pica-fill></div>
+    <span class="pica-tick pica-tick--major"></span>
+    <span class="pica-tick"></span>
+    <span class="pica-tick"></span>
+    <span class="pica-tick pica-tick--major"></span>
+    <span class="pica-tick"></span>
+    <span class="pica-tick"></span>
+    <span class="pica-tick pica-tick--major"></span>
+    <span class="pica-tick"></span>
+    <span class="pica-tick"></span>
+    <span class="pica-tick pica-tick--major"></span>
+  </div>
+
+  <article class="press-sheet press-sheet--prose">
+    <header class="sheet-header">
+      <span class="sheet-kicker">LETTERPRESS PROOF SHEET</span>
+      <h1 class="sheet-title">{{ post.title|default:"校样正文" }}</h1>
+      <div class="sheet-meta">
+        {% if post.dateFormat %}<span>印期 · {{ post.dateFormat }}</span>{% endif %}
+        {% if post.categories and post.categories|length > 0 %}
+        <span>抽屉 · <a href="{{ post.categories.0.link|default:"/categories/" }}">{{ post.categories.0.name }}</a></span>
+        {% endif %}
+        {% if post.stats and post.stats.text %}<span>{{ post.stats.text }}</span>{% endif %}
+      </div>
+    </header>
+
+    <div class="prose-body">
+      {{ post.content|safe|default:"" }}
+    </div>
+
+    {% if post.tags and post.tags|length > 0 %}
+    <div class="prose-tags" aria-label="标点标签">
+      {% for tag in post.tags %}
+      <a class="sort-pill" href="{{ tag.link|default:"/tags/" }}"># {{ tag.name }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if (post.prevPost and post.prevPost) or (post.nextPost and post.nextPost) %}
+    <nav class="slug-pager" aria-label="相邻铅字校样">
+      {% if post.prevPost %}
+      <a class="prev" href="{{ post.prevPost.link|default:"#" }}">
+        <small>← 上一条校样</small>
+        <span>{{ post.prevPost.title }}</span>
+      </a>
+      {% else %}<div></div>{% endif %}
+      {% if post.nextPost %}
+      <a class="next" href="{{ post.nextPost.link|default:"#" }}">
+        <small>下一条校样 →</small>
+        <span>{{ post.nextPost.title }}</span>
+      </a>
+      {% endif %}
+    </nav>
+    {% endif %}
+
+    {% include 'partials/comment.html' %}
+  </article>
+
+  <div class="sheet-colophon"><span class="chop-mark">知</span>© {{ _site_name }} · {{ _colophon }}</div>
+  <script src="/js/typeset-ui.js"></script>
+</body>
+</html>

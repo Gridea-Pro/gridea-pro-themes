@@ -1,0 +1,74 @@
+{% set _cfg = themeConfig %}
+{% set _custom = site.customConfig %}
+<div id="tide-blueprint" class="tide-blueprint" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="blueprint-heading">
+  <div class="blueprint-sheet">
+    <div class="blueprint-head">
+      <div>
+        <h2 id="blueprint-heading" class="blueprint-title">{{ _cfg.siteName|default:"知予札记" }}</h2>
+        <p class="blueprint-sub">{{ _custom.poolSubtitle|default:"海岸岩池观测札记" }} · 潮汐图谱</p>
+      </div>
+      <button type="button" class="blueprint-close" data-blueprint-close aria-label="收起潮汐蓝图">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="blueprint-grid">
+      <div class="blueprint-col">
+        <h3>潮位分区</h3>
+        <ul class="blueprint-nav">
+          <li><a href="/"><span>岩池首页</span><span class="blueprint-coord">0.0m</span></a></li>
+          <li><a href="/{{ theme_config.postPath|default:"post" }}/"><span>浅滩标本</span><span class="blueprint-coord">0.4m</span></a></li>
+          <li><a href="/archives/"><span>退潮年轮</span><span class="blueprint-coord">1.2m</span></a></li>
+          <li><a href="/memos/"><span>漂流纸船</span><span class="blueprint-coord">0.2m</span></a></li>
+        </ul>
+      </div>
+
+      <div class="blueprint-col">
+        <h3>岸礁索引</h3>
+        <ul class="blueprint-nav">
+          <li><a href="/categories/"><span>潮带分类</span><span class="blueprint-coord">ZONE</span></a></li>
+          <li><a href="/tags/"><span>贝石标签</span><span class="blueprint-coord">TAG</span></a></li>
+          <li><a href="/links/"><span>叠石友链</span><span class="blueprint-coord">CAIRN</span></a></li>
+          <li><a href="/about/"><span>礁石碑铭</span><span class="blueprint-coord">SEAL</span></a></li>
+          <li><a href="/guestbook/"><span>贝壳回声</span><span class="blueprint-coord">ECHO</span></a></li>
+        </ul>
+      </div>
+
+      <div class="blueprint-col">
+        <h3>近期海玻璃</h3>
+        <ul class="blueprint-nav">
+          {% set _recent = posts %}
+          {% for p in _recent|slice:":5" %}
+          <li>
+            <a href="{{ p.link|default:"#" }}">
+              <span>{{ p.title|default:"无题札记" }}</span>
+            </a>
+          </li>
+          {% empty %}
+          <li><a href="/{{ theme_config.postPath|default:"post" }}/"><span>浏览全部札记</span><span class="blueprint-coord">→</span></a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="blueprint-foot">
+      <span>按住 Space 或轻点底部卵石可随时呼出此潮图 · 潮汐 Tidepool</span>
+      <div class="blueprint-actions">
+        <button type="button" class="blueprint-action-btn" data-search-toggle>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>
+          </svg>
+          <span>检索</span>
+        </button>
+        <button type="button" class="blueprint-action-btn" data-theme-toggle>
+          <span>日光 / 夜潮</span>
+        </button>
+      </div>
+    </div>
+    {% if _custom.icp %}
+    <div style="margin-top:10px;font-size:0.72rem;color:rgba(188,214,212,0.52);text-align:right;">{{ _custom.icp }}</div>
+    {% endif %}
+  </div>
+</div>

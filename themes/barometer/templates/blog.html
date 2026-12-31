@@ -1,0 +1,56 @@
+{% set pageTitle = "等压线发报" %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="bm-inner">
+  {% include "partials/header.html" %}
+  <main class="bm-wrap">
+    <header class="bm-instrument-header">
+      <p class="bm-eyebrow">SYNOPTIC DISPATCH BOARD · 照度等压线发报</p>
+      <h1 class="bm-page-title">全部观测报文</h1>
+      <p class="bm-page-sub">{{ site.siteDescription }}</p>
+      <svg class="bm-isobar-divider" viewBox="0 0 800 22" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+        <path d="M0,14 C120,2 240,22 380,10 C520,-2 660,20 800,8"/>
+        <path d="M0,18 C160,8 280,22 440,14 C600,6 700,20 800,14" stroke-dasharray="6 5" opacity="0.55"/>
+      </svg>
+    </header>
+
+    <section class="bm-dispatch-board" aria-label="报文列表">
+      <div class="bm-dispatch-row bm-dispatch-head">
+        <span>气压 / hPa</span>
+        <span>方位</span>
+        <span>标题与摘要</span>
+        <span style="text-align:right">发报日期</span>
+      </div>
+      {% for p in posts %}
+        {% set _words = p.stats.words|default:400 %}
+        <a class="bm-dispatch-row" href="{{ p.link }}">
+          <span class="bm-hpa">1013.2 hPa</span>
+          <span class="bm-bearing">{{ forloop.Counter0|add:1 }}0°</span>
+          <div>
+            <h2 class="bm-row-title">{{ p.title }}</h2>
+            <p class="bm-row-desc">{{ p.description|default:"" }}</p>
+          </div>
+          <span class="bm-row-date">{{ p.dateFormat }}</span>
+        </a>
+      {% endfor %}
+    </section>
+
+    {% if pagination and (pagination.hasPrev or pagination.hasNext) %}
+    <nav class="bm-pagination" aria-label="分页">
+      {% if pagination.hasPrev %}<a class="bm-btn" href="{{ pagination.prevURL }}">← 上一报页</a>{% else %}<span></span>{% endif %}
+      <span>{{ pagination.currentPage }} / {{ pagination.totalPages }}</span>
+      {% if pagination.hasNext %}<a class="bm-btn" href="{{ pagination.nextURL }}">下一报页 →</a>{% else %}<span></span>{% endif %}
+    </nav>
+    {% endif %}
+  </main>
+
+  <footer class="bm-colophon">
+    <span>{{ site.footerInfo }}</span>
+    <a href="/">← 返回控制台</a>
+  </footer>
+  <script src="/js/barometer-inner.js"></script>
+</body>
+</html>

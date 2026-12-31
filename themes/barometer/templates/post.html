@@ -1,0 +1,77 @@
+{% set pageTitle = post.title %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="bm-inner">
+  {% include "partials/header.html" %}
+
+  <aside class="bm-mercury-rail" aria-hidden="true">
+    <span class="bm-mercury-val">1024</span>
+    <div class="bm-mercury-tube"><div id="mercury-scroll-fill"></div></div>
+    <span class="bm-mercury-val" id="mercury-scroll-pct">1024.0</span>
+  </aside>
+
+  <main class="bm-wrap-narrow">
+    <article class="bm-log-sheet">
+      <div class="bm-log-meta">
+        <span>OBS · {{ post.dateFormat }}</span>
+        {% if post.stats.words %}
+        <span>篇幅 · {{ post.stats.words }} 字</span>
+        <span>{{ post.stats.text }}</span>
+        {% endif %}
+        {% if post.categories|length > 0 %}
+        <span>层带 · {{ post.categories.0.name }}</span>
+        {% endif %}
+      </div>
+
+      <h1 class="bm-log-title">{{ post.title }}</h1>
+
+      {% if post.feature and site.showFeatureImage %}
+      <figure class="bm-log-cover">
+        <img src="{{ post.feature }}" alt="{{ post.title }}">
+      </figure>
+      {% endif %}
+
+      {% if post.toc and (not site.customConfig.showToc or site.customConfig.showToc) %}
+      <details class="bm-toc">
+        <summary>观测提纲 · 目录展开</summary>
+        {{ post.toc|safe }}
+      </details>
+      {% endif %}
+
+      <div class="bm-prose">
+        {{ post.content|safe }}
+      </div>
+
+      {% if post.tags|length > 0 %}
+      <div class="bm-post-tags">
+        {% for t in post.tags %}
+        <a class="bm-tag-plate" href="{{ t.link }}"># {{ t.name }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </article>
+
+    {% if (post.prevPost) or (post.nextPost) %}
+    <nav class="bm-post-nav" aria-label="相邻报文">
+      {% if post.prevPost %}
+      <a href="{{ post.prevPost.link }}"><small>← 上一篇报文</small><strong>{{ post.prevPost.title }}</strong></a>
+      {% else %}<div></div>{% endif %}
+      {% if post.nextPost %}
+      <a href="{{ post.nextPost.link }}" style="text-align:right"><small>下一篇报文 →</small><strong>{{ post.nextPost.title }}</strong></a>
+      {% endif %}
+    </nav>
+    {% endif %}
+
+    {% include "partials/comment.html" %}
+  </main>
+
+  <footer class="bm-colophon">
+    <span>{{ site.footerInfo }}</span>
+    <a href="/{{ theme_config.postPath|default:"post" }}/">← 返回发报看板</a>
+  </footer>
+  <script src="/js/barometer-inner.js"></script>
+</body>
+</html>

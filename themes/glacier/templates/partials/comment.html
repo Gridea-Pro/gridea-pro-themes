@@ -1,0 +1,122 @@
+<section class="gl-comment-wrap" id="comments" aria-label="融水回响">
+  <div class="gl-comment-head">
+    <h3>融水回响</h3>
+    <span>MELTWATER FISSURE</span>
+  </div>
+
+  {% if site.commentSetting.showComment %}
+    {% if site.commentSetting.commentPlatform|lower == "waline" %}
+      {% if site.commentSetting.serverURLs %}
+        <div id="waline"></div>
+        <script type="module">
+          (async function () {
+            try {
+              var serverURL = "{{ site.commentSetting.serverURLs|escapejs }}";
+              var cssUrl = serverURL.replace(/\/$/, "") + "/waline.css";
+              var link = document.createElement("link");
+              link.rel = "stylesheet";
+              link.href = cssUrl;
+              document.head.appendChild(link);
+              var mod = await import(serverURL.replace(/\/$/, "") + "/waline.js");
+              var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+              var instance = mod.init({
+                el: "#waline",
+                serverURL: serverURL,
+                path: window.location.pathname,
+                lang: "zh-CN",
+                dark: isDark,
+                login: "enable",
+                meta: ["nick", "mail", "link"],
+                placeholder: "在冰隙边留下一行轻声回响…"
+              });
+              var obs = new MutationObserver(function () {
+                var nowDark = document.documentElement.getAttribute("data-theme") === "dark";
+                if (instance && instance.update) {
+                  instance.update({ dark: nowDark });
+                }
+              });
+              obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+            } catch (err) {
+              var el = document.getElementById("waline");
+              if (el) el.innerHTML = "<p class=\"gl-comment-hint\">Waline 评论服务暂未连通，请检查 serverURLs 配置。</p>";
+            }
+          })();
+        </script>
+      {% else %}
+        <p class="gl-comment-hint">请在 Gridea Pro 后台填写 Waline 的 <code>serverURLs</code> 以开启评论。</p>
+      {% endif %}
+
+    {% elif site.commentSetting.commentPlatform|lower == "twikoo" %}
+      {% if site.commentSetting.envId %}
+        <div id="twikoo"></div>
+        <script>
+          (function () {
+            var envId = "{{ site.commentSetting.envId|escapejs }}";
+            var src = envId.replace(/\/$/, "") + "/twikoo.all.min.js";
+            var s = document.createElement("script");
+            s.src = src;
+            s.async = true;
+            s.onload = function () {
+              if (window.twikoo && window.twikoo.init) {
+                window.twikoo.init({
+                  envId: envId,
+                  el: "#twikoo",
+                  lang: "zh-CN",
+                  path: window.location.pathname
+                });
+              }
+            };
+            s.onerror = function () {
+              var el = document.getElementById("twikoo");
+              if (el) el.innerHTML = "<p class=\"gl-comment-hint\">Twikoo 评论服务暂未连通，请检查 envId 配置。</p>";
+            };
+            document.body.appendChild(s);
+          })();
+        </script>
+      {% else %}
+        <p class="gl-comment-hint">请在 Gridea Pro 后台填写 Twikoo 的 <code>envId</code> 以开启评论。</p>
+      {% endif %}
+
+    {% elif site.commentSetting.commentPlatform|lower == "giscus" %}
+      {% if site.commentSetting.repo %}
+        <div id="giscus-mount"></div>
+        <script>
+          (function () {
+            var mount = document.getElementById("giscus-mount");
+            if (!mount) return;
+            function renderGiscus() {
+              var dark = document.documentElement.getAttribute("data-theme") === "dark";
+              mount.innerHTML = "";
+              var s = document.createElement("script");
+              s.src = "https://giscus.app/client.js";
+              s.async = true;
+              s.crossOrigin = "anonymous";
+              s.setAttribute("data-repo", "{{ site.commentSetting.repo|escapejs }}");
+              s.setAttribute("data-repo-id", "{{ site.commentSetting.repoId|escapejs }}");
+              s.setAttribute("data-category", "{{ site.commentSetting.category|escapejs }}");
+              s.setAttribute("data-category-id", "{{ site.commentSetting.categoryId|escapejs }}");
+              s.setAttribute("data-mapping", "pathname");
+              s.setAttribute("data-strict", "0");
+              s.setAttribute("data-reactions-enabled", "1");
+              s.setAttribute("data-emit-metadata", "0");
+              s.setAttribute("data-input-position", "top");
+              s.setAttribute("data-theme", dark ? "transparent_dark" : "light");
+              s.setAttribute("data-lang", "zh-CN");
+              mount.appendChild(s);
+            }
+            renderGiscus();
+            var obs = new MutationObserver(renderGiscus);
+            obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+          })();
+        </script>
+      {% else %}
+        <p class="gl-comment-hint">请在 Gridea Pro 后台完善 Giscus 仓库参数以开启评论。</p>
+      {% endif %}
+
+    {% else %}
+      <p class="gl-comment-hint">当前尚未启用受支持的评论平台（支持 Waline v3 / Twikoo / Giscus）。</p>
+    {% endif %}
+  {% else %}
+    <p class="gl-comment-hint">此冰隙当前保持静默，可在后台开启评论功能后接收回响。</p>
+  {% endif %}
+</section>

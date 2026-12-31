@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-scheme="{{ site.customConfig.defaultScheme|default:"light" }}" data-shader-motion="{% if site.customConfig.enableShaderMotion %}true{% else %}true{% endif %}">
+<head>
+  {% include "partials/head.html" %}
+  <title>{{ theme_config.siteName|default:"知予札记" }}</title>
+  <meta name="description" content="{{ site.customConfig.siteSubtitle|default:"极地冰芯与磨砂玻璃地层档案" }}">
+</head>
+<body class="glacier-home">
+  {% include "partials/header.html" with isHome=True %}
+
+  <main class="gl-stage" aria-label="极地冰芯剖面档案">
+    <!-- Subtle luminous horizon & stratum depth lines -->
+    <div class="gl-strata-lines" aria-hidden="true">
+      <span class="gl-strata-line" style="top: 14%;"></span>
+      <span class="gl-strata-line" style="top: 29%;"></span>
+      <span class="gl-strata-line" style="top: 46%;"></span>
+      <span class="gl-strata-line" style="top: 64%;"></span>
+      <span class="gl-strata-line" style="top: 81%;"></span>
+    </div>
+
+    <!-- Distant pale horizon cairn markers = links -->
+    <a class="gl-cairn-link" href="/links/" aria-label="远方石冢 · 友链">
+      <svg viewBox="0 0 68 24" aria-hidden="true">
+        <path d="M8 22l4-8 4 8zM10 14l2-4 2 4z"></path>
+        <path d="M26 22l5-12 5 12zM28 10l3-5 3 5zM29.5 5l1.5-2.5L32.5 5z"></path>
+        <path d="M48 22l3.5-7 3.5 7z"></path>
+      </svg>
+      <span class="gl-object-tip">远方石冢</span>
+    </a>
+
+    <!-- Frost-etched core sample vials along left edge = memos -->
+    <a class="gl-vial-rack" href="/memos/" aria-label="采样随记">
+      <span class="gl-vial"></span>
+      <span class="gl-vial"></span>
+      <span class="gl-vial"></span>
+      <span class="gl-object-tip">采样随记</span>
+    </a>
+
+    <!-- Crystalline snowflake taxonomy marks = tags -->
+    <a class="gl-snowflake-cluster" href="/tags/" aria-label="雪花标签">
+      <svg class="gl-sf-1" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 2v28M2 16h28M6 6l20 20M26 6L6 26"></path>
+        <path d="M16 6l-3-2.5M16 6l3-2.5M16 26l-3 2.5M16 26l3 2.5M6 16l-2.5-3M6 16l-2.5 3M26 16l2.5-3M26 16l2.5 3"></path>
+      </svg>
+      <svg class="gl-sf-2" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 3v26M4.7 9.5l22.6 13M27.3 9.5L4.7 22.5"></path>
+      </svg>
+      <svg class="gl-sf-3" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 4v24M5.6 10l20.8 12M26.4 10L5.6 22"></path>
+      </svg>
+      <span class="gl-object-tip">雪花标签</span>
+    </a>
+
+    <!-- Layered seasonal ice shelves (春融 / 夏光 / 秋霜 / 冬凝) = categories -->
+    <nav class="gl-season-shelves" aria-label="四时冰架">
+      <a class="gl-shelf-tab" href="/categories/" style="--shelf-tint: #9fd3e3;">春融</a>
+      <a class="gl-shelf-tab" href="/categories/" style="--shelf-tint: #69b0cc;">夏光</a>
+      <a class="gl-shelf-tab" href="/categories/" style="--shelf-tint: #3d7fa1;">秋霜</a>
+      <a class="gl-shelf-tab" href="/categories/" style="--shelf-tint: #1f4d6d;">冬凝</a>
+    </nav>
+
+    <!-- Trapped amber-lit air-bubble nodes along strata = posts -->
+    <div class="gl-bubble-field" aria-label="封存博文气泡">
+      {% for post in posts|slice:":10" %}
+        {% if forloop.Counter == 1 %}
+          <a class="gl-bubble-node" href="{{ post.link }}" style="left: 29%; top: 23%; --orb-size: 24px; --orb-delay: 0s;" data-depth-norm="0.23">
+            <span class="gl-bubble-orb"></span>
+            <span class="gl-bubble-pill"><span class="gl-pill-depth">-32m</span>{{ post.title }}</span>
+          </a>
+        {% elif forloop.Counter == 2 %}
+          <a class="gl-bubble-node" href="{{ post.link }}" style="left: 56%; top: 20%; --orb-size: 19px; --orb-delay: -1.1s;" data-depth-norm="0.20">
+            <span class="gl-bubble-orb"></span>
+            <span class="gl-bubble-pill"><span class="gl-pill-depth">-58m</span>{{ post.title }}</span>
+          </a>
+        {% elif forloop.Counter == 3 %}
+          <a class="gl-bubble-node is-right" href="{{ post.link }}" style="left: 71%; top: 34%; --orb-size: 22px; --orb-delay: -2.3s;" data-depth-norm="0.34">
+            <span class="gl-bubble-orb"></span>
+            <span class="gl-bubble-pill"><span class="gl-pill-depth">-94m</span>{{ post.title }}</span>
+          </a>
+        {% elif forloop.Counter == 4 %}
+          <a class="gl-bubble-node" href="{{ post.link }}" style="left: 42%; top: 39%; --orb-size: 26px; --orb-delay: -0.7s;" data-depth-norm="0.39">
+            <span class="gl-bubble-orb"></span>
+            <span class="gl-bubble-pill"><span class="gl-pill-depth">-128m</span>{{ post.title }}</span>
+          </a>
+        {% elif forloop.Counter == 5 %}
+          <a class="gl-bubble-node" href="{{ post.link }}" style="left: 22%; top: 47%; --orb-size: 18px; --orb-delay: -3.2s;" data-depth-norm="0.47">
+            <span class="gl-bubble-orb"></span>
+            <span class="gl-bubble-pill"><span class="gl-pill-depth">-164m</span>{{ post.title }}</span>
+          </a>
+        {% elif forloop.Counter == 6 %}
+          <a class="gl-bubble-node is-right" href="{{ post.link }}" style="left: 64%; top: 53%; --orb-size: 21px; --orb-delay: -1.9s;" data-depth-norm="0.53">
+            <span class="gl-bubble-orb"></span>
+            <span class="gl-bubble-pill"><span class="gl-pill-depth">-206m</span>{{ post.title }}</span>
+          </a>
+        {% elif forloop.Counter == 7 %}
+          <a class="gl-bubble-node" href="{{ post.link }}" style="left: 35%; top: 62%; --orb-size: 20px; --orb-delay: -2.7s;" data-depth-norm="0.62">
+            <span class="gl-bubble-orb"></span>
+            <span class="gl-bubble-pill"><span class="gl-pill-depth">-254m</span>{{ post.title }}</span>
+          </a>
+        {% elif forloop.Counter == 8 %}
+          <a class="gl-bubble-node" href="{{ post.link }}" style="left: 52%; top: 68%; --orb-size: 23px; --orb-delay: -0.4s;" data-depth-norm="0.68">
+            <span class="gl-bubble-orb"></span>
+            <span class="gl-bubble-pill"><span class="gl-pill-depth">-308m</span>{{ post.title }}</span>
+          </a>
+        {% elif forloop.Counter == 9 %}
+          <a class="gl-bubble-node is-right" href="{{ post.link }}" style="left: 74%; top: 72%; --orb-size: 16px; --orb-delay: -4.1s;" data-depth-norm="0.72">
+            <span class="gl-bubble-orb"></span>
+            <span class="gl-bubble-pill"><span class="gl-pill-depth">-356m</span>{{ post.title }}</span>
+          </a>
+        {% elif forloop.Counter == 10 %}
+          <a class="gl-bubble-node" href="{{ post.link }}" style="left: 26%; top: 77%; --orb-size: 18px; --orb-delay: -1.6s;" data-depth-norm="0.77">
+            <span class="gl-bubble-orb"></span>
+            <span class="gl-bubble-pill"><span class="gl-pill-depth">-402m</span>{{ post.title }}</span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- Rippling meltwater fissure cavity = guestbook -->
+    <a class="gl-fissure-link" href="/guestbook/" aria-label="融水冰隙 · 留言板">
+      <svg viewBox="0 0 118 54" aria-hidden="true">
+        <path d="M12 27 C24 12, 92 10, 106 27 C92 44, 24 42, 12 27 Z" fill="rgba(72, 168, 206, 0.22)" stroke="rgba(220, 246, 255, 0.65)" stroke-width="1.2"></path>
+        <ellipse class="gl-fissure-ripple" cx="59" cy="27" rx="32" ry="9" fill="none" stroke="rgba(232, 249, 255, 0.68)" stroke-width="1"></ellipse>
+        <ellipse cx="59" cy="27" rx="14" ry="4" fill="rgba(255, 255, 255, 0.28)"></ellipse>
+      </svg>
+      <span class="gl-object-tip">融水冰隙</span>
+    </a>
+
+    <!-- Engraved brass depth-plaque = about -->
+    <a class="gl-brass-plaque" href="/about/" aria-label="关于知予札记">
+      <span>{{ theme_config.siteName|default:"知予札记" }}</span>
+      <span>·</span>
+      <span>{{ site.customConfig.coreCode|default:"CORE № 010" }}</span>
+    </a>
+
+    <!-- Deep basal bedrock band = archives -->
+    <a class="gl-bedrock-band" href="/archives/" aria-label="基底基岩 · 地层归档">
+      <span class="gl-bedrock-label">BASAL BEDROCK · ARCHIVES</span>
+    </a>
+  </main>
+
+  <script>
+    window.__GLACIER_SEARCH_INDEX__ = [
+      {% for post in posts %}
+      {
+        title: "{{ post.title|escapejs }}",
+        link: "{{ post.link|escapejs }}",
+        date: "{{ post.dateFormat|escapejs }}",
+        excerpt: "{{ post.abstract|strip_html|escapejs }}"
+      }{% if not forloop.Last %},{% endif %}
+      {% endfor %}
+    ];
+  </script>
+  <script src="/js/glacier-shader.js"></script>
+  <script src="/js/glacier-ui.js"></script>
+</body>
+</html>

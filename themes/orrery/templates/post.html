@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ site.customConfig.defaultMode|default:"light" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ post.title }} · {{ site.siteName }}</title>
+  <link rel="stylesheet" href="{{ site.domain|default:"" }}/css/orrery.css">
+</head>
+<body class="inner-body" data-default-mode="{{ site.customConfig.defaultMode|default:"light" }}">
+  <!-- Slim meridian degree-arc scroll gauge -->
+  <aside class="meridian-gauge" aria-hidden="true">
+    <span class="meridian-gauge-deg">0°</span>
+    <div class="meridian-gauge-track">
+      <div id="meridian-gauge-fill" class="meridian-gauge-fill"></div>
+      <div id="meridian-gauge-needle" class="meridian-gauge-needle"></div>
+    </div>
+    <span id="meridian-gauge-deg" class="meridian-gauge-deg">0°</span>
+  </aside>
+
+  <div class="almanac-shell">
+    <main class="almanac-frame">
+      <span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span>
+      {% include "partials/header.html" %}
+
+      <article class="post-folio">
+        <header class="plate-header">
+          <div class="plate-kicker">
+            {% if post.categories %}{{ post.categories.0.name }} · {% endif %}ALMANAC FOLIO
+          </div>
+          <h1 class="plate-title">{{ post.title }}</h1>
+          <div class="post-meta-strip">
+            <span>{{ post.dateFormat|default:"" }}</span>
+            {% if post.stats and post.stats.text %}
+              <span>{{ post.stats.text }}</span>
+            {% endif %}
+            {% if post.stats and post.stats.words %}
+              <span>{{ post.stats.words }} 字</span>
+            {% endif %}
+          </div>
+        </header>
+
+        {% if post.feature %}
+          <figure class="post-cover-frame">
+            <img src="{{ post.feature }}" alt="{{ post.title }}">
+          </figure>
+        {% endif %}
+
+        <div class="prose">
+          {{ post.content|safe }}
+        </div>
+
+        {% if post.tags %}
+          <div class="post-tags-strip" aria-label="齿轮标签">
+            {% for t in post.tags %}
+              <a class="gear-tag-chip" href="{{ t.link|default:"/tag/' }}{{ t.slug|default:t.name }}{{ '/" }}"># {{ t.name }}</a>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% if (post.prevPost) or (post.nextPost) %}
+          <nav class="post-pager" aria-label="相邻篇目">
+            <div>
+              {% if post.prevPost %}
+                <a href="{{ post.prevPost.link }}" style="display:block">
+                  <small>← 上一篇</small>
+                  <span>{{ post.prevPost.title }}</span>
+                </a>
+              {% endif %}
+            </div>
+            <div class="pager-next">
+              {% if post.nextPost %}
+                <a href="{{ post.nextPost.link }}" style="display:block">
+                  <small>下一篇 →</small>
+                  <span>{{ post.nextPost.title }}</span>
+                </a>
+              {% endif %}
+            </div>
+          </nav>
+        {% endif %}
+
+        {% include "partials/comment.html" %}
+      </article>
+
+      <div class="colophon-line">
+        <span>{{ site.siteName }} · {{ site.author|default:"陈知予" }}</span>
+        <a href="/{{ theme_config.postPath|default:"post" }}/">← 星历账册</a>
+      </div>
+    </main>
+  </div>
+
+  {% include "partials/manual.html" %}
+  <script src="{{ site.domain|default:"" }}/js/orrery-ui.js"></script>
+</body>
+</html>

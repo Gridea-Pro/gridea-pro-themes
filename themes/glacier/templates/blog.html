@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-scheme="{{ site.customConfig.defaultScheme|default:"light" }}" data-shader-motion="true">
+<head>
+  {% include "partials/head.html" %}
+  <title>全部文章 · {{ theme_config.siteName|default:"知予札记" }}</title>
+</head>
+<body class="glacier-inner">
+  {% include "partials/header.html" with isHome=False %}
+
+  <main class="gl-chamber gl-chamber-wide">
+    <header class="gl-chamber-head">
+      <div class="gl-chamber-kicker">SPECIMEN LOG · {{ site.customConfig.coreCode|default:"CORE № 010" }}</div>
+      <h1 class="gl-chamber-title">全部文章</h1>
+      <p class="gl-chamber-lead">按钻探深度依次编目的琥珀气泡记录。</p>
+    </header>
+
+    <section class="gl-glass-panel">
+      <div class="gl-specimen-list">
+        {% for post in posts %}
+          <a class="gl-specimen-row" href="{{ post.link }}">
+            <span class="gl-specimen-depth">-{{ forloop.Counter|stringformat:"%03d" }} m</span>
+            <span class="gl-specimen-bubble" aria-hidden="true"></span>
+            <div class="gl-specimen-main">
+              <h2 class="gl-specimen-title">{{ post.title }}</h2>
+              {% if post.abstract %}
+              <p class="gl-specimen-excerpt">{{ post.abstract|strip_html|truncatechars:110 }}</p>
+              {% endif %}
+            </div>
+            <span class="gl-specimen-date">{{ post.dateFormat }}</span>
+          </a>
+        {% empty %}
+          <p class="gl-search-empty">此冰芯段暂未封存记录。</p>
+        {% endfor %}
+      </div>
+
+      {% if pagination.prev or pagination.next %}
+      <nav class="gl-pagination" aria-label="分页">
+        <div>
+          {% if pagination.prev %}
+          <a class="gl-page-link" href="{{ pagination.prev }}">← 浅层记录</a>
+          {% endif %}
+        </div>
+        <div>
+          {% if pagination.next %}
+          <a class="gl-page-link" href="{{ pagination.next }}">深层记录 →</a>
+          {% endif %}
+        </div>
+      </nav>
+      {% endif %}
+    </section>
+  </main>
+
+  <script src="/js/glacier-shader.js"></script>
+  <script src="/js/glacier-ui.js"></script>
+</body>
+</html>

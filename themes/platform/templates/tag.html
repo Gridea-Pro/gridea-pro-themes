@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>#{{ tag.name|default:"标签" }} · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {% include "partials/chrome.html" %}
+  {% include "partials/station-map.html" %}
+  {% include "partials/search.html" %}
+
+  <main class="metro-main">
+    <header class="station-header">
+      <p class="station-eyebrow">LINE NODE · 站点筛选</p>
+      <h1 class="station-title"># {{ tag.name|default:"标签" }}</h1>
+      <p class="station-subtitle">该线路节点停靠的全部文章班次。</p>
+    </header>
+
+    <section class="flap-board" aria-label="标签筛选时刻表">
+      <div class="flap-board-top">
+        <strong>NODE · {{ tag.name }}</strong>
+        <span>{{ posts|length }} 班次</span>
+      </div>
+      {% for p in posts %}
+      <a href="{{ p.link|default:"/post/" }}" class="flap-row">
+        <span class="flap-code">TG-{% if forloop.Counter < 10 %}0{% endif %}{{ forloop.Counter }}</span>
+        <span class="flap-dest">{{ p.title|default:"未命名" }}</span>
+        <span class="flap-cat">{% if p.categories %}{% for c in p.categories %}{% if forloop.First %}{{ c.name }}{% endif %}{% endfor %}{% else %}主线{% endif %}</span>
+        <span class="flap-plat">{% if forloop.Counter|divisibleby:2 %}02{% else %}01{% endif %}</span>
+        <span class="flap-date">{{ p.dateFormat|default:p.date }}</span>
+      </a>
+      {% endfor %}
+    </section>
+
+    <div class="station-endmark">
+      <a href="/tags/">← 返回线路图</a>
+      <a href="/{{ theme_config.postPath|default:"post" }}/">全部发车时刻 →</a>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

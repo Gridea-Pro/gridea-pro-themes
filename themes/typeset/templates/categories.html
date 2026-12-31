@@ -1,0 +1,43 @@
+{% set is_home = false %}
+{% set _site_name = site.siteName|default:"知予札记" %}
+{% set _scheme = site.customConfig.defaultScheme|default:"light" %}
+{% set _colophon = site.customConfig.footerColophon|default:"活字排印 · 手工校样" %}
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ _scheme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>木质空铅 · 分类 · {{ _site_name }}</title>
+  <link rel="stylesheet" href="/css/typeset.css">
+</head>
+<body class="is-inner">
+  {% include 'partials/header.html' %}
+
+  <main class="press-sheet">
+    <header class="sheet-header">
+      <span class="sheet-kicker">TYPE-CASE DRAWERS · CATEGORIES</span>
+      <h1 class="sheet-title">分类抽屉</h1>
+      <p class="sheet-lead">黄铜铭牌标识的活字抽屉面板。</p>
+    </header>
+
+    <div class="drawer-grid">
+      {% if categories|length > 0 %}
+        {% for cat in categories %}
+        <a class="drawer-front" href="{{ cat.link|default:"#" }}">
+          <div class="drawer-plate">
+            <span class="drawer-plate-name">{{ cat.name }}</span>
+          </div>
+          <span class="drawer-pull" aria-hidden="true"></span>
+          <span class="drawer-count">{{ cat.count|default:0 }} 篇校样</span>
+        </a>
+        {% endfor %}
+      {% else %}
+        <p class="sheet-lead">暂无分类抽屉。</p>
+      {% endif %}
+    </div>
+  </main>
+
+  <div class="sheet-colophon"><span class="chop-mark">知</span>© {{ _site_name }} · {{ _colophon }}</div>
+  <script src="/js/typeset-ui.js"></script>
+</body>
+</html>
