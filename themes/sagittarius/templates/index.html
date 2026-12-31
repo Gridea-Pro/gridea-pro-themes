@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="sg-feed">
+  <aside class="sg-me">
+    <div class="sg-mcard">
+      <div class="sg-av">知</div>
+      <strong>陈知予</strong>
+      <small>@chloe · 知予札记</small>
+      <p>慢读、纸墨、雨天与独立博客之间的日常切片。</p>
+      <div class="sg-nums"><span><b>{{ posts|length }}</b> 文章</span><span><b>{{ tags|length }}</b> 标签</span></div>
+    </div>
+  </aside>
+  <ol class="sg-stream">
+    {% for post in posts|slice:":3" %}
+    <li>
+      <div class="sg-hd"><span class="sg-dot"></span><b>知予札记</b> · <time>{{ post.dateFormat }}</time></div>
+      <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+      <p>{{ post.abstract }}</p>
+      <img src="{{ post.feature }}" alt="{{ post.title }}">
+    </li>
+    {% endfor %}
+  </ol>
+</div>
+<footer class="sg-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Sagittarius by 夏源 · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

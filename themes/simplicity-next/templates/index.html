@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>{{ theme_config.siteName }}</title><link rel="stylesheet" href="/styles/main.css"></head>
+<body class="sp-body">
+  {% include "partials/header.html" %}
+  <main class="sp-container">
+    <section class="sp-hero">
+      <div class="sp-hero-copy">
+        <span class="sp-kicker">{% if posts.0.categories %}{{ posts.0.categories.0.name }}{% else %}精选{% endif %}</span>
+        <h1><a href="{{ posts.0.link }}">{{ posts.0.title }}</a></h1>
+        <p>{{ posts.0.abstract }}</p>
+        <time>{{ posts.0.dateFormat }} · {{ posts.0.stats.text }}</time>
+      </div>
+      <div class="sp-hero-media"><img src="{{ posts.0.feature }}" alt="{{ posts.0.title }}"></div>
+    </section>
+    <table class="sp-grid-tbl" role="presentation">
+      <tbody>
+        <tr>
+          {% for post in posts|slice:"1:3" %}
+          <td class="sp-cell">
+            <div class="sp-item-top"><time>{{ post.dateFormat }}</time><span>{% if post.tags %}{{ post.tags.0.name }}{% else %}随笔{% endif %}</span></div>
+            <a class="sp-dt-link" href="{{ post.link }}">{{ post.title }}</a>
+            <p class="sp-p">{{ post.abstract }}</p>
+          </td>
+          {% endfor %}
+        </tr>
+        <tr>
+          {% for post in posts|slice:"3:5" %}
+          <td class="sp-cell">
+            <div class="sp-item-top"><time>{{ post.dateFormat }}</time><span>{% if post.tags %}{{ post.tags.0.name }}{% else %}随笔{% endif %}</span></div>
+            <a class="sp-dt-link" href="{{ post.link }}">{{ post.title }}</a>
+            <p class="sp-p">{{ post.abstract }}</p>
+          </td>
+          {% endfor %}
+        </tr>
+      </tbody>
+    </table>
+  </main>
+  <footer class="site-footer">© 2026 {{ theme_config.siteName }} · Simplicity Next by <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
+  <script src="/media/scripts/ui.js"></script>
+</body></html>

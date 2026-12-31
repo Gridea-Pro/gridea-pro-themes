@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<section class="cf-cf">
+  <div class="cf-mast">
+    <abbr title="Caifeng Journal">采风</abbr>
+    <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+    <p>记录器物、街巷与纸墨之间的细微风物。</p>
+  </div>
+  <dl class="cf-entries">
+    {% for post in posts|slice:":4" %}
+    <div class="cf-row">
+      <dt>
+        <img src="{{ post.feature }}" alt="{{ post.title }}">
+      </dt>
+      <dd>
+        <span class="cf-chip">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "风物" }}{% endif %}</span>
+        <time>{{ post.dateFormat }}</time>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <blockquote>{{ post.abstract }}</blockquote>
+      </dd>
+    </div>
+    {% endfor %}
+  </dl>
+</section>
+<footer class="cf-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · 采风 Caifeng by lovefc · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

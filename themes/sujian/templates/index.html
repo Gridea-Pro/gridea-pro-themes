@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ theme_config.siteName }} — 素笺</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  
+</head>
+<body class="theme-sujian">
+
+{% include 'partials/header.html' %}
+<div class="sj-paper">
+  <section class="sj-colophon">
+    <div class="sj-seal" aria-hidden="true">笺</div>
+    <h1>{{ theme_config.siteName }}</h1>
+    <p>{{ theme_config.siteDescription }}</p>
+  </section>
+  <ol class="sj-stream">
+    {% for post in posts %}{% if loop.index <= 6 %}
+    <li class="sj-row">
+      <div class="sj-row-copy">
+        <div class="sj-row-stamp"><span>0{{ loop.index }}</span><em>{{ post.dateFormat }}</em><span>{{ post.stats.text }}</span></div>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p>{{ post.abstract }}</p>
+      </div>
+      {% if post.feature %}<div class="sj-row-photo"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>{% endif %}
+    </li>
+    {% endif %}{% endfor %}
+  </ol>
+  <div class="sj-endnote"><span>共 {{ posts|length }} 篇札记</span><a href="/archives">查阅年表 →</a></div>
+</div>
+<footer class="site-footer">
+  <div class="ftr-inner">
+    <p>{{ theme_config.footerInfo|default:theme_config.siteName }}</p>
+    <p class="ftr-credit">Theme <strong>SuJian 素笺</strong> · Upstream by WishMelz (MIT) · Ported by <a href="https://chloe-card.vercel.app/" target="_blank" rel="noopener">陈知予 (Chloe)</a></p>
+  </div>
+</footer>
+<script src="/media/scripts/theme.js"></script>
+</body>
+</html>

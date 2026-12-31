@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>{{ theme_config.siteName }}</title><link rel="stylesheet" href="/styles/main.css"></head>
+<body class="wd-body">
+  {% include "partials/header.html" %}
+  <main class="wd-shell">
+    <section class="wd-bento-top">
+      <article class="wd-lead">
+        <div class="wd-lead-img"><img src="{{ posts.0.feature }}" alt="{{ posts.0.title }}"></div>
+        <div class="wd-lead-body">
+          <span class="wd-pill">{% if posts.0.categories %}{{ posts.0.categories.0.name }}{% else %}随笔{% endif %} · {{ posts.0.dateFormat }}</span>
+          <h1><a href="{{ posts.0.link }}">{{ posts.0.title }}</a></h1>
+          <p>{{ posts.0.abstract }}</p>
+        </div>
+      </article>
+      <aside class="wd-stat-card">
+        <div class="wd-stat-num">{{ posts|length }}</div>
+        <div class="wd-stat-lbl">已发布文章</div>
+        <p class="wd-bio">{{ theme_config.siteDescription }}</p>
+        <div class="wd-tags">{% for t in tags|slice:":6" %}<a href="{{ t.link }}">{{ t.name }}</a>{% endfor %}</div>
+      </aside>
+    </section>
+    <ul class="wd-row-3">
+      {% for post in posts|slice:"1:4" %}
+      <li class="wd-card">
+        <img src="{{ post.feature }}" alt="{{ post.title }}">
+        <div class="wd-card-in">
+          <time>{{ post.dateFormat }}</time>
+          <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+          <p>{{ post.abstract }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </main>
+  <footer class="site-footer">© 2026 {{ theme_config.siteName }} · WaterDrop 2026 Edition by <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
+  <script src="/media/scripts/ui.js"></script>
+</body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<main class="tx-tx">
+  <hgroup class="tx-hd">
+    <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+    <p>影像画廊 · 时光切片 · <output>{{ posts|length }} 篇收录</output></p>
+  </hgroup>
+  <table class="tx-gal">
+    <tbody>
+      {% macro render_row(row) %}
+      <tr>
+        {% for post in row %}
+        <td>
+          <figure>
+            <img src="{{ post.feature }}" alt="{{ post.title }}">
+            <figcaption>
+              <b>{{ post.dateFormat }}</b>
+              <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+              <p>{{ post.abstract }}</p>
+            </figcaption>
+          </figure>
+        </td>
+        {% endfor %}
+      </tr>
+      {% endmacro %}
+      {{ render_row(posts|slice:"0:2") }}
+      {{ render_row(posts|slice:"2:4") }}
+    </tbody>
+  </table>
+</main>
+<footer class="tx-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · TimeX by Mystic-Stars / zhheo · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ theme_config.siteName }} — 无穹</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  
+</head>
+<body class="theme-nosky">
+
+{% include 'partials/header.html' %}
+<main class="ns-journal">
+  <div class="ns-masthead-card">
+    <span class="ns-eyebrow">无穹 · 极简日志</span>
+    <h1>{{ theme_config.siteName }}</h1>
+    <p>{{ theme_config.siteDescription }}</p>
+  </div>
+  <div class="ns-list">
+    {% for post in posts %}{% if loop.index <= 5 %}
+    <article class="ns-entry">
+      {% if post.feature %}
+      <figure class="ns-figure">
+        <a href="{{ post.link }}"><img src="{{ post.feature }}" alt="{{ post.title }}"></a>
+      </figure>
+      {% endif %}
+      <header class="ns-entry-head">
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <div class="ns-entry-meta"><time>{{ post.dateFormat }}</time><span>·</span><span>{{ post.stats.text }}</span></div>
+      </header>
+      <blockquote class="ns-excerpt">{{ post.abstract }}</blockquote>
+      <div class="ns-entry-foot">
+        {% if post.tags %}<span class="ns-tag-chip">{{ post.tags.0.name }}</span>{% endif %}
+        <a class="ns-more" href="{{ post.link }}">阅读全文</a>
+      </div>
+    </article>
+    {% endif %}{% endfor %}
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="ftr-inner">
+    <p>{{ theme_config.footerInfo|default:theme_config.siteName }}</p>
+    <p class="ftr-credit">Theme <strong>Nosky 无穹</strong> · Upstream by ayorishy (BSD-2-Clause) · Ported by <a href="https://chloe-card.vercel.app/" target="_blank" rel="noopener">陈知予 (Chloe)</a></p>
+  </div>
+</footer>
+<script src="/media/scripts/theme.js"></script>
+</body>
+</html>

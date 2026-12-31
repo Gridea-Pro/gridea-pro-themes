@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>{{ theme_config.siteName }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="wx-body">
+  {% include "partials/header.html" %}
+  <main class="wx-container">
+    <section class="wx-spotlight">
+      <span class="wx-spot-label">推荐</span>
+      <a class="wx-spot-title" href="{{ posts.0.link }}">{{ posts.0.title }}</a>
+      <time class="wx-spot-date">{{ posts.0.dateFormat }}</time>
+    </section>
+    <table class="wx-ledger" role="presentation">
+      <tbody>
+      {% for post in posts|slice:"1:7" %}
+      <tr class="wx-item">
+        <td class="wx-item-text">
+          <small class="wx-item-meta">{% if post.categories %}{{ post.categories.0.name }}{% else %}随笔{% endif %} · <time>{{ post.dateFormat }}</time> · {{ post.stats.text }}</small>
+          <strong><a href="{{ post.link }}">{{ post.title }}</a></strong>
+          <p>{{ post.abstract }}</p>
+        </td>
+        <td class="wx-item-thumb"><img src="{{ post.feature }}" alt="{{ post.title }}"></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </main>
+  <footer class="site-footer">© 2026 {{ theme_config.siteName }} · Waxy Next by <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
+  <script src="/media/scripts/ui.js"></script>
+</body>
+</html>

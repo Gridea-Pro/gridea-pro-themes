@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>{{ theme_config.siteName }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="np-body">
+  {% include "partials/header.html" %}
+  <div class="np-shell">
+    <aside class="np-rail">
+      <div class="np-brand-card">
+        <h1>{{ theme_config.siteName }}</h1>
+        <p>{{ theme_config.siteDescription }}</p>
+      </div>
+      <div class="np-menu-card">
+        <nav aria-label="侧栏导航">
+          <a href="/">首页</a>
+          <a href="/archives/">归档</a>
+          <a href="/categories/">分类</a>
+          <a href="/tags/">标签</a>
+          <a href="/links/">友链</a>
+          <a href="/pages/about/">关于</a>
+        </nav>
+      </div>
+      <div class="np-author-card">
+        <div class="np-avatar">知</div>
+        <div class="np-name">陈知予 (Chloe)</div>
+        <div class="np-counters">
+          <div><b>{{ posts|length }}</b><span>日志</span></div>
+          <div><b>{{ categories|length }}</b><span>分类</span></div>
+          <div><b>{{ tags|length }}</b><span>标签</span></div>
+        </div>
+      </div>
+    </aside>
+    <main class="np-content">
+      {% for post in posts|slice:":4" %}
+      <article class="np-post">
+        <header>
+          <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          <div class="np-meta"><span>发表于 {{ post.dateFormat }}</span> · <span>{% if post.categories %}{{ post.categories.0.name }}{% else %}日志{% endif %}</span></div>
+        </header>
+        <div class="np-post-body">
+          {% if loop.index <= 2 %}<img class="np-inline-img" src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+          <p>{{ post.abstract }}</p>
+        </div>
+        <div class="np-foot"><a href="{{ post.link }}">阅读全文 »</a></div>
+      </article>
+      {% endfor %}
+    </main>
+  </div>
+  <footer class="site-footer">© 2026 {{ theme_config.siteName }} · NexTPisces by <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
+  <script src="/media/scripts/ui.js"></script>
+</body>
+</html>

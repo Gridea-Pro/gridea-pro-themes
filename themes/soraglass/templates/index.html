@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<section class="sg-sg">
+  <table class="sg-bento">
+    <tbody>
+      <tr>
+        <td colspan="2" class="sg-wide">
+          <div class="sg-wi"><img src="{{ posts.0.feature }}" alt="{{ posts.0.title }}"></div>
+          <div class="sg-wt"><span class="sg-chip">精选 · SORAGLASS</span><h1><a href="{{ posts.0.link }}">{{ posts.0.title }}</a></h1><p>{{ posts.0.abstract }}</p></div>
+        </td>
+        <td class="sg-tile">
+          <article>
+            <code>{{ posts.1.dateFormat }}</code>
+            <h3><a href="{{ posts.1.link }}">{{ posts.1.title }}</a></h3>
+            <p>{{ posts.1.abstract }}</p>
+          </article>
+        </td>
+      </tr>
+      <tr>
+        {% for post in posts|slice:"2:5" %}
+        <td class="sg-card3">
+          <img src="{{ post.feature }}" alt="{{ post.title }}">
+          <div><b>{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</b><h4><a href="{{ post.link }}">{{ post.title }}</a></h4><time>{{ post.dateFormat }}</time></div>
+        </td>
+        {% endfor %}
+      </tr>
+    </tbody>
+  </table>
+</section>
+<footer class="sg-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · SoraGlass by oyj135 · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

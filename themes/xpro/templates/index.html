@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<section class="xp-tri">
+  <aside class="xp-left">
+    <section class="xp-lbox"><b>知</b><h2>知予札记</h2><p>@chloe · 独立博客</p><hr style="border:none;border-top:1px solid var(--border);margin:10px 0;"><small class="xp-meta">文章 {{ posts|length }} · 标签 {{ tags|length }}</small></section>
+  </aside>
+  <main class="xp-mid">
+    {% for post in posts|slice:":3" %}
+    <article class="xp-post">
+      <section class="xp-phead"><b>知</b><span><strong>陈知予</strong> <small class="xp-meta">@chloe · {{ post.dateFormat }}</small></span></section>
+      <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+      <p>{{ post.abstract }}</p>
+      <img src="{{ post.feature }}" alt="{{ post.title }}">
+    </article>
+    {% endfor %}
+  </main>
+  <aside class="xp-right">
+    <section class="xp-rbox"><h4>热门标签</h4>{% for tg in tags|slice:":6" %}<span class="xp-chip">{{ tg.name }}</span>{% endfor %}</section>
+    <section class="xp-rbox"><h4>近期随记</h4>{% for m in memos|slice:":2" %}<p class="xp-memo">{{ m.content }}</p>{% endfor %}</section>
+  </aside>
+</section>
+<footer class="xp-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · XPro by Astrsource · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

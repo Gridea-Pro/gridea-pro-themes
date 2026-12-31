@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<section class="rp-rp">
+  <address class="rp-id" style="font-style:normal;"><strong>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</strong> · Replicon 经典重制</address>
+  <table class="rp-tbl">
+    <tbody>
+      {% for post in posts|slice:":7" %}
+      <tr>
+        <td class="rp-d"><time>{{ post.dateFormat }}</time></td>
+        <td class="rp-t"><a href="{{ post.link }}">{{ post.title }}</a><p>{{ post.abstract }}</p></td>
+        <td class="rp-c"><span>{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+<footer class="rp-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Replicon by Tribuarius / Typecho Team · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>
