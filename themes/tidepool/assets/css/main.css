@@ -1,0 +1,1921 @@
+/* ==========================================================================
+   tidepool（《潮汐》）— Coastal Rock-Pool Zero-Skeleton Theme for Gridea Pro
+   Author: 陈知予 (Chloe) · https://chloe-card.vercel.app/
+   100% Local CJK System Stacks · Zero External CDN
+   ========================================================================== */
+
+:root {
+  /* Daylight: Sunlit Coastal Shallows, Wet Slate & Salt-Cotton Paper */
+  --tp-bg: #173036;
+  --tp-slate-deep: #13252a;
+  --tp-slate-wet: rgba(23, 38, 43, 0.72);
+  --tp-slate-border: rgba(214, 228, 224, 0.22);
+  --tp-paper: #f6f2ea;
+  --tp-paper-alt: #ede7da;
+  --tp-paper-edge: #d8d0bf;
+  --tp-ink: #1e2829;
+  --tp-ink-soft: #465456;
+  --tp-ink-muted: #6c7a7a;
+  --tp-accent: #1d646b;
+  --tp-accent-warm: #a67844;
+  --tp-accent-soft: rgba(29, 100, 107, 0.11);
+  --tp-seafoam: #7dc6be;
+  --tp-amber: #e2b06b;
+  --tp-glass-line: rgba(255, 252, 244, 0.42);
+  --tp-blueprint-bg: rgba(14, 34, 42, 0.90);
+  --tp-blueprint-ink: #edf2ee;
+  --tp-blueprint-line: rgba(169, 212, 212, 0.26);
+  --tp-blueprint-accent: #8fd7ce;
+  --tp-shadow-sheet: 0 28px 70px -24px rgba(5, 16, 20, 0.62), 0 0 0 1px rgba(255, 252, 244, 0.35);
+  --tp-shadow-slab: 0 18px 42px -18px rgba(4, 15, 19, 0.56);
+
+  --tp-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+  --tp-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --tp-mono: "Noto Sans Mono CJK SC", "SF Mono", Menlo, Consolas, monospace;
+
+  /* Waline v3 Tokens — Light */
+  --waline-theme-color: #1d646b;
+  --waline-active-color: #164f55;
+  --waline-color: #1e2829;
+  --waline-bgcolor: rgba(255, 253, 249, 0.88);
+  --waline-bgcolor-light: #ede7da;
+  --waline-bgcolor-hover: #e4ddce;
+  --waline-border-color: #d4cbba;
+  --waline-disable-bgcolor: #e7e1d5;
+  --waline-disable-color: #828e8e;
+  --waline-info-bgcolor: #ede7da;
+  --waline-info-color: #546263;
+  --waline-border: 1px solid #d4cbba;
+  --waline-avatar-radius: 50%;
+  --waline-box-shadow: none;
+}
+
+[data-theme="dark"] {
+  /* Night Tide: Moonlit Basalt, Bioluminescent Sea-Glass & Damp Linen */
+  --tp-bg: #081217;
+  --tp-slate-deep: #0b161b;
+  --tp-slate-wet: rgba(11, 22, 28, 0.78);
+  --tp-slate-border: rgba(120, 180, 190, 0.22);
+  --tp-paper: #132026;
+  --tp-paper-alt: #1a2a31;
+  --tp-paper-edge: #293d46;
+  --tp-ink: #e4eceb;
+  --tp-ink-soft: #afc0c2;
+  --tp-ink-muted: #7f9598;
+  --tp-accent: #6ec4c0;
+  --tp-accent-warm: #d4a86e;
+  --tp-accent-soft: rgba(110, 196, 192, 0.14);
+  --tp-blueprint-bg: rgba(6, 16, 22, 0.94);
+  --tp-blueprint-ink: #e2eeed;
+  --tp-blueprint-line: rgba(110, 196, 192, 0.24);
+  --tp-blueprint-accent: #7ad8d2;
+  --tp-shadow-sheet: 0 28px 72px -20px rgba(0, 0, 0, 0.76), 0 0 0 1px rgba(110, 196, 192, 0.16);
+  --tp-shadow-slab: 0 18px 42px -18px rgba(0, 0, 0, 0.68);
+
+  /* Waline v3 Tokens — Dark */
+  --waline-theme-color: #6ec4c0;
+  --waline-active-color: #8ad6d2;
+  --waline-color: #e4eceb;
+  --waline-bgcolor: rgba(20, 34, 41, 0.92);
+  --waline-bgcolor-light: #1a2a31;
+  --waline-bgcolor-hover: #21343d;
+  --waline-border-color: #2c434d;
+  --waline-disable-bgcolor: #17252c;
+  --waline-disable-color: #6e8386;
+  --waline-info-bgcolor: #1a2a31;
+  --waline-info-color: #9bb0b3;
+  --waline-border: 1px solid #2c434d;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--tp-bg);
+  color: var(--tp-ink);
+  font-family: var(--tp-sans);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--tp-bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   WebGL Coastal Rock-Pool Backdrop Canvas
+   ========================================================================== */
+#tidepool-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  z-index: 0;
+  background: var(--tp-bg);
+}
+
+body.page-inner #tidepool-canvas {
+  filter: saturate(0.92);
+}
+
+.inner-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 35%, rgba(12, 31, 37, 0.16), rgba(7, 19, 24, 0.48));
+}
+
+[data-theme="dark"] .inner-scrim {
+  background: radial-gradient(circle at 50% 35%, rgba(5, 13, 18, 0.28), rgba(3, 9, 13, 0.62));
+}
+
+/* ==========================================================================
+   INDEX.HTML — Zero-Skeleton Overhead Coastal Rock-Pool World
+   ZERO navbar · ZERO footer · ZERO cards · ZERO visible menu text
+   ========================================================================== */
+body.page-pool {
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+}
+
+.pool-world {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+/* Submerged Sea-Glass Post Inclusions */
+#seaglass-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.seaglass-item {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--sg-rot, 0deg));
+  pointer-events: auto;
+  display: block;
+  cursor: pointer;
+  border-radius: 44% 56% 48% 52% / 52% 40% 60% 48%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.45s ease,
+              opacity 0.45s ease,
+              box-shadow 0.45s ease;
+  animation: seaglass-drift 9.5s ease-in-out infinite;
+  animation-delay: var(--sg-delay, 0s);
+  /* Subtle submerged wet rim + inner caustic glow */
+  box-shadow:
+    inset 2px 3px 9px rgba(255, 255, 245, 0.40),
+    inset -4px -5px 12px rgba(6, 28, 36, 0.42),
+    0 10px 24px -4px rgba(3, 18, 24, 0.52),
+    0 0 26px 4px var(--sg-glow, rgba(112, 224, 214, 0.44));
+  border: 1px solid rgba(235, 252, 248, 0.24);
+  opacity: 0.92;
+  backdrop-filter: blur(2.5px) brightness(1.12);
+  -webkit-backdrop-filter: blur(2.5px) brightness(1.12);
+  overflow: hidden;
+}
+
+.seaglass-item::before {
+  /* Specular wet caustic glint across curved tumbled glass */
+  content: "";
+  position: absolute;
+  inset: 10% 18% 48% 12%;
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(255, 255, 252, 0.65) 0%, rgba(255, 255, 252, 0.0) 76%);
+  filter: blur(1.2px);
+  pointer-events: none;
+}
+
+.seaglass-item::after {
+  /* Frosted mineral core bubble */
+  content: "";
+  position: absolute;
+  right: 22%;
+  bottom: 22%;
+  width: 24%;
+  height: 18%;
+  border-radius: 50%;
+  background: rgba(255, 252, 238, 0.24);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.seaglass-item.tone-aqua {
+  --sg-glow: rgba(102, 214, 208, 0.42);
+  background: radial-gradient(circle at 32% 28%, rgba(196, 248, 242, 0.78), rgba(62, 178, 175, 0.58) 62%, rgba(22, 98, 108, 0.66));
+}
+.seaglass-item.tone-amber {
+  --sg-glow: rgba(235, 178, 92, 0.42);
+  border-radius: 56% 44% 52% 48% / 44% 58% 42% 56%;
+  background: radial-gradient(circle at 30% 26%, rgba(255, 234, 178, 0.80), rgba(218, 152, 68, 0.60) 62%, rgba(128, 72, 28, 0.66));
+}
+.seaglass-item.tone-seafoam {
+  --sg-glow: rgba(140, 224, 198, 0.38);
+  border-radius: 38% 62% 54% 46% / 56% 42% 58% 44%;
+  background: radial-gradient(circle at 35% 30%, rgba(212, 248, 230, 0.76), rgba(92, 190, 166, 0.56) 64%, rgba(30, 106, 94, 0.66));
+}
+.seaglass-item.tone-celadon {
+  --sg-glow: rgba(164, 212, 190, 0.34);
+  border-radius: 50% 50% 42% 58% / 46% 54% 46% 54%;
+  background: radial-gradient(circle at 32% 28%, rgba(224, 240, 224, 0.74), rgba(120, 172, 152, 0.56) 62%, rgba(44, 86, 78, 0.66));
+}
+.seaglass-item.tone-cobalt {
+  --sg-glow: rgba(108, 172, 226, 0.38);
+  border-radius: 46% 54% 60% 40% / 54% 44% 56% 46%;
+  background: radial-gradient(circle at 30% 28%, rgba(188, 224, 250, 0.74), rgba(66, 134, 188, 0.56) 62%, rgba(22, 58, 96, 0.68));
+}
+.seaglass-item.tone-honey {
+  --sg-glow: rgba(242, 202, 122, 0.40);
+  border-radius: 60% 40% 48% 52% / 42% 54% 46% 58%;
+  background: radial-gradient(circle at 34% 26%, rgba(255, 242, 202, 0.78), rgba(208, 164, 84, 0.56) 62%, rgba(114, 80, 34, 0.64));
+}
+
+.seaglass-item:hover,
+.seaglass-item:focus-visible {
+  transform: translate(-50%, -54%) rotate(calc(var(--sg-rot, 0deg) + 4deg)) scale(1.13);
+  filter: brightness(1.18);
+  box-shadow:
+    inset 4px 5px 14px rgba(255, 255, 250, 0.78),
+    inset -3px -4px 10px rgba(8, 34, 42, 0.25),
+    0 18px 34px -6px rgba(4, 18, 24, 0.65),
+    0 0 28px 6px var(--sg-glow, rgba(125, 214, 206, 0.52));
+  outline: none;
+  z-index: 6;
+}
+
+.seaglass-item.is-resonant {
+  filter: brightness(1.14);
+  box-shadow:
+    inset 3px 4px 12px rgba(255, 255, 250, 0.65),
+    0 12px 26px -6px rgba(4, 18, 24, 0.56),
+    0 0 26px 5px var(--sg-glow, rgba(125, 214, 206, 0.52));
+}
+
+.seaglass-item.is-dimmed {
+  opacity: 0.56;
+}
+
+@keyframes seaglass-drift {
+  0%, 100% { transform: translate(-50%, -50%) rotate(var(--sg-rot, 0deg)); }
+  50% { transform: translate(-50%, -53%) rotate(calc(var(--sg-rot, 0deg) + 2deg)); }
+}
+
+/* Diegetic Coastal Landmarks (Zero Text on First Load) */
+.pool-landmark {
+  position: absolute;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+  outline: none;
+}
+
+.pool-landmark:hover,
+.pool-landmark:focus-visible {
+  transform: scale(1.06);
+  filter: brightness(1.12);
+}
+
+/* 1. Receding Terraced Tide-Line Rock Rings -> /archives/ (Upper-left shelf) */
+.landmark-archives {
+  left: 9.5%;
+  top: 20%;
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+}
+
+.landmark-archives svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 6px 16px rgba(4, 16, 20, 0.42));
+}
+
+/* 2. Folded Paper Boat -> /memos/ (Upper-right inlet) */
+.landmark-memos {
+  right: 11%;
+  top: 21%;
+  width: 112px;
+  height: 82px;
+  animation: boat-bob 6.8s ease-in-out infinite;
+}
+
+.landmark-memos svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 12px 14px rgba(5, 18, 22, 0.44));
+}
+
+@keyframes boat-bob {
+  0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+  50% { transform: translate(-5px, 6px) rotate(-1deg); }
+}
+
+/* 3. Smooth Flat Stone Cairn -> /links/ (Lower-left ledge) */
+.landmark-links {
+  left: 11%;
+  bottom: 16%;
+  width: 104px;
+  height: 108px;
+}
+
+.landmark-links svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 12px 16px rgba(4, 14, 18, 0.56));
+}
+
+/* 4. Resonant Shell Aperture -> /pages/guestbook/ (Lower-right shallow basin) */
+.landmark-guestbook {
+  right: 11.5%;
+  bottom: 17%;
+  width: 108px;
+  height: 102px;
+}
+
+.landmark-guestbook svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 18px rgba(4, 18, 22, 0.48));
+}
+
+/* Hover Whisper Tooltip (Hidden on first load) */
+.pool-tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 25;
+  pointer-events: none;
+  opacity: 0;
+  padding: 9px 14px;
+  border-radius: 6px;
+  background: rgba(11, 28, 34, 0.86);
+  border: 1px solid rgba(176, 220, 218, 0.28);
+  color: #f0f4f1;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.22s ease;
+  max-width: 280px;
+}
+
+.pool-tooltip.is-visible {
+  opacity: 1;
+}
+
+.pool-tooltip-title {
+  display: block;
+  font-family: var(--tp-serif);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+}
+
+.pool-tooltip-meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.72rem;
+  color: rgba(196, 224, 222, 0.8);
+  letter-spacing: 0.03em;
+}
+
+/* Tiny Matte Wet Pebble Toggle at Bottom Edge (Zero text!) */
+.pebble-trigger {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 30;
+  width: 28px;
+  height: 17px;
+  padding: 0;
+  border: 1px solid rgba(220, 232, 228, 0.28);
+  border-radius: 52% 48% 45% 55% / 58% 46% 54% 42%;
+  background: radial-gradient(circle at 36% 30%, #4b5657, #1f2729 72%, #13191b);
+  box-shadow:
+    inset 1px 2px 3px rgba(255, 255, 255, 0.22),
+    0 6px 14px rgba(0, 0, 0, 0.52);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.pebble-trigger:hover,
+.pebble-trigger:focus-visible {
+  transform: translateX(-50%) scale(1.18);
+  border-color: rgba(154, 222, 214, 0.68);
+  box-shadow:
+    inset 1px 2px 4px rgba(255, 255, 255, 0.32),
+    0 0 14px rgba(125, 214, 206, 0.42),
+    0 8px 18px rgba(0, 0, 0, 0.55);
+  outline: none;
+}
+
+/* ==========================================================================
+   Global Discreet Chrome (Inner Pages Only — ZERO Navbar/Footer)
+   ========================================================================== */
+.discreet-chrome {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 26px;
+  pointer-events: none;
+}
+
+.chrome-return,
+.chrome-icon-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(226, 238, 234, 0.26);
+  background: rgba(13, 30, 36, 0.56);
+  color: #edf4f2;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.chrome-return:hover,
+.chrome-icon-btn:hover,
+.chrome-return:focus-visible,
+.chrome-icon-btn:focus-visible {
+  transform: translateY(-1px);
+  border-color: rgba(143, 215, 206, 0.72);
+  background: rgba(18, 44, 52, 0.76);
+  outline: none;
+}
+
+.chrome-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.chrome-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8fd7ce;
+  box-shadow: 0 0 8px rgba(143, 215, 206, 0.65);
+}
+
+.icon-moon { display: none; }
+.icon-sun { display: block; }
+[data-theme="dark"] .icon-moon { display: block; }
+[data-theme="dark"] .icon-sun { display: none; }
+
+/* ==========================================================================
+   Chinese Tide-Chart Blueprint Overlay (Triggered by Pebble or Space Hold)
+   ========================================================================== */
+.tide-blueprint {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background: var(--tp-blueprint-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--tp-blueprint-ink);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.tide-blueprint.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.blueprint-sheet {
+  position: relative;
+  width: min(860px, 100%);
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: 36px 40px 32px;
+  border: 1px solid var(--tp-blueprint-line);
+  border-radius: 6px;
+  background:
+    linear-gradient(to right, rgba(143, 215, 206, 0.04) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(to bottom, rgba(143, 215, 206, 0.04) 1px, transparent 1px) 0 0 / 32px 32px,
+    rgba(9, 24, 30, 0.72);
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.6);
+}
+
+.blueprint-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed var(--tp-blueprint-line);
+}
+
+.blueprint-title {
+  margin: 0;
+  font-family: var(--tp-serif);
+  font-size: 1.65rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.blueprint-sub {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  color: rgba(196, 224, 222, 0.76);
+  letter-spacing: 0.06em;
+}
+
+.blueprint-close {
+  border: 1px solid var(--tp-blueprint-line);
+  background: transparent;
+  color: var(--tp-blueprint-ink);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blueprint-close:hover {
+  border-color: var(--tp-blueprint-accent);
+  color: var(--tp-blueprint-accent);
+}
+
+.blueprint-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 26px;
+}
+
+.blueprint-col h3 {
+  margin: 0 0 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--tp-blueprint-accent);
+}
+
+.blueprint-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.blueprint-nav a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px dotted rgba(169, 212, 212, 0.18);
+  font-size: 0.92rem;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.blueprint-nav a:hover {
+  color: var(--tp-blueprint-accent);
+  border-bottom-color: var(--tp-blueprint-accent);
+}
+
+.blueprint-coord {
+  font-family: var(--tp-mono);
+  font-size: 0.72rem;
+  color: rgba(176, 212, 210, 0.62);
+}
+
+.blueprint-foot {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--tp-blueprint-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.76rem;
+  color: rgba(188, 214, 212, 0.66);
+}
+
+.blueprint-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.blueprint-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid var(--tp-blueprint-line);
+  border-radius: 4px;
+  background: rgba(18, 44, 52, 0.55);
+  color: var(--tp-blueprint-ink);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.blueprint-action-btn:hover {
+  border-color: var(--tp-blueprint-accent);
+  color: var(--tp-blueprint-accent);
+}
+
+/* ==========================================================================
+   Search Overlay Modal
+   ========================================================================== */
+.tide-search-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 20px 24px;
+  background: rgba(7, 19, 24, 0.74);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.tide-search-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.tide-search-box {
+  width: min(560px, 100%);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--tp-paper);
+  color: var(--tp-ink);
+  border: 1px solid var(--tp-paper-edge);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.52);
+}
+
+.tide-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--tp-paper-edge);
+}
+
+#tide-search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--tp-ink);
+  font-family: var(--tp-sans);
+  font-size: 0.96rem;
+  outline: none;
+}
+
+.tide-search-close {
+  border: none;
+  background: transparent;
+  color: var(--tp-ink-muted);
+  cursor: pointer;
+  padding: 4px;
+}
+
+#tide-search-results {
+  max-height: 52vh;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.tide-search-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 12px;
+  border-radius: 6px;
+  transition: background 0.16s ease;
+}
+
+.tide-search-item:hover {
+  background: var(--tp-accent-soft);
+}
+
+.tide-search-item-title {
+  font-family: var(--tp-serif);
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
+.tide-search-item-meta {
+  font-size: 0.75rem;
+  color: var(--tp-ink-muted);
+}
+
+.tide-search-item-desc {
+  font-size: 0.82rem;
+  color: var(--tp-ink-soft);
+  line-height: 1.5;
+}
+
+.tide-search-empty {
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--tp-ink-muted);
+}
+
+/* ==========================================================================
+   Inner Pages Shared Coastal Basin Shell
+   ========================================================================== */
+.inner-stage {
+  position: relative;
+  z-index: 2;
+  width: min(980px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 88px 0 84px;
+}
+
+.inner-stage.stage-narrow {
+  width: min(760px, calc(100% - 36px));
+}
+
+.basin-heading {
+  margin: 0 0 34px;
+  padding: 22px 28px;
+  border-radius: 6px;
+  background: var(--tp-slate-wet);
+  border: 1px solid var(--tp-slate-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #edf4f2;
+  box-shadow: var(--tp-shadow-slab);
+}
+
+.basin-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--tp-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: #8fd7ce;
+  text-transform: uppercase;
+}
+
+.basin-eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: rgba(143, 215, 206, 0.7);
+}
+
+.basin-title {
+  margin: 8px 0 0;
+  font-family: var(--tp-serif);
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #f3f6f4;
+}
+
+.basin-desc {
+  margin: 10px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.78;
+  color: rgba(218, 232, 230, 0.82);
+}
+
+/* ==========================================================================
+   BLOG.HTML — Staggered Wet-Slate Slabs & Luminous Sea-Glass Markers
+   ========================================================================== */
+.specimen-pool {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 28px;
+  align-items: start;
+}
+
+.slate-slab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px 26px 24px;
+  border-radius: 14px 22px 16px 24px / 18px 14px 20px 16px;
+  background: linear-gradient(155deg, rgba(246, 242, 234, 0.94), rgba(235, 229, 216, 0.92));
+  color: var(--tp-ink);
+  border: 1px solid rgba(255, 252, 244, 0.45);
+  box-shadow: var(--tp-shadow-slab);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+}
+
+[data-theme="dark"] .slate-slab {
+  background: linear-gradient(155deg, rgba(20, 34, 41, 0.92), rgba(14, 25, 31, 0.94));
+  border-color: rgba(110, 196, 192, 0.22);
+}
+
+.slate-slab:nth-child(even) {
+  margin-top: 24px;
+}
+
+.slate-slab:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -18px rgba(4, 15, 19, 0.68);
+}
+
+.slab-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.slab-bead {
+  width: 14px;
+  height: 11px;
+  border-radius: 48% 52% 44% 56%;
+  background: radial-gradient(circle at 32% 30%, #c8f4ee, #3caea8 70%, #165e64);
+  box-shadow: 0 0 10px rgba(72, 192, 184, 0.42);
+  flex-shrink: 0;
+}
+
+.slab-bead.bead-1 {
+  background: radial-gradient(circle at 32% 30%, #ffe8b8, #d49444 70%, #7d4a1e);
+  box-shadow: 0 0 10px rgba(218, 156, 72, 0.42);
+}
+
+.slab-bead.bead-2 {
+  background: radial-gradient(circle at 32% 30%, #d2f0e4, #63a895 70%, #2b5d52);
+}
+
+.slab-date {
+  font-family: var(--tp-mono);
+  font-size: 0.74rem;
+  color: var(--tp-ink-muted);
+}
+
+.slab-title {
+  margin: 0;
+  font-family: var(--tp-serif);
+  font-size: 1.24rem;
+  font-weight: 600;
+  line-height: 1.48;
+  letter-spacing: 0.01em;
+}
+
+.slab-excerpt {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.82;
+  color: var(--tp-ink-soft);
+}
+
+.slab-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.pebble-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  color: var(--tp-accent);
+  background: var(--tp-accent-soft);
+  border: 1px solid rgba(29, 100, 107, 0.16);
+}
+
+[data-theme="dark"] .pebble-chip {
+  border-color: rgba(110, 196, 192, 0.24);
+}
+
+.basin-pager {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.pager-stone {
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  background: var(--tp-slate-wet);
+  color: #edf4f2;
+  border: 1px solid var(--tp-slate-border);
+  backdrop-filter: blur(8px);
+}
+
+.pager-stone:hover {
+  border-color: #8fd7ce;
+  color: #8fd7ce;
+}
+
+/* ==========================================================================
+   POST.HTML — Dry Salt-Cotton Paper Sheet + Vertical Tide-Gauge Caliper
+   ========================================================================== */
+.slate-ledge {
+  position: relative;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(11, 24, 29, 0.56);
+  border: 1px solid rgba(190, 224, 220, 0.18);
+  box-shadow: 0 32px 84px -22px rgba(2, 10, 14, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.salt-paper-sheet {
+  padding: 52px 54px 48px;
+  border-radius: 4px;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 252, 0.65), transparent 45%),
+    var(--tp-paper);
+  color: var(--tp-ink);
+  box-shadow: var(--tp-shadow-sheet);
+}
+
+.sheet-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  font-size: 0.8rem;
+  color: var(--tp-ink-muted);
+  margin-bottom: 14px;
+}
+
+.sheet-title {
+  margin: 0 0 28px;
+  font-family: var(--tp-serif);
+  font-size: 2.05rem;
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: 0.02em;
+  color: var(--tp-ink);
+}
+
+.sheet-cover {
+  margin: 0 0 32px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--tp-paper-edge);
+}
+
+.sheet-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.salt-prose {
+  font-size: 1rem;
+  line-height: 1.92;
+  color: var(--tp-ink);
+}
+
+.salt-prose p {
+  margin: 0 0 1.25em;
+}
+
+.salt-prose h2,
+.salt-prose h3 {
+  font-family: var(--tp-serif);
+  font-weight: 600;
+  margin: 1.8em 0 0.7em;
+  line-height: 1.45;
+  color: var(--tp-ink);
+}
+
+.salt-prose h2 {
+  font-size: 1.4rem;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--tp-paper-edge);
+}
+
+.salt-prose h3 {
+  font-size: 1.16rem;
+}
+
+.salt-prose blockquote {
+  margin: 1.4em 0;
+  padding: 12px 18px;
+  border-left: 3px solid var(--tp-accent);
+  background: var(--tp-paper-alt);
+  color: var(--tp-ink-soft);
+  border-radius: 0 4px 4px 0;
+}
+
+.salt-prose code {
+  font-family: var(--tp-mono);
+  font-size: 0.88em;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--tp-paper-alt);
+  color: var(--tp-accent);
+}
+
+.salt-prose pre {
+  padding: 16px 18px;
+  border-radius: 6px;
+  overflow-x: auto;
+  background: #102026;
+  color: #e4efee;
+  line-height: 1.6;
+}
+
+.salt-prose pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.salt-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin: 16px 0;
+}
+
+.sheet-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 34px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--tp-paper-edge);
+}
+
+.sheet-neighbors {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.neighbor-stone {
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: var(--tp-paper-alt);
+  border: 1px solid var(--tp-paper-edge);
+  transition: border-color 0.2s ease;
+}
+
+.neighbor-stone:hover {
+  border-color: var(--tp-accent);
+}
+
+.neighbor-label {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--tp-ink-muted);
+  margin-bottom: 4px;
+}
+
+.neighbor-title {
+  display: block;
+  font-family: var(--tp-serif);
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+/* Vertical Tide-Gauge Scroll Caliper on post.html */
+.tide-gauge {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.tide-gauge-track {
+  position: relative;
+  width: 2px;
+  height: 180px;
+  background: rgba(212, 232, 228, 0.24);
+  border-radius: 2px;
+}
+
+.tide-gauge-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: #8fd7ce;
+  border-radius: 2px;
+}
+
+.tide-gauge-marker {
+  position: absolute;
+  left: 50%;
+  top: 0%;
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #edf4f2;
+  border: 2px solid #1d646b;
+  box-shadow: 0 0 8px rgba(143, 215, 206, 0.7);
+}
+
+.tide-gauge-depth {
+  font-family: var(--tp-mono);
+  font-size: 0.68rem;
+  color: rgba(226, 240, 238, 0.85);
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   ARCHIVES.HTML — Receding Tide-Line Depth Chart / Stratified Rock Rings
+   ========================================================================== */
+.strata-timeline {
+  position: relative;
+  padding-left: 34px;
+}
+
+.strata-timeline::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(to bottom, #9ae0d8, #3b898e 48%, #1d4650);
+  opacity: 0.75;
+}
+
+.strata-group {
+  position: relative;
+  margin-bottom: 34px;
+  padding: 24px 28px;
+  border-radius: 10px 22px 14px 10px;
+  background: var(--tp-paper);
+  color: var(--tp-ink);
+  border: 1px solid var(--tp-paper-edge);
+  box-shadow: var(--tp-shadow-slab);
+}
+
+.strata-ring-mark {
+  position: absolute;
+  left: -30px;
+  top: 28px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--tp-paper);
+  border: 3px solid var(--tp-accent);
+  box-shadow: 0 0 0 4px rgba(143, 215, 206, 0.28);
+}
+
+.strata-year {
+  margin: 0 0 16px;
+  font-family: var(--tp-serif);
+  font-size: 1.38rem;
+  font-weight: 600;
+  color: var(--tp-accent);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.strata-year span {
+  font-family: var(--tp-mono);
+  font-size: 0.74rem;
+  color: var(--tp-ink-muted);
+}
+
+.strata-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.strata-row {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--tp-paper-edge);
+}
+
+.strata-row:last-child {
+  border-bottom: none;
+}
+
+.strata-date {
+  font-family: var(--tp-mono);
+  font-size: 0.78rem;
+  color: var(--tp-ink-muted);
+  flex-shrink: 0;
+  width: 96px;
+}
+
+.strata-link {
+  font-family: var(--tp-serif);
+  font-size: 1.02rem;
+  line-height: 1.5;
+  transition: color 0.18s ease;
+}
+
+.strata-link:hover {
+  color: var(--tp-accent);
+}
+
+/* ==========================================================================
+   MEMOS.HTML — Drifting Folded Paper-Slip Notes Along a Wet Inlet
+   ========================================================================== */
+.inlet-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.paper-slip {
+  position: relative;
+  padding: 22px 26px 20px;
+  background: var(--tp-paper);
+  color: var(--tp-ink);
+  border: 1px solid var(--tp-paper-edge);
+  border-radius: 3px 16px 4px 12px;
+  box-shadow: var(--tp-shadow-slab);
+}
+
+.paper-slip::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(225deg, rgba(16, 42, 48, 0.24) 50%, var(--tp-paper-alt) 50%);
+  border-bottom-left-radius: 4px;
+}
+
+.slip-content {
+  font-size: 0.96rem;
+  line-height: 1.85;
+  color: var(--tp-ink);
+}
+
+.slip-content p {
+  margin: 0 0 8px;
+}
+
+.slip-content p:last-child {
+  margin-bottom: 0;
+}
+
+.slip-foot {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dotted var(--tp-paper-edge);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--tp-ink-muted);
+}
+
+/* ==========================================================================
+   TAGS.HTML / TAG.HTML — Pebble & Shell Taxonomy Tray
+   ========================================================================== */
+.taxonomy-tray {
+  padding: 36px 34px;
+  border-radius: 18px 26px 20px 28px;
+  background: var(--tp-slate-wet);
+  border: 1px solid var(--tp-slate-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--tp-shadow-slab);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 16px;
+  justify-content: center;
+}
+
+.specimen-pebble {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 50% 48% 46% 52% / 44% 56% 44% 56%;
+  background: var(--tp-paper);
+  color: var(--tp-ink);
+  border: 1px solid var(--tp-paper-edge);
+  font-family: var(--tp-serif);
+  font-size: 0.96rem;
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.5);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.specimen-pebble:hover {
+  transform: translateY(-3px) rotate(-1deg);
+  border-color: var(--tp-accent);
+  color: var(--tp-accent);
+}
+
+.specimen-count {
+  font-family: var(--tp-mono);
+  font-size: 0.72rem;
+  color: var(--tp-ink-muted);
+}
+
+/* ==========================================================================
+   CATEGORIES.HTML / CATEGORY.HTML — Deep / Mid / Shallow Tidal Zone Ledges
+   ========================================================================== */
+.zone-ledges {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.zone-ledge {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px 28px 24px;
+  border-radius: 12px 24px 12px 20px;
+  background: var(--tp-paper);
+  color: var(--tp-ink);
+  border: 1px solid var(--tp-paper-edge);
+  box-shadow: var(--tp-shadow-slab);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.zone-ledge:hover {
+  transform: translateY(-3px);
+  border-color: var(--tp-accent);
+}
+
+.zone-depth-label {
+  font-family: var(--tp-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--tp-accent);
+}
+
+.zone-name {
+  margin: 0;
+  font-family: var(--tp-serif);
+  font-size: 1.48rem;
+  font-weight: 600;
+}
+
+.zone-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.72;
+  color: var(--tp-ink-soft);
+}
+
+.zone-meta {
+  margin-top: auto;
+  padding-top: 12px;
+  font-family: var(--tp-mono);
+  font-size: 0.76rem;
+  color: var(--tp-ink-muted);
+}
+
+/* ==========================================================================
+   LINKS.HTML — Balanced Flat River-Stone Cairn Gallery
+   ========================================================================== */
+.cairn-gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0 12px;
+}
+
+.cairn-stone {
+  width: min(560px, 100%);
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 18px;
+  row-gap: 3px;
+  align-items: center;
+  padding: 20px 28px;
+  border-radius: 44px / 28px;
+  background: var(--tp-paper);
+  color: var(--tp-ink);
+  border: 1px solid var(--tp-paper-edge);
+  box-shadow: 0 16px 34px -18px rgba(4, 14, 18, 0.62);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.cairn-stone:nth-child(odd) {
+  transform: translateX(-12px);
+}
+
+.cairn-stone:nth-child(even) {
+  transform: translateX(12px);
+}
+
+.cairn-stone:hover {
+  transform: translateX(0) scale(1.02);
+  border-color: var(--tp-accent);
+}
+
+.cairn-zone {
+  grid-row: 1 / 3;
+  font-family: var(--tp-mono);
+  font-size: 0.72rem;
+  color: var(--tp-accent);
+  text-align: center;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: var(--tp-accent-soft);
+}
+
+.cairn-name {
+  font-family: var(--tp-serif);
+  font-size: 1.16rem;
+  font-weight: 600;
+}
+
+.cairn-desc {
+  font-size: 0.86rem;
+  color: var(--tp-ink-soft);
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   PAGES/ABOUT.HTML — Sun-Bleached Coastal Rock Tablet with Etched Seal
+   ========================================================================== */
+.rock-tablet {
+  padding: 52px 52px 46px;
+  border-radius: 16px 28px 18px 24px;
+  background: var(--tp-paper);
+  color: var(--tp-ink);
+  border: 1px solid var(--tp-paper-edge);
+  box-shadow: var(--tp-shadow-sheet);
+}
+
+.tablet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 24px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--tp-paper-edge);
+}
+
+.tablet-seal {
+  width: 58px;
+  height: 58px;
+  border-radius: 8px;
+  border: 2px solid var(--tp-accent-warm);
+  color: var(--tp-accent-warm);
+  font-family: var(--tp-serif);
+  font-size: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 0;
+  box-shadow: inset 0 0 0 2px rgba(166, 120, 68, 0.16);
+}
+
+/* ==========================================================================
+   PAGES/GUESTBOOK.HTML — Calm Shell-Basin Echo Chamber
+   ========================================================================== */
+.shell-basin {
+  padding: 40px 44px 42px;
+  border-radius: 26px 26px 18px 18px;
+  background: var(--tp-paper);
+  color: var(--tp-ink);
+  border: 1px solid var(--tp-paper-edge);
+  box-shadow: var(--tp-shadow-sheet);
+}
+
+.shell-lead {
+  margin: 0 0 26px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed var(--tp-paper-edge);
+  font-family: var(--tp-serif);
+  font-size: 1.04rem;
+  line-height: 1.8;
+  color: var(--tp-ink-soft);
+}
+
+/* ==========================================================================
+   404.HTML — Empty Low-Tide Basin / Dry Pebble Hollow
+   ========================================================================== */
+.low-tide-hollow {
+  margin: 12vh auto 0;
+  max-width: 520px;
+  padding: 48px 36px;
+  text-align: center;
+  border-radius: 50% 48% 46% 54% / 38% 42% 36% 40%;
+  background: var(--tp-paper);
+  color: var(--tp-ink);
+  border: 1px solid var(--tp-paper-edge);
+  box-shadow: var(--tp-shadow-sheet);
+}
+
+.hollow-code {
+  margin: 0;
+  font-family: var(--tp-serif);
+  font-size: 3.6rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--tp-accent);
+}
+
+.hollow-note {
+  margin: 12px 0 26px;
+  font-size: 0.94rem;
+  line-height: 1.8;
+  color: var(--tp-ink-soft);
+}
+
+.hollow-return {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 22px;
+  border-radius: 999px;
+  background: var(--tp-accent);
+  color: #f6f8f7;
+  font-size: 0.88rem;
+}
+
+/* ==========================================================================
+   Deeply Themed Comment Widgets (Waline v3 / Twikoo / Giscus)
+   Exact width match, clean stacked/centered inputs & buttons (Light & Dark)
+   ========================================================================== */
+.tide-comment-wrap {
+  margin-top: 34px;
+  padding-top: 28px;
+  border-top: 1px dashed var(--tp-paper-edge);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.shell-basin .tide-comment-wrap {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.tide-comment-hint {
+  padding: 18px 20px;
+  border-radius: 6px;
+  background: var(--tp-paper-alt);
+  border: 1px dashed var(--tp-paper-edge);
+  color: var(--tp-ink-soft);
+  font-size: 0.88rem;
+  text-align: center;
+  line-height: 1.7;
+}
+
+/* Waline v3 Overrides */
+#waline,
+.wl-panel,
+.wl-cards,
+.wl-card {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.wl-panel {
+  margin: 0 0 24px !important;
+  padding: 0 !important;
+  border: 1px solid var(--waline-border-color) !important;
+  border-radius: 6px !important;
+  background: var(--waline-bgcolor) !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+.wl-header {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  border-bottom: 1px solid var(--waline-border-color) !important;
+  background: var(--waline-bgcolor-light) !important;
+}
+
+.wl-header-item {
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 12px !important;
+  border-right: 1px solid var(--waline-border-color);
+  min-width: 0;
+}
+
+.wl-header-item:last-child {
+  border-right: none;
+}
+
+.wl-header label {
+  font-size: 0.78rem !important;
+  color: var(--waline-info-color) !important;
+  padding-right: 8px !important;
+  white-space: nowrap;
+}
+
+.wl-header input {
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 10px 4px !important;
+  font-size: 0.86rem !important;
+  color: var(--waline-color) !important;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+}
+
+.wl-editor {
+  display: block !important;
+  width: 100% !important;
+  min-height: 112px !important;
+  padding: 14px 16px !important;
+  font-family: var(--tp-sans) !important;
+  font-size: 0.92rem !important;
+  line-height: 1.75 !important;
+  color: var(--waline-color) !important;
+  background: transparent !important;
+  border: none !important;
+  resize: vertical !important;
+  box-sizing: border-box !important;
+}
+
+.wl-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 10px 14px !important;
+  border-top: 1px solid var(--waline-border-color) !important;
+  background: var(--waline-bgcolor-light) !important;
+}
+
+.wl-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.wl-info {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.wl-text-number {
+  font-family: var(--tp-mono) !important;
+  font-size: 0.74rem !important;
+  color: var(--waline-info-color) !important;
+}
+
+.wl-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 7px 18px !important;
+  border-radius: 4px !important;
+  border: 1px solid var(--waline-border-color) !important;
+  background: var(--waline-bgcolor) !important;
+  color: var(--waline-color) !important;
+  font-size: 0.84rem !important;
+  cursor: pointer;
+}
+
+.wl-btn.primary {
+  background: var(--tp-accent) !important;
+  border-color: var(--tp-accent) !important;
+  color: #f6faf9 !important;
+  font-weight: 500;
+}
+
+[data-theme="dark"] .wl-btn.primary {
+  color: #0b1c22 !important;
+}
+
+.wl-meta-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-size: 0.86rem;
+  color: var(--tp-ink-soft);
+}
+
+.wl-card-item {
+  display: flex;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px dashed var(--waline-border-color);
+}
+
+.wl-card-item:last-child {
+  border-bottom: none;
+}
+
+.wl-user {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--tp-serif);
+  font-size: 0.96rem;
+  font-weight: 600;
+  background: var(--tp-accent-soft);
+  color: var(--tp-accent);
+  border: 1px solid var(--waline-border-color);
+}
+
+.wl-user img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wl-card {
+  flex: 1;
+  min-width: 0;
+}
+
+.wl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin-bottom: 6px;
+}
+
+.wl-nick {
+  font-family: var(--tp-serif);
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--waline-color);
+}
+
+.wl-badge {
+  font-size: 0.68rem;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--tp-accent-soft);
+  color: var(--tp-accent);
+}
+
+.wl-time {
+  font-family: var(--tp-mono);
+  font-size: 0.72rem;
+  color: var(--waline-info-color);
+}
+
+.wl-content {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--waline-color);
+}
+
+.wl-content p {
+  margin: 0 0 6px;
+}
+
+.wl-quote {
+  margin-top: 12px;
+  padding: 10px 0 2px 16px;
+  border-left: 2px solid var(--waline-border-color);
+}
+
+/* Twikoo Overrides */
+#twikoo .tk-input,
+#twikoo .tk-submit {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#twikoo .el-input__inner,
+#twikoo .el-textarea__inner {
+  background: var(--waline-bgcolor) !important;
+  color: var(--waline-color) !important;
+  border-color: var(--waline-border-color) !important;
+  border-radius: 4px !important;
+}
+
+#twikoo .tk-submit {
+  margin-top: 10px;
+  text-align: center;
+}
+
+#twikoo .tk-submit .el-button--primary {
+  background: var(--tp-accent) !important;
+  border-color: var(--tp-accent) !important;
+  color: #f6faf9 !important;
+}
+
+/* Responsive */
+@media (max-width: 820px) {
+  .specimen-pool,
+  .zone-ledges,
+  .blueprint-grid,
+  .sheet-neighbors {
+    grid-template-columns: 1fr;
+  }
+  .slate-slab:nth-child(even) {
+    margin-top: 0;
+  }
+  .salt-paper-sheet,
+  .rock-tablet,
+  .shell-basin {
+    padding: 32px 24px;
+  }
+  .wl-header {
+    grid-template-columns: 1fr !important;
+  }
+  .wl-header-item {
+    border-right: none;
+    border-bottom: 1px solid var(--waline-border-color);
+  }
+  .wl-header-item:last-child {
+    border-bottom: none;
+  }
+  .tide-gauge {
+    display: none;
+  }
+  .landmark-archives { left: 6%; top: 14%; width: 96px; height: 96px; }
+  .landmark-memos { right: 6%; top: 15%; width: 84px; height: 62px; }
+  .landmark-links { left: 6%; bottom: 13%; width: 78px; height: 82px; }
+  .landmark-guestbook { right: 6%; bottom: 13%; width: 80px; height: 76px; }
+  .cairn-stone:nth-child(odd),
+  .cairn-stone:nth-child(even) {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seaglass-item,
+  .landmark-memos {
+    animation: none;
+  }
+}

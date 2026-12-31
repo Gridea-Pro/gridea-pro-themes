@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-theme="{{ site.customConfig.defaultMode|default:"light" }}">
+<head>
+  {% set page_title = post.title %}
+  {% include "partials/head.html" %}
+</head>
+<body class="cabinet-inner">
+  <!-- 顶部极细黄铜阅读进度尺 -->
+  <div class="brass-ruler" aria-hidden="true">
+    <div id="brass-ruler-fill" class="brass-ruler-fill"></div>
+  </div>
+
+  {% include "partials/header.html" %}
+
+  <main class="cabinet-main narrow">
+    <article class="folio-sheet">
+      <span class="folio-corner tl" aria-hidden="true"></span>
+      <span class="folio-corner tr" aria-hidden="true"></span>
+      <span class="folio-corner bl" aria-hidden="true"></span>
+      <span class="folio-corner br" aria-hidden="true"></span>
+
+      <header class="folio-header">
+        <div class="folio-kicker">
+          ARCHIVAL FOLIO · {% if post.categories and post.categories|length > 0 %}{{ post.categories.0.name }}{% else %}馆藏文献{% endif %}
+        </div>
+        <h1 class="folio-title">{{ post.title }}</h1>
+        <div class="folio-meta">
+          <span>{{ post.dateFormat }}</span>
+          {% if post.stats and post.stats.text %}
+          <span>{{ post.stats.text }}</span>
+          {% endif %}
+          <span>{{ site.siteName }}</span>
+        </div>
+      </header>
+
+      <div class="folio-prose">
+        {{ post.content|safe }}
+      </div>
+
+      {% if post.tags and post.tags|length > 0 %}
+      <div class="folio-tags">
+        {% for tag in post.tags %}
+        <a class="brass-tag-chip" href="{{ tag.link }}"># {{ tag.name }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if post.prevPost or post.nextPost %}
+      <nav class="folio-nav" aria-label="相邻卷册">
+        <div>
+          {% if post.prevPost %}
+          <a href="{{ post.prevPost.link }}">
+            <span>← 前一卷标本</span>
+            {{ post.prevPost.title }}
+          </a>
+          {% endif %}
+        </div>
+        <div style="text-align:right;">
+          {% if post.nextPost %}
+          <a href="{{ post.nextPost.link }}">
+            <span>后一卷标本 →</span>
+            {{ post.nextPost.title }}
+          </a>
+          {% endif %}
+        </div>
+      </nav>
+      {% endif %}
+    </article>
+
+    {% include "partials/comment.html" %}
+  </main>
+
+  {% include "partials/overlays.html" %}
+  <script src="{{ site.domain|default:"" }}/js/cabinet-ui.js"></script>
+</body>
+</html>

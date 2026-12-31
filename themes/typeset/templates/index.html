@@ -1,0 +1,65 @@
+{% set is_home = true %}
+{% set _site_name = site.siteName|default:"知予札记" %}
+{% set _scheme = site.customConfig.defaultScheme|default:"light" %}
+{% set _subtitle = site.customConfig.blogSubtitle|default:"铅字落盘，慢读慢印" %}
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ _scheme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ _site_name }}</title>
+  <link rel="stylesheet" href="/css/typeset.css">
+  <script>
+    (function(){
+      var s = localStorage.getItem('typeset-theme');
+      if (s === 'dark' || s === 'light') document.documentElement.setAttribute('data-theme', s);
+    })();
+  </script>
+</head>
+<body class="is-home">
+  <main id="press-stage" aria-label="{{ _site_name }} 活字排版架">
+    <canvas id="press-canvas" role="img" aria-label="俯视复古胡桃木铅活字盘与铸铁上墨滚筒"></canvas>
+    <div id="press-hotspots" aria-label="活字盘交互热区"></div>
+  </main>
+
+  {% include 'partials/header.html' %}
+
+  <script id="press-data" type="application/json">
+  {
+    "siteName": {{ _site_name|to_json|safe }},
+    "subtitle": {{ _subtitle|to_json|safe }},
+    "posts": [
+      {% if posts %}
+      {% for p in posts|slice:":12" %}
+      {
+        "title": {{ p.title|default:""|to_json|safe }},
+        "date": {{ p.dateFormat|default:""|to_json|safe }},
+        "url": {{ p.link|default:"/post/"|to_json|safe }},
+        "length": {{ p.content|default:""|length|default:1000 }}
+      }{% if not forloop.Last %},{% endif %}
+      {% endfor %}
+      {% endif %}
+    ],
+    "years": [
+      {% if archives|length > 0 %}
+        {% for g in archives|slice:":4" %}{{ g.Year|to_json|safe }}{% if not forloop.Last %},{% endif %}{% endfor %}
+      {% else %}
+        "2026", "2025", "2024"
+      {% endif %}
+    ],
+    "urls": {
+      "blog": "/{{ theme_config.postPath|default:"post" }}/",
+      "archives": "/archives/",
+      "memos": "/memos/",
+      "tags": "/tags/",
+      "categories": "/categories/",
+      "links": "/links/",
+      "about": "/about/",
+      "guestbook": "/guestbook/"
+    }
+  }
+  </script>
+  <script src="/js/typeset-ui.js"></script>
+  <script src="/js/typeset-press.js"></script>
+</body>
+</html>

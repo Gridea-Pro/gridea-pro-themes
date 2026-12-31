@@ -1,0 +1,31 @@
+<div id="tide-search-modal" class="tide-search-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="检索札记">
+  <div class="tide-search-box">
+    <div class="tide-search-bar">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.6-3.6"/>
+      </svg>
+      <input id="tide-search-input" type="search" placeholder="在浅滩里检索标题、标签或摘要……" autocomplete="off" aria-label="搜索关键词">
+      <button type="button" class="tide-search-close" data-search-close aria-label="关闭检索">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div id="tide-search-results"></div>
+  </div>
+</div>
+<script id="tide-search-data" type="application/json">
+[
+  {% set _s_posts = posts %}
+  {% for p in _s_posts %}
+  {
+    "title": {{ p.title|default:""|to_json|safe }},
+    "link": {{ p.link|default:"#"|to_json|safe }},
+    "date": {{ p.dateFormat|default:""|to_json|safe }},
+    "tags": {{ p.tagsString|default:""|to_json|safe }},
+    "abstract": {{ p.description|default:p.abstract|default:""|striptags|to_json|safe }}
+  }{% if not forloop.Last %},{% endif %}
+  {% endfor %}
+]
+</script>

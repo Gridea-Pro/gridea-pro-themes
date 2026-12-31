@@ -1,0 +1,114 @@
+<!-- 珍奇柜清册蓝图总览 (点击角落铭牌 / M / Space 展开) -->
+<div id="cabinet-blueprint" class="cabinet-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="珍奇柜清册">
+  <div class="blueprint-sheet">
+    <div class="blueprint-head">
+      <div>
+        <div class="blueprint-kicker">WUNDERKAMMER · INVENTORY BLUEPRINT</div>
+        <h2 class="blueprint-title">{{ site.siteName }} · 珍奇柜清册</h2>
+      </div>
+      <button type="button" class="overlay-close" data-blueprint-close aria-label="关闭清册">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="blueprint-grid">
+      <a class="blueprint-item" href="{{ site.domain|default:"" }}/{{ theme_config.postPath|default:"post" }}/">
+        <span class="bp-code">CAB-01</span>
+        <span>
+          <span class="bp-label">文章总览</span>
+          <span class="bp-obj">中央玻璃面绿呢标本抽屉</span>
+        </span>
+      </a>
+      <a class="blueprint-item" href="{{ site.domain|default:"" }}/archives/">
+        <span class="bp-code">CAB-02</span>
+        <span>
+          <span class="bp-label">时序归档</span>
+          <span class="bp-obj">皮面黄铜扣野外科考日志</span>
+        </span>
+      </a>
+      <a class="blueprint-item" href="{{ site.domain|default:"" }}/memos/">
+        <span class="bp-code">CAB-03</span>
+        <span>
+          <span class="bp-label">瓶笺随记</span>
+          <span class="bp-obj">软木塞玻璃药瓶组</span>
+        </span>
+      </a>
+      <a class="blueprint-item" href="{{ site.domain|default:"" }}/tags/">
+        <span class="bp-code">CAB-04</span>
+        <span>
+          <span class="bp-label">红铜标签</span>
+          <span class="bp-obj">黄铜铜牌分类托盘</span>
+        </span>
+      </a>
+      <a class="blueprint-item" href="{{ site.domain|default:"" }}/categories/">
+        <span class="bp-code">CAB-05</span>
+        <span>
+          <span class="bp-label">卷册分类</span>
+          <span class="bp-obj">叠放胡桃木索引抽屉格</span>
+        </span>
+      </a>
+      <a class="blueprint-item" href="{{ site.domain|default:"" }}/links/">
+        <span class="bp-code">CAB-06</span>
+        <span>
+          <span class="bp-label">邻窗友链</span>
+          <span class="bp-obj">上层架黄铜与玻璃罩珍品</span>
+        </span>
+      </a>
+      <a class="blueprint-item" href="{{ site.domain|default:"" }}/about/">
+        <span class="bp-code">CAB-07</span>
+        <span>
+          <span class="bp-label">关于此柜</span>
+          <span class="bp-obj">黄铜放大镜与火漆印</span>
+        </span>
+      </a>
+      <a class="blueprint-item" href="{{ site.domain|default:"" }}/guestbook/">
+        <span class="bp-code">CAB-08</span>
+        <span>
+          <span class="bp-label">访客登记</span>
+          <span class="bp-obj">乌木镶铜墨盒与蘸水笔</span>
+        </span>
+      </a>
+    </div>
+
+    {% if posts and posts|length > 0 %}
+    <div class="blueprint-recent">
+      <h3 class="blueprint-recent-title">RECENT SPECIMENS · 近期入柜标本</h3>
+      <ul class="blueprint-recent-list">
+        {% for p in posts|slice:":6" %}
+        <li>
+          <a href="{{ p.link }}">
+            <span>{{ p.title }}</span>
+            <span style="font-family:var(--font-mono);color:var(--blueprint-muted);font-size:11px;">{{ p.dateFormat }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- 站内检索抽屉 -->
+<div id="cabinet-search" class="cabinet-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="检索馆藏">
+  <div class="search-sheet">
+    <div class="search-bar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M20 20l-3.8-3.8" />
+      </svg>
+      <input id="cabinet-search-input" class="search-input" type="search" placeholder="检索文章标题、摘录或标签…" autocomplete="off" />
+      <button type="button" class="overlay-close" data-search-close aria-label="关闭搜索">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <ul id="cabinet-search-results" class="search-results"></ul>
+  </div>
+</div>
+
+<script id="cabinet-search-data" type="application/json">
+[{% if posts %}{% for p in posts %}{"title":{{ p.title|default:""|to_json|safe }},"href":{{ p.link|default:""|to_json|safe }},"date":{{ p.dateFormat|default:""|to_json|safe }},"summary":{{ p.description|default:""|to_json|safe }},"tags":"{% if p.tags %}{% for t in p.tags %}{{ t.name }} {% endfor %}{% endif %}"}{% if not forloop.Last %},{% endif %}{% endfor %}{% endif %}]
+</script>

@@ -1,0 +1,139 @@
+{# Discreet global chrome + blueprint manual overlay + accessible search dialog #}
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('darkroom-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  })();
+</script>
+
+<a class="dr-return-dot" href="/" aria-label="返回暗房首页" title="返回暗房"></a>
+
+<div class="dr-chrome" role="toolbar" aria-label="暗房微控制">
+  <button class="dr-icon-btn" type="button" data-search-open aria-label="检索底片索引" title="检索">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="M20 20l-3.5-3.5"></path>
+    </svg>
+  </button>
+  <button class="dr-icon-btn" type="button" data-theme-toggle aria-label="切换安全灯与灯箱色温" aria-pressed="false" title="切换明暗">
+    <svg class="dr-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+    </svg>
+    <svg class="dr-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+  <button class="dr-icon-btn" type="button" data-blueprint-toggle aria-label="展开暗房平面图与手册" title="暗房平面图">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h16"></path>
+    </svg>
+  </button>
+</div>
+
+<button class="dr-pilot-lamp" type="button" data-blueprint-toggle aria-label="暗房红光指示灯：打开暗房平面图" title="暗房平面图">
+  <span class="dr-pilot-core" aria-hidden="true"></span>
+</button>
+
+<dialog id="darkroom-blueprint" class="dr-blueprint" aria-labelledby="bp-title">
+  <div class="dr-blueprint-inner">
+    <div class="dr-blueprint-head">
+      <div>
+        <span class="dr-blueprint-code">{{ site.customConfig.darkroomCode|default:"DR-02 · SAFELIGHT 630nm" }}</span>
+        <h2 id="bp-title" class="dr-blueprint-title">{{ site.site.siteName|default:"知予札记" }} · 暗房平面图</h2>
+      </div>
+      <button type="button" class="dr-blueprint-close" data-blueprint-close aria-label="关闭暗房平面图">×</button>
+    </div>
+    <p class="dr-blueprint-lead">轻触首页任意暗房器物即可进入对应空间，或直接由下方索引前往。</p>
+    <nav class="dr-blueprint-grid" aria-label="暗房空间索引">
+      <a class="dr-bp-link" href="/{{ theme_config.postPath|default:"post" }}/">
+        <div>
+          <span class="dr-bp-obj">01 · 晾片绳湿润相纸</span>
+          <span class="dr-bp-name">接触印样 · 全部文章</span>
+        </div>
+        <span class="dr-bp-path">/{{ theme_config.postPath|default:"post" }}/</span>
+      </a>
+      <a class="dr-bp-link" href="/archives/">
+        <div>
+          <span class="dr-bp-obj">02 · 红色模拟定时器</span>
+          <span class="dr-bp-name">卷轴年表 · 归档</span>
+        </div>
+        <span class="dr-bp-path">/archives/</span>
+      </a>
+      <a class="dr-bp-link" href="/tags/">
+        <div>
+          <span class="dr-bp-obj">03 · 琥珀药水瓶架</span>
+          <span class="dr-bp-name">显影配方 · 标签</span>
+        </div>
+        <span class="dr-bp-path">/tags/</span>
+      </a>
+      <a class="dr-bp-link" href="/categories/">
+        <div>
+          <span class="dr-bp-obj">04 · 胶卷暗盒抽屉</span>
+          <span class="dr-bp-name">片幅档案 · 分类</span>
+        </div>
+        <span class="dr-bp-path">/categories/</span>
+      </a>
+      <a class="dr-bp-link" href="/memos/">
+        <div>
+          <span class="dr-bp-obj">05 · 35mm 试条短片</span>
+          <span class="dr-bp-name">垂直挂线 · 随记</span>
+        </div>
+        <span class="dr-bp-path">/memos/</span>
+      </a>
+      <a class="dr-bp-link" href="/links/">
+        <div>
+          <span class="dr-bp-obj">06 · 背光接触灯箱台</span>
+          <span class="dr-bp-name">邻窗影友 · 友链</span>
+        </div>
+        <span class="dr-bp-path">/links/</span>
+      </a>
+      <a class="dr-bp-link" href="/about/">
+        <div>
+          <span class="dr-bp-obj">07 · 左侧放大机光柱</span>
+          <span class="dr-bp-name">校准卡 · 关于</span>
+        </div>
+        <span class="dr-bp-path">/about/</span>
+      </a>
+      <a class="dr-bp-link" href="/guestbook/">
+        <div>
+          <span class="dr-bp-obj">08 · 中央显影水洗槽</span>
+          <span class="dr-bp-name">曝光记录 · 留言板</span>
+        </div>
+        <span class="dr-bp-path">/guestbook/</span>
+      </a>
+    </nav>
+    <div class="dr-blueprint-foot">
+      <span>作者：陈知予 (Chloe)</span>
+      <span>按住 Space 或轻点左下角红灯随时唤出</span>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="darkroom-search" class="dr-search-dialog" aria-label="检索暗房底片">
+  <div class="dr-search-bar">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="M20 20l-3.5-3.5"></path>
+    </svg>
+    <input id="darkroom-search-input" class="dr-search-input" type="search" placeholder="输入标题或日期筛选底片..." autocomplete="off" />
+    <button type="button" class="dr-blueprint-close" data-search-close aria-label="关闭检索">×</button>
+  </div>
+  <div id="darkroom-search-results" class="dr-search-results">
+    {% for p in posts %}
+    <a class="search-item" href="{{ p.link }}">
+      <span class="search-item-title">{{ p.title }}</span>
+      <span class="search-item-meta">{{ p.dateFormat }}</span>
+    </a>
+    {% endfor %}
+    <div class="search-empty" hidden>未找到匹配的底片记录。</div>
+  </div>
+</dialog>

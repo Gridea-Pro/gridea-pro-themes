@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ post.title|default:"班次详情" }} · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <div class="track-progress" aria-hidden="true">
+    <div id="track-progress-bar" class="track-progress-bar"></div>
+  </div>
+
+  {% include "partials/chrome.html" %}
+  {% include "partials/station-map.html" %}
+  {% include "partials/search.html" %}
+
+  <main class="metro-main metro-main--narrow">
+    <article class="transit-folio">
+      <div class="folio-meta">
+        <span class="flap-code">{{ site.customConfig.stationCode|default:"ZY-08" }}</span>
+        <span>{{ post.dateFormat|default:post.date }}</span>
+        {% if post.categories %}
+        {% for c in post.categories %}{% if forloop.First %}
+        <span>· <a href="{{ c.link|default:"/categories/" }}">{{ c.name }}</a></span>
+        {% endif %}{% endfor %}
+        {% endif %}
+        {% if post.stats and post.stats.text %}
+        <span>· {{ post.stats.text }}</span>
+        {% endif %}
+        <span id="track-progress-km" style="margin-left:auto;color:var(--amber)">0%</span>
+      </div>
+
+      <h1 class="folio-title">{{ post.title|default:"无题" }}</h1>
+      <div class="folio-rule"></div>
+
+      {% if post.feature %}
+      <figure class="folio-cover">
+        <img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy">
+      </figure>
+      {% endif %}
+
+      <div class="folio-content">
+        {{ post.content|safe }}
+      </div>
+
+      {% if post.tags %}
+      <div class="folio-tags">
+        {% for t in post.tags %}
+        <a href="{{ t.link|default:"/tags/" }}" class="folio-tag-pill"># {{ t.name }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% include "partials/comment.html" %}
+    </article>
+
+    {% if post.prevPost or post.nextPost %}
+    <nav class="folio-nav" aria-label="相邻班次">
+      {% if post.prevPost %}
+      <a href="{{ post.prevPost.link|default:"#" }}" class="folio-nav-link">
+        <span class="folio-nav-label">← 上一班</span>
+        <span class="folio-nav-title">{{ post.prevPost.title }}</span>
+      </a>
+      {% else %}<div></div>{% endif %}
+      {% if post.nextPost %}
+      <a href="{{ post.nextPost.link|default:"#" }}" class="folio-nav-link" style="text-align:right">
+        <span class="folio-nav-label">下一班 →</span>
+        <span class="folio-nav-title">{{ post.nextPost.title }}</span>
+      </a>
+      {% endif %}
+    </nav>
+    {% endif %}
+
+    <div class="station-endmark">
+      <a href="/{{ theme_config.postPath|default:"post" }}/">← 返回发车时刻表</a>
+      <span>{{ site.siteName|default:"知予札记" }} · 公交专刊版</span>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

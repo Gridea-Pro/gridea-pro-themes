@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-theme="{{ site.customConfig.defaultMode|default:"light" }}">
+<head>
+  {% set page_title = '瓶笺随记' %}
+  {% include "partials/head.html" %}
+</head>
+<body class="cabinet-inner">
+  {% include "partials/header.html" %}
+
+  <main class="cabinet-main">
+    <header class="drawer-plate">
+      <span class="brass-label-plaque">CAB-03 · SPECIMEN VIALS</span>
+      <h1 class="drawer-title">软木塞玻璃药瓶架</h1>
+      <p class="drawer-subtitle">那些尚不足以成篇的片言只语，卷进细颈玻璃瓶里封存。</p>
+    </header>
+
+    <section class="felt-drawer" aria-label="随记列表">
+      <div class="vial-shelf">
+        {% for memo in memos %}
+        <article class="vial-card">
+          <span class="vial-cork" aria-hidden="true"></span>
+          <div class="vial-slip">
+            {{ memo.content|safe }}
+          </div>
+          <div class="vial-stamp">
+            <span>VIAL NO.{{ forloop.Counter|stringformat:"%02d" }}</span>
+            <span>{{ memo.dateFormat|default:memo.date|default:"" }}</span>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+  {% include "partials/overlays.html" %}
+  <script src="{{ site.domain|default:"" }}/js/cabinet-ui.js"></script>
+</body>
+</html>

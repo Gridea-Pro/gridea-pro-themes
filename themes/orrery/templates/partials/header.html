@@ -1,0 +1,59 @@
+<header class="discreet-chrome" aria-label="浑天仪微刻导航">
+  <a class="return-dot-link" href="/" aria-label="返回浑天仪主台">
+    <span class="return-dot" aria-hidden="true"></span>
+    <span>{{ site.customConfig.siteName|default:site.siteName }}</span>
+  </a>
+  <div class="chrome-actions">
+    <button class="icon-btn" type="button" data-manual-toggle aria-label="打开星图手册" title="星图手册">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle>
+        <ellipse cx="12" cy="12" rx="4.2" ry="9"></ellipse>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+      </svg>
+    </button>
+    <button class="icon-btn" type="button" data-search-toggle aria-label="检索星历文章" title="检索">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5"></circle>
+        <line x1="16.2" y1="16.2" x2="20.5" y2="20.5"></line>
+      </svg>
+    </button>
+    <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换昼夜模式" title="昼夜切换">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div id="search-overlay" class="search-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="星历检索">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5"></circle>
+        <line x1="16.2" y1="16.2" x2="20.5" y2="20.5"></line>
+      </svg>
+      <input id="search-input" class="search-input" type="search" placeholder="输入标题、分类或关键词检索星历……" autocomplete="off">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+
+<script>
+window.ORRERY_SEARCH_INDEX = [
+{% if posts %}
+  {% for p in posts %}
+  {
+    title: "{{ p.title|escapejs }}",
+    url: "{{ p.link|escapejs }}",
+    date: "{{ p.dateFormat or ''|escapejs }}",
+    excerpt: "{{ p.abstract|default:p.description|default:""|striptags|truncatechars:80|escapejs }}",
+    category: "{% if p.categories %}{{ p.categories.0.name|escapejs }}{% endif %}"
+  }{% if not forloop.Last %},{% endif %}
+  {% endfor %}
+{% endif %}
+];
+</script>

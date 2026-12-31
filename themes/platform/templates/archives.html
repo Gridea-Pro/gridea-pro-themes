@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隧道里程 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {% include "partials/chrome.html" %}
+  {% include "partials/station-map.html" %}
+  {% include "partials/search.html" %}
+
+  <main class="metro-main">
+    <header class="station-header">
+      <p class="station-eyebrow">TUNNEL MILEAGE LEDGER · 隧道里程</p>
+      <h1 class="station-title">年度归档台账</h1>
+      <p class="station-subtitle">沿着昏暗隧道口向后延展的发光年份里程标。</p>
+    </header>
+
+    {% for group in archives %}
+    <section class="mileage-year">
+      <div class="mileage-marker">
+        <span class="mileage-badge">{{ group.Year|default:"2026" }}</span>
+        <span class="mileage-line" aria-hidden="true"></span>
+        <span class="mileage-count">{{ group.Posts|default:group.posts|length }} 班次</span>
+      </div>
+      <div class="timetable-ledger">
+        {% for p in group.Posts|default:group.posts %}
+        <a href="{{ p.link|default:"/post/" }}" class="timetable-entry">
+          <span class="timetable-date">{{ p.dateFormat|default:p.date }}</span>
+          <span class="timetable-title">{{ p.title|default:"未命名" }}</span>
+          <span class="timetable-cat">{% if p.categories %}{% for c in p.categories %}{% if forloop.First %}{{ c.name }}{% endif %}{% endfor %}{% else %}主线{% endif %}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+
+    <div class="station-endmark">
+      <span>{{ site.customConfig.stationCode|default:"ZY-08" }} · TUNNEL ARCHIVES</span>
+      <a href="/{{ theme_config.postPath|default:"post" }}/">返回发车牌 →</a>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

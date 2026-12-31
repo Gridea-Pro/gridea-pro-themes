@@ -1,0 +1,49 @@
+{% set pageTitle = "风玫瑰标签" %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="bm-inner">
+  {% include "partials/header.html" %}
+  <main class="bm-wrap">
+    <header class="bm-instrument-header">
+      <p class="bm-eyebrow">16-POINT WIND ROSE · 方位标签图谱</p>
+      <h1 class="bm-page-title">风玫瑰标签</h1>
+      <p class="bm-page-sub">以罗盘十六方位索引全部观测主题。</p>
+    </header>
+
+    <div class="bm-windrose-box" aria-hidden="true">
+      <svg width="240" height="240" viewBox="0 0 240 240" fill="none">
+        <circle cx="120" cy="120" r="106" stroke="#d5b270" stroke-width="2"/>
+        <circle cx="120" cy="120" r="88" stroke="#d5b270" stroke-opacity="0.45" stroke-dasharray="4 4"/>
+        <circle cx="120" cy="120" r="48" stroke="#7ec7ad" stroke-opacity="0.35"/>
+        <polygon points="120,22 132,120 120,218 108,120" fill="#d5b270" fill-opacity="0.28" stroke="#d5b270"/>
+        <polygon points="22,120 120,108 218,120 120,132" fill="#7ec7ad" fill-opacity="0.22" stroke="#7ec7ad"/>
+        <polygon points="50,50 120,110 190,190 110,120" fill="#d5b270" fill-opacity="0.2" stroke="#d5b270"/>
+        <polygon points="190,50 130,120 50,190 120,110" fill="#c25544" fill-opacity="0.22" stroke="#c25544"/>
+        <text x="120" y="16" text-anchor="middle" fill="#d5b270" font-size="11" font-family="Georgia, serif">N</text>
+        <text x="120" y="234" text-anchor="middle" fill="#d5b270" font-size="11" font-family="Georgia, serif">S</text>
+        <text x="12" y="124" text-anchor="middle" fill="#d5b270" font-size="11" font-family="Georgia, serif">W</text>
+        <text x="228" y="124" text-anchor="middle" fill="#d5b270" font-size="11" font-family="Georgia, serif">E</text>
+        <circle cx="120" cy="120" r="6" fill="#d5b270"/>
+      </svg>
+    </div>
+
+    <section class="bm-tag-grid" aria-label="标签列表">
+      {% for t in tags %}
+      <a class="bm-brass-plate" href="{{ t.link }}">
+        <strong>{{ t.name }}</strong>
+        <span>{{ t.count }} 篇 · {{ (forloop.Counter0 * 36) % 360 }}°</span>
+      </a>
+      {% endfor %}
+    </section>
+  </main>
+
+  <footer class="bm-colophon">
+    <span>{{ site.footerInfo }}</span>
+    <a href="/">← 返回控制台</a>
+  </footer>
+  <script src="/js/barometer-inner.js"></script>
+</body>
+</html>

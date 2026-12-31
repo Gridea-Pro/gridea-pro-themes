@@ -1,0 +1,91 @@
+{% set cs = commentSetting|default:site.commentSetting|default:site.commentSetting %}
+{%- set show_comment = (cs and (cs.showComment)) -%}
+{% set platform = cs.commentPlatform|default:""|lower %}
+
+<section class="herb-comments" aria-label="采集注记与留言">
+  <div class="herb-comments-head">Field Notes · 登记注记</div>
+
+  {%- if show_comment and platform == 'waline' -%}
+    {%- set ws = cs.walineSetting -%}
+    {%- set server_url = ws.serverURLs|default:"" -%}
+    {%- if server_url -%}
+      <div id="waline"></div>
+      <script>
+        (function () {
+          var serverURL = "{{ server_url|escapejs }}";
+          var el = document.getElementById('waline');
+          if (!el || !serverURL) return;
+          function initWaline() {
+            if (!window.Waline || typeof window.Waline.init !== 'function') return;
+            var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            window.Waline.init({
+              el: '#waline',
+              serverURL: serverURL,
+              dark: isDark ? '[data-theme="dark"]' : false,
+              lang: 'zh-CN',
+              placeholder: '写下日期、问候或关于这份标本的观察…'
+            });
+          }
+          initWaline();
+          var mo = new MutationObserver(function () {
+            if (window.Waline && el) {
+              var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+              el.setAttribute('data-theme', isDark ? 'dark' : 'light');
+            }
+          });
+          mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        })();
+      </script>
+    {%- else -%}
+      <div class="herb-comment-hint">请在 Gridea Pro 评论设置中填写 Waline `serverURLs` 地址后启用留言板。</div>
+    {%- endif -%}
+
+  {%- elif show_comment and platform == 'twikoo' -%}
+    {%- set ts = cs.twikooSetting -%}
+    {%- set env_id = ts.envId|default:"" -%}
+    {%- if env_id -%}
+      <div id="twikoo"></div>
+      <script>
+        (function () {
+          var envId = "{{ env_id|escapejs }}";
+          if (!envId || !window.twikoo || typeof window.twikoo.init !== 'function') return;
+          window.twikoo.init({ envId: envId, el: '#twikoo', lang: 'zh-CN' });
+          var mo = new MutationObserver(function () {
+            var root = document.getElementById('twikoo');
+            if (root) root.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') || 'light');
+          });
+          mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        })();
+      </script>
+    {%- else -%}
+      <div class="herb-comment-hint">请在 Gridea Pro 评论设置中填写 Twikoo `envId` 后启用留言板。</div>
+    {%- endif -%}
+
+  {%- elif show_comment and platform == 'giscus' -%}
+    {%- set gs = cs.giscusSetting -%}
+    {%- set repo = gs.repository|default:"" -%}
+    {%- if repo -%}
+      <div id="giscus-container"></div>
+      <script>
+        (function () {
+          var container = document.getElementById('giscus-container');
+          if (!container) return;
+          var theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark_dimmed' : 'light';
+          container.setAttribute('data-repo', "{{ repo|escapejs }}");
+          container.setAttribute('data-theme', theme);
+          var mo = new MutationObserver(function () {
+            var nextTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark_dimmed' : 'light';
+            container.setAttribute('data-theme', nextTheme);
+          });
+          mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        })();
+      </script>
+    {%- else -%}
+      <div class="herb-comment-hint">请在 Gridea Pro 评论设置中填写 Giscus 仓库参数后启用留言板。</div>
+    {%- endif -%}
+
+  {%- else -%}
+    <div id="waline"></div>
+    <div class="herb-comment-hint">暂未启用外部评论服务。支持在 Gridea Pro 中配置 Waline v3、Twikoo 或 Giscus，样式已为昼夜棉纸模式完成适配。</div>
+  {%- endif -%}
+</section>

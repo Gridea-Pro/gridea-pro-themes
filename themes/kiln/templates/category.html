@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ site.defaultMode|default:"dark" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ category.name|default:"" }} · {{ site.kilnTitle|default:site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="kiln-inner-body">
+  {% include "partials/header.html" %}
+
+  <main class="kiln-page">
+    <header class="kiln-page-head">
+      <p class="kiln-kicker">CHAMBER SHELF · 窑室筛选</p>
+      <h1 class="kiln-title">{{ category.name|default:"窑室" }}</h1>
+      <p class="kiln-subtitle">此一火候下陈列的全部器物与文章。</p>
+    </header>
+
+    <section class="kiln-shard-board" aria-label="分类文章列表">
+      {% if posts|length > 0 %}
+        {% for post in posts %}
+        <a class="kiln-shard" href="{{ post.link }}">
+          <div class="kiln-shard-meta">
+            <span>{{ post.dateFormat|default:"" }}</span>
+            <span class="kiln-shard-glaze">{{ category.name|default:"釉烧" }}</span>
+          </div>
+          <h2 class="kiln-shard-title">{{ post.title }}</h2>
+          {% if post.abstract %}
+            <p class="kiln-shard-excerpt">{{ post.abstract|striptags|truncatechars:120 }}</p>
+          {% endif %}
+        </a>
+        {% endfor %}
+      {% else %}
+        <p style="color:var(--ink-muted);">此窑室尚无出坯。</p>
+      {% endif %}
+    </section>
+
+    <div class="kiln-back-whisper">
+      <a href="/categories/">← 返回窑室层架</a>
+      <span>·</span>
+      <a href="/">三维茶碗</a>
+    </div>
+  </main>
+
+  <script src="/js/kiln-app.js"></script>
+</body>
+</html>

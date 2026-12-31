@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ site.defaultMode|default:"dark" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>茶则纸签 · {{ site.kilnTitle|default:site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="kiln-inner-body">
+  {% include "partials/header.html" %}
+
+  <main class="kiln-page">
+    <header class="kiln-page-head">
+      <p class="kiln-kicker">TEA-SCOOP SLIPS · 茶则</p>
+      <h1 class="kiln-title">茶则随记</h1>
+      <p class="kiln-subtitle">铺在暗麻布案上的窄纸签，收下那些不必进窑大烧的一瞬念头。</p>
+    </header>
+
+    <section class="kiln-linen-mat" aria-label="随记列表">
+      <div class="kiln-slips">
+        {% if memos|length > 0 %}
+          {% for memo in memos %}
+          <article class="kiln-slip">
+            <div class="kiln-slip-time">{{ memo.dateFormat|default:memo.createdAt|default:"" }}</div>
+            <div class="kiln-slip-body">{{ memo.content|safe }}</div>
+            {% if memo.tags|length > 0 %}
+            <div class="kiln-slip-tags">
+              {% for t in memo.tags %}<span>#{{ t }}</span>{% endfor %}
+            </div>
+            {% endif %}
+          </article>
+          {% endfor %}
+        {% else %}
+          <p style="color:var(--ink-muted);">茶则暂空，待下一壶水沸。</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <div class="kiln-back-whisper">
+      <a href="/">← 返回三维茶碗</a>
+      <span>·</span>
+      <a href="/{{ theme_config.postPath|default:"post" }}/">釉片标本板</a>
+    </div>
+  </main>
+
+  <script src="/js/kiln-app.js"></script>
+</body>
+</html>

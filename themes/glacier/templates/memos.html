@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-scheme="{{ site.customConfig.defaultScheme|default:"light" }}" data-shader-motion="true">
+<head>
+  {% include "partials/head.html" %}
+  <title>采样随记 · {{ theme_config.siteName|default:"知予札记" }}</title>
+</head>
+<body class="glacier-inner">
+  {% include "partials/header.html" with isHome=False %}
+
+  <main class="gl-chamber gl-chamber-wide">
+    <header class="gl-chamber-head">
+      <div class="gl-chamber-kicker">SAMPLE VIALS · MEMOS</div>
+      <h1 class="gl-chamber-title">采样随记</h1>
+      <p class="gl-chamber-lead">封存在霜蚀玻璃采样管中的片刻气息与短句。</p>
+    </header>
+
+    <section class="gl-vial-grid">
+      {% for memo in memos %}
+      <article class="gl-vial-card">
+        <div class="gl-vial-time">VIAL № {{ forloop.Counter|stringformat:"%03d" }} · {{ memo.dateFormat|default:memo.date }}</div>
+        <div class="gl-vial-body">{{ memo.content|safe }}</div>
+      </article>
+      {% empty %}
+      <div class="gl-glass-panel" style="grid-column: 1 / -1;">
+        <p class="gl-search-empty">玻璃采样架当前空置。</p>
+      </div>
+      {% endfor %}
+    </section>
+  </main>
+
+  <script src="/js/glacier-shader.js"></script>
+  <script src="/js/glacier-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{% set is_home = false %}
+{% set _site_name = site.siteName|default:"知予札记" %}
+{% set _scheme = site.customConfig.defaultScheme|default:"light" %}
+{% set _colophon = site.customConfig.footerColophon|default:"活字排印 · 手工校样" %}
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ _scheme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>盖章便笺 · 随记 · {{ _site_name }}</title>
+  <link rel="stylesheet" href="/css/typeset.css">
+</head>
+<body class="is-inner">
+  {% include 'partials/header.html' %}
+
+  <main class="press-sheet press-sheet--prose">
+    <header class="sheet-header">
+      <span class="sheet-kicker">INK-STAMPED PROOF SLIPS · MEMOS</span>
+      <h1 class="sheet-title">盖章便笺</h1>
+      <p class="sheet-lead">夹在活字盘边角、随手落印的短笺与闪念。</p>
+    </header>
+
+    <div class="slips-stack">
+      {% if memos|length > 0 %}
+        {% for m in memos %}
+        <article class="proof-slip">
+          <div class="proof-slip-head">
+            <span class="proof-slip-stamp">校 · {{ m.dateFormat|default:m.createdAt|default:"" }}</span>
+          </div>
+          <div class="proof-slip-body">
+            {{ m.content|safe|default:"" }}
+          </div>
+          {% if m.tags|length > 0 %}
+          <div class="proof-slip-tags">
+            {% for t in m.tags %}
+            <span class="sort-pill"># {{ t }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </article>
+        {% endfor %}
+      {% else %}
+        <p class="sheet-lead">便笺夹里暂空。</p>
+      {% endif %}
+    </div>
+  </main>
+
+  <div class="sheet-colophon"><span class="chop-mark">知</span>© {{ _site_name }} · {{ _colophon }}</div>
+  <script src="/js/typeset-ui.js"></script>
+</body>
+</html>

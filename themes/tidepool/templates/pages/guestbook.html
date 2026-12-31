@@ -1,0 +1,36 @@
+{% set _cfg = themeConfig %}
+{% set _custom = site.customConfig %}
+{% set _default_theme = _custom.defaultScheme|default:"light" %}
+{% set _lead = _custom.guestbookLead|default:"对着浅滩的贝壳低声说一句话，潮水会把你的回音带回来。" %}
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-theme="{{ _default_theme }}" data-theme="{{ _default_theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>贝壳回声 · {{ _cfg.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/inner-world.css">
+</head>
+<body class="page-inner page-guestbook">
+  <canvas id="tidepool-canvas" data-mode="ambient" aria-hidden="true"></canvas>
+  <div class="inner-scrim" aria-hidden="true"></div>
+  {% include "partials/header.html" %}
+
+  <main class="inner-stage stage-narrow">
+    <header class="tide-etch">
+      <span class="tide-etch-code">PEARL-SHELL ECHO BASIN</span>
+      <h1 class="tide-etch-title">贝壳回声</h1>
+      <p class="tide-etch-sub">{{ _lead }}</p>
+    </header>
+
+    <section class="pearl-shell-basin" aria-label="留言板">
+      {% include "partials/comment.html" %}
+    </section>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+  {% include "partials/search-modal.html" %}
+  <script src="/js/tidepool-shader.js"></script>
+  <script src="/js/tidepool-app.js"></script>
+</body>
+</html>

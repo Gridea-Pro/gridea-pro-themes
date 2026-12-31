@@ -1,0 +1,86 @@
+<section class="kiln-comment-box" id="kiln-comments" aria-label="留言与回响">
+  <h3 class="kiln-comment-heading">茶汤回响</h3>
+
+  {% set _platform = '' %}
+  {% if commentSetting.commentPlatform %}
+    {% set _platform = commentSetting.commentPlatform|lower %}
+  {% endif %}
+
+  {% if _platform == 'waline' and commentSetting.serverURLs and commentSetting.serverURLs %}
+    <div id="waline"></div>
+    <script type="module">
+      import { init } from '{{ commentSetting.serverURLs|escapejs }}/waline.js';
+      const walineRoot = document.getElementById('waline');
+      if (walineRoot) {
+        const walineInstance = init({
+          el: '#waline',
+          serverURL: '{{ commentSetting.serverURLs|escapejs }}',
+          dark: 'html[data-theme="dark"]',
+          lang: 'zh-CN',
+          pageview: true,
+          locale: { placeholder: '轻叩茶盏，留下一句回响…' }
+        });
+        const mo = new MutationObserver(() => {
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          walineRoot.setAttribute('data-theme', isDark ? 'dark' : 'light');
+          if (walineInstance && typeof walineInstance.update === 'function') {
+            walineInstance.update({ dark: isDark });
+          }
+        });
+        mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      }
+    </script>
+
+  {% elif _platform == 'twikoo' and commentSetting.envId and commentSetting.envId %}
+    <div id="twikoo"></div>
+    <script>
+      (function () {
+        if (window.twikoo && typeof window.twikoo.init === 'function') {
+          window.twikoo.init({
+            envId: '{{ commentSetting.envId|escapejs }}',
+            el: '#twikoo',
+            lang: 'zh-CN'
+          });
+        }
+      })();
+    </script>
+
+  {% elif _platform == 'giscus' and commentSetting.repo and commentSetting.repo %}
+    <div id="giscus-container"></div>
+    <script>
+      (function () {
+        const container = document.getElementById('giscus-container');
+        if (!container) return;
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const s = document.createElement('script');
+        s.src = 'https://giscus.app/client.js';
+        s.setAttribute('data-repo', '{{ commentSetting.repo|escapejs }}');
+        s.setAttribute('data-repo-id', '{{ commentSetting.repoId|default:""|escapejs }}');
+        s.setAttribute('data-category', '{{ commentSetting.category|default:""|escapejs }}');
+        s.setAttribute('data-category-id', '{{ commentSetting.categoryId|default:""|escapejs }}');
+        s.setAttribute('data-mapping', '{{ commentSetting.mapping|default:"pathname"|escapejs }}');
+        s.setAttribute('data-theme', isDark ? 'dark_dimmed' : 'light');
+        s.setAttribute('data-lang', 'zh-CN');
+        s.crossOrigin = 'anonymous';
+        s.async = true;
+        container.appendChild(s);
+
+        const mo = new MutationObserver(() => {
+          const frame = document.querySelector('iframe.giscus-frame');
+          if (!frame || !frame.contentWindow) return;
+          const darkNow = document.documentElement.getAttribute('data-theme') === 'dark';
+          frame.contentWindow.postMessage(
+            { giscus: { setConfig: { theme: darkNow ? 'dark_dimmed' : 'light' } } },
+            'https://giscus.app'
+          );
+        });
+        mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      })();
+    </script>
+
+  {% else %}
+    <div class="kiln-comment-hint">
+      评论尚未接入。可在 Gridea Pro 后台配置 <strong>Waline v3</strong>、<strong>Twikoo</strong> 或 <strong>Giscus</strong> 参数后自动开启茶汤回响（已完整适配天青素宣与窑夜烧杉双色模式）。
+    </div>
+  {% endif %}
+</section>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ site.customConfig.defaultMode|default:"light" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>四象分类 · {{ site.siteName }}</title>
+  <link rel="stylesheet" href="{{ site.domain|default:"" }}/css/orrery.css">
+</head>
+<body class="inner-body" data-default-mode="{{ site.customConfig.defaultMode|default:"light" }}">
+  <div class="almanac-shell">
+    <main class="almanac-frame">
+      <span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span>
+      {% include "partials/header.html" %}
+
+      <div class="plate-header">
+        <div class="plate-kicker">CARDINAL ARMILLARY ARCS · 分类</div>
+        <h1 class="plate-title">四象浑仪弧</h1>
+        <p class="plate-desc">四道拱立于暖灯之上的黄铜浑仪弧，分别对应春分、夏至、秋分、冬至四象限。</p>
+      </div>
+
+            <section class="armillary-quadrants" aria-label="分类象限">
+        {% if categories %}
+          {% for c in categories %}
+                        <a class="quadrant-panel" href="{{ c.link }}">
+              <svg class="quadrant-arc" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <circle cx="110" cy="110" r="96" stroke="currentColor" stroke-width="2"></circle>
+                <circle cx="110" cy="110" r="74" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5"></circle>
+                <line x1="14" y1="110" x2="110" y2="110" stroke="currentColor" stroke-width="1"></line>
+                <line x1="110" y1="14" x2="110" y2="110" stroke="currentColor" stroke-width="1"></line>
+              </svg>
+              <div class="quadrant-season">{% cycle "春分 · 000°" "夏至 · 090°" "秋分 · 180°" "冬至 · 270°" %}</div>
+              <h2 class="quadrant-name">{{ c.name }}</h2>
+              <div class="quadrant-count">收录 {{ c.count|default:0 }} 篇星历</div>
+            </a>
+          {% endfor %}
+        {% else %}
+          <p style="text-align:center;color:var(--ink-muted);padding:32px 0;grid-column:1/-1;">尚未划定分类象限。</p>
+        {% endif %}
+      </section>
+
+      <div class="colophon-line">
+        <span>{{ site.siteName }} · 四象分类</span>
+        <a href="/">← 返回浑天仪主台</a>
+      </div>
+    </main>
+  </div>
+
+  {% include "partials/manual.html" %}
+  <script src="{{ site.domain|default:"" }}/js/orrery-ui.js"></script>
+</body>
+</html>

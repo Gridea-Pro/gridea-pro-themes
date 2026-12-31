@@ -1,0 +1,41 @@
+{% set _cfg = themeConfig %}
+{% set _custom = site.customConfig %}
+{% set _default_theme = _custom.defaultScheme|default:"light" %}
+{% set _tags = tags %}
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-theme="{{ _default_theme }}" data-theme="{{ _default_theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>贝石标签 · {{ _cfg.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/inner-world.css">
+</head>
+<body class="page-inner page-tags">
+  <canvas id="tidepool-canvas" data-mode="ambient" aria-hidden="true"></canvas>
+  <div class="inner-scrim" aria-hidden="true"></div>
+  {% include "partials/header.html" %}
+
+  <main class="inner-stage">
+    <header class="tide-etch">
+      <span class="tide-etch-code">PEBBLE TAXONOMY</span>
+      <h1 class="tide-etch-title">贝石标签</h1>
+      <p class="tide-etch-sub">散落于浅沙与焦散光影间的 {{ _tags|length }} 枚湿润卵石与贝壳印记。</p>
+    </header>
+
+    <section class="pebble-scatter" aria-label="卵石标签">
+      {% for t in _tags %}
+      <a class="wet-pebble-tag peb-{{ forloop.Counter0 % 3 }}" href="{{ t.link|default:"/tags/" }}">
+        <span>{{ t.name|default:"" }}</span>
+        <span class="peb-count">{{ t.count|default:0 }}</span>
+      </a>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+  {% include "partials/search-modal.html" %}
+  <script src="/js/tidepool-shader.js"></script>
+  <script src="/js/tidepool-app.js"></script>
+</body>
+</html>

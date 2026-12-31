@@ -1,0 +1,37 @@
+{% set pageTitle = "海拔层带" %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="bm-inner">
+  {% include "partials/header.html" %}
+  <main class="bm-wrap">
+    <header class="bm-instrument-header">
+      <p class="bm-eyebrow">ALTITUDE BANDS · 海拔层带分类</p>
+      <h1 class="bm-page-title">海拔层带选择器</h1>
+      <p class="bm-page-sub">从海平面至急流层，按大气高度划分主题。</p>
+    </header>
+
+
+    <section class="bm-altitude-grid" aria-label="海拔分类列表">
+      {% for c in categories %}
+                <a class="bm-alt-card" href="{{ c.link }}">
+          <div>
+            <span class="bm-alt-code">{% cycle "ALT-01 · SEA LEVEL" "ALT-02 · CLOUD DECK" "ALT-03 · STRATOSPHERE" "ALT-04 · JET STREAM" %}</span>
+            <h2 class="bm-alt-name">{{ c.name }}</h2>
+            <p class="bm-alt-desc">{{ c.description|default:"观测层带记录汇总。" }}</p>
+          </div>
+          <span class="bm-alt-meta">{% cycle "0 – 800 m · 1013 hPa" "800 – 3,500 m · 795 hPa" "3,500 – 12,000 m · 410 hPa" "12,000+ m · 194 hPa" %} · {{ c.count }} 篇报文</span>
+        </a>
+      {% endfor %}
+    </section>
+  </main>
+
+  <footer class="bm-colophon">
+    <span>{{ site.footerInfo }}</span>
+    <a href="/">← 返回控制台</a>
+  </footer>
+  <script src="/js/barometer-inner.js"></script>
+</body>
+</html>

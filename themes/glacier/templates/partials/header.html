@@ -1,0 +1,121 @@
+<canvas id="glacier-canvas" aria-hidden="true"></canvas>
+
+{% if not isHome %}
+<a class="gl-return-dot" href="/" aria-label="返回冰芯主剖面" title="返回冰芯主剖面">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.5"></circle>
+    <path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke-width="1.5" stroke-linecap="round"></path>
+  </svg>
+</a>
+{% endif %}
+
+<div class="gl-corner-tools">
+  <button type="button" class="gl-icon-btn" data-glacier-search aria-label="检索冰层记录" title="检索冰层记录">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="11" cy="11" r="6.5"></circle>
+      <path d="M16 16l4.2 4.2"></path>
+    </svg>
+  </button>
+  <button type="button" class="gl-icon-btn" data-glacier-theme-toggle aria-label="切换极昼极夜" title="切换极昼极夜">
+    <svg class="gl-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.2 14.4A8.5 8.5 0 1 1 9.6 3.8a6.8 6.8 0 0 0 10.6 10.6z"></path>
+    </svg>
+    <svg class="gl-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.2"></circle>
+      <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path>
+    </svg>
+  </button>
+</div>
+
+<div class="gl-corner-dot-wrap">
+  <button type="button" class="gl-dot-btn" data-glacier-blueprint aria-label="展开冰芯蓝图索引" title="展开冰芯蓝图索引">
+    <span class="gl-dot-core"></span>
+  </button>
+</div>
+
+<div id="glacier-blueprint" class="gl-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="冰芯蓝图索引">
+  <div class="gl-sheet">
+    <div class="gl-sheet-head">
+      <div>
+        <div class="gl-sheet-kicker">{{ site.customConfig.coreCode|default:"CORE № 010 · 78°N" }}</div>
+        <h2 class="gl-sheet-title">{{ theme_config.siteName|default:"知予札记" }}</h2>
+        <p class="gl-sheet-sub">{{ site.customConfig.siteSubtitle|default:"极地冰芯与磨砂玻璃地层档案" }}</p>
+      </div>
+      <button type="button" class="gl-close-btn" data-glacier-close="glacier-blueprint" aria-label="关闭">✕</button>
+    </div>
+
+    <div class="gl-blueprint-grid">
+      <a class="gl-bp-link" href="/">
+        <span class="gl-bp-name">冰芯主剖面</span>
+        <span class="gl-bp-meta">CORE</span>
+      </a>
+      <a class="gl-bp-link" href="/{{ theme_config.postPath|default:"post" }}/">
+        <span class="gl-bp-name">全部文章</span>
+        <span class="gl-bp-meta">SPECIMENS</span>
+      </a>
+      <a class="gl-bp-link" href="/archives/">
+        <span class="gl-bp-name">地层归档</span>
+        <span class="gl-bp-meta">BEDROCK</span>
+      </a>
+      <a class="gl-bp-link" href="/memos/">
+        <span class="gl-bp-name">采样随记</span>
+        <span class="gl-bp-meta">VIALS</span>
+      </a>
+      <a class="gl-bp-link" href="/categories/">
+        <span class="gl-bp-name">四时冰架</span>
+        <span class="gl-bp-meta">SHELVES</span>
+      </a>
+      <a class="gl-bp-link" href="/tags/">
+        <span class="gl-bp-name">雪花标签</span>
+        <span class="gl-bp-meta">CRYSTALS</span>
+      </a>
+      <a class="gl-bp-link" href="/links/">
+        <span class="gl-bp-name">远方石冢</span>
+        <span class="gl-bp-meta">CAIRNS</span>
+      </a>
+      <a class="gl-bp-link" href="/about/">
+        <span class="gl-bp-name">黄铜铭牌</span>
+        <span class="gl-bp-meta">ABOUT</span>
+      </a>
+      <a class="gl-bp-link" href="/guestbook/">
+        <span class="gl-bp-name">融水冰隙</span>
+        <span class="gl-bp-meta">GUESTBOOK</span>
+      </a>
+      {% if theme_config.feedEnabled %}
+      <a class="gl-bp-link" href="/feed.xml">
+        <span class="gl-bp-name">订阅源</span>
+        <span class="gl-bp-meta">RSS</span>
+      </a>
+      {% endif %}
+    </div>
+
+    <div class="gl-bp-foot">
+      <span>{{ site.customConfig.icp|default:"静默保存 · 极地光散射档案" }}</span>
+      <div class="gl-bp-actions">
+        <button type="button" class="gl-chip-btn" data-glacier-search>检索记录</button>
+        <button type="button" class="gl-chip-btn" data-glacier-theme-toggle>极昼 / 极夜</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="glacier-search" class="gl-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="检索冰层记录">
+  <div class="gl-sheet">
+    <div class="gl-sheet-head">
+      <div>
+        <div class="gl-sheet-kicker">STRATUM INDEX</div>
+        <h2 class="gl-sheet-title">检索冰层记录</h2>
+        <p class="gl-sheet-sub">按标题、摘要或标签筛选封存的琥珀气泡</p>
+      </div>
+      <button type="button" class="gl-close-btn" data-glacier-close="glacier-search" aria-label="关闭">✕</button>
+    </div>
+    <div class="gl-search-input-wrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5" stroke-width="1.6"></circle>
+        <path d="M16 16l4.2 4.2" stroke-width="1.6" stroke-linecap="round"></path>
+      </svg>
+      <input type="search" class="gl-search-input" placeholder="输入关键词以探查冰层…" aria-label="输入关键词">
+    </div>
+    <div class="gl-search-results"></div>
+  </div>
+</div>

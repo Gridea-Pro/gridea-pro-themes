@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>卷轴归档 · {{ site.site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="is-darkroom-inner">
+  {% include "partials/header.html" %}
+  <main class="dr-page dr-page-narrow">
+    <span class="dr-stamp">TIMER DRUM LEDGER</span>
+    <h1 class="dr-heading">卷轴年表</h1>
+    <p class="dr-subtitle">依显影年份编排的底片罐总账。</p>
+
+    {% for year, year_posts in posts|group_by:"year" %}
+    <section class="archive-year-block" aria-label="{{ year }} 年档案">
+      <h2 class="archive-year">
+        <span>{{ year }}</span>
+        <span class="archive-count">{{ year_posts|length }} 帧曝光</span>
+      </h2>
+      {% for post in year_posts %}
+      <a class="archive-row" href="{{ post.link }}">
+        <span class="archive-date">{{ post.dateFormat }}</span>
+        <span class="archive-title">{{ post.title }}</span>
+        <span class="archive-roll">ROLL {{ forloop.Counter|stringformat:"%02d" }}</span>
+      </a>
+      {% endfor %}
+    </section>
+    {% endfor %}
+  </main>
+  <script src="/js/main.js"></script>
+</body>
+</html>

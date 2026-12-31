@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ site.defaultMode|default:"dark" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ post.title }} · {{ site.kilnTitle|default:site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="kiln-inner-body">
+  <div id="kiln-kintsugi-progress" class="kiln-kintsugi-progress" aria-hidden="true"></div>
+  {% include "partials/header.html" %}
+
+  <div class="kiln-folio-frame">
+    <article class="kiln-folio">
+      <header class="kiln-post-head">
+        <div class="kiln-post-meta">
+          <span>{{ post.dateFormat|default:"" }}</span>
+          {% if post.categories|length > 0 %}
+            <a class="kiln-post-cat" href="{{ post.categories.0.link|default:"/categories/" }}">{{ post.categories.0.name }}</a>
+          {% endif %}
+          {% if post.stats.text %}
+            <span>{{ post.stats.text }}</span>
+          {% endif %}
+        </div>
+        <h1 class="kiln-post-title">{{ post.title }}</h1>
+      </header>
+
+      <div class="kiln-prose">
+        {{ post.content|safe }}
+      </div>
+
+      {% if post.tags|length > 0 %}
+      <div class="kiln-post-tags">
+        {% for t in post.tags %}
+          <a href="{{ t.link|default:"/tags/" }}"># {{ t.name }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <div class="kiln-post-comment-wrap">
+        {% include "partials/comment.html" %}
+      </div>
+
+      <div class="kiln-back-whisper" style="max-width:var(--prose-width);margin-left:auto;margin-right:auto;display:flex;justify-content:space-between;">
+        <a href="/{{ theme_config.postPath|default:"post" }}/">← 返回釉片标本板</a>
+        <a href="/">回到茶碗案台</a>
+      </div>
+    </article>
+  </div>
+
+  <script src="/js/kiln-app.js"></script>
+</body>
+</html>

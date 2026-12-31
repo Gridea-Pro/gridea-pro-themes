@@ -1,0 +1,131 @@
+{%- set h_site_name = site.siteName|default:"知予札记" -%}
+{%- set h_domain = site.domain|default:"" -%}
+{%- set h_is_home = is_home|default:false -%}
+{%- set h_posts = site.posts -%}
+{%- set h_curator = site.customConfig.curatorName|default:"陈知予 · Chloe" -%}
+
+{%- if not h_is_home -%}
+<div class="herb-float-chrome" role="navigation" aria-label="标本室快捷控件">
+  <div class="herb-chrome-group">
+    <a class="herb-seal-btn" href="{{ h_domain }}/" title="返回标本台" aria-label="返回标本台">
+      <span class="herb-seal-mark" aria-hidden="true">标</span>
+    </a>
+    <button type="button" class="herb-icon-btn" data-blueprint-toggle title="标本室索引蓝图" aria-label="标本室索引蓝图">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="0.5"></rect>
+        <rect x="14" y="3" width="7" height="7" rx="0.5"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="0.5"></rect>
+        <rect x="14" y="14" width="7" height="7" rx="0.5"></rect>
+      </svg>
+    </button>
+  </div>
+  <div class="herb-chrome-group">
+    <button type="button" class="herb-icon-btn" data-search-open title="检索标本" aria-label="检索标本">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+      </svg>
+    </button>
+    <button type="button" class="herb-icon-btn" data-theme-toggle title="切换明暗" aria-label="切换明暗模式">
+      <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"></path>
+      </svg>
+      <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2"></circle>
+        <line x1="12" y1="2.5" x2="12" y2="5.2"></line>
+        <line x1="12" y1="18.8" x2="12" y2="21.5"></line>
+        <line x1="2.5" y1="12" x2="5.2" y2="12"></line>
+        <line x1="18.8" y1="12" x2="21.5" y2="12"></line>
+        <line x1="5.3" y1="5.3" x2="7.2" y2="7.2"></line>
+        <line x1="16.8" y1="16.8" x2="18.7" y2="18.7"></line>
+        <line x1="16.8" y1="7.2" x2="18.7" y2="5.3"></line>
+        <line x1="5.3" y1="18.7" x2="7.2" y2="16.8"></line>
+      </svg>
+    </button>
+    <button type="button" class="herb-icon-btn herb-mobile-only" data-mobile-menu title="展开目录" aria-label="展开目录">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<nav id="herb-mobile-drawer" class="herb-mobile-drawer" hidden aria-label="移动端索引">
+  <a href="{{ h_domain }}/">标本台</a>
+  <a href="{{ h_domain }}/{{ theme_config.postPath|default:"post" }}/">全部标本</a>
+  <a href="{{ h_domain }}/archives/">火漆归档</a>
+  <a href="{{ h_domain }}/categories/">抽屉分类</a>
+  <a href="{{ h_domain }}/tags/">叶脉标签</a>
+  <a href="{{ h_domain }}/memos/">种子随记</a>
+  <a href="{{ h_domain }}/links/">邮票友链</a>
+  <a href="{{ h_domain }}/about/">馆长签条</a>
+  <a href="{{ h_domain }}/guestbook/">采集登记</a>
+</nav>
+{%- endif -%}
+
+<!-- Blueprint Index Overlay (Space hold or corner seed dot) -->
+<div id="herb-blueprint" class="herb-blueprint" hidden role="dialog" aria-modal="true" aria-label="标本室索引蓝图">
+  <div class="herb-blueprint-sheet">
+    <div class="herb-bp-head">
+      <div>
+        <h2 class="herb-bp-title">{{ h_site_name }} · 索引蓝图</h2>
+        <div class="herb-bp-latin">Herbarium Index · {{ h_curator }}</div>
+      </div>
+      <button type="button" class="herb-bp-close" data-blueprint-close aria-label="关闭蓝图">收起</button>
+    </div>
+    <div class="herb-bp-grid">
+      <div class="herb-bp-col">
+        <h3>Table Fixtures · 桌面器物</h3>
+        <ul class="herb-bp-list">
+          <li><a href="{{ h_domain }}/"><span>俯视标本台</span><span class="herb-bp-meta">INDEX</span></a></li>
+          <li><a href="{{ h_domain }}/{{ theme_config.postPath|default:"post" }}/"><span>全部标本卷页</span><span class="herb-bp-meta">FOLIO</span></a></li>
+          <li><a href="{{ h_domain }}/archives/"><span>干花火漆年印 · 归档</span><span class="herb-bp-meta">ARCHIVES</span></a></li>
+          <li><a href="{{ h_domain }}/categories/"><span>木质抽屉标签 · 分类</span><span class="herb-bp-meta">CATEGORIES</span></a></li>
+          <li><a href="{{ h_domain }}/tags/"><span>黄铜放大镜 · 标签脉络</span><span class="herb-bp-meta">TAGS</span></a></li>
+          <li><a href="{{ h_domain }}/memos/"><span>亚麻种子袋 · 碎念</span><span class="herb-bp-meta">MEMOS</span></a></li>
+          <li><a href="{{ h_domain }}/links/"><span>压花邮票贴片 · 友链</span><span class="herb-bp-meta">LINKS</span></a></li>
+          <li><a href="{{ h_domain }}/about/"><span>馆长棉纸签条 · 关于</span><span class="herb-bp-meta">ABOUT</span></a></li>
+          <li><a href="{{ h_domain }}/guestbook/"><span>野外采集登记簿 · 留言</span><span class="herb-bp-meta">GUESTBOOK</span></a></li>
+        </ul>
+      </div>
+      <div class="herb-bp-col">
+        <h3>Specimens · 近期压制标本</h3>
+        <ul class="herb-bp-list">
+          {%- for p in h_posts|slice:":8" -%}
+          <li>
+            <a href="{{ p.link }}">
+              <span>{{ p.title }}</span>
+              <span class="herb-bp-meta">{{ p.dateFormat|default:"" }}</span>
+            </a>
+          </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Local Instant Search Dialog -->
+<div id="herb-search-dialog" class="herb-search-dialog" hidden role="dialog" aria-modal="true" aria-label="检索标本">
+  <div class="herb-search-box">
+    <div class="herb-search-top">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+      </svg>
+      <input id="herb-search-input" type="search" placeholder="输入标题或关键词检索标本…" autocomplete="off" />
+      <button type="button" class="herb-bp-close" data-search-close aria-label="关闭检索">关闭</button>
+    </div>
+    <div id="herb-search-results" class="herb-search-results">
+      {%- for p in h_posts -%}
+      <a class="herb-search-item" href="{{ p.link }}" data-search-text="{{ p.title }} {{ p.abstract|default:"" }}">
+        <span>{{ p.title }}</span>
+        <span class="herb-bp-meta">{{ p.dateFormat|default:"" }}</span>
+      </a>
+      {%- endfor -%}
+      <div id="herb-search-empty" class="herb-search-empty" hidden>未找到匹配的标本记录。</div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ post.title }} · {{ site.site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="is-darkroom-inner">
+  {% include "partials/header.html" %}
+
+  <div class="exposure-rail" aria-hidden="true">
+    <div class="exposure-rail-fill" data-exposure-bar></div>
+  </div>
+  <span class="exposure-rail-label" data-exposure-label aria-hidden="true">f/5.6 · 00s</span>
+
+  <main class="dr-page dr-page-narrow">
+    <article class="print-article">
+      <header class="print-header">
+        <span class="dr-stamp">SILVER GELATIN PRINT</span>
+        <h1 class="dr-heading">{{ post.title }}</h1>
+        <div class="print-meta-row">
+          <span>{{ post.dateFormat }}</span>
+          {% if post.stats and post.stats.text %}
+          <span>{{ post.stats.text }}</span>
+          {% endif %}
+          {% if post.category %}
+          <span>{{ post.category.name }}</span>
+          {% endif %}
+        </div>
+      </header>
+
+      {% if post.feature %}
+      <figure class="print-cover">
+        <img src="{{ post.feature }}" alt="{{ post.title }}" />
+      </figure>
+      {% endif %}
+
+      <div class="prose">
+        {{ post.content|safe }}
+      </div>
+
+      {% if post.tags and post.tags|length > 0 %}
+      <div class="print-tags" aria-label="药水标签">
+        {% for tag in post.tags %}
+        <a class="tag-chip" href="{{ tag.link }}"># {{ tag.name }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </article>
+
+    {% include "partials/comment.html" %}
+  </main>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{% set pageTitle = tag.name %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="bm-inner">
+  {% include "partials/header.html" %}
+  <main class="bm-wrap">
+    <header class="bm-instrument-header">
+      <p class="bm-eyebrow">COMPASS BEARING · 标签筛选</p>
+      <h1 class="bm-page-title"># {{ tag.name }}</h1>
+      <p class="bm-page-sub">该方位共锁定 {{ posts|length }} 篇观测报文。</p>
+    </header>
+
+    <section class="bm-dispatch-board">
+      {% for p in posts %}
+      <a class="bm-dispatch-row" href="{{ p.link }}">
+        <span class="bm-hpa">1013.2 hPa</span>
+        <span class="bm-bearing">{{ tag.name }}</span>
+        <div>
+          <h2 class="bm-row-title">{{ p.title }}</h2>
+          <p class="bm-row-desc">{{ p.description|default:"" }}</p>
+        </div>
+        <span class="bm-row-date">{{ p.dateFormat }}</span>
+      </a>
+      {% endfor %}
+    </section>
+  </main>
+
+  <footer class="bm-colophon">
+    <span>{{ site.footerInfo }}</span>
+    <a href="/tags/">← 返回风玫瑰图谱</a>
+  </footer>
+  <script src="/js/barometer-inner.js"></script>
+</body>
+</html>

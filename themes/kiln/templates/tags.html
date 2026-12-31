@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ site.defaultMode|default:"dark" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>釉色试片 · {{ site.kilnTitle|default:site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="kiln-inner-body">
+  {% include "partials/header.html" %}
+
+  <main class="kiln-page">
+    <header class="kiln-page-head">
+      <p class="kiln-kicker">GLAZE TEST TILES · 木印</p>
+      <h1 class="kiln-title">釉色试片矩阵</h1>
+      <p class="kiln-subtitle">青釉、灰釉、铁釉与米黄开片的细微窑变，按标签枚数陈列于试片架上。</p>
+    </header>
+
+    <section class="kiln-tile-grid" aria-label="标签试片">
+      {% if tags|length > 0 %}
+        {% for t in tags %}
+        <a class="kiln-glaze-tile" data-glaze="{{ forloop.Counter0 % 4 }}" href="{{ t.link }}">
+          <span class="kiln-glaze-tile-code">GLZ-{{ forloop.Counter|stringformat:"%02d" }}</span>
+          <span class="kiln-glaze-tile-name">{{ t.name }}</span>
+          <span class="kiln-glaze-tile-count">{{ t.count|default:0 }} 片</span>
+        </a>
+        {% endfor %}
+      {% else %}
+        <p style="color:var(--ink-muted);">暂无釉色试片。</p>
+      {% endif %}
+    </section>
+
+    <div class="kiln-back-whisper">
+      <a href="/">← 返回三维茶碗</a>
+      <span>·</span>
+      <a href="/categories/">窑室层架</a>
+    </div>
+  </main>
+
+  <script src="/js/kiln-app.js"></script>
+</body>
+</html>

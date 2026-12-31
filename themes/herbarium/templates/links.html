@@ -1,0 +1,44 @@
+{%- set site_name = site.siteName|default:"知予札记" -%}
+{%- set domain = site.domain|default:"" -%}
+{%- set default_theme = site.customConfig.defaultAppearance|default:"light" -%}
+{%- set link_list = friends|default:links -%}
+{%- set is_home = false -%}
+<!doctype html>
+<html lang="zh-CN" data-default-theme="{{ default_theme }}" data-theme="{{ default_theme }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>邮票友链 · {{ site_name }}</title>
+  <link rel="stylesheet" href="{{ domain }}/styles/main.css" />
+</head>
+<body class="herb-inner">
+  {% include "partials/header.html" %}
+
+  <main class="herb-page">
+    <div class="herb-eyebrow">Botanical Exchange Sheets · 交换名录</div>
+    <h1 class="herb-title">邮票友链</h1>
+    <p class="herb-subtitle">以压花邮票贴片的形式记录往来交换文字与光景的同行者。</p>
+
+    <section class="herb-stamp-grid" aria-label="友链交换列表">
+      {%- for l in link_list -%}
+      <a class="herb-stamp-card" href="{{ l.siteLink }}" target="_blank" rel="noopener noreferrer">
+        <div class="herb-stamp-emblem" aria-hidden="true">{{ l.siteName.0 }}</div>
+        <div>
+          <div class="herb-stamp-name">{{ l.siteName }}</div>
+          {%- if l.description -%}
+          <div class="herb-stamp-desc">{{ l.description }}</div>
+          {%- endif -%}
+        </div>
+      </a>
+      {%- endfor -%}
+    </section>
+
+    <div class="herb-colophon-mark">
+      <a href="{{ domain }}/">← 返回俯视标本台</a>
+    </div>
+  </main>
+
+  <script src="{{ domain }}/js/herbarium-specimens.js"></script>
+  <script src="{{ domain }}/js/herbarium-app.js"></script>
+</body>
+</html>

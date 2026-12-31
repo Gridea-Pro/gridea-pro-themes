@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="is-home" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.siteName|default:"知予札记" }} · 雨夜月台</title>
+  <meta name="description" content="{{ site.siteDescription|default:"雨夜地下铁月台与 Solari 机械翻牌时刻表" }}">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="is-home">
+  <div id="platform-canvas-wrap" aria-label="雨夜地下铁月台三维场景"></div>
+
+  <div id="platform-fallback" class="platform-fallback" hidden>
+    <div class="fallback-sign">
+      <h1>{{ site.siteName|default:"知予札记" }}</h1>
+      <p>{{ site.customConfig.stationNameEn|default:"ZHIYU STATION" }} · {{ site.customConfig.stationCode|default:"ZY-08" }}</p>
+    </div>
+  </div>
+
+  <div id="platform-hover-pill" class="platform-hover-pill" aria-hidden="true"></div>
+
+  <button type="button" id="platform-sound-toggle" class="sound-toggle-btn" aria-pressed="false" aria-label="切换机械翻牌音效" title="机械翻牌音效（默认静音）">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 5 6 9H2v6h4l5 4V5Z"></path>
+      <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+    </svg>
+  </button>
+
+  <button type="button" class="signal-dot-btn" data-map-toggle aria-label="展开站点路线图" title="站点路线图">
+    <span class="signal-dot-core" aria-hidden="true"></span>
+  </button>
+
+  {% include "partials/station-map.html" %}
+
+  <script>
+    window.__PLATFORM_DATA__ = {
+      blogUrl: "/{{ theme_config.postPath|default:"post" }}/",
+      stationName: "{{ site.siteName|default:"知予站"|escapejs }}",
+      stationNameEn: "{{ site.customConfig.stationNameEn|default:"ZHIYU STATION"|escapejs }}",
+      stationCode: "{{ site.customConfig.stationCode|default:"ZY-08"|escapejs }}",
+      lineLabel: "{{ site.customConfig.lineLabel|default:"1 号线 · 琥珀线"|escapejs }}",
+      enableRain: {% if site.customConfig.enableRain == false %}false{% else %}true{% endif %},
+      posts: [
+        {% for p in posts %}{% if forloop.Counter <= 5 %}
+        {
+          code: "L1-0{{ forloop.Counter }}",
+          title: "{{ p.title|escapejs }}",
+          fullDate: "{{ p.dateFormat|default:p.date|escapejs }}",
+          date: "{{ p.dateFormat|default:p.date|escapejs }}".slice(-5),
+          url: "{{ p.link|default:"/post/"|escapejs }}"
+        }{% if not forloop.Last and forloop.Counter < 5 %},{% endif %}
+        {% endif %}{% endfor %}
+      ],
+      links: [
+        {% for lk in links %}{% if forloop.Counter <= 3 %}
+        {
+          name: "{{ lk.siteName|escapejs }}",
+          desc: "{{ lk.description|escapejs }}",
+          color: "{% if forloop.Counter == 1 %}#c97e24{% elif forloop.Counter == 2 %}#386890{% else %}#b44c3c{% endif %}"
+        }{% if not forloop.Last and forloop.Counter < 3 %},{% endif %}
+        {% endif %}{% endfor %}
+      ],
+      years: [
+        {% for a in archives %}{% if forloop.Counter <= 3 %}
+        "{{ a.Year|default:"2026"|escapejs }}"{% if not forloop.Last and forloop.Counter < 3 %},{% endif %}
+        {% endif %}{% endfor %}
+      ]
+    };
+  </script>
+  <script>
+    if (window.__PLATFORM_DATA__ && (!window.__PLATFORM_DATA__.years || !window.__PLATFORM_DATA__.years.length)) {
+      var yrs = [];
+      (window.__PLATFORM_DATA__.posts || []).forEach(function (p) {
+        var m = String(p.fullDate || p.date || '').match(/\d{4}/);
+        if (m && yrs.indexOf(m[0]) === -1) yrs.push(m[0]);
+      });
+      window.__PLATFORM_DATA__.years = yrs.length ? yrs.slice(0, 3) : ['2026', '2025', '2024'];
+    }
+  </script>
+  <script src="/js/vendor/three.min.js"></script>
+  <script src="/js/platform-scene.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{% set is_home = false %}
+{% set _site_name = site.siteName|default:"知予札记" %}
+{% set _scheme = site.customConfig.defaultScheme|default:"light" %}
+{% set _subtitle = site.customConfig.blogSubtitle|default:"铅字落盘，慢读慢印" %}
+{% set _loc = site.customConfig.pressLocation|default:"新加坡 · 北纬 1.35°" %}
+{% set _colophon = site.customConfig.footerColophon|default:"活字排印 · 手工校样" %}
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ _scheme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>铸铁私印 · 关于 · {{ _site_name }}</title>
+  <link rel="stylesheet" href="/css/typeset.css">
+</head>
+<body class="is-inner">
+  {% include 'partials/header.html' %}
+
+  <main class="press-sheet press-sheet--prose">
+    <header class="sheet-header">
+      <span class="sheet-kicker">PRINTER'S MARK &amp; COLOPHON</span>
+      <h1 class="sheet-title">关于此印坊</h1>
+      <p class="sheet-lead">{{ _subtitle }}</p>
+    </header>
+
+    <div class="prose-body">
+      {% if page.content %}
+        {{ page.content|safe }}
+      {% else %}
+        <p>这里是 <strong>{{ _site_name }}</strong>。在数字信息飞快翻页的时代，仍愿意把值得留下的念头铸成铅字，一枚一枚落进胡桃木活字盘里，滚上油墨，校出温热的棉纸样张。</p>
+        <p>每一篇长文都会留在中央校样盘，短笺夹在边角的盖章便笺里。如果你刚好经过，欢迎在留言簿里签下印记。</p>
+      {% endif %}
+    </div>
+
+    <div class="spec-plate" aria-label="排版架规格铭牌">
+      <div class="spec-row"><span class="spec-k">PRINTER / 司印</span><span class="spec-v">陈知予 (Chloe)</span></div>
+      <div class="spec-row"><span class="spec-k">TYPE CASE / 字盘</span><span class="spec-v">胡桃木加利福尼亚字架</span></div>
+      <div class="spec-row"><span class="spec-k">ENGINE / 排版内核</span><span class="spec-v">Gridea Pro · Jinja2</span></div>
+      <div class="spec-row"><span class="spec-k">LOCATION / 坐标</span><span class="spec-v">{{ _loc }}</span></div>
+    </div>
+  </main>
+
+  <div class="sheet-colophon"><span class="chop-mark">知</span>© {{ _site_name }} · {{ _colophon }}</div>
+  <script src="/js/typeset-ui.js"></script>
+</body>
+</html>

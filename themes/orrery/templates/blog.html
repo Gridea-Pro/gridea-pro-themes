@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ site.customConfig.defaultMode|default:"light" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星历账册 · {{ site.siteName }}</title>
+  <link rel="stylesheet" href="{{ site.domain|default:"" }}/css/orrery.css">
+</head>
+<body class="inner-body" data-default-mode="{{ site.customConfig.defaultMode|default:"light" }}">
+  <div class="almanac-shell">
+    <main class="almanac-frame">
+      <span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span>
+      {% include "partials/header.html" %}
+
+      <div class="plate-header">
+        <div class="plate-kicker">EPHEMERIS LEDGER · J2000.0</div>
+        <h1 class="plate-title">星历账册</h1>
+        <p class="plate-desc">每一篇长文皆为一颗绕日运行的象牙玻璃星珠，以下依赤经、倾角与轨道半径逐一登载。</p>
+      </div>
+
+      <section aria-label="文章星历列表">
+        <div class="ephemeris-head">
+          <span>珠</span>
+          <span>赤经 / 轨道</span>
+          <span>篇目与题要</span>
+          <span>象限</span>
+          <span style="text-align:right">纪日</span>
+        </div>
+
+        {% if posts %}
+          {% for p in posts %}
+                              <a class="ephemeris-row" href="{{ p.link }}">
+            <span class="ivory-node" aria-hidden="true"></span>
+            <span class="eph-coord">{{ forloop.Counter|stringformat:"%03d" }}° · r1.55</span>
+            <span>
+              <span class="eph-title">{{ p.title }}</span>
+              {% if p.abstract %}
+              <span class="eph-excerpt">{{ p.abstract|striptags|truncatechars:72 }}</span>
+              {% elif p.description %}
+              <span class="eph-excerpt">{{ p.description|striptags|truncatechars:72 }}</span>
+              {% endif %}
+            </span>
+            <span class="eph-cat">{% if p.categories %}{{ p.categories.0.name }}{% else %}杂记{% endif %}</span>
+            <span class="eph-date">{{ p.dateFormat|default:"" }}</span>
+          </a>
+          {% endfor %}
+        {% else %}
+          <p style="text-align:center;color:var(--ink-muted);padding:40px 0;">星历账册暂未录入篇目。</p>
+        {% endif %}
+      </section>
+
+      {% if pagination %}
+        <nav class="pagination-bar" aria-label="账册翻页">
+          {% if pagination.prev %}<a href="{{ pagination.prev }}">← 上一卷</a>{% endif %}
+          {% if pagination.next %}<a href="{{ pagination.next }}">下一卷 →</a>{% endif %}
+        </nav>
+      {% endif %}
+
+      <div class="colophon-line">
+        <span>{{ site.siteName }} · 星历账册</span>
+        <a href="/">← 返回浑天仪主台</a>
+      </div>
+    </main>
+  </div>
+
+  {% include "partials/manual.html" %}
+  <script src="{{ site.domain|default:"" }}/js/orrery-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{% set _cfg = themeConfig %}
+{% set _custom = site.customConfig %}
+{% set _default_theme = _custom.defaultScheme|default:"light" %}
+{% set _posts = posts %}
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-theme="{{ _default_theme }}" data-theme="{{ _default_theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>退潮年轮 · {{ _cfg.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/inner-world.css">
+</head>
+<body class="page-inner page-archives">
+  <canvas id="tidepool-canvas" data-mode="ambient" aria-hidden="true"></canvas>
+  <div class="inner-scrim" aria-hidden="true"></div>
+  {% include "partials/header.html" %}
+
+  <main class="inner-stage">
+    <header class="tide-etch">
+      <span class="tide-etch-code">1.2m · TIDE-LINE RINGS</span>
+      <h1 class="tide-etch-title">退潮年轮</h1>
+      <p class="tide-etch-sub">{{ _posts|length }} 枚海玻璃依年份刻入同心潮阶石环之中。</p>
+    </header>
+
+    <section class="tide-rings-map" aria-label="退潮岩环归档">
+      {% for _yr, yr_posts in _posts|group_by:"year" %}
+          <div class="contour-shelf shelf-{% cycle "0" "1" %}">
+            <div class="contour-year-ring">
+              <span class="contour-year-num">{{ _yr }}</span>
+              <span class="contour-year-depth">-{% cycle "0.4" "1.2" "2.0" "2.8" %}m 潮阶</span>
+            </div>
+            <ul class="contour-entries">
+              {% for p in yr_posts %}
+              <li class="contour-entry">
+                <a href="{{ p.link|default:"#" }}">
+                  <span class="contour-entry-date">{{ p.dateFormat|default:"" }}</span>
+                  <span class="contour-entry-title">{{ p.title|default:"无题札记" }}</span>
+                </a>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+      {% endfor %}
+      {% if ns.cur_year != '' %}
+        </ul></div>
+      {% endif %}
+    </section>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+  {% include "partials/search-modal.html" %}
+  <script src="/js/tidepool-shader.js"></script>
+  <script src="/js/tidepool-app.js"></script>
+</body>
+</html>

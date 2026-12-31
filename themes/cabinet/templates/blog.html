@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-theme="{{ site.customConfig.defaultMode|default:"light" }}">
+<head>
+  {% set page_title = '文章总览' %}
+  {% include "partials/head.html" %}
+</head>
+<body class="cabinet-inner">
+  {% include "partials/header.html" %}
+
+  <main class="cabinet-main">
+    <header class="drawer-plate">
+      <span class="brass-label-plaque">CAB-01 · SPECIMEN DRAWER</span>
+      <h1 class="drawer-title">中央绿呢标本抽屉</h1>
+      <p class="drawer-subtitle">{{ site.customConfig.tagline|default:"全部馆藏文章，以铜钉固定在绒布衬底上，按入柜顺序陈列。" }}</p>
+    </header>
+
+    <section class="felt-drawer" aria-label="文章标本列表">
+      <div class="drawer-pull-decor" aria-hidden="true"></div>
+      <div class="specimen-grid">
+        {% for post in posts %}
+        <a class="specimen-card" href="{{ post.link }}">
+          <div class="specimen-meta">
+            <span>NO.{{ forloop.Counter|stringformat:"%02d" }}</span>
+            <span>{{ post.dateFormat }}</span>
+          </div>
+          <h2 class="specimen-card-title">{{ post.title }}</h2>
+          <p class="specimen-card-excerpt">{{ post.description|default:"" }}</p>
+          <div class="specimen-card-foot">
+            <span>{% if post.categories and post.categories|length > 0 %}{{ post.categories.0.name }}{% else %}馆藏随笔{% endif %}</span>
+            <span>
+              {% if post.tags %}
+                {% for tag in post.tags|slice:":2" %}
+                  <span class="brass-tag-chip">#{{ tag.name }}</span>
+                {% endfor %}
+              {% endif %}
+            </span>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+
+      {% if pagination and (pagination.prev or pagination.next) %}
+      <nav class="cabinet-pagination" aria-label="抽屉翻页">
+        {% if pagination.prev %}
+        <a class="brass-btn" href="{{ pagination.prev }}">上一抽屉</a>
+        {% endif %}
+        {% if pagination.next %}
+        <a class="brass-btn" href="{{ pagination.next }}">下一抽屉</a>
+        {% endif %}
+      </nav>
+      {% endif %}
+    </section>
+  </main>
+
+  {% include "partials/overlays.html" %}
+  <script src="{{ site.domain|default:"" }}/js/cabinet-ui.js"></script>
+</body>
+</html>

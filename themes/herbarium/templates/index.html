@@ -1,0 +1,81 @@
+{%- set site_name = site.siteName|default:"知予札记" -%}
+{%- set domain = site.domain|default:"" -%}
+{%- set curator = site.customConfig.curatorName|default:"陈知予 · Chloe" -%}
+{%- set archive_year = site.customConfig.archiveYear|default:"2026" -%}
+{%- set default_theme = site.customConfig.defaultAppearance|default:"light" -%}
+{%- set show_bp_dot = site.customConfig.showBlueprintDot|default:true -%}
+{%- set home_posts = posts|default:site.posts -%}
+{%- set is_home = true -%}
+<!doctype html>
+<html lang="zh-CN" data-default-theme="{{ default_theme }}" data-theme="{{ default_theme }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ site_name }}</title>
+  <meta name="description" content="{{ site.siteDescription|default:"俯视压制植物标本台与棉纸档案库" }}" />
+  <link rel="stylesheet" href="{{ domain }}/styles/main.css" />
+</head>
+<body class="herb-home">
+  <!-- Zero website skeleton: NO navbar, NO footer, NO cards, NO visible menu text -->
+  <canvas id="herbarium-canvas" aria-label="{{ site_name }} 俯视植物标本台"></canvas>
+
+  <!-- Subtle hover catalog slip -->
+  <div id="herb-tooltip" class="herb-tooltip" aria-hidden="true">
+    <div class="herb-tooltip-title"></div>
+    <div class="herb-tooltip-sub"></div>
+  </div>
+
+  <!-- Screen-reader accessible mirror of table fixtures -->
+  <nav class="sr-only" aria-label="标本台对象导航">
+    <a href="{{ domain }}/{{ theme_config.postPath|default:"post" }}/">全部标本</a>
+    <a href="{{ domain }}/archives/">干花火漆年印归档</a>
+    <a href="{{ domain }}/categories/">木质标本抽屉分类</a>
+    <a href="{{ domain }}/tags/">黄铜放大镜标签</a>
+    <a href="{{ domain }}/memos/">亚麻种子袋随记</a>
+    <a href="{{ domain }}/links/">压花邮票友链</a>
+    <a href="{{ domain }}/about/">馆长棉纸签条关于</a>
+    <a href="{{ domain }}/guestbook/">野外采集登记簿留言</a>
+  </nav>
+
+  {%- if show_bp_dot -%}
+  <button type="button" class="herb-seed-dot" data-blueprint-toggle title="标本室索引蓝图" aria-label="打开标本室索引蓝图"></button>
+  {%- endif -%}
+
+  {% include "partials/header.html" %}
+
+  <script>
+    window.__HERBARIUM_DATA__ = {
+      siteName: {{ site_name|to_json|safe }},
+      curatorName: {{ curator|to_json|safe }},
+      archiveYear: {{ archive_year|to_json|safe }},
+      urls: {
+        blog: "{{ domain }}/{{ theme_config.postPath|default:"post" }}/",
+        archives: "{{ domain }}/archives/",
+        categories: "{{ domain }}/categories/",
+        tags: "{{ domain }}/tags/",
+        memos: "{{ domain }}/memos/",
+        links: "{{ domain }}/links/",
+        about: "{{ domain }}/about/",
+        guestbook: "{{ domain }}/guestbook/"
+      },
+      posts: [
+        {%- for p in home_posts|slice:":6" -%}
+        {
+          title: {{ p.title|to_json|safe }},
+          url: {{ p.link|to_json|safe }},
+          date: {{ p.dateFormat|default:""|to_json|safe }},
+          tags: [
+            {%- if p.tags -%}
+              {%- for t in p.tags -%}{{ t.name|to_json|safe }}{%- if not forloop.Last -%},{%- endif -%}{%- endfor -%}
+            {%- endif -%}
+          ]
+        }{%- if not forloop.Last -%},{%- endif -%}
+        {%- endfor -%}
+      ]
+    };
+  </script>
+  <script src="{{ domain }}/js/herbarium-specimens.js"></script>
+  <script src="{{ domain }}/js/herbarium-canvas.js"></script>
+  <script src="{{ domain }}/js/herbarium-app.js"></script>
+</body>
+</html>

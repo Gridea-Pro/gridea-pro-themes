@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-scheme="{{ site.customConfig.defaultScheme|default:"light" }}" data-shader-motion="true">
+<head>
+  {% include "partials/head.html" %}
+  <title>地层归档 · {{ theme_config.siteName|default:"知予札记" }}</title>
+</head>
+<body class="glacier-inner">
+  {% include "partials/header.html" with isHome=False %}
+
+  <main class="gl-chamber">
+    <header class="gl-chamber-head">
+      <div class="gl-chamber-kicker">BASAL BEDROCK · ARCHIVES</div>
+      <h1 class="gl-chamber-title">地层归档</h1>
+      <p class="gl-chamber-lead">自表层粒雪逐年压实至基底基岩的时间沉积剖面。</p>
+    </header>
+
+    <section class="gl-glass-panel">
+      {% for archive in archives %}
+      <div class="gl-strata-year">
+        <div class="gl-strata-year-head">
+          <span class="gl-strata-year-num">{{ archive.Year }}</span>
+          <span class="gl-strata-year-meta">{{ archive.Posts|length }} 枚气泡</span>
+        </div>
+        {% for post in archive.Posts %}
+        <a class="gl-archive-row" href="{{ post.link }}">
+          <span class="gl-archive-date">{{ post.dateFormat }}</span>
+          <span class="gl-archive-title">{{ post.title }}</span>
+        </a>
+        {% endfor %}
+      </div>
+      {% empty %}
+      <p class="gl-search-empty">基底基岩暂未检出年轮记录。</p>
+      {% endfor %}
+    </section>
+  </main>
+
+  <script src="/js/glacier-shader.js"></script>
+  <script src="/js/glacier-ui.js"></script>
+</body>
+</html>

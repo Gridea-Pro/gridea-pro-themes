@@ -1,0 +1,35 @@
+{% set is_home = false %}
+{% set _site_name = site.siteName|default:"知予札记" %}
+{% set _scheme = site.customConfig.defaultScheme|default:"light" %}
+{% set _colophon = site.customConfig.footerColophon|default:"活字排印 · 手工校样" %}
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ _scheme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>棉纸校样 · 留言板 · {{ _site_name }}</title>
+  <link rel="stylesheet" href="/css/typeset.css">
+</head>
+<body class="is-inner">
+  {% include 'partials/header.html' %}
+
+  <main class="press-sheet press-sheet--prose">
+    <header class="sheet-header">
+      <span class="sheet-kicker">OPEN PRESS-PROOF LEDGER · GUESTBOOK</span>
+      <h1 class="sheet-title">棉纸校样簿</h1>
+      <p class="sheet-lead">铺在滚筒旁的空白棉纸，来客可随意落墨留言。</p>
+    </header>
+
+    {% if page.content %}
+    <div class="prose-body" style="margin-bottom:24px;">
+      {{ page.content|safe }}
+    </div>
+    {% endif %}
+
+    {% include 'partials/comment.html' %}
+  </main>
+
+  <div class="sheet-colophon"><span class="chop-mark">知</span>© {{ _site_name }} · {{ _colophon }}</div>
+  <script src="/js/typeset-ui.js"></script>
+</body>
+</html>

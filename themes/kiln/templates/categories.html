@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ site.defaultMode|default:"dark" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>窑室层架 · {{ site.kilnTitle|default:site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="kiln-inner-body">
+  {% include "partials/header.html" %}
+
+
+  <main class="kiln-page">
+    <header class="kiln-page-head">
+      <p class="kiln-kicker">FIRING CHAMBERS · 窑室</p>
+      <h1 class="kiln-title">窑室层架</h1>
+      <p class="kiln-subtitle">素烧、釉烧、开片、窖藏——四道火候，将文章安放于各自的窑室之中。</p>
+    </header>
+
+    <section class="kiln-shelves" aria-label="分类层架">
+      {% if categories|length > 0 %}
+        {% for c in categories %}
+        <a class="kiln-shelf" href="{{ c.link }}">
+          <div class="kiln-shelf-chamber">
+            <span class="kiln-shelf-stage">{% cycle "素烧 · 800°C" "釉烧 · 1280°C" "开片 · 缓冷" "窖藏 · 久置" %}</span>
+            <h2 class="kiln-shelf-name">{{ c.name }}</h2>
+          </div>
+          <div>
+            <p class="kiln-shelf-desc" style="margin:0;">{{ c.description|default:_notes[forloop.Counter0 % 4] }}</p>
+            <span class="kiln-shelf-count">架藏 {{ c.count|default:0 }} 器</span>
+          </div>
+        </a>
+        {% endfor %}
+      {% else %}
+        <p style="color:var(--ink-muted);">窑室层架暂空。</p>
+      {% endif %}
+    </section>
+
+    <div class="kiln-back-whisper">
+      <a href="/">← 返回三维茶碗</a>
+      <span>·</span>
+      <a href="/tags/">釉色试片矩阵</a>
+    </div>
+  </main>
+
+  <script src="/js/kiln-app.js"></script>
+</body>
+</html>

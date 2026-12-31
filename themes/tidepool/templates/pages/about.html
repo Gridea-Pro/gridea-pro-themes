@@ -1,0 +1,53 @@
+{% set _cfg = themeConfig %}
+{% set _custom = site.customConfig %}
+{% set _default_theme = _custom.defaultScheme|default:"light" %}
+{% set _bio = _custom.aboutBio|default:"在退潮后的岩池边记录文字、代码与光影。每一枚沉底的海玻璃，都是一段被海水打磨过的念头。" %}
+{% set _seal = _custom.aboutSeal|default:"潮" %}
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-theme="{{ _default_theme }}" data-theme="{{ _default_theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>礁石碑铭 · {{ _cfg.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/inner-world.css">
+</head>
+<body class="page-inner page-about">
+  <canvas id="tidepool-canvas" data-mode="ambient" aria-hidden="true"></canvas>
+  <div class="inner-scrim" aria-hidden="true"></div>
+  {% include "partials/header.html" %}
+
+  <main class="inner-stage stage-narrow">
+    <header class="tide-etch">
+      <span class="tide-etch-code">COASTAL ROCK STELE</span>
+      <h1 class="tide-etch-title">礁石碑铭</h1>
+    </header>
+
+    <article class="tidal-stele">
+      <div class="stele-seal-wrap">
+        <div class="tablet-seal" aria-hidden="true">{{ _seal }}</div>
+        <h2 class="sheet-title" style="margin:16px 0 0;">{{ _cfg.siteName|default:"知予札记" }}</h2>
+      </div>
+
+      <div class="salt-prose">
+        <p>{{ _bio }}</p>
+        <p>{{ _cfg.siteDescription|default:"陈知予 (Chloe) 的独立写作与代码观测站。" }}</p>
+        <h2>观测坐标</h2>
+        <p>本站使用 <strong>潮汐 Tidepool</strong> 零骨架海岸岩池主题渲染，以原生 WebGL GLSL 焦散着色器模拟日光与月潮之下的水面光影。</p>
+        {% if _custom.socialGithub or _custom.socialEmail %}
+        <h2>联络方式</h2>
+        <ul>
+          {% if _custom.socialGithub %}<li>GitHub：<a href="{{ _custom.socialGithub }}" target="_blank" rel="noopener noreferrer">{{ _custom.socialGithub }}</a></li>{% endif %}
+          {% if _custom.socialEmail %}<li>邮箱：<a href="mailto:{{ _custom.socialEmail }}">{{ _custom.socialEmail }}</a></li>{% endif %}
+        </ul>
+        {% endif %}
+      </div>
+    </article>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+  {% include "partials/search-modal.html" %}
+  <script src="/js/tidepool-shader.js"></script>
+  <script src="/js/tidepool-app.js"></script>
+</body>
+</html>
