@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
 {% include "partials/header.html" %}
 <div class="pk-mast">
-  <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+  <h1>{{ site.siteName|default:"知予札记" }}</h1>
   <div class="pk-tagline">POHUTUKAWA · 朱砂橙与海风蓝的温柔日志</div>
 </div>
 <div class="pk-wrap">
   <div class="pk-main">
     {% for post in posts|slice:":3" %}
     <div class="pk-post">
-      <div class="pk-meta-top"><span class="pk-cat">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span> · {{ post.dateFormat }}</div>
+      <div class="pk-meta-top"><span class="pk-cat">{{ post.categories.0.name|default:"随笔" }}</span> · {{ post.dateFormat }}</div>
       <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
       <img src="{{ post.feature }}" alt="{{ post.title }}">
       <p>{{ post.abstract }}</p>
@@ -37,7 +37,7 @@
   </div>
 </div>
 <footer class="pk-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Pohutukawa by Elmastudio · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · Pohutukawa by Elmastudio · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>

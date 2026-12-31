@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
@@ -13,7 +13,7 @@
     <aside class="hm-cell-left">
       <div class="hm-rail-card"><h3>频道导航</h3>{% for cat in categories|slice:":6" %}<div style="margin-bottom:6px;"><a href="{{ cat.link }}">{{ cat.name }}</a></div>{% endfor %}</div>
       <div class="hm-rail-card"><h3>精选标签</h3>{% for tag in tags|slice:":10" %}<a class="hm-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
-      <div class="hm-rail-card"><h3>友情链接</h3>{% for lk in links|slice:":4" %}<div style="margin-bottom:5px;font-size:12.5px;"><a href="{% if lk.siteLink %}{{ lk.siteLink }}{% else %}{{ lk.url }}{% endif %}">{% if lk.siteName %}{{ lk.siteName }}{% else %}{{ lk.name }}{% endif %}</a></div>{% endfor %}</div>
+      <div class="hm-rail-card"><h3>友情链接</h3>{% for lk in links|slice:":4" %}<div style="margin-bottom:5px;font-size:12.5px;"><a href="{{ lk.siteLink|default:lk.url }}">{{ lk.siteName|default:lk.name }}</a></div>{% endfor %}</div>
     </aside>
     <main class="hm-cell-right">
       {% for post in posts|slice:":1" %}
@@ -50,7 +50,7 @@
   </div>
 </div>
 <footer class="hm-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Hueman by nikeo (Press Customizr) · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · Hueman by nikeo (Press Customizr) · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>

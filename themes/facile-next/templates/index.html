@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
 {% include "partials/header.html" %}
 <main class="fc-wrap">
-  <details class="fc-banner" open><summary>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · 简明刊</summary><p>{% if theme_config and theme_config.siteDescription %}{{ theme_config.siteDescription }}{% else %}{{ "干净、直接、保留阅读节奏的个人博客。" }}{% endif %}</p></details>
+  <details class="fc-banner" open><summary>{{ site.siteName|default:"知予札记" }} · 简明刊</summary><p>{{ site.siteDescription|default:"干净、直接、保留阅读节奏的个人博客。" }}</p></details>
   {% for post in posts|slice:":4" %}
   <article class="fc-row">
-    <section class="fc-txt"><span class="fc-cat">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span><h2><a href="{{ post.link }}">{{ post.title }}</a></h2><p>{{ post.abstract }}</p><small class="fc-meta">{{ post.dateFormat }} · {{ post.stats.text }}</small></section>
+    <section class="fc-txt"><span class="fc-cat">{{ post.categories.0.name|default:"随笔" }}</span><h2><a href="{{ post.link }}">{{ post.title }}</a></h2><p>{{ post.abstract }}</p><small class="fc-meta">{{ post.dateFormat }} · {{ post.stats.text }}</small></section>
     <figure style="margin:0;"><img src="{{ post.feature }}" alt="{{ post.title }}"></figure>
   </article>
   {% endfor %}
 </main>
 <footer class="fc-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Facile Next by changbin1997 · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · Facile Next by changbin1997 · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>

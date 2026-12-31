@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
 {% include "partials/header.html" %}
 <section class="bz-hero">
-  <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+  <h1>{{ site.siteName|default:"知予札记" }}</h1>
   <p>轻盈明亮的现代独立博客 · 记录文字与日常</p>
 </section>
 <div class="bz-wrap">
@@ -28,12 +28,12 @@
     </main>
     <aside class="bz-cell-side">
       <div class="bz-box"><h3>随记动态</h3>{% for m in memos|slice:":3" %}<div class="bz-meta" style="margin-bottom:6px;">{{ m.content }}</div>{% endfor %}</div>
-      <div class="bz-box"><h3>友情链接</h3>{% for lk in links|slice:":4" %}<div style="margin-bottom:5px;font-size:13px;"><a href="{% if lk.siteLink %}{{ lk.siteLink }}{% else %}{{ lk.url }}{% endif %}">{% if lk.siteName %}{{ lk.siteName }}{% else %}{{ lk.name }}{% endif %}</a></div>{% endfor %}</div>
+      <div class="bz-box"><h3>友情链接</h3>{% for lk in links|slice:":4" %}<div style="margin-bottom:5px;font-size:13px;"><a href="{{ lk.siteLink|default:lk.url }}">{{ lk.siteName|default:lk.name }}</a></div>{% endfor %}</div>
     </aside>
   </div>
 </div>
 <footer class="bz-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Buzz by RuBee group (Pollora) · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · Buzz by RuBee group (Pollora) · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>

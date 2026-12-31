@@ -3,32 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
 {% include "partials/header.html" %}
 <div class="jw-sheet">
   <div class="jw-banner">
-    <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+    <h1>{{ site.siteName|default:"知予札记" }}</h1>
     <p>复古纸面框式小刊 · 慢读与随记档案</p>
   </div>
   <article class="jw-post">
-    <div class="jw-pdate">{{ posts.0.dateFormat }} · {% if posts.0.categories %}{{ posts.0.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</div>
+    <div class="jw-pdate">{{ posts.0.dateFormat }} · {{ posts.0.categories.0.name|default:"随笔" }}</div>
     <h2><a href="{{ posts.0.link }}">{{ posts.0.title }}</a></h2>
     <img class="jw-lead-img" src="{{ posts.0.feature }}" alt="{{ posts.0.title }}">
     <p>{{ posts.0.abstract }}</p>
   </article>
   {% for post in posts|slice:"1:3" %}
   <article class="jw-post">
-    <div class="jw-pdate">{{ post.dateFormat }} · {% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</div>
+    <div class="jw-pdate">{{ post.dateFormat }} · {{ post.categories.0.name|default:"随笔" }}</div>
     <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
     <p>{{ post.abstract }}</p>
   </article>
   {% endfor %}
 </div>
 <footer class="jw-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · JeremysWorld by nicelylit · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · JeremysWorld by nicelylit · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>
