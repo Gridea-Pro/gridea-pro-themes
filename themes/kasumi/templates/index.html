@@ -3,32 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
 {% include "partials/header.html" %}
 <section class="ks-stage">
-  <blockquote class="ks-q">✦ <strong>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</strong> — 把闪闪发光的细碎日常好好收进纸页。</blockquote>
-  {% macro render_row(row) %}
+  <blockquote class="ks-q">✦ <strong>{{ site.siteName|default:"知予札记" }}</strong> — 把闪闪发光的细碎日常好好收进纸页。</blockquote>
+
   <div class="ks-pair">
-    {% for post in row %}
+    {% for post in posts|slice:"0:2" %}
     <figure class="ks-cardk">
       <img src="{{ post.feature }}" alt="{{ post.title }}">
       <figcaption>
-        <time>{{ post.dateFormat }} · {% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</time>
+        <time>{{ post.dateFormat }} · {{ post.categories.0.name|default:"随笔" }}</time>
         <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
         <p>{{ post.abstract }}</p>
       </figcaption>
     </figure>
     {% endfor %}
   </div>
-  {% endmacro %}
-  {{ render_row(posts|slice:"0:2") }}
-  {{ render_row(posts|slice:"2:4") }}
+
+  <div class="ks-pair">
+    {% for post in posts|slice:"2:4" %}
+    <figure class="ks-cardk">
+      <img src="{{ post.feature }}" alt="{{ post.title }}">
+      <figcaption>
+        <time>{{ post.dateFormat }} · {{ post.categories.0.name|default:"随笔" }}</time>
+        <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+        <p>{{ post.abstract }}</p>
+      </figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+
 </section>
 <footer class="ks-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Kasumi by 鼠子Tomoriゞ · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · Kasumi by 鼠子Tomoriゞ · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>

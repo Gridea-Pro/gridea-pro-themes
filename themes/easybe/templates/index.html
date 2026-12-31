@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
@@ -11,17 +11,17 @@
 <div class="eb-eb">
   <ul class="eb-g">
     {% for post in posts|slice:":3" %}
-    <li><img src="{{ post.feature }}" alt="{{ post.title }}"><div><b>{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</b><h4><a href="{{ post.link }}">{{ post.title }}</a></h4><small>{{ post.dateFormat }}</small></div></li>
+    <li><img src="{{ post.feature }}" alt="{{ post.title }}"><div><b>{{ post.categories.0.name|default:"随笔" }}</b><h4><a href="{{ post.link }}">{{ post.title }}</a></h4><small>{{ post.dateFormat }}</small></div></li>
     {% endfor %}
   </ul>
   <ul class="eb-g">
     {% for post in posts|slice:"3:6" %}
-    <li><img src="{{ post.feature }}" alt="{{ post.title }}"><div><b>{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</b><h4><a href="{{ post.link }}">{{ post.title }}</a></h4><small>{{ post.dateFormat }}</small></div></li>
+    <li><img src="{{ post.feature }}" alt="{{ post.title }}"><div><b>{{ post.categories.0.name|default:"随笔" }}</b><h4><a href="{{ post.link }}">{{ post.title }}</a></h4><small>{{ post.dateFormat }}</small></div></li>
     {% endfor %}
   </ul>
 </div>
 <footer class="eb-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · EasyBe by wangyang0210 · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · EasyBe by wangyang0210 · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>

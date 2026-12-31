@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
@@ -17,17 +17,17 @@
     </div>
     <ol class="jo-list">
       {% for post in posts|slice:"2:6" %}
-      <li><span class="jo-chip">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span><a href="{{ post.link }}">{{ post.title }}</a><time>{{ post.dateFormat }}</time></li>
+      <li><span class="jo-chip">{{ post.categories.0.name|default:"随笔" }}</span><a href="{{ post.link }}">{{ post.title }}</a><time>{{ post.dateFormat }}</time></li>
       {% endfor %}
     </ol>
   </div>
   <aside class="jo-side">
     <div class="jo-box"><b>站点公告</b><p>欢迎来到知予札记，记录安静的阅读与思考。</p></div>
-    <div class="jo-box"><b>分类统计</b><ul>{% for cat in categories|slice:":5" %}<li><span>{{ cat.name }}</span><em>{% if cat.count %}{{ cat.count }}{% else %}{{ 2 }}{% endif %}</em></li>{% endfor %}</ul></div>
+    <div class="jo-box"><b>分类统计</b><ul>{% for cat in categories|slice:":5" %}<li><span>{{ cat.name }}</span><em>{{ cat.count|default:2 }}</em></li>{% endfor %}</ul></div>
   </aside>
 </main>
 <footer class="jo-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Joe by 不语 · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · Joe by 不语 · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>

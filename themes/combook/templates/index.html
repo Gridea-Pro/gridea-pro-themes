@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ theme_config.siteName }} — 文档知识库</title>
+  <title>{{ site.siteName }} — 文档知识库</title>
   <link rel="stylesheet" href="/styles/main.css">
   
 </head>
@@ -26,8 +26,8 @@
     </div>
   </aside>
   <div class="cb-stage">
-    <div class="cb-crumb"><span>知识库</span><span>/</span><strong>{{ theme_config.siteName }}</strong></div>
-    {% for post in posts %}{% if loop.first %}
+    <div class="cb-crumb"><span>知识库</span><span>/</span><strong>{{ site.siteName }}</strong></div>
+    {% for post in posts %}{% if forloop.First %}
     <article class="cb-hero-doc">
       <div class="cb-hero-copy">
         <span class="cb-pill">精选文档 · {{ post.dateFormat }}</span>
@@ -42,7 +42,7 @@
     </article>
     {% endif %}{% endfor %}
     <ul class="cb-doc-grid">
-      {% for post in posts %}{% if not loop.first and loop.index <= 7 %}
+      {% for post in posts %}{% if not forloop.First and forloop.Counter <= 7 %}
       <li class="cb-doc-card">
         {% if post.feature %}<div class="cb-card-thumb"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>{% endif %}
         <div class="cb-card-body">
@@ -57,7 +57,7 @@
   <aside class="cb-outline" aria-label="站点概览">
     <div class="cb-outline-box">
       <h3>站点概览</h3>
-      <p>{{ theme_config.siteDescription }}</p>
+      <p>{{ site.siteDescription }}</p>
       <div class="cb-kpi-pair">
         <div><strong>{{ posts|length }}</strong><span>文章</span></div>
         <div><strong>{{ categories|length }}</strong><span>分类</span></div>
@@ -66,7 +66,7 @@
     <div class="cb-outline-box">
       <h3>最近更新</h3>
       <ol class="cb-recent-list">
-        {% for post in posts %}{% if loop.index <= 5 %}
+        {% for post in posts %}{% if forloop.Counter <= 5 %}
         <li><a href="{{ post.link }}">{{ post.title }}</a></li>
         {% endif %}{% endfor %}
       </ol>
@@ -75,7 +75,7 @@
 </section>
 <footer class="site-footer">
   <div class="ftr-inner">
-    <p>{{ theme_config.footerInfo|default:theme_config.siteName }}</p>
+    <p>{{ site.footerInfo|default:site.siteName }}</p>
     <p class="ftr-credit">Theme <strong>ComBook 文档知识库</strong> · Upstream by com-box (MIT) · Ported by <a href="https://chloe-card.vercel.app/" target="_blank" rel="noopener">陈知予 (Chloe)</a></p>
   </div>
 </footer>

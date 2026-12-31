@@ -2,25 +2,25 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <title>{{ theme_config.siteName }}</title>
+  <title>{{ site.siteName }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body class="bf-body">
   {% include "partials/header.html" %}
   <section class="bf-hero" style="background-image: linear-gradient(120deg, rgba(0,130,145,.86), rgba(14,170,210,.78)), url('{{ posts.0.feature }}');">
     <div class="bf-hero-copy">
-      <h1>{{ theme_config.siteName }}</h1>
-      <p>{{ theme_config.siteDescription }}</p>
+      <h1>{{ site.siteName }}</h1>
+      <p>{{ site.siteDescription }}</p>
       <span class="bf-hero-meta">{{ posts|length }} 篇文章 · 晴雨写作与观察</span>
     </div>
   </section>
   <div class="bf-shell">
     <main class="bf-feed">
       {% for post in posts|slice:":4" %}
-      <article class="bf-card {% if loop.index|divisibleby:2 %}bf-rev{% endif %}">
+      <article class="bf-card {% if forloop.Counter|divisibleby:2 %}bf-rev{% endif %}">
         <div class="bf-card-cover"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>
         <div class="bf-card-body">
-          <div class="bf-card-meta"><span>{{ post.dateFormat }}</span> · <span>{% for c in post.categories %}{{ c.name }}{% if not loop.last %} / {% endif %}{% endfor %}</span></div>
+          <div class="bf-card-meta"><span>{{ post.dateFormat }}</span> · <span>{% for c in post.categories %}{{ c.name }}{% if not forloop.Last %} / {% endif %}{% endfor %}</span></div>
           <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
           <p>{{ post.abstract }}</p>
         </div>
@@ -31,7 +31,7 @@
       <div class="bf-profile">
         <div class="bf-avatar">知</div>
         <h3>陈知予 (Chloe)</h3>
-        <p class="bf-bio">{{ theme_config.siteDescription }}</p>
+        <p class="bf-bio">{{ site.siteDescription }}</p>
         <div class="bf-counts">
           <div><b>{{ posts|length }}</b><span>文章</span></div>
           <div><b>{{ tags|length }}</b><span>标签</span></div>
@@ -44,7 +44,7 @@
       </div>
     </aside>
   </div>
-  <footer class="site-footer">© 2026 {{ theme_config.siteName }} · Ported by <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
+  <footer class="site-footer">© 2026 {{ site.siteName }} · Ported by <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
   <script src="/media/scripts/ui.js"></script>
 </body>
 </html>

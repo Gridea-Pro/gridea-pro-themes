@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
 {% include "partials/header.html" %}
 <main class="cn-term">
-  <blockquote class="cn-bio"><strong>~/知予札记</strong> $ cat about.txt<br>{% if theme_config and theme_config.siteDescription %}{{ theme_config.siteDescription }}{% else %}{{ "慢读、纸墨、雨天与独立博客之间安静真诚的往来。" }}{% endif %}</blockquote>
+  <blockquote class="cn-bio"><strong>~/知予札记</strong> $ cat about.txt<br>{{ site.siteDescription|default:"慢读、纸墨、雨天与独立博客之间安静真诚的往来。" }}</blockquote>
   <h2 class="cn-sec">Writing</h2>
   <table class="cn-tbl">
     <tbody>
     {% for post in posts|slice:":8" %}
-      <tr><td><time>{{ post.dateFormat }}</time></td><td><a href="{{ post.link }}">{{ post.title }}</a></td><td><span class="cn-chip">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "note" }}{% endif %}</span></td></tr>
+      <tr><td><time>{{ post.dateFormat }}</time></td><td><a href="{{ post.link }}">{{ post.title }}</a></td><td><span class="cn-chip">{{ post.categories.0.name|default:"note" }}</span></td></tr>
     {% endfor %}
     </tbody>
   </table>
@@ -22,7 +22,7 @@
   <section class="cn-tags">{% for tg in tags|slice:":8" %}<span class="cn-chip">#{{ tg.name }}</span>{% endfor %}</section>
 </main>
 <footer class="cn-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Cactus Next by Seevil · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · Cactus Next by Seevil · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>
