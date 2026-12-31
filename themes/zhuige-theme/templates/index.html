@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
@@ -25,12 +25,12 @@
     </main>
     <aside class="zg-cell-side">
       <div class="zg-sw"><h3>热门话题</h3>{% for tag in tags|slice:":10" %}<a class="zg-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
-      <div class="zg-sw"><h3>友情链接</h3>{% for lk in links|slice:":4" %}<div style="margin-bottom:5px;font-size:13px;"><a href="{% if lk.siteLink %}{{ lk.siteLink }}{% else %}{{ lk.url }}{% endif %}">{% if lk.siteName %}{{ lk.siteName }}{% else %}{{ lk.name }}{% endif %}</a></div>{% endfor %}</div>
+      <div class="zg-sw"><h3>友情链接</h3>{% for lk in links|slice:":4" %}<div style="margin-bottom:5px;font-size:13px;"><a href="{{ lk.siteLink|default:lk.url }}">{{ lk.siteName|default:lk.name }}</a></div>{% endfor %}</div>
     </aside>
   </div>
 </div>
 <footer class="zg-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · ZhuiGe by zhuige-com · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · ZhuiGe by zhuige-com · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>

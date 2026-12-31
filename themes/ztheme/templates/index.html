@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
@@ -13,7 +13,7 @@
     {% for post in posts|slice:":4" %}
     <div class="zt-cardz">
       <div class="zt-ztxt">
-        <div class="zt-zm"><span class="zt-zc">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span><span>{{ post.dateFormat }}</span></div>
+        <div class="zt-zm"><span class="zt-zc">{{ post.categories.0.name|default:"随笔" }}</span><span>{{ post.dateFormat }}</span></div>
         <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
         <p>{{ post.abstract }}</p>
       </div>
@@ -23,19 +23,19 @@
   </div>
   <div class="zt-side">
     <div class="zt-sbox">
-      <div class="zt-st">{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</div>
+      <div class="zt-st">{{ site.siteName|default:"知予札记" }}</div>
       <p>简约而不简单的中文独立写作空间。</p>
     </div>
     <div class="zt-sbox">
       <div class="zt-sh">文章分类</div>
       {% for cat in categories|slice:":6" %}
-      <div class="zt-sc"><span>{{ cat.name }}</span><span>{% if cat.count %}{{ cat.count }}{% else %}{{ 2 }}{% endif %}</span></div>
+      <div class="zt-sc"><span>{{ cat.name }}</span><span>{{ cat.count|default:2 }}</span></div>
       {% endfor %}
     </div>
   </div>
 </div>
 <footer class="zt-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · ztheme by helloxz · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · ztheme by helloxz · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>
