@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ theme_config.siteName }} — 纸页</title>
+  <title>{{ site.siteName }} — 纸页</title>
   <link rel="stylesheet" href="/styles/main.css">
   
 </head>
@@ -13,7 +13,7 @@
 <div class="sp-sheet">
   <div class="sp-grid">
     <div class="sp-primary">
-      {% for post in posts %}{% if loop.index <= 6 %}
+      {% for post in posts %}{% if forloop.Counter <= 6 %}
       <article class="sp-post">
         {% if post.feature %}<div class="sp-thumb"><a href="{{ post.link }}"><img src="{{ post.feature }}" alt="{{ post.title }}"></a></div>{% endif %}
         <div class="sp-body">
@@ -23,12 +23,12 @@
         </div>
       </article>
       {% endif %}{% endfor %}
-      <div class="sp-pagination"><a href="/blog">更多文章 »</a></div>
+      <div class="sp-pagination"><a href="/{{ theme_config.postPath|default:"post" }}/">更多文章 »</a></div>
     </div>
     <aside class="sp-sidebar">
       <section class="sp-widget">
         <h3>关于本站</h3>
-        <p>{{ theme_config.siteDescription }}</p>
+        <p>{{ site.siteDescription }}</p>
       </section>
       <section class="sp-widget">
         <h3>文章分类</h3>
@@ -39,7 +39,7 @@
       <section class="sp-widget">
         <h3>近期更新</h3>
         <ul>
-          {% for post in posts %}{% if loop.index <= 5 %}<li><a href="{{ post.link }}">{{ post.title }}</a></li>{% endif %}{% endfor %}
+          {% for post in posts %}{% if forloop.Counter <= 5 %}<li><a href="{{ post.link }}">{{ post.title }}</a></li>{% endif %}{% endfor %}
         </ul>
       </section>
       <section class="sp-widget">
@@ -51,7 +51,7 @@
 </div>
 <footer class="site-footer">
   <div class="ftr-inner">
-    <p>{{ theme_config.footerInfo|default:theme_config.siteName }}</p>
+    <p>{{ site.footerInfo|default:site.siteName }}</p>
     <p class="ftr-credit">Theme <strong>SimplePrower 纸页</strong> · Upstream by CHN-STUDENT (MIT) · Ported by <a href="https://chloe-card.vercel.app/" target="_blank" rel="noopener">陈知予 (Chloe)</a></p>
   </div>
 </footer>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
@@ -13,7 +13,7 @@
   <figure class="sb-hero">
     <img src="{{ posts.0.feature }}" alt="{{ posts.0.title }}">
     <figcaption class="sb-cap">
-      <div class="sb-kicker">01 · {% if posts.0.categories %}{{ posts.0.categories.0.name }}{% else %}{{ "精选" }}{% endif %}</div>
+      <div class="sb-kicker">01 · {{ posts.0.categories.0.name|default:"精选" }}</div>
       <h1><a href="{{ posts.0.link }}">{{ posts.0.title }}</a></h1>
       <p>{{ posts.0.abstract }}</p>
     </figcaption>
@@ -21,7 +21,7 @@
   <ol class="sb-list">
     {% for post in posts|slice:"1:5" %}
     <li>
-      <span class="sb-num">0{{ loop.index + 1 }}</span>
+      <span class="sb-num">0{{ forloop.Counter + 1 }}</span>
       <div class="sb-txt"><h3><a href="{{ post.link }}">{{ post.title }}</a></h3><p>{{ post.abstract }}</p><div class="sb-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div></div>
       <img class="sb-th" src="{{ post.feature }}" alt="{{ post.title }}">
     </li>
@@ -30,7 +30,7 @@
   {% endif %}
 </div>
 <footer class="sb-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · SimpleBlog by linhaii · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · SimpleBlog by linhaii · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>

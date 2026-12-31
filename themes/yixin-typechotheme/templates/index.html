@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
@@ -11,7 +11,7 @@
 <div class="yx-yx">
   <aside class="yx-prof">
     <img src="{{ posts.0.feature }}" alt="知予札记">
-    <h2>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h2>
+    <h2>{{ site.siteName|default:"知予札记" }}</h2>
     <p>陈知予 (Chloe) 的安静自留地。</p>
     <div class="yx-stats">
       <em><b>{{ posts|length }}</b> 文章</em>
@@ -22,7 +22,7 @@
     <ul>
       {% for post in posts|slice:":4" %}
       <li>
-        <div class="yx-meta"><mark>{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</mark><time>{{ post.dateFormat }}</time></div>
+        <div class="yx-meta"><mark>{{ post.categories.0.name|default:"随笔" }}</mark><time>{{ post.dateFormat }}</time></div>
         <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
         <p>{{ post.abstract }}</p>
       </li>
@@ -31,7 +31,7 @@
   </main>
 </div>
 <footer class="yx-ftr">
-  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · 忆心 Yixin by MiaoMint · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+  © 2026 {{ site.siteName|default:"知予札记" }} · 忆心 Yixin by MiaoMint · 移植与重构：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
 </footer>
 <script src="/scripts/main.js" defer></script>
 </body>
