@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="mn-wrap">
+  <div class="mn-sheet">
+    <div class="mn-mast">
+      <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+      <p>翠绿眉线方纸 · 干净克制的个人阅读室</p>
+    </div>
+    {% for post in posts|slice:"0:4" %}
+    <article class="mn-post">
+      <div class="mn-dt">{{ post.dateFormat }} · {% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</div>
+      <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      <p>{{ post.abstract }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+<footer class="mn-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Minimalist by Yahya SayadArbabi · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

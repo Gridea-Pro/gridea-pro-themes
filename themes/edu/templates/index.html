@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="ed-wrap">
+  <div class="ed-cols">
+    <div class="ed-main">
+      <div class="ed-banner">
+        <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+        <p>个人博客与声音札记 · 绯红编辑部风骨双栏</p>
+      </div>
+      {% for post in posts|slice:"0:3" %}
+      <article class="ed-post">
+        <span class="ed-tag">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p>{{ post.abstract }}</p>
+        <div class="ed-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      </article>
+      {% endfor %}
+    </div>
+    <aside class="ed-side">
+      <div class="ed-pod">
+        <strong>最新声音笔记</strong>
+        <p>在雨天翻开旧笔记本，把这一周读到的好句子录进晚安电台。</p>
+      </div>
+      <div class="ed-sbox">
+        <div class="ed-st">栏目索引</div>
+        {% for cat in categories|slice:":5" %}<a class="ed-sl" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}
+      </div>
+    </aside>
+  </div>
+</div>
+<footer class="ed-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Edu Theme by Eduardo Collado · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

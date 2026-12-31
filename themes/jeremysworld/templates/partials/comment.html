@@ -1,0 +1,219 @@
+{# jeremysworld — 主题化原生评论组件 (Waline v3 / Twikoo / Giscus) #}
+{% set cs = commentSetting %}
+{% set platform = cs.commentPlatform|default:"" | lower %}
+{% set has_waline = platform == "waline" and cs.serverURLs %}
+{% set has_twikoo = platform == "twikoo" and cs.envId %}
+{% set has_giscus = platform == "giscus" and cs.repo %}
+
+<style data-comment-theme="jeremysworld">
+  .jeremysworld-comments,
+  #jeremysworld-waline,
+  #jeremysworld-twikoo,
+  #jeremysworld-giscus {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .jeremysworld-comments {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #cfc8ba;
+    color: #23201b;
+  }
+  .jeremysworld-comments-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 0 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #23201b;
+  }
+  .jeremysworld-comment-hint {
+    padding: 1rem 1.25rem;
+    border-radius: 0px;
+    border: 1px dashed #cfc8ba;
+    background: #e9e6df;
+    color: #666056;
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+  #jeremysworld-waline *, #jeremysworld-twikoo * { box-sizing: border-box; }
+  #jeremysworld-waline {
+    --waline-font-size: 15px;
+    --waline-white: #fffdf9;
+    --waline-light-grey: #666056;
+    --waline-dark-grey: #23201b;
+    --waline-color: #23201b;
+    --waline-bg-color: #fffdf9;
+    --waline-bg-color-light: #e9e6df;
+    --waline-bg-color-hover: #f4eae4;
+    --waline-border-color: #cfc8ba;
+    --waline-theme-color: #7c3f26;
+    --waline-active-color: #7c3f26;
+    --waline-border: 1px solid #cfc8ba;
+  }
+  #jeremysworld-waline .wl-panel {
+    width: 100%;
+    padding: 14px 16px 16px;
+    border-radius: 0px;
+    border: 1px solid #cfc8ba;
+    background: #fffdf9;
+  }
+  #jeremysworld-waline .wl-header {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #cfc8ba;
+  }
+  #jeremysworld-waline .wl-header-item {
+    display: table-cell;
+    width: 33.3333%;
+    vertical-align: top;
+    padding: 0 6px;
+  }
+  #jeremysworld-waline .wl-header-item:first-child { padding-left: 0; }
+  #jeremysworld-waline .wl-header-item:last-child { padding-right: 0; }
+  #jeremysworld-waline .wl-header-item label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0 0 5px;
+    line-height: 1.3;
+    color: #23201b;
+  }
+  #jeremysworld-waline .wl-header input {
+    display: block;
+    width: 100%;
+    height: 36px;
+    line-height: 34px;
+    padding: 0 10px;
+    font-size: 13px;
+    color: #23201b;
+    background: #e9e6df;
+    border: 1px solid #cfc8ba;
+    border-radius: 0px;
+    box-sizing: border-box;
+  }
+  #jeremysworld-waline .wl-editor {
+    display: block;
+    width: 100%;
+    min-height: 82px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #23201b;
+    background: #e9e6df;
+    border: 1px solid #cfc8ba;
+    border-radius: 0px;
+    box-sizing: border-box;
+    margin: 0 0 10px;
+  }
+  #jeremysworld-waline .wl-footer { display: table; width: 100%; margin-top: 4px; }
+  #jeremysworld-waline .wl-actions { display: table-cell; vertical-align: middle; }
+  #jeremysworld-waline .wl-info { display: table-cell; vertical-align: middle; text-align: right; }
+  #jeremysworld-waline .wl-btn.primary {
+    display: inline-block;
+    height: 34px;
+    line-height: 32px;
+    padding: 0 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+    background: #7c3f26;
+    border: 1px solid #7c3f26;
+    border-radius: 0px;
+    vertical-align: middle;
+    text-align: center;
+  }
+  #jeremysworld-waline .wl-card {
+    background: #fffdf9;
+    border-radius: 0px;
+    border-color: #cfc8ba;
+  }
+  #jeremysworld-twikoo .tk-input, #jeremysworld-twikoo .tk-comment {
+    background: #fffdf9;
+    border: 1px solid #cfc8ba;
+    border-radius: 0px;
+    color: #23201b;
+  }
+  #jeremysworld-twikoo .tk-submit.el-button--primary {
+    background: #7c3f26;
+    border-color: #7c3f26;
+    color: #ffffff;
+    border-radius: 0px;
+  }
+  #jeremysworld-giscus { border-radius: 0px; overflow: hidden; }
+  html[data-theme="dark"] .jeremysworld-comments { border-top-color: #3a342c; color: #f2ede4; }
+  html[data-theme="dark"] .jeremysworld-comments-title { color: #f2ede4; }
+  html[data-theme="dark"] .jeremysworld-comment-hint { border-color: #3a342c; background: #181613; color: #a69d8f; }
+  html[data-theme="dark"] #jeremysworld-waline {
+    --waline-white: #221f1b;
+    --waline-light-grey: #a69d8f;
+    --waline-dark-grey: #f2ede4;
+    --waline-color: #f2ede4;
+    --waline-bg-color: #221f1b;
+    --waline-bg-color-light: #181613;
+    --waline-bg-color-hover: #2f221b;
+    --waline-border-color: #3a342c;
+    --waline-theme-color: #d18b6a;
+    --waline-active-color: #d18b6a;
+    --waline-border: 1px solid #3a342c;
+  }
+  html[data-theme="dark"] #jeremysworld-waline .wl-panel,
+  html[data-theme="dark"] #jeremysworld-waline .wl-card {
+    background: #221f1b;
+    border-color: #3a342c;
+  }
+  html[data-theme="dark"] #jeremysworld-waline .wl-header { border-bottom-color: #3a342c; }
+  html[data-theme="dark"] #jeremysworld-waline .wl-header-item label { color: #f2ede4; }
+  html[data-theme="dark"] #jeremysworld-waline .wl-header input,
+  html[data-theme="dark"] #jeremysworld-waline .wl-editor {
+    color: #f2ede4;
+    background: #181613;
+    border-color: #3a342c;
+  }
+  html[data-theme="dark"] #jeremysworld-waline .wl-btn.primary {
+    background: #d18b6a;
+    border-color: #d18b6a;
+    color: #ffffff;
+  }
+</style>
+
+<section class="jeremysworld-comments" id="comments" aria-label="评论区">
+  <h2 class="jeremysworld-comments-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>留言交流</span>
+  </h2>
+  {% if has_waline %}
+  <div id="jeremysworld-waline"></div>
+  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+  <script type="module">
+    import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+    const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+    const inst = init({ el: "#jeremysworld-waline", serverURL: "{{ cs.serverURLs | escapejs }}", path: window.location.pathname, lang: "zh-CN", dark: isDark() });
+    new MutationObserver(() => { if (inst && inst.update) inst.update({ dark: isDark() }); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+  </script>
+  {% elif has_twikoo %}
+  <div id="jeremysworld-twikoo"></div>
+  <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js" defer></script>
+  <script>window.addEventListener("DOMContentLoaded", () => { if (window.twikoo) window.twikoo.init({ envId: "{{ cs.envId | escapejs }}", el: "#jeremysworld-twikoo", path: window.location.pathname, lang: "zh-CN" }); });</script>
+  {% elif has_giscus %}
+  <div id="jeremysworld-giscus"></div>
+  <script>
+    (function () {
+      const s = document.createElement("script");
+      s.src = "https://giscus.app/client.js"; s.async = true; s.crossOrigin = "anonymous";
+      s.setAttribute("data-repo", "{{ cs.repo | escapejs }}");
+      s.setAttribute("data-mapping", "pathname"); s.setAttribute("data-lang", "zh-CN");
+      document.getElementById("jeremysworld-giscus").appendChild(s);
+    })();
+  </script>
+  {% else %}
+  <div class="jeremysworld-comment-hint">尚未配置评论服务。请在 Gridea Pro 后台「评论设置」中填入 Waline、Twikoo 或 Giscus 参数。</div>
+  {% endif %}
+</section>

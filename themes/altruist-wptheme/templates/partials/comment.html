@@ -1,0 +1,74 @@
+{# altruist-wptheme — 主题化原生评论组件 (Waline v3 / Twikoo / Giscus) #}
+{% set cs = commentSetting %}
+{% set platform = cs.commentPlatform|default:"" | lower %}
+{% set has_waline = platform == "waline" and cs.serverURLs %}
+{% set has_twikoo = platform == "twikoo" and cs.envId %}
+{% set has_giscus = platform == "giscus" and cs.repo %}
+
+<style data-comment-theme="altruist-wptheme">
+  .altruist-wptheme-comments, #altruist-wptheme-waline, #altruist-wptheme-twikoo, #altruist-wptheme-giscus { width: 100%; max-width: 100%; box-sizing: border-box; }
+  .altruist-wptheme-comments { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #d5dce6; color: #1f2937; }
+  .altruist-wptheme-comments-title { font-size: 1.1rem; font-weight: 700; margin: 0 0 1rem; display: flex; align-items: center; gap: 0.5rem; color: #1f2937; }
+  .altruist-wptheme-comment-hint { padding: 1rem 1.25rem; border-radius: 4px; border: 1px dashed #d5dce6; background: #f3f5f8; color: #5b6472; font-size: 0.92rem; }
+  #altruist-wptheme-waline *, #altruist-wptheme-twikoo * { box-sizing: border-box; }
+  #altruist-wptheme-waline {
+    --waline-font-size: 15px; --waline-white: #ffffff; --waline-light-grey: #5b6472;
+    --waline-dark-grey: #1f2937; --waline-color: #1f2937; --waline-bg-color: #ffffff;
+    --waline-bg-color-light: #f3f5f8; --waline-bg-color-hover: #e8eff8;
+    --waline-border-color: #d5dce6; --waline-theme-color: #345995; --waline-active-color: #345995;
+    --waline-border: 1px solid #d5dce6;
+  }
+  #altruist-wptheme-waline .wl-panel { width: 100%; padding: 14px 16px 16px; border-radius: 4px; border: 1px solid #d5dce6; background: #ffffff; }
+  #altruist-wptheme-waline .wl-header { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed #d5dce6; }
+  #altruist-wptheme-waline .wl-header-item { display: table-cell; width: 33.3333%; vertical-align: top; padding: 0 6px; }
+  #altruist-wptheme-waline .wl-header-item:first-child { padding-left: 0; }
+  #altruist-wptheme-waline .wl-header-item:last-child { padding-right: 0; }
+  #altruist-wptheme-waline .wl-header-item label { display: block; font-size: 12px; font-weight: 600; margin: 0 0 5px; line-height: 1.3; color: #1f2937; }
+  #altruist-wptheme-waline .wl-header input { display: block; width: 100%; height: 36px; line-height: 34px; padding: 0 10px; font-size: 13px; color: #1f2937; background: #f3f5f8; border: 1px solid #d5dce6; border-radius: 4px; box-sizing: border-box; }
+  #altruist-wptheme-waline .wl-editor { display: block; width: 100%; min-height: 82px; padding: 10px 12px; font-size: 13.5px; line-height: 1.55; color: #1f2937; background: #f3f5f8; border: 1px solid #d5dce6; border-radius: 4px; box-sizing: border-box; margin: 0 0 10px; }
+  #altruist-wptheme-waline .wl-footer { display: table; width: 100%; margin-top: 4px; }
+  #altruist-wptheme-waline .wl-actions { display: table-cell; vertical-align: middle; }
+  #altruist-wptheme-waline .wl-info { display: table-cell; vertical-align: middle; text-align: right; }
+  #altruist-wptheme-waline .wl-btn.primary { display: inline-block; height: 34px; line-height: 32px; padding: 0 20px; font-size: 13px; font-weight: 600; color: #ffffff; background: #345995; border: 1px solid #345995; border-radius: 4px; vertical-align: middle; text-align: center; }
+  #altruist-wptheme-waline .wl-card { background: #ffffff; border-radius: 4px; border-color: #d5dce6; }
+  html[data-theme="dark"] .altruist-wptheme-comments { border-top-color: #2b3647; color: #eaf0f7; }
+  html[data-theme="dark"] .altruist-wptheme-comments-title { color: #eaf0f7; }
+  html[data-theme="dark"] .altruist-wptheme-comment-hint { border-color: #2b3647; background: #0f141c; color: #94a3b8; }
+  html[data-theme="dark"] #altruist-wptheme-waline {
+    --waline-white: #171f2b; --waline-light-grey: #94a3b8; --waline-dark-grey: #eaf0f7;
+    --waline-color: #eaf0f7; --waline-bg-color: #171f2b; --waline-bg-color-light: #0f141c;
+    --waline-bg-color-hover: #172b47; --waline-border-color: #2b3647;
+    --waline-theme-color: #7db0f2; --waline-active-color: #7db0f2; --waline-border: 1px solid #2b3647;
+  }
+  html[data-theme="dark"] #altruist-wptheme-waline .wl-panel, html[data-theme="dark"] #altruist-wptheme-waline .wl-card { background: #171f2b; border-color: #2b3647; }
+  html[data-theme="dark"] #altruist-wptheme-waline .wl-header { border-bottom-color: #2b3647; }
+  html[data-theme="dark"] #altruist-wptheme-waline .wl-header-item label { color: #eaf0f7; }
+  html[data-theme="dark"] #altruist-wptheme-waline .wl-header input, html[data-theme="dark"] #altruist-wptheme-waline .wl-editor { color: #eaf0f7; background: #0f141c; border-color: #2b3647; }
+  html[data-theme="dark"] #altruist-wptheme-waline .wl-btn.primary { background: #7db0f2; border-color: #7db0f2; color: #0c192b; }
+</style>
+
+<section class="altruist-wptheme-comments" id="comments" aria-label="评论区">
+  <h2 class="altruist-wptheme-comments-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>留言交流</span>
+  </h2>
+  {% if has_waline %}
+  <div id="altruist-wptheme-waline"></div>
+  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+  <script type="module">
+    import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+    const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+    const inst = init({ el: "#altruist-wptheme-waline", serverURL: "{{ cs.serverURLs | escapejs }}", path: window.location.pathname, lang: "zh-CN", dark: isDark() });
+    new MutationObserver(() => { if (inst && inst.update) inst.update({ dark: isDark() }); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+  </script>
+  {% elif has_twikoo %}
+  <div id="altruist-wptheme-twikoo"></div>
+  <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js" defer></script>
+  <script>window.addEventListener("DOMContentLoaded", () => { if (window.twikoo) window.twikoo.init({ envId: "{{ cs.envId | escapejs }}", el: "#altruist-wptheme-twikoo", path: window.location.pathname, lang: "zh-CN" }); });</script>
+  {% elif has_giscus %}
+  <div id="altruist-wptheme-giscus"></div>
+  <script>(function(){const s=document.createElement("script");s.src="https://giscus.app/client.js";s.async=true;s.crossOrigin="anonymous";s.setAttribute("data-repo","{{ cs.repo | escapejs }}");s.setAttribute("data-mapping","pathname");s.setAttribute("data-lang","zh-CN");document.getElementById("altruist-wptheme-giscus").appendChild(s);})();</script>
+  {% else %}
+  <div class="altruist-wptheme-comment-hint">尚未配置评论服务。请在 Gridea Pro 后台「评论设置」中填入 Waline、Twikoo 或 Giscus 参数。</div>
+  {% endif %}
+</section>

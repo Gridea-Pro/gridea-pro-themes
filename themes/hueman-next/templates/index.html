@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="hm-wrap">
+  <div class="hm-tbl">
+    <aside class="hm-cell-left">
+      <div class="hm-rail-card"><h3>频道导航</h3>{% for cat in categories|slice:":6" %}<div style="margin-bottom:6px;"><a href="{{ cat.link }}">{{ cat.name }}</a></div>{% endfor %}</div>
+      <div class="hm-rail-card"><h3>精选标签</h3>{% for tag in tags|slice:":10" %}<a class="hm-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+      <div class="hm-rail-card"><h3>友情链接</h3>{% for lk in links|slice:":4" %}<div style="margin-bottom:5px;font-size:12.5px;"><a href="{% if lk.siteLink %}{{ lk.siteLink }}{% else %}{{ lk.url }}{% endif %}">{% if lk.siteName %}{{ lk.siteName }}{% else %}{{ lk.name }}{% endif %}</a></div>{% endfor %}</div>
+    </aside>
+    <main class="hm-cell-right">
+      {% for post in posts|slice:":1" %}
+      <article class="hm-feat">
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+        <div class="hm-feat-body">
+          <div class="hm-meta">头条 · {{ post.dateFormat }}</div>
+          <h2 style="margin:0 0 6px;font-size:20px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+          <p style="margin:0;">{{ post.abstract }}</p>
+        </div>
+      </article>
+      {% endfor %}
+      <div class="hm-pair">
+        <div class="hm-pair-cell">
+          {% for post in posts|slice:"1:3" %}
+          <article class="hm-mini-card">
+            {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+            <h3 style="margin:0 0 4px;font-size:15px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h3>
+            <div class="hm-meta">{{ post.dateFormat }}</div>
+          </article>
+          {% endfor %}
+        </div>
+        <div class="hm-pair-cell">
+          {% for post in posts|slice:"3:5" %}
+          <article class="hm-mini-card">
+            {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+            <h3 style="margin:0 0 4px;font-size:15px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h3>
+            <div class="hm-meta">{{ post.dateFormat }}</div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<footer class="hm-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Hueman by nikeo (Press Customizr) · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="cb2-wrap">
+  <div class="cb2-side">
+    <div class="cb2-sbox">
+      <div class="cb2-st">栏目导航</div>
+      {% for cat in categories|slice:":6" %}
+      <a class="cb2-cl" href="{{ cat.link }}">{{ cat.name }}</a>
+      {% endfor %}
+    </div>
+    <div class="cb2-sbox">
+      <div class="cb2-st">关于本站</div>
+      <p>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · 慢读与随记档案。</p>
+    </div>
+  </div>
+  <div class="cb2-main">
+    <div class="cb2-lead">
+      <img src="{{ posts.0.feature }}" alt="{{ posts.0.title }}">
+      <div class="cb2-lt">
+        <span class="cb2-chip">{% if posts.0.categories %}{{ posts.0.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span>
+        <h1><a href="{{ posts.0.link }}">{{ posts.0.title }}</a></h1>
+        <p>{{ posts.0.abstract }}</p>
+      </div>
+    </div>
+    <div class="cb2-subrow">
+      {% for post in posts|slice:"1:3" %}
+      <div class="cb2-subcard">
+        <div class="cb2-subcard-in">
+          <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+          <div class="cb2-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+          <p>{{ post.abstract }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<footer class="cb2-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Context Blog by postmagthemes · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

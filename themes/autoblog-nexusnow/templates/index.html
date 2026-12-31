@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<section class="an-hero">
+  <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+  <p>持续记录思考、阅读与数字手记</p>
+</section>
+<div class="an-wrap">
+  <div class="an-tbl">
+    <main class="an-cell-main">
+      {% for post in posts|slice:":5" %}
+      <article class="an-acard">
+        {% if post.feature %}<div class="an-apic"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>{% endif %}
+        <div class="an-atxt">
+          <h2 style="margin:0 0 4px;font-size:16.5px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+          <div class="an-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+          <p style="margin:0;font-size:13px;">{{ post.abstract }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </main>
+    <aside class="an-cell-side">
+      <div class="an-aside"><h3>热门分类</h3>{% for cat in categories|slice:":6" %}<a class="an-chip" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</div>
+      <div class="an-aside"><h3>友情链接</h3>{% for lk in links|slice:":4" %}<div style="margin-bottom:5px;font-size:13px;"><a href="{% if lk.siteLink %}{{ lk.siteLink }}{% else %}{{ lk.url }}{% endif %}">{% if lk.siteName %}{{ lk.siteName }}{% else %}{{ lk.name }}{% endif %}</a></div>{% endfor %}</div>
+    </aside>
+  </div>
+</div>
+<footer class="an-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · NexusNow by Manas Soni · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

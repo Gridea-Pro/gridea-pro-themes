@@ -1,0 +1,74 @@
+{# firefly — 主题化原生评论组件 (Waline v3 / Twikoo / Giscus) #}
+{% set cs = commentSetting %}
+{% set platform = cs.commentPlatform|default:"" | lower %}
+{% set has_waline = platform == "waline" and cs.serverURLs %}
+{% set has_twikoo = platform == "twikoo" and cs.envId %}
+{% set has_giscus = platform == "giscus" and cs.repo %}
+
+<style data-comment-theme="firefly">
+  .firefly-comments, #firefly-waline, #firefly-twikoo, #firefly-giscus { width: 100%; max-width: 100%; box-sizing: border-box; }
+  .firefly-comments { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #d9d9d9; color: #333333; }
+  .firefly-comments-title { font-size: 1.1rem; font-weight: 700; margin: 0 0 1rem; display: flex; align-items: center; gap: 0.5rem; color: #333333; }
+  .firefly-comment-hint { padding: 1rem 1.25rem; border-radius: 2px; border: 1px dashed #d9d9d9; background: #ededed; color: #666666; font-size: 0.92rem; }
+  #firefly-waline *, #firefly-twikoo * { box-sizing: border-box; }
+  #firefly-waline {
+    --waline-font-size: 15px; --waline-white: #ffffff; --waline-light-grey: #666666;
+    --waline-dark-grey: #333333; --waline-color: #333333; --waline-bg-color: #ffffff;
+    --waline-bg-color-light: #ededed; --waline-bg-color-hover: #fdecea;
+    --waline-border-color: #d9d9d9; --waline-theme-color: #e74c3c; --waline-active-color: #e74c3c;
+    --waline-border: 1px solid #d9d9d9;
+  }
+  #firefly-waline .wl-panel { width: 100%; padding: 14px 16px 16px; border-radius: 2px; border: 1px solid #d9d9d9; background: #ffffff; }
+  #firefly-waline .wl-header { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed #d9d9d9; }
+  #firefly-waline .wl-header-item { display: table-cell; width: 33.3333%; vertical-align: top; padding: 0 6px; }
+  #firefly-waline .wl-header-item:first-child { padding-left: 0; }
+  #firefly-waline .wl-header-item:last-child { padding-right: 0; }
+  #firefly-waline .wl-header-item label { display: block; font-size: 12px; font-weight: 600; margin: 0 0 5px; line-height: 1.3; color: #333333; }
+  #firefly-waline .wl-header input { display: block; width: 100%; height: 36px; line-height: 34px; padding: 0 10px; font-size: 13px; color: #333333; background: #ededed; border: 1px solid #d9d9d9; border-radius: 2px; box-sizing: border-box; }
+  #firefly-waline .wl-editor { display: block; width: 100%; min-height: 82px; padding: 10px 12px; font-size: 13.5px; line-height: 1.55; color: #333333; background: #ededed; border: 1px solid #d9d9d9; border-radius: 2px; box-sizing: border-box; margin: 0 0 10px; }
+  #firefly-waline .wl-footer { display: table; width: 100%; margin-top: 4px; }
+  #firefly-waline .wl-actions { display: table-cell; vertical-align: middle; }
+  #firefly-waline .wl-info { display: table-cell; vertical-align: middle; text-align: right; }
+  #firefly-waline .wl-btn.primary { display: inline-block; height: 34px; line-height: 32px; padding: 0 20px; font-size: 13px; font-weight: 600; color: #ffffff; background: #e74c3c; border: 1px solid #e74c3c; border-radius: 2px; vertical-align: middle; text-align: center; }
+  #firefly-waline .wl-card { background: #ffffff; border-radius: 2px; border-color: #d9d9d9; }
+  html[data-theme="dark"] .firefly-comments { border-top-color: #363030; color: #f0ecec; }
+  html[data-theme="dark"] .firefly-comments-title { color: #f0ecec; }
+  html[data-theme="dark"] .firefly-comment-hint { border-color: #363030; background: #141212; color: #a69c9c; }
+  html[data-theme="dark"] #firefly-waline {
+    --waline-white: #1e1b1b; --waline-light-grey: #a69c9c; --waline-dark-grey: #f0ecec;
+    --waline-color: #f0ecec; --waline-bg-color: #1e1b1b; --waline-bg-color-light: #141212;
+    --waline-bg-color-hover: #3b1d19; --waline-border-color: #363030;
+    --waline-theme-color: #ff7b6b; --waline-active-color: #ff7b6b; --waline-border: 1px solid #363030;
+  }
+  html[data-theme="dark"] #firefly-waline .wl-panel, html[data-theme="dark"] #firefly-waline .wl-card { background: #1e1b1b; border-color: #363030; }
+  html[data-theme="dark"] #firefly-waline .wl-header { border-bottom-color: #363030; }
+  html[data-theme="dark"] #firefly-waline .wl-header-item label { color: #f0ecec; }
+  html[data-theme="dark"] #firefly-waline .wl-header input, html[data-theme="dark"] #firefly-waline .wl-editor { color: #f0ecec; background: #141212; border-color: #363030; }
+  html[data-theme="dark"] #firefly-waline .wl-btn.primary { background: #ff7b6b; border-color: #ff7b6b; color: #260d0a; }
+</style>
+
+<section class="firefly-comments" id="comments" aria-label="评论区">
+  <h2 class="firefly-comments-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>留言交流</span>
+  </h2>
+  {% if has_waline %}
+  <div id="firefly-waline"></div>
+  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+  <script type="module">
+    import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+    const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+    const inst = init({ el: "#firefly-waline", serverURL: "{{ cs.serverURLs | escapejs }}", path: window.location.pathname, lang: "zh-CN", dark: isDark() });
+    new MutationObserver(() => { if (inst && inst.update) inst.update({ dark: isDark() }); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+  </script>
+  {% elif has_twikoo %}
+  <div id="firefly-twikoo"></div>
+  <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js" defer></script>
+  <script>window.addEventListener("DOMContentLoaded", () => { if (window.twikoo) window.twikoo.init({ envId: "{{ cs.envId | escapejs }}", el: "#firefly-twikoo", path: window.location.pathname, lang: "zh-CN" }); });</script>
+  {% elif has_giscus %}
+  <div id="firefly-giscus"></div>
+  <script>(function(){const s=document.createElement("script");s.src="https://giscus.app/client.js";s.async=true;s.crossOrigin="anonymous";s.setAttribute("data-repo","{{ cs.repo | escapejs }}");s.setAttribute("data-mapping","pathname");s.setAttribute("data-lang","zh-CN");document.getElementById("firefly-giscus").appendChild(s);})();</script>
+  {% else %}
+  <div class="firefly-comment-hint">尚未配置评论服务。请在 Gridea Pro 后台「评论设置」中填入 Waline、Twikoo 或 Giscus 参数。</div>
+  {% endif %}
+</section>

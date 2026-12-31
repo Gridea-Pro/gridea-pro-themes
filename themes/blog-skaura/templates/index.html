@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="sk-hero">
+  <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+  <p>Sakura 落樱横幅与图文卡片流 · 记录温柔而清晰的思考</p>
+</div>
+<div class="sk-wrap">
+  <div class="sk-notice"><strong>公告 · </strong>欢迎来到知予札记，愿每一段文字都能陪你安静片刻。</div>
+  {% for post in posts|slice:"0:3" %}
+  <article class="sk-card">
+    <div class="sk-row">
+      <div class="sk-im"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>
+      <div class="sk-tx">
+        <div class="sk-meta">{{ post.dateFormat }} · {% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</div>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p>{{ post.abstract }}</p>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+<footer class="sk-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Sakura by Mashiro / Spirit / Louie / Fuzzz · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

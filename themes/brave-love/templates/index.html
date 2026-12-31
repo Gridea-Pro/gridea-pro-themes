@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="bl-wrap">
+  <div class="bl-mast">
+    <h1>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</h1>
+    <p>暖粉信笺与双栏画册 · 收藏点点滴滴与温柔回响</p>
+  </div>
+  <div class="bl-grid">
+    <div class="bl-col">
+      {% for post in posts|slice:"0:2" %}
+      <article class="bl-tile">
+        <img src="{{ post.feature }}" alt="{{ post.title }}">
+        <div class="bl-tb">
+          <span class="bl-pill">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span>
+          <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          <p>{{ post.abstract }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="bl-col">
+      {% for post in posts|slice:"2:4" %}
+      <article class="bl-tile">
+        <img src="{{ post.feature }}" alt="{{ post.title }}">
+        <div class="bl-tb">
+          <span class="bl-pill">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span>
+          <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          <p>{{ post.abstract }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<footer class="bl-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Brave Love by unclecat · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

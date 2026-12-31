@@ -1,0 +1,74 @@
+{# fwerkor-blog — 主题化原生评论组件 (Waline v3 / Twikoo / Giscus) #}
+{% set cs = commentSetting %}
+{% set platform = cs.commentPlatform|default:"" | lower %}
+{% set has_waline = platform == "waline" and cs.serverURLs %}
+{% set has_twikoo = platform == "twikoo" and cs.envId %}
+{% set has_giscus = platform == "giscus" and cs.repo %}
+
+<style data-comment-theme="fwerkor-blog">
+  .fwerkor-blog-comments, #fwerkor-blog-waline, #fwerkor-blog-twikoo, #fwerkor-blog-giscus { width: 100%; max-width: 100%; box-sizing: border-box; }
+  .fwerkor-blog-comments { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #d6dfe9; color: #161a1f; }
+  .fwerkor-blog-comments-title { font-size: 1.1rem; font-weight: 700; margin: 0 0 1rem; display: flex; align-items: center; gap: 0.5rem; color: #161a1f; }
+  .fwerkor-blog-comment-hint { padding: 1rem 1.25rem; border-radius: 6px; border: 1px dashed #d6dfe9; background: #eef3f8; color: #5a6573; font-size: 0.92rem; }
+  #fwerkor-blog-waline *, #fwerkor-blog-twikoo * { box-sizing: border-box; }
+  #fwerkor-blog-waline {
+    --waline-font-size: 15px; --waline-white: #ffffff; --waline-light-grey: #5a6573;
+    --waline-dark-grey: #161a1f; --waline-color: #161a1f; --waline-bg-color: #ffffff;
+    --waline-bg-color-light: #eef3f8; --waline-bg-color-hover: #e4edf6;
+    --waline-border-color: #d6dfe9; --waline-theme-color: #1f4e79; --waline-active-color: #1f4e79;
+    --waline-border: 1px solid #d6dfe9;
+  }
+  #fwerkor-blog-waline .wl-panel { width: 100%; padding: 14px 16px 16px; border-radius: 6px; border: 1px solid #d6dfe9; background: #ffffff; }
+  #fwerkor-blog-waline .wl-header { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed #d6dfe9; }
+  #fwerkor-blog-waline .wl-header-item { display: table-cell; width: 33.3333%; vertical-align: top; padding: 0 6px; }
+  #fwerkor-blog-waline .wl-header-item:first-child { padding-left: 0; }
+  #fwerkor-blog-waline .wl-header-item:last-child { padding-right: 0; }
+  #fwerkor-blog-waline .wl-header-item label { display: block; font-size: 12px; font-weight: 600; margin: 0 0 5px; line-height: 1.3; color: #161a1f; }
+  #fwerkor-blog-waline .wl-header input { display: block; width: 100%; height: 36px; line-height: 34px; padding: 0 10px; font-size: 13px; color: #161a1f; background: #eef3f8; border: 1px solid #d6dfe9; border-radius: 6px; box-sizing: border-box; }
+  #fwerkor-blog-waline .wl-editor { display: block; width: 100%; min-height: 82px; padding: 10px 12px; font-size: 13.5px; line-height: 1.55; color: #161a1f; background: #eef3f8; border: 1px solid #d6dfe9; border-radius: 6px; box-sizing: border-box; margin: 0 0 10px; }
+  #fwerkor-blog-waline .wl-footer { display: table; width: 100%; margin-top: 4px; }
+  #fwerkor-blog-waline .wl-actions { display: table-cell; vertical-align: middle; }
+  #fwerkor-blog-waline .wl-info { display: table-cell; vertical-align: middle; text-align: right; }
+  #fwerkor-blog-waline .wl-btn.primary { display: inline-block; height: 34px; line-height: 32px; padding: 0 20px; font-size: 13px; font-weight: 600; color: #ffffff; background: #1f4e79; border: 1px solid #1f4e79; border-radius: 6px; vertical-align: middle; text-align: center; }
+  #fwerkor-blog-waline .wl-card { background: #ffffff; border-radius: 6px; border-color: #d6dfe9; }
+  html[data-theme="dark"] .fwerkor-blog-comments { border-top-color: #2b333e; color: #e8eaed; }
+  html[data-theme="dark"] .fwerkor-blog-comments-title { color: #e8eaed; }
+  html[data-theme="dark"] .fwerkor-blog-comment-hint { border-color: #2b333e; background: #0f1318; color: #9aa0a6; }
+  html[data-theme="dark"] #fwerkor-blog-waline {
+    --waline-white: #161b22; --waline-light-grey: #9aa0a6; --waline-dark-grey: #e8eaed;
+    --waline-color: #e8eaed; --waline-bg-color: #161b22; --waline-bg-color-light: #0f1318;
+    --waline-bg-color-hover: #172a3f; --waline-border-color: #2b333e;
+    --waline-theme-color: #79b8ff; --waline-active-color: #79b8ff; --waline-border: 1px solid #2b333e;
+  }
+  html[data-theme="dark"] #fwerkor-blog-waline .wl-panel, html[data-theme="dark"] #fwerkor-blog-waline .wl-card { background: #161b22; border-color: #2b333e; }
+  html[data-theme="dark"] #fwerkor-blog-waline .wl-header { border-bottom-color: #2b333e; }
+  html[data-theme="dark"] #fwerkor-blog-waline .wl-header-item label { color: #e8eaed; }
+  html[data-theme="dark"] #fwerkor-blog-waline .wl-header input, html[data-theme="dark"] #fwerkor-blog-waline .wl-editor { color: #e8eaed; background: #0f1318; border-color: #2b333e; }
+  html[data-theme="dark"] #fwerkor-blog-waline .wl-btn.primary { background: #79b8ff; border-color: #79b8ff; color: #0b1929; }
+</style>
+
+<section class="fwerkor-blog-comments" id="comments" aria-label="评论区">
+  <h2 class="fwerkor-blog-comments-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>留言交流</span>
+  </h2>
+  {% if has_waline %}
+  <div id="fwerkor-blog-waline"></div>
+  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+  <script type="module">
+    import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+    const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+    const inst = init({ el: "#fwerkor-blog-waline", serverURL: "{{ cs.serverURLs | escapejs }}", path: window.location.pathname, lang: "zh-CN", dark: isDark() });
+    new MutationObserver(() => { if (inst && inst.update) inst.update({ dark: isDark() }); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+  </script>
+  {% elif has_twikoo %}
+  <div id="fwerkor-blog-twikoo"></div>
+  <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js" defer></script>
+  <script>window.addEventListener("DOMContentLoaded", () => { if (window.twikoo) window.twikoo.init({ envId: "{{ cs.envId | escapejs }}", el: "#fwerkor-blog-twikoo", path: window.location.pathname, lang: "zh-CN" }); });</script>
+  {% elif has_giscus %}
+  <div id="fwerkor-blog-giscus"></div>
+  <script>(function(){const s=document.createElement("script");s.src="https://giscus.app/client.js";s.async=true;s.crossOrigin="anonymous";s.setAttribute("data-repo","{{ cs.repo | escapejs }}");s.setAttribute("data-mapping","pathname");s.setAttribute("data-lang","zh-CN");document.getElementById("fwerkor-blog-giscus").appendChild(s);})();</script>
+  {% else %}
+  <div class="fwerkor-blog-comment-hint">尚未配置评论服务。请在 Gridea Pro 后台「评论设置」中填入 Waline、Twikoo 或 Giscus 参数。</div>
+  {% endif %}
+</section>

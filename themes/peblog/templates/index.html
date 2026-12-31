@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="pb-wrap">
+  <div class="pb-cols">
+    <div class="pb-main">
+      {% for post in posts|slice:"0:4" %}
+      <article class="pb-post">
+        <div class="pb-prow">
+          <div class="pb-pth"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>
+          <div class="pb-ptx">
+            <span class="pb-chip">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span>
+            <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+            <div class="pb-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+            <p>{{ post.abstract }}</p>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <aside class="pb-side">
+      <div class="pb-box">
+        <div class="pb-bt">知予札记</div>
+        <p class="pb-meta">清爽紧凑的青黛双栏阅读空间，写给慢读者与独立写作者。</p>
+      </div>
+      <div class="pb-box">
+        <div class="pb-bt">热门标签</div>
+        {% for tag in tags|slice:":10" %}<a class="pb-tag" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}
+      </div>
+    </aside>
+  </div>
+</div>
+<footer class="pb-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Peblog by Emrah · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>
