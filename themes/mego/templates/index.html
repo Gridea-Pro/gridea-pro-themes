@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ theme_config.siteName }} · MEGO</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="mg-body">
+  {% include "partials/header.html" %}
+  <div class="mg-stage">
+    {% for post in posts|slice:":1" %}
+    <article class="mg-cover-card">
+      <img src="{{ post.feature }}" alt="{{ post.title }}">
+      <div class="mg-cover-overlay">
+        <span class="mg-label">头条图文 · {{ post.dateFormat }}</span>
+        <h1><a href="{{ post.link }}">{{ post.title }}</a></h1>
+        <p>{{ post.abstract }}</p>
+      </div>
+    </article>
+    {% endfor %}
+    <div class="mg-three">
+      {% for post in posts|slice:"1:4" %}
+      <article class="mg-card">
+        <img src="{{ post.feature }}" alt="{{ post.title }}">
+        <div class="mg-card-body">
+          <time>{{ post.dateFormat }}</time>
+          <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          <p>{{ post.abstract }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  <footer class="mg-footer"><span>© 2026 MEGO · 知予札记</span><span>theme-mego · GPL-3.0 · 陈知予 (Chloe)</span></footer>
+  
+<script>
+window.__SEARCH_INDEX__ = [
+  {% for p in posts %}
+  {"title": "{{ p.title | escapejs }}", "link": "{{ p.link }}", "date": "{{ p.dateFormat }}"}{% if not loop.last %},{% endif %}
+  {% endfor %}
+];
+</script>
+<script src="/js/main.js" defer></script>
+
+</body>
+</html>

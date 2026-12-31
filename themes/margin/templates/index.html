@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-default-theme="light" data-style="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.siteName }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+{% include "partials/header.html" %}
+<main class="mg-wrap">
+  <section class="mg-intro">
+    <p class="mg-eyebrow">A QUIET PLACE ON THE INTERNET</p>
+    <h1>{{ site.siteName }}</h1>
+    <p>{{ site.siteDescription }}。不急不缓，只留纸色、墨字与安静的目录。</p>
+    <div class="mg-style-switch" aria-label="纸面风格切换">
+      <button type="button" data-style-choice="paper">纸页</button>
+      <button type="button" data-style-choice="blank">留白</button>
+      <button type="button" data-style-choice="elegant">淡雅</button>
+    </div>
+  </section>
+  <div class="mg-list-heading">
+    <nav class="mg-cat-tabs" aria-label="文章分类">
+      <a href="/" aria-current="page">全部</a>
+      {% for cat in categories %}<a href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}
+    </nav>
+    <span class="mg-count">{{ posts|length }} 篇文章</span>
+  </div>
+  <section aria-label="文章列表">
+    {% for post in posts|slice:"0:6" %}
+      <article class="mg-post-row">
+        <time class="mg-post-date">{{ post.dateFormat }}</time>
+        <div class="mg-post-main">
+          <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          <p>{{ post.abstract }}</p>
+          {% if loop.first and post.feature %}
+            <div class="mg-post-thumb"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>
+          {% endif %}
+          <div class="mg-post-meta">{{ post.category|default:"随笔" }} · {{ post.stats.text|default:"3 分钟" }}</div>
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+  <footer class="mg-footer">{{ site.copyright }} · Ported by <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
+</main>
+</body>
+</html>

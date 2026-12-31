@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ theme_config.siteName|default:'知予札记' }}</title>
+  <meta name="description" content="{{ site.customConfig.siteDescription|default:site.siteDescription|default:'慢读、纸墨、雨天与独立博客之间安静真诚的往来。' }}">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('shaneyu-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var mode = saved || (prefersDark ? 'dark' : 'light');
+        if ('data-theme' === 'class') {
+          if (mode === 'dark') document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', mode);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="sy-wrap">
+    {% set lead = posts[0] %}
+    <section class="sy-bento">
+      <div class="sy-bento-bio">
+        <span class="sy-eyebrow">FOCUS · 专注与极致</span>
+        <h1>{{ theme_config.siteName|default:'知予札记' }}</h1>
+        <p>{{ site.customConfig.siteDescription|default:'摒弃繁杂，回归本质。记录写作、工具与慢读。' }}</p>
+        <div class="sy-chips">{% for tag in tags|slice:":5" %}<a href="{{ tag.link }}" class="sy-chip">#{{ tag.name }}</a>{% endfor %}</div>
+      </div>
+      <article class="sy-bento-feat">
+        {% if lead and lead.feature %}<img src="{{ lead.feature }}" alt="{{ lead.title }}">{% endif %}
+        <div class="sy-feat-ov">
+          <time>{{ lead.dateFormat|default:'2026-12-23' }}</time>
+          <h2><a href="{{ lead.link|default:'/' }}">{{ lead.title }}</a></h2>
+        </div>
+      </article>
+    </section>
+    <section class="sy-cards">
+      {% for post in posts|slice:"1:4" %}
+      <article class="sy-card">
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}" class="sy-card-img">{% endif %}
+        <div class="sy-card-b">
+          <time>{{ post.dateFormat|default:post.date }}</time>
+          <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+          <p>{{ post.abstract }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+  </main>
+  <footer class="sy-foot"><span>ShaneYu · 专注与极致</span><a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
+  <script src="/js/main.js"></script>
+</body></html>

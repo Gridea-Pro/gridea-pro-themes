@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>随记 · {{ theme_config.siteName }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="gl-body">
+  {% include "partials/header.html" %}
+  <main class="gl-sub-main">
+    <h1 class="gl-sub-title">片刻随记</h1>
+        <div class="gl-memo-stack">
+          {% for memo in memos %}
+          <article class="gl-memo-item"><time>{{ memo.dateFormat }}</time><p>{{ memo.content }}</p></article>
+          {% endfor %}
+        </div>
+        <section class="gl-special-json" data-json="/assets/data/projects.json">
+          <h2>项目索引（外部数据）</h2>
+          <p class="gl-sub-desc">示例条目由 <code>/assets/data/projects.json</code> 加载，可直接替换为你自己的 JSON 数据源。</p>
+        </section>
+    
+  </main>
+  <footer class="gl-footer">
+    <span>© 2026 {{ theme_config.siteName }}</span>
+    <span>移植自 <a href="https://github.com/dengxiwang/go-halo-theme" target="_blank" rel="noopener">golog</a> · 陈知予 (Chloe)</span>
+  </footer>
+  
+<script>
+window.__SEARCH_INDEX__ = [
+  {% for p in posts %}
+  {"title": "{{ p.title | escapejs }}", "link": "{{ p.link }}", "date": "{{ p.dateFormat }}"}{% if not loop.last %},{% endif %}
+  {% endfor %}
+];
+</script>
+<script src="/js/main.js" defer></script>
+
+</body>
+</html>

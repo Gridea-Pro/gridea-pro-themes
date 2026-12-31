@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>{{ theme_config.siteName }} · Crux</title><link rel="stylesheet" href="/styles/main.css"></head>
+<body class="cx-body">{% include "partials/header.html" %}
+<section class="cx-masthead">
+  <span class="cx-issue">ISSUE 06 · EDITORIAL ARCHIVE</span>
+  <h1>知予札记 — 安静与锋利并存的阅读笔记</h1>
+</section>
+<main class="cx-grid-wrap">
+  <div class="cx-two-col">
+    {% for post in posts|slice:":4" %}
+    <article class="cx-frame">
+      <img src="{{ post.feature }}" alt="{{ post.title }}">
+      <div class="cx-frame-cap">
+        <span class="cx-idx">0{{ loop.index }} · {{ post.dateFormat }}</span>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p>{{ post.abstract }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</main>
+<footer class="cx-footer"><span>© 2026 CRUX · 知予札记</span><span>halo-theme-crux-4zero4 · MIT · 陈知予 (Chloe)</span></footer>
+
+<script>
+window.__SEARCH_INDEX__ = [
+  {% for p in posts %}
+  {"title": "{{ p.title | escapejs }}", "link": "{{ p.link }}", "date": "{{ p.dateFormat }}"}{% if not loop.last %},{% endif %}
+  {% endfor %}
+];
+</script>
+<script src="/js/main.js" defer></script>
+</body></html>

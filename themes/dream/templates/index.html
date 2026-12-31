@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-default-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.siteName }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+{% include "partials/header.html" %}
+<main class="dream-portal">
+  <aside class="dream-left">
+    <div class="dream-card dream-profile">
+      <div class="dream-avatar-badge" aria-hidden="true">予</div>
+      <h1>{{ site.author }}</h1>
+      <p>{{ site.siteDescription }}</p>
+      <div class="dream-stats">
+        <div><strong>{{ posts|length }}</strong><span>文章</span></div>
+        <div><strong>{{ categories|length }}</strong><span>分类</span></div>
+        <div><strong>{{ tags|length }}</strong><span>标签</span></div>
+      </div>
+    </div>
+  </aside>
+  <section class="dream-center" aria-label="最新文章">
+    {% if posts and posts|length > 0 %}
+      {% set lead = posts[0] %}
+      <article class="dream-hero-card">
+        {% if lead.feature %}<img src="{{ lead.feature }}" alt="{{ lead.title }}">{% endif %}
+        <div class="dream-hero-overlay">
+          <span class="pill">精选推荐</span>
+          <h2><a href="{{ lead.link }}">{{ lead.title }}</a></h2>
+          <p>{{ lead.abstract }}</p>
+        </div>
+      </article>
+      <div class="dream-stream">
+        {% for post in posts|slice:"1:6" %}
+          <article class="dream-post-item">
+            <div class="dream-post-thumb">{% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}</div>
+            <div class="dream-post-body">
+              <div>
+                <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+                <p>{{ post.abstract }}</p>
+              </div>
+              <div class="dream-meta">
+                <span>{{ post.dateFormat }}</span>
+                <span class="cat">{{ post.category|default:"随笔" }}</span>
+                <span>{{ post.stats.text|default:"3 分钟" }}</span>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+  <aside class="dream-right">
+    <div class="dream-card dream-widget">
+      <h2 class="dream-widget-title">站点公告</h2>
+      <p style="margin:0;font-size:0.86rem;">欢迎来到{{ site.siteName }}，慢读、纸笔与安静真诚的独立博客往来。</p>
+    </div>
+    <div class="dream-card dream-widget">
+      <h2 class="dream-widget-title">专栏分类</h2>
+      <ul class="dream-list-mini">
+        {% for cat in categories %}<li><a href="{{ cat.link }}">{{ cat.name }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    <div class="dream-card dream-widget">
+      <h2 class="dream-widget-title">标签云</h2>
+      <div class="dream-tag-cloud">
+        {% for tag in tags %}<a href="{{ tag.link }}"># {{ tag.name }}</a>{% endfor %}
+      </div>
+    </div>
+  </aside>
+</main>
+<footer class="dream-footer">{{ site.copyright }} · Ported by <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
+</body>
+</html>

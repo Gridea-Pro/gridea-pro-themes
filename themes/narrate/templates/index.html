@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ theme_config.siteName|default:'知予札记' }}</title>
+  <meta name="description" content="{{ site.customConfig.siteDescription|default:site.siteDescription|default:'慢读、纸墨、雨天与独立博客之间安静真诚的往来。' }}">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('narrate-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var mode = saved || (prefersDark ? 'dark' : 'light');
+        if ('data-theme' === 'class') {
+          if (mode === 'dark') document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', mode);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="nr-page">
+    {% set lead = posts[0] %}
+    <section class="nr-feature-grid">
+      <article class="nr-lead">
+        {% if lead and lead.feature %}<img src="{{ lead.feature }}" alt="{{ lead.title }}" class="nr-lead-img">{% endif %}
+        <div class="nr-kicker">卷首 · {{ lead.dateFormat|default:'2026-12-23' }}</div>
+        <h1><a href="{{ lead.link|default:'/' }}">{{ lead.title|default:'雨天午后的慢读练习' }}</a></h1>
+        <p>{{ lead.abstract }}</p>
+      </article>
+      <div class="nr-side-list">
+        {% for post in posts|slice:"1:5" %}
+        <article class="nr-brief">
+          <span class="nr-num">{{ loop.index|stringformat:"%02d" }}</span>
+          <div>
+            <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+            <time>{{ post.dateFormat|default:post.date }}</time>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+  <footer class="nr-footer"><span>NARRATE · 叙 · ISSUE 2026</span><a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ theme_config.siteName|default:'知予札记' }}</title>
+  <meta name="description" content="{{ site.customConfig.siteDescription|default:site.siteDescription|default:'慢读、纸墨、雨天与独立博客之间安静真诚的往来。' }}">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('cosolar-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var mode = saved || (prefersDark ? 'dark' : 'light');
+        if ('data-theme' === 'class') {
+          if (mode === 'dark') document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', mode);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="cs-wrap">
+    <section class="cs-hero">
+      <p class="cs-kicker">清风徐来 · 码迹自留</p>
+      <h1>{{ theme_config.siteName|default:'知予札记' }}</h1>
+      <p>{{ site.customConfig.siteDescription|default:'把内容放回舞台中央，用克制的青绿与充足留白陪伴慢读。' }}</p>
+    </section>
+    <section class="cs-stream">
+      {% for post in posts|slice:":3" %}
+      <article class="cs-card">
+        <div class="cs-card-b">
+          <time>{{ post.dateFormat|default:post.date }}</time>
+          <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          <p>{{ post.abstract }}</p>
+        </div>
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}" class="cs-thumb">{% endif %}
+      </article>
+      {% endfor %}
+    </section>
+  </main>
+  <footer class="cs-foot"><span>清风徐来，码迹自留 · Cosolar</span><a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
+  <script src="/js/main.js"></script>
+</body></html>

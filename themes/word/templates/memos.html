@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>随记 - {{ theme_config.siteName|default:site.siteName }}</title>
+  <meta name="description" content="{{ site.customConfig.siteDescription|default:site.siteDescription|default:'缓慢记录、阅读与城市散步。' }}">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('word-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var mode = saved || (prefersDark ? 'dark' : 'light');
+        if ('data-theme' === 'class') {
+          if (mode === 'dark') document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', mode);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="a4-desk"><div class="a4-sheet">
+    <section class="word-subhead"><h1>随记</h1><p>零碎观察与日常片段</p></section>
+    <div class="word-memos">
+      {% for memo in memos %}
+      <article class="word-memo-card">
+        <time>{{ memo.date|default:memo.createdAt }}</time>
+        <p>{{ memo.content | safe }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div></main>
+  <footer class="word-statusbar"><span>第 1 页 · 共 1 页</span><span>简体中文（公文排版）</span><a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer><script src="/js/main.js"></script>
+</body>
+</html>

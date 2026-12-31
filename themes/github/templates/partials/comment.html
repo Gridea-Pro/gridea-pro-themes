@@ -1,0 +1,208 @@
+{# github — 主题化原生评论组件 (Waline v3 / Twikoo / Giscus) #}
+{% set cs = commentSetting %}
+{% set platform = cs.commentPlatform|default:"" | lower %}
+{% set has_waline = platform == "waline" and cs.serverURLs %}
+{% set has_twikoo = platform == "twikoo" and cs.envId %}
+{% set has_giscus = platform == "giscus" and cs.repo %}
+
+<style data-comment-theme="github">
+  .github-comments {
+    margin-top: 2.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid #d0d7de;
+    color: #1f2328;
+  }
+  .github-comments-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0 0 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #1f2328;
+  }
+  .github-comment-hint {
+    padding: 1rem 1.25rem;
+    border-radius: 6px;
+    border: 1px dashed #d0d7de;
+    background: #f6f8fa;
+    color: #656d76;
+    font-size: 0.92rem;
+    line-height: 1.75;
+  }
+
+  /* Waline v3 主题定制 */
+  #github-waline {
+    --waline-font-size: 15px;
+    --waline-white: #f6f8fa;
+    --waline-light-grey: #656d76;
+    --waline-dark-grey: #1f2328;
+    --waline-color: #1f2328;
+    --waline-bg-color: #f6f8fa;
+    --waline-bg-color-light: #ffffff;
+    --waline-bg-color-hover: #ddf4ff;
+    --waline-border-color: #d0d7de;
+    --waline-theme-color: #0969da;
+    --waline-active-color: #0969da;
+    --waline-border: 1px solid #d0d7de;
+  }
+  #github-waline .wl-panel,
+  #github-waline .wl-card {
+    background: #f6f8fa;
+    border-radius: 6px;
+    border-color: #d0d7de;
+  }
+  #github-waline .wl-btn.primary {
+    background: #0969da;
+    border-color: #0969da;
+    color: #fff;
+    border-radius: 6px;
+  }
+  #github-waline .wl-header input {
+    color: #1f2328;
+  }
+
+  /* Twikoo 主题定制 */
+  #github-twikoo .tk-input,
+  #github-twikoo .tk-comment {
+    background: #f6f8fa;
+    border: 1px solid #d0d7de;
+    border-radius: 6px;
+    color: #1f2328;
+  }
+  #github-twikoo .tk-submit.el-button--primary {
+    background: #0969da;
+    border-color: #0969da;
+    color: #fff;
+    border-radius: 6px;
+  }
+  #github-twikoo .tk-meta-input,
+  #github-twikoo .tk-content {
+    color: #1f2328;
+  }
+
+  /* Giscus 容器 */
+  #github-giscus {
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  /* 深色模式同步覆盖 */
+  html[data-theme="dark"] .github-comments {
+    border-top-color: #30363d;
+    color: #e6edf3;
+  }
+  html[data-theme="dark"] .github-comments-title {
+    color: #e6edf3;
+  }
+  html[data-theme="dark"] .github-comment-hint {
+    border-color: #30363d;
+    background: #161b22;
+    color: #848d97;
+  }
+  html[data-theme="dark"] #github-waline {
+    --waline-white: #161b22;
+    --waline-light-grey: #848d97;
+    --waline-dark-grey: #e6edf3;
+    --waline-color: #e6edf3;
+    --waline-bg-color: #161b22;
+    --waline-bg-color-light: #0d1117;
+    --waline-bg-color-hover: #12263f;
+    --waline-border-color: #30363d;
+    --waline-theme-color: #2f81f7;
+    --waline-active-color: #2f81f7;
+    --waline-border: 1px solid #30363d;
+  }
+  html[data-theme="dark"] #github-waline .wl-panel,
+  html[data-theme="dark"] #github-waline .wl-card {
+    background: #161b22;
+    border-color: #30363d;
+  }
+  html[data-theme="dark"] #github-twikoo .tk-input,
+  html[data-theme="dark"] #github-twikoo .tk-comment {
+    background: #161b22;
+    border-color: #30363d;
+    color: #e6edf3;
+  }
+</style>
+
+<section class="github-comments" id="comments" aria-label="评论区">
+  <h2 class="github-comments-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>留言交流</span>
+  </h2>
+
+  {% if has_waline %}
+  <div id="github-waline"></div>
+  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+  <script type="module">
+    import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+    const isDark = () => document.documentElement.getAttribute("data-theme") === "dark"
+      || document.documentElement.getAttribute("data-color-scheme") === "dark"
+      || document.documentElement.classList.contains("dark");
+    const walineInst = init({
+      el: "#github-waline",
+      serverURL: "{{ cs.serverURLs | escapejs }}",
+      path: window.location.pathname,
+      lang: "zh-CN",
+      dark: isDark()
+    });
+    const obs = new MutationObserver(() => {
+      if (walineInst && typeof walineInst.update === "function") {
+        walineInst.update({ dark: isDark() });
+      }
+    });
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-color-scheme", "class"] });
+  </script>
+  {% elif has_twikoo %}
+  <div id="github-twikoo"></div>
+  <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js" defer></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.twikoo) {
+        window.twikoo.init({
+          envId: "{{ cs.envId | escapejs }}",
+          el: "#github-twikoo",
+          path: window.location.pathname,
+          lang: "zh-CN"
+        });
+      }
+    });
+  </script>
+  {% elif has_giscus %}
+  <div id="github-giscus"></div>
+  <script>
+    (function () {
+      const isDark = () => document.documentElement.getAttribute("data-theme") === "dark"
+        || document.documentElement.getAttribute("data-color-scheme") === "dark"
+        || document.documentElement.classList.contains("dark");
+      const script = document.createElement("script");
+      script.src = "https://giscus.app/client.js";
+      script.async = true;
+      script.crossOrigin = "anonymous";
+      script.setAttribute("data-repo", "{{ cs.repo | escapejs }}");
+      script.setAttribute("data-repo-id", "{{ cs.repoId|default:'' | escapejs }}");
+      script.setAttribute("data-category", "{{ cs.category|default:'Announcements' | escapejs }}");
+      script.setAttribute("data-category-id", "{{ cs.categoryId|default:'' | escapejs }}");
+      script.setAttribute("data-mapping", "pathname");
+      script.setAttribute("data-lang", "zh-CN");
+      script.setAttribute("data-theme", isDark() ? "dark_dimmed" : "light");
+      document.getElementById("github-giscus").appendChild(script);
+      const obs = new MutationObserver(() => {
+        const frame = document.querySelector("iframe.giscus-frame");
+        if (frame && frame.contentWindow) {
+          frame.contentWindow.postMessage(
+            { giscus: { setConfig: { theme: isDark() ? "dark_dimmed" : "light" } } },
+            "https://giscus.app"
+          );
+        }
+      });
+      obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-color-scheme", "class"] });
+    })();
+  </script>
+  {% else %}
+  <div class="github-comment-hint">
+    尚未配置评论服务。请在 Gridea Pro 后台「评论设置」中填入 Waline（<code>serverURLs</code>）、Twikoo（<code>envId</code>）或 Giscus 参数，保存后此区域将自动启用原生评论交互。
+  </div>
+  {% endif %}
+</section>

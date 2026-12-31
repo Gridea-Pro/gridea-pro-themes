@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-default-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.siteName }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+{% include "partials/header.html" %}
+<main class="cx-container">
+  <section class="cx-hero">
+    <div>
+      <span class="cx-eyebrow">CHENXI STAR LANGUAGE · PERSONAL JOURNAL</span>
+      <h1>{{ site.siteName }}</h1>
+      <p>{{ site.siteDescription }} · 博客、杂志、文档与作品集一体的暗色星光阅读空间。</p>
+    </div>
+    <div class="cx-metrics">
+      <div class="cx-metric-card"><strong>{{ posts|length }}</strong><span>已发布文章</span></div>
+      <div class="cx-metric-card"><strong>{{ categories|length }}</strong><span>内容分类</span></div>
+      <div class="cx-metric-card"><strong>{{ tags|length }}</strong><span>主题标签</span></div>
+      <div class="cx-metric-card"><strong>2026</strong><span>持续记录</span></div>
+    </div>
+  </section>
+  {% if posts and posts|length > 0 %}
+    <section class="cx-featured-split" aria-label="精选文章">
+      {% set lead = posts[0] %}
+      <article class="cx-bento-card">
+        {% if lead.feature %}<img src="{{ lead.feature }}" alt="{{ lead.title }}">{% endif %}
+        <div class="cx-bento-body">
+          <span class="cx-badge">FEATURED</span>
+          <h2><a href="{{ lead.link }}">{{ lead.title }}</a></h2>
+          <p>{{ lead.abstract }}</p>
+          <span class="cx-card-meta">{{ lead.dateFormat }} · {{ lead.category|default:"精选" }}</span>
+        </div>
+      </article>
+      <div class="cx-stack-list">
+        {% for post in posts|slice:"1:4" %}
+          <article class="cx-mini-post">
+            {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+            <div>
+              <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+              <span>{{ post.dateFormat }} · {{ post.category|default:"随笔" }}</span>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+    <section class="cx-grid-3" aria-label="更多文章">
+      {% for post in posts|slice:"4:7" %}
+        <article class="cx-card">
+          {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+          <div class="cx-card-body">
+            <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+            <p>{{ post.abstract }}</p>
+            <div class="cx-card-meta">{{ post.dateFormat }}</div>
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+  {% endif %}
+</main>
+<footer class="cx-footer">{{ site.copyright }} · Ported by <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
+</body>
+</html>

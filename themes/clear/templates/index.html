@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-theme-key="clear-theme-mode" data-theme-modes="light,dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="clear-shell">
+    <aside class="clear-rail-left" aria-label="知识库分类树">
+      <div class="clear-panel">
+        <h3 class="clear-panel-title"><span>专栏目录</span><span class="clear-badge">{{ categories | length }}</span></h3>
+        <ul class="clear-tree">
+          <li><a href="/blog/"><span>全部文章</span><span class="clear-badge">{{ posts | length }}</span></a></li>
+          {% for cat in categories %}
+          <li><a href="/category/{{ cat.slug }}/"><span>{{ cat.name }}</span><span class="clear-badge">{{ cat.count|default:0 }}</span></a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="clear-panel">
+        <h3 class="clear-panel-title"><span>快捷入口</span></h3>
+        <ul class="clear-tree">
+          <li><a href="/archives/"><span>时间归档</span></a></li>
+          <li><a href="/memos/"><span>日常随记</span></a></li>
+          <li><a href="/links/"><span>友链索引</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main>
+      <section class="clear-intro">
+        <div>
+          <h1>{{ site.siteName|default:"知予札记" }}</h1>
+          <p>{{ site.siteDescription|default:"慢读、纸墨、雨天与独立博客之间安静真诚的往来。" }}</p>
+        </div>
+        <div class="clear-stat-row">
+          <div class="clear-stat"><strong>{{ posts | length }}</strong><span>篇札记</span></div>
+          <div class="clear-stat"><strong>{{ categories | length }}</strong><span>个专栏</span></div>
+        </div>
+      </section>
+
+      <div class="clear-card-list">
+        {% for p in posts %}
+        <article class="clear-card{% if not p.feature %} clear-card--text{% endif %}">
+          {% if p.feature %}
+          <a class="clear-thumb" href="{% if p.link %}{{ p.link }}{% else %}/post/{{ p.fileName }}/{% endif %}">
+            <img src="{{ p.feature }}" alt="{{ p.title }}" loading="lazy">
+          </a>
+          {% endif %}
+          <div>
+            <div class="clear-card-meta">
+              {% if p.category %}<span class="clear-cat-pill">{{ p.category }}</span>{% endif %}
+              <span>{{ p.dateFormat|default:p.date }}</span>
+              {% if p.readingTime %}<span>· {{ p.readingTime }}</span>{% endif %}
+            </div>
+            <h2><a href="{% if p.link %}{{ p.link }}{% else %}/post/{{ p.fileName }}/{% endif %}">{{ p.title }}</a></h2>
+            <p>{{ p.abstract|default:"" }}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </main>
+
+    <aside class="clear-rail-right" aria-label="侧栏部件">
+      <div class="clear-panel">
+        <h3 class="clear-panel-title"><span>知识索引</span></h3>
+        <ul class="clear-doc-mini">
+          <li><a href="/archives/">慢读方法：建立长期摘抄本</a></li>
+          <li><a href="/categories/">中文独立博客排版参数速查</a></li>
+          <li><a href="/guestbook/">评论系统接入指南</a></li>
+        </ul>
+      </div>
+      <div class="clear-panel">
+        <h3 class="clear-panel-title"><span>标签云</span></h3>
+        <div class="clear-tag-chips">
+          {% for tag in tags %}
+          <a href="/tag/{{ tag.slug }}/"># {{ tag.name }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer class="clear-footer">
+    <div class="clear-footer-inner">
+      <span>{{ site.footerInfo|default:"© 2026 陈知予 (Chloe)" }}</span>
+      <span>清简 Clear · 移植自 imasheep4869/halo-theme-clear (MIT) · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></span>
+    </div>
+  </footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ theme_config.siteName|default:'知予札记' }}</title>
+  <meta name="description" content="{{ site.customConfig.siteDescription|default:site.siteDescription|default:'缓慢记录、阅读与城市散步。' }}">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('word-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var mode = saved || (prefersDark ? 'dark' : 'light');
+        if ('data-theme' === 'class') {
+          if (mode === 'dark') document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', mode);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="a4-desk">
+    <div class="a4-sheet">
+      <div class="word-doc-head">
+        <p class="word-redline">独立博客写作档案 · 2026</p>
+        <h1 class="word-main-title">{{ theme_config.siteName|default:'知予札记' }}</h1>
+        <p class="word-subtitle">{{ site.customConfig.siteDescription|default:'慢读、纸墨、雨天与独立博客之间安静真诚的往来。' }}</p>
+        <hr class="word-double-rule">
+      </div>
+      <section class="word-toc-section" aria-label="文章目录">
+        <div class="word-toc-heading">
+          <h2>目 录</h2>
+          <span>共 {{ posts | length }} 篇</span>
+        </div>
+        <ol class="word-toc-list">
+          {% for post in posts %}
+          <li class="word-toc-row">
+            <a href="{{ post.link }}" class="word-toc-title">{{ loop.index|stringformat:"%02d" }}. {{ post.title }}</a>
+            <span class="word-leader" aria-hidden="true"></span>
+            <time class="word-toc-date">{{ post.dateFormat|default:post.date }}</time>
+          </li>
+          {% endfor %}
+        </ol>
+      </section>
+      {% if posts and posts[0] %}
+      <section class="word-excerpt-section">
+        <h3>卷首摘录</h3>
+        <div class="word-excerpt-grid">
+          {% for post in posts|slice:":2" %}
+          <article class="word-excerpt-card">
+            {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}" class="word-thumb">{% endif %}
+            <div>
+              <h4><a href="{{ post.link }}">{{ post.title }}</a></h4>
+              <p>{{ post.abstract }}</p>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+      <div class="word-doc-foot">第 1 页 · 存档日期 2026-12-28</div>
+    </div>
+  </main>
+  <footer class="word-statusbar"><span>页面 1 / 1</span><span>宋体 · 仿宋公文体</span><a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer>
+  <script src="/js/main.js"></script>
+</body>
+</html>

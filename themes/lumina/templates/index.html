@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>{{ theme_config.siteName }} · Lumina</title><link rel="stylesheet" href="/styles/main.css"></head>
+<body class="lm-body"><div class="lm-shell">{% include "partials/header.html" %}
+<main class="lm-content">
+  <div class="lm-head"><h1>最新文章</h1><span>10 篇慢读</span></div>
+  <div class="lm-cards">
+    {% for post in posts|slice:":4" %}
+    <article class="lm-card">
+      <img src="{{ post.feature }}" alt="{{ post.title }}">
+      <div class="lm-card-in">
+        <time>{{ post.dateFormat }}</time>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p>{{ post.abstract }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <footer class="lm-footer"><span>© 2026 Lumina · 知予札记</span><span>Gugumeng727/lumina · GPL-3.0 · 陈知予 (Chloe)</span></footer>
+</main></div>
+<script>
+window.__SEARCH_INDEX__ = [
+  {% for p in posts %}
+  {"title": "{{ p.title | escapejs }}", "link": "{{ p.link }}", "date": "{{ p.dateFormat }}"}{% if not loop.last %},{% endif %}
+  {% endfor %}
+];
+</script>
+<script src="/js/main.js" defer></script>
+</body></html>

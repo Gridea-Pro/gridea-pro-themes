@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-color-scheme="dark" data-default-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>更新日志 — {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="ly-body">
+  <canvas id="lyWeatherCanvas" class="ly-weather-canvas" aria-hidden="true"></canvas>
+  <div class="ly-shell">
+    {% include "partials/header.html" %}
+    <main class="ly-wrap">
+      <section class="ly-panel">
+        <div class="ly-page-head"><div class="ly-eyebrow">CHANGELOG</div><h1>站点更新日志</h1></div>
+        <div id="lyChangelogList" class="ly-simple-list"></div>
+      </section>
+      <script>
+        fetch('/assets/data/changelog.json').then(r => r.json()).then(d => {
+          const el = document.getElementById('lyChangelogList');
+          el.innerHTML = (d.items || []).map(it =>
+            '<article class="ly-archive-item" style="flex-direction:column;align-items:flex-start;">' +
+            '<div class="ly-meta"><span class="ly-pill">' + it.version + '</span><time>' + it.date + '</time></div>' +
+            '<strong>' + it.summary + '</strong>' +
+            '<ul>' + (it.details || []).map(x => '<li>' + x + '</li>').join('') + '</ul></article>'
+          ).join('');
+        });
+      </script>
+    </main>
+    {% include "partials/footer.html" %}
+  </div>
+</body>
+</html>

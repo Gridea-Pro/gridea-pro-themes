@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于 - {{ theme_config.siteName|default:site.siteName }}</title>
+  <meta name="description" content="{{ site.customConfig.siteDescription|default:site.siteDescription|default:'缓慢记录、阅读与城市散步。' }}">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('higan-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var mode = saved || (prefersDark ? 'dark' : 'light');
+        if ('data-color-scheme' === 'class') {
+          if (mode === 'dark') document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.setAttribute('data-color-scheme', mode);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="hg-main">
+    <section class="higan-article">
+      <h1>关于</h1>
+      <div class="higan-prose">
+        <p>{{ site.customConfig.siteDescription|default:'你好，这里是陈知予 (Chloe) 的独立博客空间，记录缓慢阅读、城市光影与日常随记。' }}</p>
+        <p>特色展示数据已外置至 <code>assets/data/projects.json</code>，可根据你的习惯随时替换。</p>
+      </div>
+      <div id="higan-special-list" class="higan-special-box"></div>
+    </section>
+    <script>
+      fetch('/assets/data/projects.json').then(r => r.json()).then(d => {
+        const box = document.getElementById('higan-special-list');
+        if (!box || !d.items) return;
+        box.innerHTML = '<h2>' + d.title + '</h2><p>' + (d.description || '') + '</p>' +
+          d.items.map(it => '<div class="higan-special-row"><strong>' + (it.title || it.name || it.version) + '</strong><span>' + (it.summary || it.note || it.caption || it.album || '') + '</span></div>').join('');
+      }).catch(() => {});
+    </script>
+  </main>
+  <footer class="hg-footer"><span>彼岸 · 缓慢写作索引</span><a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer><script src="/js/main.js"></script>
+</body>
+</html>

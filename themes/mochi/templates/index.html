@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>{{ theme_config.siteName }} · Mochi</title><link rel="stylesheet" href="/styles/main.css"></head>
+<body class="mc-body">{% include "partials/header.html" %}
+<div class="mc-wrap">
+  <section class="mc-greet">
+    <div>
+      <h1>知予札记</h1>
+      <p>{{ theme_config.siteDescription }}</p>
+    </div>
+    <div class="mc-badge">7 套明暗配色 · 续读书架</div>
+  </section>
+  <div class="mc-grid">
+    {% for post in posts|slice:":6" %}
+    <article class="mc-tile">
+      <img src="{{ post.feature }}" alt="{{ post.title }}">
+      <div class="mc-tile-cap">
+        <time>{{ post.dateFormat }}</time>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+<footer class="mc-footer"><span>© 2026 Mochi · 知予札记</span><span>theme-mochi · GPL-3.0 · 陈知予 (Chloe)</span></footer>
+
+<script>
+window.__SEARCH_INDEX__ = [
+  {% for p in posts %}
+  {"title": "{{ p.title | escapejs }}", "link": "{{ p.link }}", "date": "{{ p.dateFormat }}"}{% if not loop.last %},{% endif %}
+  {% endfor %}
+];
+</script>
+<script src="/js/main.js" defer></script>
+</body></html>

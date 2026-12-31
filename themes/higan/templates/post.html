@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ post.title }} - {{ theme_config.siteName|default:site.siteName }}</title>
+  <meta name="description" content="{{ site.customConfig.siteDescription|default:site.siteDescription|default:'缓慢记录、阅读与城市散步。' }}">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('higan-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var mode = saved || (prefersDark ? 'dark' : 'light');
+        if ('data-color-scheme' === 'class') {
+          if (mode === 'dark') document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.setAttribute('data-color-scheme', mode);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="hg-main">
+    <article class="higan-article">
+      <header class="higan-article-head">
+        <h1>{{ post.title }}</h1>
+        <div class="higan-article-meta">
+          <time>{{ post.dateFormat|default:post.date }}</time>
+          {% if post.stats and post.stats.text %}<span>· {{ post.stats.text }}</span>{% endif %}
+          {% for tag in post.tags %}<a href="{{ tag.link }}" class="higan-chip">#{{ tag.name }}</a>{% endfor %}
+        </div>
+      </header>
+      {% if post.feature %}<figure class="higan-hero-figure"><img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy"></figure>{% endif %}
+      <div class="higan-prose">{{ post.content | safe }}</div>
+    </article>
+    {% include "partials/comment.html" %}
+  </main>
+  <footer class="hg-footer"><span>彼岸 · 缓慢写作索引</span><a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a></footer><script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ post.title }} · {{ theme_config.siteName }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="mg-body">
+  {% include "partials/header.html" %}
+  <main class="mg-sub-main">
+    <article class="mg-article">
+          <div class="mg-article-meta">
+            <time>{{ post.dateFormat }}</time>
+            {% if post.tags %}
+            <span class="mg-article-tags">{% for tg in post.tags %}<a href="{{ tg.link }}">#{{ tg.name }}</a>{% endfor %}</span>
+            {% endif %}
+          </div>
+          <h1 class="mg-article-title">{{ post.title }}</h1>
+          {% if post.feature %}<figure class="mg-article-cover"><img src="{{ post.feature }}" alt="{{ post.title }}"></figure>{% endif %}
+          <div class="mg-prose">{{ post.content | safe }}</div>
+        </article>
+    {% include "partials/comment.html" %}
+  </main>
+  <footer class="mg-footer">
+    <span>© 2026 {{ theme_config.siteName }}</span>
+    <span>移植自 <a href="https://github.com/w-flac/theme-mego" target="_blank" rel="noopener">mego</a> · 陈知予 (Chloe)</span>
+  </footer>
+  
+<script>
+window.__SEARCH_INDEX__ = [
+  {% for p in posts %}
+  {"title": "{{ p.title | escapejs }}", "link": "{{ p.link }}", "date": "{{ p.dateFormat }}"}{% if not loop.last %},{% endif %}
+  {% endfor %}
+];
+</script>
+<script src="/js/main.js" defer></script>
+
+</body>
+</html>
