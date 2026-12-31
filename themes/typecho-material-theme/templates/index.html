@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<section class="tm-banner"><div class="tm-banner-in">
+  <h1 style="margin:0 0 4px;font-size:24px;">{{ site.siteName|default:"知予札记" }}</h1>
+  <div style="font-size:13px;opacity:.9;">Material 纸感卡片 · 慢读与独立写作</div>
+</div></section>
+<div class="tm-wrap"><div class="tm-tbl">
+  <main class="tm-cell-main">
+    {% for post in posts|slice:":4" %}
+    <article class="tm-matcard">
+      <span class="tm-fab">札记</span>
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <h2 style="margin:0 0 4px;font-size:19px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+      <div class="tm-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <p style="margin:0;">{{ post.abstract }}</p>
+    </article>
+    {% endfor %}
+  </main>
+  <aside class="tm-cell-side">
+    <div class="tm-widget"><h3>关于本刊</h3><p class="tm-meta" style="margin:0;">陈知予 (Chloe) 的纸感笔记空间。</p></div>
+    <div class="tm-widget"><h3>分类索引</h3>{% for cat in categories|slice:":6" %}<a class="tm-chip" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</div>
+    <div class="tm-widget"><h3>标签云</h3>{% for tag in tags|slice:":10" %}<a class="tm-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+  </aside>
+</div></div>
+<footer class="tm-ftr">
+  © 2026 {{ site.siteName|default:"知予札记" }} · Material Paper by 陈知予 (Chloe) · 灵感源自 Hanson/typecho_material_theme · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

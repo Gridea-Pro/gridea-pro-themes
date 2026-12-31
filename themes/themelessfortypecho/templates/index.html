@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="tl-wrap">
+  {% for post in posts|slice:":4" %}
+  <article class="tl-essay">
+    <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+    <div class="tl-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+    <div class="tl-essay-tbl">
+      <div class="tl-essay-txt"><p style="margin:0;font-size:14px;">{{ post.abstract }}</p></div>
+      {% if post.feature %}<div class="tl-essay-img"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>{% endif %}
+    </div>
+  </article>
+  {% empty %}<p class="tl-meta">暂无文章。</p>{% endfor %}
+</div>
+  <footer class="tl-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · ThemeLess Blue（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="bk-wrap"><div class="bk-folio">
+  <aside class="bk-toc">
+    <div class="bk-tocbox"><h3>卷目索引</h3><ol>{% for r in posts|slice:":5" %}<li><a href="{{ r.link }}">{{ r.title }}</a></li>{% endfor %}</ol></div>
+    <div class="bk-tocbox"><h3>分类</h3>{% for cat in categories|slice:":6" %}<a class="bk-chip" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</div>
+    <div class="bk-tocbox"><h3>标签</h3>{% for tag in tags|slice:":8" %}<a class="bk-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+  </aside>
+  <main class="bk-pages">
+    {% for post in posts|slice:":4" %}
+    <article class="bk-chapter">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <h2 style="margin:0 0 4px;font-size:20px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+      <div class="bk-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <p style="margin:0;">{{ post.abstract }}</p>
+    </article>
+    {% endfor %}
+  </main>
+</div></div>
+<footer class="bk-ftr">
+  © 2026 {{ site.siteName|default:"知予札记" }} · Book Folio by 陈知予 (Chloe) · 灵感源自 ihewro/typecho-theme-book · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

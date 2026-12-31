@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<section class="mz-hero"><div class="mz-hero-in">
+  <strong style="font-size:18px;color:var(--accent);">{{ site.siteName|default:"知予札记" }}</strong>
+  <span class="mz-meta" style="margin-left:10px;">扁平网格 · 清晰有序的阅读体验</span>
+</div></section>
+<div class="mz-wrap"><div class="mz-tbl">
+  <main class="mz-cell-main">
+    <div class="mz-grid2">
+      {% for post in posts|slice:":2" %}
+      <div class="mz-gcol"><article class="mz-panel">
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+        <h2 style="margin:0 0 4px;font-size:16px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+        <div class="mz-meta">{{ post.dateFormat }}</div>
+        <p style="margin:0;font-size:13px;">{{ post.abstract|slice:":48" }}…</p>
+      </article></div>
+      {% endfor %}
+    </div>
+    {% for post in posts|slice:"2:5" %}
+    <article class="mz-panel">
+      <h2 style="margin:0 0 4px;font-size:17px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+      <div class="mz-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <p style="margin:0;font-size:13.5px;">{{ post.abstract }}</p>
+    </article>
+    {% endfor %}
+  </main>
+  <aside class="mz-cell-side">
+    <div class="mz-sbox"><h3>栏目导航</h3>{% for cat in categories|slice:":6" %}<a class="mz-chip" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</div>
+    <div class="mz-sbox"><h3>热门标签</h3>{% for tag in tags|slice:":10" %}<a class="mz-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+  </aside>
+</div></div>
+<footer class="mz-ftr">
+  © 2026 {{ site.siteName|default:"知予札记" }} · Meizi Grid by 陈知予 (Chloe) · 灵感源自 tlerbao/Typecho-Theme-Meizi · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="nb-wrap"><div class="nb-layout">
+  <aside class="nb-rail">
+    <div class="nb-railbox"><h3>专栏目录</h3><ul>{% for cat in categories|slice:":6" %}<li><a href="{{ cat.link }}">{{ cat.name }}</a></li>{% endfor %}</ul></div>
+    <div class="nb-railbox"><h3>近期更新</h3><ul>{% for r in posts|slice:":4" %}<li><a href="{{ r.link }}">{{ r.title }}</a></li>{% endfor %}</ul></div>
+    <div class="nb-railbox"><h3>标签</h3>{% for tag in tags|slice:":8" %}<a class="nb-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+  </aside>
+  <main class="nb-main">
+    {% for post in posts|slice:":4" %}
+    <article class="nb-row">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <h2 style="margin:0 0 4px;font-size:19px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+      <div class="nb-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <p style="margin:0;">{{ post.abstract }}</p>
+    </article>
+    {% endfor %}
+  </main>
+</div></div>
+<footer class="nb-ftr">
+  © 2026 {{ site.siteName|default:"知予札记" }} · Nabo Editorial by 陈知予 (Chloe) · 灵感源自 nakbo/Nabo-theme-typecho · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

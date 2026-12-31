@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="ue-wrap">
+  {% for post in posts|slice:":1" %}
+  <article class="ue-lead">
+    {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+    <div class="ue-lead-body">
+      <span class="ue-lead-tag">精选随笔</span>
+      <h2 style="margin:0 0 8px;font-size:24px;"><a href="{{ post.link }}" style="color:var(--ink);text-decoration:none;">{{ post.title }}</a></h2>
+      <div class="ue-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <p style="margin:0;font-size:14.5px;">{{ post.abstract }}</p>
+    </div>
+  </article>
+  {% empty %}{% endfor %}
+  <div class="ue-pair">
+    {% for post in posts|slice:"1:3" %}
+    <div class="ue-half">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <div class="ue-half-body">
+        <h3 style="margin:0 0 6px;font-size:16.5px;"><a href="{{ post.link }}" style="color:var(--ink);text-decoration:none;">{{ post.title }}</a></h3>
+        <div class="ue-meta">{{ post.dateFormat }}</div>
+        <p style="margin:0;font-size:13px;color:var(--muted);">{{ post.abstract }}</p>
+      </div>
+    </div>
+    {% empty %}{% endfor %}
+  </div>
+</div>
+  <footer class="ue-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Ueno Coral（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>
