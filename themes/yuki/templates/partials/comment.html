@@ -1,0 +1,74 @@
+{# yuki — 主题化原生评论组件 (Waline v3 / Twikoo / Giscus) #}
+{% set cs = commentSetting %}
+{% set platform = cs.commentPlatform|default:"" | lower %}
+{% set has_waline = platform == "waline" and cs.serverURLs %}
+{% set has_twikoo = platform == "twikoo" and cs.envId %}
+{% set has_giscus = platform == "giscus" and cs.repo %}
+
+<style data-comment-theme="yuki">
+  .yuki-comments, #yuki-waline, #yuki-twikoo, #yuki-giscus { width: 100%; max-width: 100%; box-sizing: border-box; }
+  .yuki-comments { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #c5d1d6; color: #162126; }
+  .yuki-comments-title { font-size: 1.1rem; font-weight: 700; margin: 0 0 1rem; display: flex; align-items: center; gap: 0.5rem; color: #162126; }
+  .yuki-comment-hint { padding: 1rem 1.25rem; border-radius: 4px; border: 1px dashed #c5d1d6; background: #e5edf0; color: #52666f; font-size: 0.92rem; }
+  #yuki-waline *, #yuki-twikoo * { box-sizing: border-box; }
+  #yuki-waline {
+    --waline-font-size: 15px; --waline-white: #f7fafb; --waline-light-grey: #52666f;
+    --waline-dark-grey: #162126; --waline-color: #162126; --waline-bg-color: #f7fafb;
+    --waline-bg-color-light: #e5edf0; --waline-bg-color-hover: #e7e9fb;
+    --waline-border-color: #c5d1d6; --waline-theme-color: #4f46e5; --waline-active-color: #4f46e5;
+    --waline-border: 1px solid #c5d1d6;
+  }
+  #yuki-waline .wl-panel { width: 100%; padding: 14px 16px 16px; border-radius: 4px; border: 1px solid #c5d1d6; background: #f7fafb; }
+  #yuki-waline .wl-header { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed #c5d1d6; }
+  #yuki-waline .wl-header-item { display: table-cell; width: 33.3333%; vertical-align: top; padding: 0 6px; }
+  #yuki-waline .wl-header-item:first-child { padding-left: 0; }
+  #yuki-waline .wl-header-item:last-child { padding-right: 0; }
+  #yuki-waline .wl-header-item label { display: block; font-size: 12px; font-weight: 600; margin: 0 0 5px; line-height: 1.3; color: #162126; }
+  #yuki-waline .wl-header input { display: block; width: 100%; height: 36px; line-height: 34px; padding: 0 10px; font-size: 13px; color: #162126; background: #e5edf0; border: 1px solid #c5d1d6; border-radius: 4px; box-sizing: border-box; }
+  #yuki-waline .wl-editor { display: block; width: 100%; min-height: 82px; padding: 10px 12px; font-size: 13.5px; line-height: 1.55; color: #162126; background: #e5edf0; border: 1px solid #c5d1d6; border-radius: 4px; box-sizing: border-box; margin: 0 0 10px; }
+  #yuki-waline .wl-footer { display: table; width: 100%; margin-top: 4px; }
+  #yuki-waline .wl-actions { display: table-cell; vertical-align: middle; }
+  #yuki-waline .wl-info { display: table-cell; vertical-align: middle; text-align: right; }
+  #yuki-waline .wl-btn.primary { display: inline-block; height: 34px; line-height: 32px; padding: 0 20px; font-size: 13px; font-weight: 600; color: #ffffff; background: #4f46e5; border: 1px solid #4f46e5; border-radius: 4px; vertical-align: middle; text-align: center; }
+  #yuki-waline .wl-card { background: #f7fafb; border-radius: 4px; border-color: #c5d1d6; }
+  html[data-theme="dark"] .yuki-comments { border-top-color: #293b42; color: #e5edf0; }
+  html[data-theme="dark"] .yuki-comments-title { color: #e5edf0; }
+  html[data-theme="dark"] .yuki-comment-hint { border-color: #293b42; background: #0b1217; color: #8fa1a9; }
+  html[data-theme="dark"] #yuki-waline {
+    --waline-white: #162126; --waline-light-grey: #8fa1a9; --waline-dark-grey: #e5edf0;
+    --waline-color: #e5edf0; --waline-bg-color: #162126; --waline-bg-color-light: #0b1217;
+    --waline-bg-color-hover: #232542; --waline-border-color: #293b42;
+    --waline-theme-color: #a5b4fc; --waline-active-color: #a5b4fc; --waline-border: 1px solid #293b42;
+  }
+  html[data-theme="dark"] #yuki-waline .wl-panel, html[data-theme="dark"] #yuki-waline .wl-card { background: #162126; border-color: #293b42; }
+  html[data-theme="dark"] #yuki-waline .wl-header { border-bottom-color: #293b42; }
+  html[data-theme="dark"] #yuki-waline .wl-header-item label { color: #e5edf0; }
+  html[data-theme="dark"] #yuki-waline .wl-header input, html[data-theme="dark"] #yuki-waline .wl-editor { color: #e5edf0; background: #0b1217; border-color: #293b42; }
+  html[data-theme="dark"] #yuki-waline .wl-btn.primary { background: #a5b4fc; border-color: #a5b4fc; color: #111329; }
+</style>
+
+<section class="yuki-comments" id="comments" aria-label="评论区">
+  <h2 class="yuki-comments-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>留言交流</span>
+  </h2>
+  {% if has_waline %}
+  <div id="yuki-waline"></div>
+  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+  <script type="module">
+    import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+    const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+    const inst = init({ el: "#yuki-waline", serverURL: "{{ cs.serverURLs | escapejs }}", path: window.location.pathname, lang: "zh-CN", dark: isDark() });
+    new MutationObserver(() => { if (inst && inst.update) inst.update({ dark: isDark() }); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+  </script>
+  {% elif has_twikoo %}
+  <div id="yuki-twikoo"></div>
+  <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js" defer></script>
+  <script>window.addEventListener("DOMContentLoaded", () => { if (window.twikoo) window.twikoo.init({ envId: "{{ cs.envId | escapejs }}", el: "#yuki-twikoo", path: window.location.pathname, lang: "zh-CN" }); });</script>
+  {% elif has_giscus %}
+  <div id="yuki-giscus"></div>
+  <script>(function(){const s=document.createElement("script");s.src="https://giscus.app/client.js";s.async=true;s.crossOrigin="anonymous";s.setAttribute("data-repo","{{ cs.repo | escapejs }}");s.setAttribute("data-mapping","pathname");s.setAttribute("data-lang","zh-CN");document.getElementById("yuki-giscus").appendChild(s);})();</script>
+  {% else %}
+  <div class="yuki-comment-hint">尚未配置评论服务。请在 Gridea Pro 后台「评论设置」中填入 Waline、Twikoo 或 Giscus 参数。</div>
+  {% endif %}
+</section>

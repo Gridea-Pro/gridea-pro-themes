@@ -1,0 +1,74 @@
+{# uri-modern-magazine — 主题化原生评论组件 (Waline v3 / Twikoo / Giscus) #}
+{% set cs = commentSetting %}
+{% set platform = cs.commentPlatform|default:"" | lower %}
+{% set has_waline = platform == "waline" and cs.serverURLs %}
+{% set has_twikoo = platform == "twikoo" and cs.envId %}
+{% set has_giscus = platform == "giscus" and cs.repo %}
+
+<style data-comment-theme="uri-modern-magazine">
+  .uri-modern-magazine-comments, #uri-modern-magazine-waline, #uri-modern-magazine-twikoo, #uri-modern-magazine-giscus { width: 100%; max-width: 100%; box-sizing: border-box; }
+  .uri-modern-magazine-comments { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #d8d6cf; color: #002147; }
+  .uri-modern-magazine-comments-title { font-size: 1.1rem; font-weight: 700; margin: 0 0 1rem; display: flex; align-items: center; gap: 0.5rem; color: #002147; }
+  .uri-modern-magazine-comment-hint { padding: 1rem 1.25rem; border-radius: 0px; border: 1px dashed #d8d6cf; background: #f6f5f2; color: #526071; font-size: 0.92rem; }
+  #uri-modern-magazine-waline *, #uri-modern-magazine-twikoo * { box-sizing: border-box; }
+  #uri-modern-magazine-waline {
+    --waline-font-size: 15px; --waline-white: #ffffff; --waline-light-grey: #526071;
+    --waline-dark-grey: #002147; --waline-color: #002147; --waline-bg-color: #ffffff;
+    --waline-bg-color-light: #f6f5f2; --waline-bg-color-hover: #f7f1e3;
+    --waline-border-color: #d8d6cf; --waline-theme-color: #9e762d; --waline-active-color: #9e762d;
+    --waline-border: 1px solid #d8d6cf;
+  }
+  #uri-modern-magazine-waline .wl-panel { width: 100%; padding: 14px 16px 16px; border-radius: 0px; border: 1px solid #d8d6cf; background: #ffffff; }
+  #uri-modern-magazine-waline .wl-header { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed #d8d6cf; }
+  #uri-modern-magazine-waline .wl-header-item { display: table-cell; width: 33.3333%; vertical-align: top; padding: 0 6px; }
+  #uri-modern-magazine-waline .wl-header-item:first-child { padding-left: 0; }
+  #uri-modern-magazine-waline .wl-header-item:last-child { padding-right: 0; }
+  #uri-modern-magazine-waline .wl-header-item label { display: block; font-size: 12px; font-weight: 600; margin: 0 0 5px; line-height: 1.3; color: #002147; }
+  #uri-modern-magazine-waline .wl-header input { display: block; width: 100%; height: 36px; line-height: 34px; padding: 0 10px; font-size: 13px; color: #002147; background: #f6f5f2; border: 1px solid #d8d6cf; border-radius: 0px; box-sizing: border-box; }
+  #uri-modern-magazine-waline .wl-editor { display: block; width: 100%; min-height: 82px; padding: 10px 12px; font-size: 13.5px; line-height: 1.55; color: #002147; background: #f6f5f2; border: 1px solid #d8d6cf; border-radius: 0px; box-sizing: border-box; margin: 0 0 10px; }
+  #uri-modern-magazine-waline .wl-footer { display: table; width: 100%; margin-top: 4px; }
+  #uri-modern-magazine-waline .wl-actions { display: table-cell; vertical-align: middle; }
+  #uri-modern-magazine-waline .wl-info { display: table-cell; vertical-align: middle; text-align: right; }
+  #uri-modern-magazine-waline .wl-btn.primary { display: inline-block; height: 34px; line-height: 32px; padding: 0 20px; font-size: 13px; font-weight: 600; color: #ffffff; background: #9e762d; border: 1px solid #9e762d; border-radius: 0px; vertical-align: middle; text-align: center; }
+  #uri-modern-magazine-waline .wl-card { background: #ffffff; border-radius: 0px; border-color: #d8d6cf; }
+  html[data-theme="dark"] .uri-modern-magazine-comments { border-top-color: #263652; color: #f1f4f9; }
+  html[data-theme="dark"] .uri-modern-magazine-comments-title { color: #f1f4f9; }
+  html[data-theme="dark"] .uri-modern-magazine-comment-hint { border-color: #263652; background: #0d1421; color: #98a6bb; }
+  html[data-theme="dark"] #uri-modern-magazine-waline {
+    --waline-white: #141f33; --waline-light-grey: #98a6bb; --waline-dark-grey: #f1f4f9;
+    --waline-color: #f1f4f9; --waline-bg-color: #141f33; --waline-bg-color-light: #0d1421;
+    --waline-bg-color-hover: #2c2414; --waline-border-color: #263652;
+    --waline-theme-color: #e0b354; --waline-active-color: #e0b354; --waline-border: 1px solid #263652;
+  }
+  html[data-theme="dark"] #uri-modern-magazine-waline .wl-panel, html[data-theme="dark"] #uri-modern-magazine-waline .wl-card { background: #141f33; border-color: #263652; }
+  html[data-theme="dark"] #uri-modern-magazine-waline .wl-header { border-bottom-color: #263652; }
+  html[data-theme="dark"] #uri-modern-magazine-waline .wl-header-item label { color: #f1f4f9; }
+  html[data-theme="dark"] #uri-modern-magazine-waline .wl-header input, html[data-theme="dark"] #uri-modern-magazine-waline .wl-editor { color: #f1f4f9; background: #0d1421; border-color: #263652; }
+  html[data-theme="dark"] #uri-modern-magazine-waline .wl-btn.primary { background: #e0b354; border-color: #e0b354; color: #1a1408; }
+</style>
+
+<section class="uri-modern-magazine-comments" id="comments" aria-label="评论区">
+  <h2 class="uri-modern-magazine-comments-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>留言交流</span>
+  </h2>
+  {% if has_waline %}
+  <div id="uri-modern-magazine-waline"></div>
+  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+  <script type="module">
+    import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+    const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+    const inst = init({ el: "#uri-modern-magazine-waline", serverURL: "{{ cs.serverURLs | escapejs }}", path: window.location.pathname, lang: "zh-CN", dark: isDark() });
+    new MutationObserver(() => { if (inst && inst.update) inst.update({ dark: isDark() }); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+  </script>
+  {% elif has_twikoo %}
+  <div id="uri-modern-magazine-twikoo"></div>
+  <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js" defer></script>
+  <script>window.addEventListener("DOMContentLoaded", () => { if (window.twikoo) window.twikoo.init({ envId: "{{ cs.envId | escapejs }}", el: "#uri-modern-magazine-twikoo", path: window.location.pathname, lang: "zh-CN" }); });</script>
+  {% elif has_giscus %}
+  <div id="uri-modern-magazine-giscus"></div>
+  <script>(function(){const s=document.createElement("script");s.src="https://giscus.app/client.js";s.async=true;s.crossOrigin="anonymous";s.setAttribute("data-repo","{{ cs.repo | escapejs }}");s.setAttribute("data-mapping","pathname");s.setAttribute("data-lang","zh-CN");document.getElementById("uri-modern-magazine-giscus").appendChild(s);})();</script>
+  {% else %}
+  <div class="uri-modern-magazine-comment-hint">尚未配置评论服务。请在 Gridea Pro 后台「评论设置」中填入 Waline、Twikoo 或 Giscus 参数。</div>
+  {% endif %}
+</section>

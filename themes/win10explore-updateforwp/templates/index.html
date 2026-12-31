@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="w10-win">
+  <div class="w10-bar">
+    <div class="w10-addr">此电脑 &gt; 知予札记 &gt; 全部文章</div>
+  </div>
+  <div class="w10-cols">
+    <aside class="w10-navrail">
+      <div class="w10-nt">快速访问</div>
+      <a class="w10-nitem w10-nitem-on" href="/">全部文章</a>
+      {% for cat in categories|slice:":5" %}
+      <a class="w10-nitem" href="{{ cat.link }}">{{ cat.name }}</a>
+      {% endfor %}
+    </aside>
+    <div class="w10-pane">
+      <div class="w10-fh"><span class="w10-fc1">名称</span><span class="w10-fc2">分类</span><span class="w10-fc3">修改日期</span></div>
+      {% for post in posts|slice:"0:8" %}
+      <div class="w10-frow">
+        <span class="w10-fn"><a href="{{ post.link }}">{{ post.title }}.md</a></span>
+        <span class="w10-ft">{% if post.categories %}{{ post.categories.0.name }}{% else %}{{ "随笔" }}{% endif %}</span>
+        <span class="w10-fd">{{ post.dateFormat }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<footer class="w10-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Win10 Explorer by applek · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

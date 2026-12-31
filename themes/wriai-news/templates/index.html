@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="wn-wrap">
+  <div class="wn-tbl">
+    <main class="wn-cell-main">
+      {% for post in posts|slice:":1" %}
+      <article class="wn-lead">
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+        <h2 style="margin:0 0 4px;font-size:21px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+        <div class="wn-meta">头条 · {{ post.dateFormat }}</div>
+        <p style="margin:0;">{{ post.abstract }}</p>
+      </article>
+      {% endfor %}
+      {% for post in posts|slice:"1:5" %}
+      <article class="wn-nbox">
+        <h3 style="margin:0 0 4px;font-size:16px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h3>
+        <div class="wn-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      </article>
+      {% endfor %}
+    </main>
+    <aside class="wn-cell-side">
+      <div class="wn-nside"><h3>频道栏目</h3>{% for cat in categories|slice:":6" %}<div style="margin-bottom:6px;"><a href="{{ cat.link }}">{{ cat.name }}</a></div>{% endfor %}</div>
+      <div class="wn-nside"><h3>精选标签</h3>{% for tag in tags|slice:":10" %}<a class="wn-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+    </aside>
+  </div>
+</div>
+<footer class="wn-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Wriai News by Wriai · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

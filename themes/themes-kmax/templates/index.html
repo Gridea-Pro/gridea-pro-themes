@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="km-wrap">
+  <div class="km-tbl">
+    <main class="km-cell-main">
+      {% for post in posts|slice:":4" %}
+      <article class="km-kcard">
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+        <h2 style="margin:0 0 4px;font-size:17px;"><a href="{{ post.link }}" style="color:var(--accent);">{{ post.title }}</a></h2>
+        <div class="km-meta">{{ post.dateFormat }} :: {{ post.stats.text }}</div>
+        <p style="margin:0;font-size:13px;">{{ post.abstract }}</p>
+      </article>
+      {% endfor %}
+    </main>
+    <aside class="km-cell-side">
+      <div class="km-kside"><h3>// 节点标签</h3>{% for tag in tags|slice:":10" %}<a class="km-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+      <div class="km-kside"><h3>// 随记日志</h3>{% for m in memos|slice:":3" %}<div class="km-meta" style="margin-bottom:6px;">{{ m.content }}</div>{% endfor %}</div>
+    </aside>
+  </div>
+</div>
+<footer class="km-ftr">
+  © 2026 {% if theme_config and theme_config.siteName %}{{ theme_config.siteName }}{% else %}{{ "知予札记" }}{% endif %} · Kmax by kuddy-ai · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>
