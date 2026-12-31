@@ -1,0 +1,21 @@
+<section class="less-comments" aria-label="评论区">
+  {% if commentSetting and commentSetting.showComment %}
+    {% if commentSetting.commentPlatform|lower == "waline" %}
+      <div id="less-waline"></div>
+      {% if commentSetting.serverURLs %}
+      <script type="module">
+        import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+        init({ el: "#less-waline", serverURL: "{{ commentSetting.serverURLs|escapejs }}", dark: 'html[data-theme="dark"]' });
+      </script>
+      {% endif %}
+    {% elif commentSetting.commentPlatform|lower == "twikoo" %}
+      <div id="less-twikoo"></div>
+    {% elif commentSetting.commentPlatform|lower == "giscus" %}
+      <div id="less-giscus"></div>
+    {% else %}
+      <div class="less-comment-hint">评论系统暂未配置。</div>
+    {% endif %}
+  {% else %}
+    <div class="less-comment-hint">当前未开启评论。</div>
+  {% endif %}
+</section>

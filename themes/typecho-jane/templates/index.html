@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="tj-wrap">
+  <div style="background:#242830;color:#e5e7eb;padding:10px 16px;margin-bottom:18px;font-size:13px;border-left:4px solid #6b7280;">Jane Charcoal · 简洁黑灰双栏写作空间 · 知予札记</div>
+  <div class="tj-tbl">
+  <main class="tj-cell-main">
+    {% for post in posts|slice:":3" %}
+    <article class="tj-card-post">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      <div class="tj-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <p style="margin:0 0 10px;font-size:14px;">{{ post.abstract }}</p>
+      <div style="border-top:1px solid var(--border);padding-top:8px;font-size:12.5px;"><a href="{{ post.link }}" style="color:var(--accent);text-decoration:none;font-weight:600;">阅读全文 →</a></div>
+    </article>
+    {% empty %}<p class="tj-meta">暂无文章。</p>{% endfor %}
+  </main>
+  <aside class="tj-cell-side">
+    <div class="tj-sidebox"><h3>关于站点</h3><p style="margin:0;font-size:13px;color:var(--muted);">知予札记 · 陈知予 (Chloe) 的独立写作与生活记录。</p></div>
+    <div class="tj-sidebox"><h3>分类目录</h3>{% for cat in categories|slice:":6" %}<a class="tj-chip" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</div>
+    <div class="tj-sidebox"><h3>近期文章</h3><ul class="tj-ulist">{% for r in posts|slice:":4" %}<li><a href="{{ r.link }}">{{ r.title }}</a></li>{% endfor %}</ul></div>
+    <div class="tj-sidebox"><h3>标签云</h3>{% for tag in tags|slice:":8" %}<a class="tj-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+  </aside>
+</div></div>
+  <footer class="tj-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Jane Charcoal（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

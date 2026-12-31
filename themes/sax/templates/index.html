@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <section class="sx-banner"><div class="sx-banner-in">
+  <strong style="font-size:18px;color:var(--accent);">{{ site.siteName|default:"知予札记" }}</strong>
+  <span class="sx-meta" style="margin-left:10px;">资讯与随笔双栏速览</span>
+</div></section>
+<div class="sx-wrap"><div class="sx-tbl">
+  <main class="sx-cell-main">
+    {% for post in posts|slice:":4" %}
+    <article class="sx-news">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <h2 style="margin:0 0 4px;font-size:18px;"><span class="sx-badge">推荐</span><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+      <div class="sx-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <p style="margin:0;font-size:13.5px;">{{ post.abstract }}</p>
+    </article>
+    {% empty %}<p class="sx-meta">暂无资讯。</p>{% endfor %}
+  </main>
+  <aside class="sx-cell-side">
+    <div class="sx-sbox"><h3>栏目导航</h3>{% for cat in categories|slice:":6" %}<a class="sx-chip" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</div>
+    <div class="sx-sbox"><h3>热门标签</h3>{% for tag in tags|slice:":10" %}<a class="sx-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+  </aside>
+</div></div>
+  <footer class="sx-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · SAX News（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

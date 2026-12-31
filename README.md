@@ -8,7 +8,7 @@
 
 <!-- GALLERY:BEGIN -->
 
-**共 554 款** · [内置主题 7](#内置主题) · [社区主题 547](#社区主题) · [官网筛选](https://gridea.pro/themes/)
+**共 586 款** · [内置主题 7](#内置主题) · [社区主题 579](#社区主题) · [官网筛选](https://gridea.pro/themes/)
 
 ### 内置主题
 
@@ -63,7 +63,7 @@
 
 ### 社区主题
 
-#### 3x-ui — anghunk
+#### 3x-ui — anatole
 
 <table>
 <tr>
@@ -73,66 +73,78 @@
 <br><code>Jinja2</code> · v1.1.0<br>Eliauk
 </td>
 <td width="50%" valign="top">
+<a href="./themes/a-lin/"><img src="./themes/a-lin/assets/media/preview.png" width="420" alt="A-Lin Journal 主题预览"></a>
+<br><strong><a href="./themes/a-lin/">A-Lin Journal</a></strong> · <a href="./themes/a-lin/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · 灵感源自 yoniu/A-Lin (ported by 陈知予 / Chloe)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <a href="./themes/adipa/"><img src="./themes/adipa/assets/media/preview.png" width="420" alt="Wiryawan Adipa 主题预览"></a>
 <br><strong><a href="./themes/adipa/">Wiryawan Adipa</a></strong> · <a href="./themes/adipa/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Wiryawan Adipa (ported by 陈知予 / Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/akari/"><img src="./themes/akari/assets/media/preview.png" width="420" alt="akari 主题预览"></a>
 <br><strong><a href="./themes/akari/">akari</a></strong> · <a href="./themes/akari/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Takagi (LIlGG) (upstream) / 陈知予 (Chloe) (port)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/algori-blogger/"><img src="./themes/algori-blogger/assets/media/preview.png" width="420" alt="Algori Blogger 主题预览"></a>
 <br><strong><a href="./themes/algori-blogger/">Algori Blogger</a></strong> · <a href="./themes/algori-blogger/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Kevin Bazira (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/almanac/"><img src="./themes/almanac/assets/media/preview.png" width="420" alt="岁时记 · Almanac 主题预览"></a>
 <br><strong><a href="./themes/almanac/">岁时记 · Almanac</a></strong> · <a href="./themes/almanac/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/altruist-wptheme/"><img src="./themes/altruist-wptheme/assets/media/preview.png" width="420" alt="Altruist 主题预览"></a>
 <br><strong><a href="./themes/altruist-wptheme/">Altruist</a></strong> · <a href="./themes/altruist-wptheme/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>JapAlekhin (ported by 陈知予 / Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/amaze/"><img src="./themes/amaze/assets/media/preview.png" width="420" alt="Amaze 主题预览"></a>
 <br><strong><a href="./themes/amaze/">Amaze</a></strong> · <a href="./themes/amaze/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>spiritree (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/amore-plus/"><img src="./themes/amore-plus/assets/media/preview.png" width="420" alt="amore-plus 主题预览"></a>
 <br><strong><a href="./themes/amore-plus/">amore-plus</a></strong> · <a href="./themes/amore-plus/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Amore
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/anatole/"><img src="./themes/anatole/assets/media/preview.png" width="420" alt="Anatole 主题预览"></a>
 <br><strong><a href="./themes/anatole/">Anatole</a></strong> · <a href="./themes/anatole/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Loria
-</td>
-<td width="50%" valign="top">
-<a href="./themes/anghunk/"><img src="./themes/anghunk/assets/media/preview.png" width="420" alt="Anghunk 主题预览"></a>
-<br><strong><a href="./themes/anghunk/">Anghunk</a></strong> · <a href="./themes/anghunk/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>anghunk (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
 </tr>
 </table>
 
 [回到画廊](#主题画廊)
 
-#### arash — autoblog-nexusnow
+#### anghunk — atelier
 
 <table>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/anghunk/"><img src="./themes/anghunk/assets/media/preview.png" width="420" alt="Anghunk 主题预览"></a>
+<br><strong><a href="./themes/anghunk/">Anghunk</a></strong> · <a href="./themes/anghunk/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>anghunk (upstream), 陈知予 (Chloe) (Gridea Pro port)
+</td>
+<td width="50%" valign="top">
+<a href="./themes/apollo-next/"><img src="./themes/apollo-next/assets/media/preview.png" width="420" alt="Apollo Next 主题预览"></a>
+<br><strong><a href="./themes/apollo-next/">Apollo Next</a></strong> · <a href="./themes/apollo-next/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · 灵感源自 MortyFx/typecho-theme-apollo (ported by 陈知予 / Chloe)
+</td>
+</tr>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/arash/"><img src="./themes/arash/assets/media/preview.png" width="420" alt="Arash 主题预览"></a>
@@ -181,6 +193,13 @@
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### aurora — bestgirl
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/aurora/"><img src="./themes/aurora/assets/media/preview.png" width="420" alt="Aurora 主题预览"></a>
@@ -193,13 +212,6 @@
 <br><code>Jinja2</code> · v1.0.1<br>Manas Soni (ported by 陈知予 / Chloe)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### ayaka — blanky
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/ayaka/"><img src="./themes/ayaka/assets/media/preview.png" width="420" alt="ayaka 主题预览"></a>
@@ -231,11 +243,30 @@
 <br><code>Jinja2</code> · v1.0.1<br>Stapx Steve [林槐] (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
 <td width="50%" valign="top">
+<a href="./themes/bear-next/"><img src="./themes/bear-next/assets/media/preview.png" width="420" alt="Bear Next 主题预览"></a>
+<br><strong><a href="./themes/bear-next/">Bear Next</a></strong> · <a href="./themes/bear-next/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <a href="./themes/bearhoney/"><img src="./themes/bearhoney/assets/media/preview.png" width="420" alt="BearHoney 主题预览"></a>
 <br><strong><a href="./themes/bearhoney/">BearHoney</a></strong> · <a href="./themes/bearhoney/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>whitebearcode (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
+<td width="50%" valign="top">
+<a href="./themes/bestgirl/"><img src="./themes/bestgirl/assets/media/preview.png" width="420" alt="Bestgirl Diary 主题预览"></a>
+<br><strong><a href="./themes/bestgirl/">Bestgirl Diary</a></strong> · <a href="./themes/bestgirl/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### biliblog — blogsia
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/biliblog/"><img src="./themes/biliblog/assets/media/preview.png" width="420" alt="BiliBlog 主题预览"></a>
@@ -260,13 +291,6 @@
 <br><code>Jinja2</code> · v1.0.1<br>369work (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### blog — brusher-html
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/blog/"><img src="./themes/blog/assets/media/preview.png" width="420" alt="Fırat Kaya Blog 主题预览"></a>
@@ -303,6 +327,13 @@
 <br><code>Jinja2</code> · v1.0.1<br>Monzur Alam (ported by 陈知予 / Chloe)
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### bocchi — cactusplus
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/bocchi/"><img src="./themes/bocchi/assets/media/preview.png" width="420" alt="Bocchi 主题预览"></a>
@@ -310,83 +341,95 @@
 <br><code>Jinja2</code> · v1.0.1<br>鼠子Tomoriゞ (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
 <td width="50%" valign="top">
+<a href="./themes/book/"><img src="./themes/book/assets/media/preview.png" width="420" alt="Book Folio 主题预览"></a>
+<br><strong><a href="./themes/book/">Book Folio</a></strong> · <a href="./themes/book/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · 灵感源自 ihewro/typecho-theme-book (ported by 陈知予 / Chloe)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <a href="./themes/brave-love/"><img src="./themes/brave-love/assets/media/preview.png" width="420" alt="Brave Love 主题预览"></a>
 <br><strong><a href="./themes/brave-love/">Brave Love</a></strong> · <a href="./themes/brave-love/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>unclecat (ported by 陈知予 / Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/brilliance/"><img src="./themes/brilliance/assets/media/preview.png" width="420" alt="Brilliance 主题预览"></a>
 <br><strong><a href="./themes/brilliance/">Brilliance</a></strong> · <a href="./themes/brilliance/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Mimosa233 (ported by 陈知予 / Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/brusher-html/"><img src="./themes/brusher-html/assets/media/preview.png" width="420" alt="Brusher 主题预览"></a>
 <br><strong><a href="./themes/brusher-html/">Brusher</a></strong> · <a href="./themes/brusher-html/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>老赵 (ported by 陈知予 / Chloe)
+</td>
+<td width="50%" valign="top">
+<a href="./themes/butterfly-next/"><img src="./themes/butterfly-next/assets/media/preview.png" width="420" alt="butterfly-next 主题预览"></a>
+<br><strong><a href="./themes/butterfly-next/">butterfly-next</a></strong> · <a href="./themes/butterfly-next/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>wehaox (upstream), 陈知予 (Chloe) (Gridea Pro port)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/buzz/"><img src="./themes/buzz/assets/media/preview.png" width="420" alt="Buzz 主题预览"></a>
+<br><strong><a href="./themes/buzz/">Buzz</a></strong> · <a href="./themes/buzz/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>RuBee group (Pollora) (ported by 陈知予 / Chloe)
+</td>
+<td width="50%" valign="top">
+<a href="./themes/cactus/"><img src="./themes/cactus/assets/media/preview.png" width="420" alt="Cactus 主题预览"></a>
+<br><strong><a href="./themes/cactus/">Cactus</a></strong> · <a href="./themes/cactus/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>Eliauk
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/cactus-next/"><img src="./themes/cactus-next/assets/media/preview.png" width="420" alt="Cactus Next 主题预览"></a>
+<br><strong><a href="./themes/cactus-next/">Cactus Next</a></strong> · <a href="./themes/cactus-next/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>Seevil (upstream), 陈知予 (Chloe) (Gridea Pro port)
+</td>
+<td width="50%" valign="top">
+<a href="./themes/cactusplus/"><img src="./themes/cactusplus/assets/media/preview.png" width="420" alt="CactusPlus 主题预览"></a>
+<br><strong><a href="./themes/cactusplus/">CactusPlus</a></strong> · <a href="./themes/cactusplus/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>hygd0813 (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
 </tr>
 </table>
 
 [回到画廊](#主题画廊)
 
-#### butterfly-next — castle-typecho
+#### cali — chatgpt
 
 <table>
 <tr>
-<td width="50%" valign="top">
-<a href="./themes/butterfly-next/"><img src="./themes/butterfly-next/assets/media/preview.png" width="420" alt="butterfly-next 主题预览"></a>
-<br><strong><a href="./themes/butterfly-next/">butterfly-next</a></strong> · <a href="./themes/butterfly-next/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>wehaox (upstream), 陈知予 (Chloe) (Gridea Pro port)
-</td>
-<td width="50%" valign="top">
-<a href="./themes/buzz/"><img src="./themes/buzz/assets/media/preview.png" width="420" alt="Buzz 主题预览"></a>
-<br><strong><a href="./themes/buzz/">Buzz</a></strong> · <a href="./themes/buzz/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>RuBee group (Pollora) (ported by 陈知予 / Chloe)
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="./themes/cactus/"><img src="./themes/cactus/assets/media/preview.png" width="420" alt="Cactus 主题预览"></a>
-<br><strong><a href="./themes/cactus/">Cactus</a></strong> · <a href="./themes/cactus/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>Eliauk
-</td>
-<td width="50%" valign="top">
-<a href="./themes/cactus-next/"><img src="./themes/cactus-next/assets/media/preview.png" width="420" alt="Cactus Next 主题预览"></a>
-<br><strong><a href="./themes/cactus-next/">Cactus Next</a></strong> · <a href="./themes/cactus-next/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>Seevil (upstream), 陈知予 (Chloe) (Gridea Pro port)
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="./themes/cactusplus/"><img src="./themes/cactusplus/assets/media/preview.png" width="420" alt="CactusPlus 主题预览"></a>
-<br><strong><a href="./themes/cactusplus/">CactusPlus</a></strong> · <a href="./themes/cactusplus/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>hygd0813 (upstream), 陈知予 (Chloe) (Gridea Pro port)
-</td>
 <td width="50%" valign="top">
 <a href="./themes/cali/"><img src="./themes/cali/assets/media/preview.png" width="420" alt="Cali 主题预览"></a>
 <br><strong><a href="./themes/cali/">Cali</a></strong> · <a href="./themes/cali/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/calico/"><img src="./themes/calico/assets/media/preview.png" width="420" alt="印花 · Calico 主题预览"></a>
 <br><strong><a href="./themes/calico/">印花 · Calico</a></strong> · <a href="./themes/calico/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/candy/"><img src="./themes/candy/assets/media/preview.png" width="420" alt="Candy 主题预览"></a>
 <br><strong><a href="./themes/candy/">Candy</a></strong> · <a href="./themes/candy/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>老孙 / jkjoy (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/carbon/"><img src="./themes/carbon/assets/media/preview.png" width="420" alt="Carbon 主题预览"></a>
 <br><strong><a href="./themes/carbon/">Carbon</a></strong> · <a href="./themes/carbon/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>viosey (upstream), 陈知予 (Chloe) (Gridea Pro port)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/casper-next/"><img src="./themes/casper-next/assets/media/preview.png" width="420" alt="Casper Next 主题预览"></a>
+<br><strong><a href="./themes/casper-next/">Casper Next</a></strong> · <a href="./themes/casper-next/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 <td width="50%" valign="top">
 <a href="./themes/castle-typecho/"><img src="./themes/castle-typecho/assets/media/preview.png" width="420" alt="Castle 主题预览"></a>
@@ -394,13 +437,6 @@
 <br><code>Jinja2</code> · v1.0.1<br>ohmyga (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### catui — clarity
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/catui/"><img src="./themes/catui/assets/media/preview.png" width="420" alt="Cat UI 主题预览"></a>
@@ -425,6 +461,13 @@
 <br><code>Jinja2</code> · v1.2.0<br>Eliauk
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### chazhi — combook
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/chazhi/"><img src="./themes/chazhi/assets/media/preview.png" width="420" alt="茶止 Chazhi 主题预览"></a>
@@ -461,13 +504,6 @@
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### clear — covear
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/clear/"><img src="./themes/clear/assets/media/preview.png" width="420" alt="clear 主题预览"></a>
@@ -492,6 +528,13 @@
 <br><code>Jinja2</code> · v2.0.1<br>com-box (ported by 陈知予 Chloe)
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### combox — curve
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/combox/"><img src="./themes/combox/assets/media/preview.png" width="420" alt="ComBox 主题预览"></a>
@@ -528,13 +571,6 @@
 <br><code>Jinja2</code> · v1.0.1<br>David Deng (ported by 陈知予 / Chloe)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### creador — dreaminlake
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/creador/"><img src="./themes/creador/assets/media/preview.png" width="420" alt="Creador 主题预览"></a>
@@ -559,6 +595,13 @@
 <br><code>Jinja2</code> · v1.0.1<br>imsyy / deershark (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### cynicism — earth
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/cynicism/"><img src="./themes/cynicism/assets/media/preview.png" width="420" alt="Cynicism 主题预览"></a>
@@ -595,13 +638,6 @@
 <br><code>Jinja2</code> · v1.0.1<br>梦里依稀的小湖 (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### dro-web-trader — edge
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/dro-web-trader/"><img src="./themes/dro-web-trader/assets/media/preview.png" width="420" alt="DRO Web Trader 主题预览"></a>
@@ -626,6 +662,13 @@
 <br><code>Jinja2</code> · v1.0.0<br>seolcho0827
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### earthquake — everus
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/earthquake/"><img src="./themes/earthquake/assets/media/preview.png" width="420" alt="earthquake 主题预览"></a>
@@ -662,13 +705,6 @@
 <br><code>Jinja2</code> · v1.0.1<br>Rinfly (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### edu — fb-folio
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/edu/"><img src="./themes/edu/assets/media/preview.png" width="420" alt="Edu Theme 主题预览"></a>
@@ -693,6 +729,13 @@
 <br><code>Jinja2</code> · v1.0.1<br>晨阳 (ported by 陈知予 / Chloe)
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### facile-next — fb-meridian
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/facile-next/"><img src="./themes/facile-next/assets/media/preview.png" width="420" alt="Facile Next 主题预览"></a>
@@ -729,13 +772,6 @@
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### fb-harbor — fb2-darkroom
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/fb-harbor/"><img src="./themes/fb-harbor/assets/media/preview.png" width="420" alt="Harbor 主题预览"></a>
@@ -760,6 +796,13 @@
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### fb-monolith — fb2-quietroom
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/fb-monolith/"><img src="./themes/fb-monolith/assets/media/preview.png" width="420" alt="Monolith 主题预览"></a>
@@ -796,13 +839,6 @@
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### fb2-draftboard — fbs-casper
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/fb2-draftboard/"><img src="./themes/fb2-draftboard/assets/media/preview.png" width="420" alt="Draftboard 主题预览"></a>
@@ -827,6 +863,13 @@
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### fb2-scribble — fbs-liebling
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/fb2-scribble/"><img src="./themes/fb2-scribble/assets/media/preview.png" width="420" alt="Scribble 主题预览"></a>
@@ -863,13 +906,6 @@
 <br><code>Jinja2</code> · v1.0.0<br>Ghost Foundation (port by 陈知予 (Chloe))
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### fbs-chirpy — fbs2-hugo-book
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/fbs-chirpy/"><img src="./themes/fbs-chirpy/assets/media/preview.png" width="420" alt="Chirpy · Profile 主题预览"></a>
@@ -894,6 +930,13 @@
 <br><code>Jinja2</code> · v1.0.0<br>Eduardo Gómez (port by 陈知予 (Chloe))
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### fbs-loveit — fbs2-so-simple
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/fbs-loveit/"><img src="./themes/fbs-loveit/assets/media/preview.png" width="420" alt="LoveIt 主题预览"></a>
@@ -930,13 +973,6 @@
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### fbs2-jane — firefly
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/fbs2-jane/"><img src="./themes/fbs2-jane/assets/media/preview.png" width="420" alt="Jane Classic 主题预览"></a>
@@ -961,6 +997,13 @@
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### fbs2-tufte — folio
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/fbs2-tufte/"><img src="./themes/fbs2-tufte/assets/media/preview.png" width="420" alt="Tufte Literary 主题预览"></a>
@@ -987,131 +1030,143 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
+<a href="./themes/final/"><img src="./themes/final/assets/media/preview.png" width="420" alt="Final Studio 主题预览"></a>
+<br><strong><a href="./themes/final/">Final Studio</a></strong> · <a href="./themes/final/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · 灵感源自 naodedan/typecho-theme-final (ported by 陈知予 / Chloe)
+</td>
+<td width="50%" valign="top">
 <a href="./themes/fioritura/"><img src="./themes/fioritura/assets/media/preview.png" width="420" alt="Fioritura 主题预览"></a>
 <br><strong><a href="./themes/fioritura/">Fioritura</a></strong> · <a href="./themes/fioritura/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Fioritura contributors (ported by 陈知予 / Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/firefly/"><img src="./themes/firefly/assets/media/preview.png" width="420" alt="Firefly 主题预览"></a>
 <br><strong><a href="./themes/firefly/">Firefly</a></strong> · <a href="./themes/firefly/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>萤火虫工作室 (ported by 陈知予 / Chloe)
 </td>
-</tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### fluid — gazette
-
-<table>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/fluid/"><img src="./themes/fluid/assets/media/preview.png" width="420" alt="fluid 主题预览"></a>
 <br><strong><a href="./themes/fluid/">fluid</a></strong> · <a href="./themes/fluid/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/fogpaper/"><img src="./themes/fogpaper/assets/media/preview.png" width="420" alt="fogpaper 主题预览"></a>
 <br><strong><a href="./themes/fogpaper/">fogpaper</a></strong> · <a href="./themes/fogpaper/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.2.0<br>Alano
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/folio/"><img src="./themes/folio/assets/media/preview.png" width="420" alt="对开本 · Folio 主题预览"></a>
 <br><strong><a href="./themes/folio/">对开本 · Folio</a></strong> · <a href="./themes/folio/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
-</td>
-<td width="50%" valign="top">
-<a href="./themes/for-amore/"><img src="./themes/for-amore/assets/media/preview.png" width="420" alt="For Amore 主题预览"></a>
-<br><strong><a href="./themes/for-amore/">For Amore</a></strong> · <a href="./themes/for-amore/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>Amore (upstream), 陈知予 (Chloe) (Gridea Pro port)
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="./themes/fuwari/"><img src="./themes/fuwari/assets/media/preview.png" width="420" alt="Fuwari 主题预览"></a>
-<br><strong><a href="./themes/fuwari/">Fuwari</a></strong> · <a href="./themes/fuwari/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.0<br>Loria
-</td>
-<td width="50%" valign="top">
-<a href="./themes/fuwari-typecho/"><img src="./themes/fuwari-typecho/assets/media/preview.png" width="420" alt="Fuwari 主题预览"></a>
-<br><strong><a href="./themes/fuwari-typecho/">Fuwari</a></strong> · <a href="./themes/fuwari-typecho/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>YxlaGyb / saicaca (upstream), 陈知予 (Chloe) (Gridea Pro port)
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="./themes/fwerkor-blog/"><img src="./themes/fwerkor-blog/assets/media/preview.png" width="420" alt="FWERKOR Blog 主题预览"></a>
-<br><strong><a href="./themes/fwerkor-blog/">FWERKOR Blog</a></strong> · <a href="./themes/fwerkor-blog/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>FWERKOR (ported by 陈知予 / Chloe)
-</td>
-<td width="50%" valign="top">
-<a href="./themes/g/"><img src="./themes/g/assets/media/preview.png" width="420" alt="G 主题预览"></a>
-<br><strong><a href="./themes/g/">G</a></strong> · <a href="./themes/g/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>youranreus (upstream), 陈知予 (Chloe) (Gridea Pro port)
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="./themes/garfield-next/"><img src="./themes/garfield-next/assets/media/preview.png" width="420" alt="Garfield Next 主题预览"></a>
-<br><strong><a href="./themes/garfield-next/">Garfield Next</a></strong> · <a href="./themes/garfield-next/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>森木志 (upstream), 陈知予 (Chloe) (Gridea Pro port)
-</td>
-<td width="50%" valign="top">
-<a href="./themes/gazette/"><img src="./themes/gazette/assets/media/preview.png" width="420" alt="Gazette 主题预览"></a>
-<br><strong><a href="./themes/gazette/">Gazette</a></strong> · <a href="./themes/gazette/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>Eliauk
 </td>
 </tr>
 </table>
 
 [回到画廊](#主题画廊)
 
-#### geekblog — gui
+#### for-amore — generate
 
 <table>
 <tr>
+<td width="50%" valign="top">
+<a href="./themes/for-amore/"><img src="./themes/for-amore/assets/media/preview.png" width="420" alt="For Amore 主题预览"></a>
+<br><strong><a href="./themes/for-amore/">For Amore</a></strong> · <a href="./themes/for-amore/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>Amore (upstream), 陈知予 (Chloe) (Gridea Pro port)
+</td>
+<td width="50%" valign="top">
+<a href="./themes/fuwari/"><img src="./themes/fuwari/assets/media/preview.png" width="420" alt="Fuwari 主题预览"></a>
+<br><strong><a href="./themes/fuwari/">Fuwari</a></strong> · <a href="./themes/fuwari/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>Loria
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/fuwari-typecho/"><img src="./themes/fuwari-typecho/assets/media/preview.png" width="420" alt="Fuwari 主题预览"></a>
+<br><strong><a href="./themes/fuwari-typecho/">Fuwari</a></strong> · <a href="./themes/fuwari-typecho/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>YxlaGyb / saicaca (upstream), 陈知予 (Chloe) (Gridea Pro port)
+</td>
+<td width="50%" valign="top">
+<a href="./themes/fwerkor-blog/"><img src="./themes/fwerkor-blog/assets/media/preview.png" width="420" alt="FWERKOR Blog 主题预览"></a>
+<br><strong><a href="./themes/fwerkor-blog/">FWERKOR Blog</a></strong> · <a href="./themes/fwerkor-blog/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>FWERKOR (ported by 陈知予 / Chloe)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/g/"><img src="./themes/g/assets/media/preview.png" width="420" alt="G 主题预览"></a>
+<br><strong><a href="./themes/g/">G</a></strong> · <a href="./themes/g/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>youranreus (upstream), 陈知予 (Chloe) (Gridea Pro port)
+</td>
+<td width="50%" valign="top">
+<a href="./themes/garfield-next/"><img src="./themes/garfield-next/assets/media/preview.png" width="420" alt="Garfield Next 主题预览"></a>
+<br><strong><a href="./themes/garfield-next/">Garfield Next</a></strong> · <a href="./themes/garfield-next/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>森木志 (upstream), 陈知予 (Chloe) (Gridea Pro port)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/gazette/"><img src="./themes/gazette/assets/media/preview.png" width="420" alt="Gazette 主题预览"></a>
+<br><strong><a href="./themes/gazette/">Gazette</a></strong> · <a href="./themes/gazette/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>Eliauk
+</td>
 <td width="50%" valign="top">
 <a href="./themes/geekblog/"><img src="./themes/geekblog/assets/media/preview.png" width="420" alt="geekblog 主题预览"></a>
 <br><strong><a href="./themes/geekblog/">geekblog</a></strong> · <a href="./themes/geekblog/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.2.21<br>imkkaCN / 移植：陈知予 (Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/geist/"><img src="./themes/geist/assets/media/preview.png" width="420" alt="Geist (Casper 2.0) 主题预览"></a>
 <br><strong><a href="./themes/geist/">Geist (Casper 2.0)</a></strong> · <a href="./themes/geist/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>christophery (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/generate/"><img src="./themes/generate/assets/media/preview.png" width="420" alt="Generate 主题预览"></a>
 <br><strong><a href="./themes/generate/">Generate</a></strong> · <a href="./themes/generate/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Cheng Gu (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
+</tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### git-alpha — gunnr
+
+<table>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/git-alpha/"><img src="./themes/git-alpha/assets/media/preview.png" width="420" alt="Git-alpha 主题预览"></a>
 <br><strong><a href="./themes/git-alpha/">Git-alpha</a></strong> · <a href="./themes/git-alpha/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>云落 (aiwanba) (ported by 陈知予 / Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/github/"><img src="./themes/github/assets/media/preview.png" width="420" alt="GitHub Profile 主题预览"></a>
 <br><strong><a href="./themes/github/">GitHub Profile</a></strong> · <a href="./themes/github/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>monster (ported by 陈知予 / Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/gleam/"><img src="./themes/gleam/assets/media/preview.png" width="420" alt="Gleam 主题预览"></a>
 <br><strong><a href="./themes/gleam/">Gleam</a></strong> · <a href="./themes/gleam/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>yian (ported by 陈知予 / Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/golog/"><img src="./themes/golog/assets/media/preview.png" width="420" alt="golog 主题预览"></a>
 <br><strong><a href="./themes/golog/">golog</a></strong> · <a href="./themes/golog/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>dengxiwang (upstream) / 陈知予 (Chloe) (port)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/gouge02/"><img src="./themes/gouge02/assets/media/preview.png" width="420" alt="GouGe Jade 主题预览"></a>
+<br><strong><a href="./themes/gouge02/">GouGe Jade</a></strong> · <a href="./themes/gouge02/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 <td width="50%" valign="top">
 <a href="./themes/gr3theme/"><img src="./themes/gr3theme/assets/media/preview.png" width="420" alt="GR3Theme 主题预览"></a>
@@ -1121,277 +1176,289 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
+<a href="./themes/greenray/"><img src="./themes/greenray/assets/media/preview.png" width="420" alt="Greenray Quiet 主题预览"></a>
+<br><strong><a href="./themes/greenray/">Greenray Quiet</a></strong> · <a href="./themes/greenray/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
+<td width="50%" valign="top">
 <a href="./themes/gridea-pro-theme-phantom/"><img src="./themes/gridea-pro-theme-phantom/assets/media/preview.png" width="420" alt="gridea-pro-theme-phantom 主题预览"></a>
 <br><strong><a href="./themes/gridea-pro-theme-phantom/">gridea-pro-theme-phantom</a></strong> · <a href="./themes/gridea-pro-theme-phantom/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>wherelse
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/gui/"><img src="./themes/gui/assets/media/preview.png" width="420" alt="Gui 主题预览"></a>
 <br><strong><a href="./themes/gui/">Gui</a></strong> · <a href="./themes/gui/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
-</tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### gunnr — hexo-butterfly
-
-<table>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/gunnr/"><img src="./themes/gunnr/assets/media/preview.png" width="420" alt="Gunnr 主题预览"></a>
 <br><strong><a href="./themes/gunnr/">Gunnr</a></strong> · <a href="./themes/gunnr/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Thomas Guillot (ported by 陈知予 / Chloe)
 </td>
+</tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### hao — hexo-cactus
+
+<table>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/hao/"><img src="./themes/hao/assets/media/preview.png" width="420" alt="hao 主题预览"></a>
 <br><strong><a href="./themes/hao/">hao</a></strong> · <a href="./themes/hao/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>困困鱼 (chengzhongxue) (upstream) / 陈知予 (Chloe) (port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/hearth/"><img src="./themes/hearth/assets/media/preview.png" width="420" alt="炉边 · Hearth 主题预览"></a>
 <br><strong><a href="./themes/hearth/">炉边 · Hearth</a></strong> · <a href="./themes/hearth/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/hehome/"><img src="./themes/hehome/assets/media/preview.png" width="420" alt="Hehome 主题预览"></a>
 <br><strong><a href="./themes/hehome/">Hehome</a></strong> · <a href="./themes/hehome/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>he0119 (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/hello-friend/"><img src="./themes/hello-friend/assets/media/preview.png" width="420" alt="Hello Friend 主题预览"></a>
 <br><strong><a href="./themes/hello-friend/">Hello Friend</a></strong> · <a href="./themes/hello-friend/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-anatole/"><img src="./themes/hexo-anatole/assets/media/preview.png" width="420" alt="Anatole 主题预览"></a>
 <br><strong><a href="./themes/hexo-anatole/">Anatole</a></strong> · <a href="./themes/hexo-anatole/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · 原作 Ben02
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-anzhiyu/"><img src="./themes/hexo-anzhiyu/assets/media/preview.png" width="420" alt="Anzhiyu 主题预览"></a>
 <br><strong><a href="./themes/hexo-anzhiyu/">Anzhiyu</a></strong> · <a href="./themes/hexo-anzhiyu/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · Port of anzhiyu-c
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-apollo/"><img src="./themes/hexo-apollo/assets/media/preview.png" width="420" alt="Apollo 主题预览"></a>
 <br><strong><a href="./themes/hexo-apollo/">Apollo</a></strong> · <a href="./themes/hexo-apollo/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) — ported from Sean Sun (pinggod)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-aurora/"><img src="./themes/hexo-aurora/assets/media/preview.png" width="420" alt="Aurora 主题预览"></a>
 <br><strong><a href="./themes/hexo-aurora/">Aurora</a></strong> · <a href="./themes/hexo-aurora/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · Port of TriDiamond &amp; bennyxguo (auroral-ui)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-butterfly/"><img src="./themes/hexo-butterfly/assets/media/preview.png" width="420" alt="Butterfly · Hero 主题预览"></a>
 <br><strong><a href="./themes/hexo-butterfly/">Butterfly · Hero</a></strong> · <a href="./themes/hexo-butterfly/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) — ported from JerryC
 </td>
-</tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### hexo-cactus — hexo-landscape
-
-<table>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-cactus/"><img src="./themes/hexo-cactus/assets/media/preview.png" width="420" alt="Cactus · Terminal 主题预览"></a>
 <br><strong><a href="./themes/hexo-cactus/">Cactus · Terminal</a></strong> · <a href="./themes/hexo-cactus/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) — ported from Pieter Robberechts
 </td>
+</tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### hexo-chic — hexo-matery
+
+<table>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-chic/"><img src="./themes/hexo-chic/assets/media/preview.png" width="420" alt="Chic 主题预览"></a>
 <br><strong><a href="./themes/hexo-chic/">Chic</a></strong> · <a href="./themes/hexo-chic/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · Port of Siricee (Bentham)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-clover/"><img src="./themes/hexo-clover/assets/media/preview.png" width="420" alt="Clover 主题预览"></a>
 <br><strong><a href="./themes/hexo-clover/">Clover</a></strong> · <a href="./themes/hexo-clover/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · 原作 esappear
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-diaspora/"><img src="./themes/hexo-diaspora/assets/media/preview.png" width="420" alt="Diaspora 主题预览"></a>
 <br><strong><a href="./themes/hexo-diaspora/">Diaspora</a></strong> · <a href="./themes/hexo-diaspora/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · Port of Fechin / dmoosocool
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-fluid/"><img src="./themes/hexo-fluid/assets/media/preview.png" width="420" alt="Fluid · Slate 主题预览"></a>
 <br><strong><a href="./themes/hexo-fluid/">Fluid · Slate</a></strong> · <a href="./themes/hexo-fluid/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) — ported from Fluid-dev
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-hueman/"><img src="./themes/hexo-hueman/assets/media/preview.png" width="420" alt="Hueman 主题预览"></a>
 <br><strong><a href="./themes/hexo-hueman/">Hueman</a></strong> · <a href="./themes/hexo-hueman/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) — ported from Ruipeng Zhang (PPOffice)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-icarus/"><img src="./themes/hexo-icarus/assets/media/preview.png" width="420" alt="Icarus 主题预览"></a>
 <br><strong><a href="./themes/hexo-icarus/">Icarus</a></strong> · <a href="./themes/hexo-icarus/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) — ported from Ruipeng Zhang (PPOffice)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-keep/"><img src="./themes/hexo-keep/assets/media/preview.png" width="420" alt="Keep 主题预览"></a>
 <br><strong><a href="./themes/hexo-keep/">Keep</a></strong> · <a href="./themes/hexo-keep/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · Port of XPoet
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-kratos/"><img src="./themes/hexo-kratos/assets/media/preview.png" width="420" alt="Kratos 主题预览"></a>
 <br><strong><a href="./themes/hexo-kratos/">Kratos</a></strong> · <a href="./themes/hexo-kratos/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · Port of Candinya (Kratos-Rebirth) &amp; Vtrois
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-landscape/"><img src="./themes/hexo-landscape/assets/media/preview.png" width="420" alt="Landscape 主题预览"></a>
 <br><strong><a href="./themes/hexo-landscape/">Landscape</a></strong> · <a href="./themes/hexo-landscape/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) — ported from Tommy Chen / Hexo Team
 </td>
-</tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### hexo-matery — hexo-stellar
-
-<table>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-matery/"><img src="./themes/hexo-matery/assets/media/preview.png" width="420" alt="Matery 主题预览"></a>
 <br><strong><a href="./themes/hexo-matery/">Matery</a></strong> · <a href="./themes/hexo-matery/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · Port of blinkfox
 </td>
+</tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### hexo-maupassant — hexo-tranquilpeak
+
+<table>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-maupassant/"><img src="./themes/hexo-maupassant/assets/media/preview.png" width="420" alt="Maupassant 主题预览"></a>
 <br><strong><a href="./themes/hexo-maupassant/">Maupassant</a></strong> · <a href="./themes/hexo-maupassant/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) — ported from tufu9441 / Cho / icylogic
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-minima/"><img src="./themes/hexo-minima/assets/media/preview.png" width="420" alt="Minima 主题预览"></a>
 <br><strong><a href="./themes/hexo-minima/">Minima</a></strong> · <a href="./themes/hexo-minima/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · 原作 adisaktijrs
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-next/"><img src="./themes/hexo-next/assets/media/preview.png" width="420" alt="NexT 主题预览"></a>
 <br><strong><a href="./themes/hexo-next/">NexT</a></strong> · <a href="./themes/hexo-next/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) — ported from iissnan / theme-next
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-paper/"><img src="./themes/hexo-paper/assets/media/preview.png" width="420" alt="Paper 主题预览"></a>
 <br><strong><a href="./themes/hexo-paper/">Paper</a></strong> · <a href="./themes/hexo-paper/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · 原作 random-yang
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-particle/"><img src="./themes/hexo-particle/assets/media/preview.png" width="420" alt="Particle 主题预览"></a>
 <br><strong><a href="./themes/hexo-particle/">Particle</a></strong> · <a href="./themes/hexo-particle/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · 原作 theme-particlex
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-redefine/"><img src="./themes/hexo-redefine/assets/media/preview.png" width="420" alt="Redefine 主题预览"></a>
 <br><strong><a href="./themes/hexo-redefine/">Redefine</a></strong> · <a href="./themes/hexo-redefine/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · Port of EvanNotFound (Evan Luo)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-sakurairo/"><img src="./themes/hexo-sakurairo/assets/media/preview.png" width="420" alt="Sakurairo 主题预览"></a>
 <br><strong><a href="./themes/hexo-sakurairo/">Sakurairo</a></strong> · <a href="./themes/hexo-sakurairo/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · 原作 mirai-mamori
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-shoka/"><img src="./themes/hexo-shoka/assets/media/preview.png" width="420" alt="Shoka 主题预览"></a>
 <br><strong><a href="./themes/hexo-shoka/">Shoka</a></strong> · <a href="./themes/hexo-shoka/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · 原作 amehime
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-stellar/"><img src="./themes/hexo-stellar/assets/media/preview.png" width="420" alt="Stellar · Docs 主题预览"></a>
 <br><strong><a href="./themes/hexo-stellar/">Stellar · Docs</a></strong> · <a href="./themes/hexo-stellar/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · Port of xaoxuu
+</td>
+<td width="50%" valign="top">
+<a href="./themes/hexo-tranquilpeak/"><img src="./themes/hexo-tranquilpeak/assets/media/preview.png" width="420" alt="Tranquilpeak 主题预览"></a>
+<br><strong><a href="./themes/hexo-tranquilpeak/">Tranquilpeak</a></strong> · <a href="./themes/hexo-tranquilpeak/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · 原作 LouisBarranqueiro
 </td>
 </tr>
 </table>
 
 [回到画廊](#主题画廊)
 
-#### hexo-tranquilpeak — hueman-next
+#### hexo-typography — hueman-next
 
 <table>
 <tr>
-<td width="50%" valign="top">
-<a href="./themes/hexo-tranquilpeak/"><img src="./themes/hexo-tranquilpeak/assets/media/preview.png" width="420" alt="Tranquilpeak 主题预览"></a>
-<br><strong><a href="./themes/hexo-tranquilpeak/">Tranquilpeak</a></strong> · <a href="./themes/hexo-tranquilpeak/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · 原作 LouisBarranqueiro
-</td>
 <td width="50%" valign="top">
 <a href="./themes/hexo-typography/"><img src="./themes/hexo-typography/assets/media/preview.png" width="420" alt="Typography 主题预览"></a>
 <br><strong><a href="./themes/hexo-typography/">Typography</a></strong> · <a href="./themes/hexo-typography/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · 原作 SumiMakito
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-vexo/"><img src="./themes/hexo-vexo/assets/media/preview.png" width="420" alt="Vexo 主题预览"></a>
 <br><strong><a href="./themes/hexo-vexo/">Vexo</a></strong> · <a href="./themes/hexo-vexo/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · 原作 yanm1ng
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-volantis/"><img src="./themes/hexo-volantis/assets/media/preview.png" width="420" alt="Volantis 主题预览"></a>
 <br><strong><a href="./themes/hexo-volantis/">Volantis</a></strong> · <a href="./themes/hexo-volantis/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · Port of Volantis Team (volantis-x)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/hexo-yilia/"><img src="./themes/hexo-yilia/assets/media/preview.png" width="420" alt="Yilia 主题预览"></a>
 <br><strong><a href="./themes/hexo-yilia/">Yilia</a></strong> · <a href="./themes/hexo-yilia/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) — ported from Litten
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/higan/"><img src="./themes/higan/assets/media/preview.png" width="420" alt="彼岸 · Higan 主题预览"></a>
 <br><strong><a href="./themes/higan/">彼岸 · Higan</a></strong> · <a href="./themes/higan/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Pieter Robberechts / guqing (ported by 陈知予 / Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/highlight/"><img src="./themes/highlight/assets/media/preview.png" width="420" alt="Highlight 主题预览"></a>
 <br><strong><a href="./themes/highlight/">Highlight</a></strong> · <a href="./themes/highlight/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Abdullah AL Imran (ported by 陈知予 / Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/hingle/"><img src="./themes/hingle/assets/media/preview.png" width="420" alt="Hingle 主题预览"></a>
 <br><strong><a href="./themes/hingle/">Hingle</a></strong> · <a href="./themes/hingle/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/hive-lite/"><img src="./themes/hive-lite/assets/media/preview.png" width="420" alt="Hive Lite 主题预览"></a>
 <br><strong><a href="./themes/hive-lite/">Hive Lite</a></strong> · <a href="./themes/hive-lite/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Pixelgrade (upstream), 陈知予 (Chloe) (Gridea Pro port)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/hucorepro/"><img src="./themes/hucorepro/assets/media/preview.png" width="420" alt="Hucore Pro 主题预览"></a>
+<br><strong><a href="./themes/hucorepro/">Hucore Pro</a></strong> · <a href="./themes/hucorepro/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 <td width="50%" valign="top">
 <a href="./themes/hueman-next/"><img src="./themes/hueman-next/assets/media/preview.png" width="420" alt="Hueman 主题预览"></a>
@@ -1403,7 +1470,7 @@
 
 [回到画廊](#主题画廊)
 
-#### huhu — imm
+#### huhu — imdwq
 
 <table>
 <tr>
@@ -1425,83 +1492,95 @@
 <br><code>Jinja2</code> · v1.0.1<br>Xuan Huang (Hux) (ported by 陈知予 / Chloe)
 </td>
 <td width="50%" valign="top">
+<a href="./themes/i/"><img src="./themes/i/assets/media/preview.png" width="420" alt="I Minimal 主题预览"></a>
+<br><strong><a href="./themes/i/">I Minimal</a></strong> · <a href="./themes/i/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <a href="./themes/icarus-next/"><img src="./themes/icarus-next/assets/media/preview.png" width="420" alt="icarus-next 主题预览"></a>
 <br><strong><a href="./themes/icarus-next/">icarus-next</a></strong> · <a href="./themes/icarus-next/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>KeNorizon (imkero) (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/ideaflow/"><img src="./themes/ideaflow/assets/media/preview.png" width="420" alt="ideaflow 主题预览"></a>
 <br><strong><a href="./themes/ideaflow/">ideaflow</a></strong> · <a href="./themes/ideaflow/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Ideaflow (upstream) / 陈知予 (Chloe) (port)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/iemo/"><img src="./themes/iemo/assets/media/preview.png" width="420" alt="iEmo 主题预览"></a>
 <br><strong><a href="./themes/iemo/">iEmo</a></strong> · <a href="./themes/iemo/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/ilite/"><img src="./themes/ilite/assets/media/preview.png" width="420" alt="iLite 主题预览"></a>
 <br><strong><a href="./themes/ilite/">iLite</a></strong> · <a href="./themes/ilite/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Leo Cao (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/illdy/"><img src="./themes/illdy/assets/media/preview.png" width="420" alt="Illdy 主题预览"></a>
 <br><strong><a href="./themes/illdy/">Illdy</a></strong> · <a href="./themes/illdy/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>ColorlibHQ (ported by 陈知予 / Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/imdwq/"><img src="./themes/imdwq/assets/media/preview.png" width="420" alt="imdwq 主题预览"></a>
 <br><strong><a href="./themes/imdwq/">imdwq</a></strong> · <a href="./themes/imdwq/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>axsonfun (upstream), 陈知予 (Chloe) (Gridea Pro port)
-</td>
-<td width="50%" valign="top">
-<a href="./themes/imm/"><img src="./themes/imm/assets/media/preview.png" width="420" alt="imm 主题预览"></a>
-<br><strong><a href="./themes/imm/">imm</a></strong> · <a href="./themes/imm/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v2.0.1<br>airinghost / ZhangJet (ported by 陈知予 Chloe)
 </td>
 </tr>
 </table>
 
 [回到画廊](#主题画廊)
 
-#### indexyz — irajala
+#### imm — inkstone
 
 <table>
 <tr>
+<td width="50%" valign="top">
+<a href="./themes/imm/"><img src="./themes/imm/assets/media/preview.png" width="420" alt="imm 主题预览"></a>
+<br><strong><a href="./themes/imm/">imm</a></strong> · <a href="./themes/imm/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v2.0.1<br>airinghost / ZhangJet (ported by 陈知予 Chloe)
+</td>
 <td width="50%" valign="top">
 <a href="./themes/indexyz/"><img src="./themes/indexyz/assets/media/preview.png" width="420" alt="indexyz 主题预览"></a>
 <br><strong><a href="./themes/indexyz/">indexyz</a></strong> · <a href="./themes/indexyz/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v2.0.1<br>gzare (ported by 陈知予 Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/initial/"><img src="./themes/initial/assets/media/preview.png" width="420" alt="initial 主题预览"></a>
 <br><strong><a href="./themes/initial/">initial</a></strong> · <a href="./themes/initial/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/initial-m/"><img src="./themes/initial-m/assets/media/preview.png" width="420" alt="initial-m 主题预览"></a>
 <br><strong><a href="./themes/initial-m/">initial-m</a></strong> · <a href="./themes/initial-m/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>YuYisir (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/initial-plus-nyy-typecho/"><img src="./themes/initial-plus-nyy-typecho/assets/media/preview.png" width="420" alt="Initial Plus NYY 主题预览"></a>
 <br><strong><a href="./themes/initial-plus-nyy-typecho/">Initial Plus NYY</a></strong> · <a href="./themes/initial-plus-nyy-typecho/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>MCNYY117 (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/initialx/"><img src="./themes/initialx/assets/media/preview.png" width="420" alt="InitialX 主题预览"></a>
 <br><strong><a href="./themes/initialx/">InitialX</a></strong> · <a href="./themes/initialx/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>MUKAPP (upstream), 陈知予 (Chloe) (Gridea Pro port)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/ink/"><img src="./themes/ink/assets/media/preview.png" width="420" alt="INK Paper 主题预览"></a>
+<br><strong><a href="./themes/ink/">INK Paper</a></strong> · <a href="./themes/ink/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 <td width="50%" valign="top">
 <a href="./themes/ink-and-ornament/"><img src="./themes/ink-and-ornament/assets/media/preview.png" width="420" alt="Ink &amp; Ornament 主题预览"></a>
@@ -1521,6 +1600,13 @@
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### inotes-gai — joe-next
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/inotes-gai/"><img src="./themes/inotes-gai/assets/media/preview.jpg" width="420" alt="iNotes-gai 主题预览"></a>
@@ -1533,13 +1619,6 @@
 <br><code>Jinja2</code> · v1.0.1<br>Sauli Rajala (ported by 陈知予 / Chloe)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### island-next — jupiter
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/island-next/"><img src="./themes/island-next/assets/media/preview.png" width="420" alt="Island 主题预览"></a>
@@ -1571,131 +1650,143 @@
 <br><code>Jinja2</code> · v1.0.1<br>nicelylit (ported by 陈知予 / Chloe)
 </td>
 <td width="50%" valign="top">
+<a href="./themes/jian/"><img src="./themes/jian/assets/media/preview.png" width="420" alt="Jian Harmony 主题预览"></a>
+<br><strong><a href="./themes/jian/">Jian Harmony</a></strong> · <a href="./themes/jian/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <a href="./themes/jiangqie-theme/"><img src="./themes/jiangqie-theme/assets/media/preview.png" width="420" alt="酱茄 Free 主题预览"></a>
 <br><strong><a href="./themes/jiangqie-theme/">酱茄 Free</a></strong> · <a href="./themes/jiangqie-theme/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>追格 (zhuige.com) (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/joe-next/"><img src="./themes/joe-next/assets/media/preview.png" width="420" alt="joe-next 主题预览"></a>
 <br><strong><a href="./themes/joe-next/">joe-next</a></strong> · <a href="./themes/joe-next/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>acanyo (upstream) / 陈知予 (Chloe) (port)
 </td>
+</tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### joe-typecho1-3 — kizumi
+
+<table>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/joe-typecho1-3/"><img src="./themes/joe-typecho1-3/assets/media/preview.png" width="420" alt="Joe 主题预览"></a>
 <br><strong><a href="./themes/joe-typecho1-3/">Joe</a></strong> · <a href="./themes/joe-typecho1-3/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>不语 (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/journal/"><img src="./themes/journal/assets/media/preview.png" width="420" alt="Journal · 片语 主题预览"></a>
 <br><strong><a href="./themes/journal/">Journal · 片语</a></strong> · <a href="./themes/journal/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>SumiMakito (ported by 陈知予 / Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/jupiter/"><img src="./themes/jupiter/assets/media/preview.png" width="420" alt="Jupiter 主题预览"></a>
 <br><strong><a href="./themes/jupiter/">Jupiter</a></strong> · <a href="./themes/jupiter/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>seolcho0827
 </td>
-</tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### justpaper — kwa
-
-<table>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/justpaper/"><img src="./themes/justpaper/assets/media/preview.png" width="420" alt="JustPaper 主题预览"></a>
 <br><strong><a href="./themes/justpaper/">JustPaper</a></strong> · <a href="./themes/justpaper/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Pascyia (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/juzhu/"><img src="./themes/juzhu/assets/media/preview.png" width="420" alt="橘注 Juzhu 主题预览"></a>
 <br><strong><a href="./themes/juzhu/">橘注 Juzhu</a></strong> · <a href="./themes/juzhu/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/kasumi/"><img src="./themes/kasumi/assets/media/preview.png" width="420" alt="Kasumi 主题预览"></a>
 <br><strong><a href="./themes/kasumi/">Kasumi</a></strong> · <a href="./themes/kasumi/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>鼠子Tomoriゞ (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/kaze/"><img src="./themes/kaze/assets/media/preview.png" width="420" alt="kaze 主题预览"></a>
 <br><strong><a href="./themes/kaze/">kaze</a></strong> · <a href="./themes/kaze/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>webrong (upstream) / 陈知予 (Chloe) (port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/kehua/"><img src="./themes/kehua/assets/media/preview.png" width="420" alt="kehua 主题预览"></a>
 <br><strong><a href="./themes/kehua/">kehua</a></strong> · <a href="./themes/kehua/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/kibou-lite/"><img src="./themes/kibou-lite/assets/media/preview.png" width="420" alt="Kibou Lite 主题预览"></a>
 <br><strong><a href="./themes/kibou-lite/">Kibou Lite</a></strong> · <a href="./themes/kibou-lite/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>metheno (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/kizumi/"><img src="./themes/kizumi/assets/media/preview.png" width="420" alt="Kizumi 主题预览"></a>
 <br><strong><a href="./themes/kizumi/">Kizumi</a></strong> · <a href="./themes/kizumi/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>松坂有希 (ported by 陈知予 / Chloe)
-</td>
-<td width="50%" valign="top">
-<a href="./themes/kouki/"><img src="./themes/kouki/assets/media/preview.png" width="420" alt="Kouki 主题预览"></a>
-<br><strong><a href="./themes/kouki/">Kouki</a></strong> · <a href="./themes/kouki/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>Felix Dorner (ported by 陈知予 / Chloe)
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="./themes/kui-niu/"><img src="./themes/kui-niu/assets/media/preview.png" width="420" alt="Kui Niu (夔牛) 主题预览"></a>
-<br><strong><a href="./themes/kui-niu/">Kui Niu (夔牛)</a></strong> · <a href="./themes/kui-niu/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.2<br>Lyu / 陈知予 (Chloe)
-</td>
-<td width="50%" valign="top">
-<a href="./themes/kwa/"><img src="./themes/kwa/assets/media/preview.png" width="420" alt="Kwa 主题预览"></a>
-<br><strong><a href="./themes/kwa/">Kwa</a></strong> · <a href="./themes/kwa/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>酷哇网 Kwa (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
 </tr>
 </table>
 
 [回到画廊](#主题画廊)
 
-#### lantern — loria-writer
+#### kouki — life
 
 <table>
 <tr>
+<td width="50%" valign="top">
+<a href="./themes/kouki/"><img src="./themes/kouki/assets/media/preview.png" width="420" alt="Kouki 主题预览"></a>
+<br><strong><a href="./themes/kouki/">Kouki</a></strong> · <a href="./themes/kouki/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>Felix Dorner (ported by 陈知予 / Chloe)
+</td>
+<td width="50%" valign="top">
+<a href="./themes/kui-niu/"><img src="./themes/kui-niu/assets/media/preview.png" width="420" alt="Kui Niu (夔牛) 主题预览"></a>
+<br><strong><a href="./themes/kui-niu/">Kui Niu (夔牛)</a></strong> · <a href="./themes/kui-niu/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.2<br>Lyu / 陈知予 (Chloe)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/kwa/"><img src="./themes/kwa/assets/media/preview.png" width="420" alt="Kwa 主题预览"></a>
+<br><strong><a href="./themes/kwa/">Kwa</a></strong> · <a href="./themes/kwa/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>酷哇网 Kwa (upstream), 陈知予 (Chloe) (Gridea Pro port)
+</td>
 <td width="50%" valign="top">
 <a href="./themes/lantern/"><img src="./themes/lantern/assets/media/preview.png" width="420" alt="提灯 · Lantern 主题预览"></a>
 <br><strong><a href="./themes/lantern/">提灯 · Lantern</a></strong> · <a href="./themes/lantern/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/laoke/"><img src="./themes/laoke/assets/media/preview.png" width="420" alt="LaoKe 主题预览"></a>
 <br><strong><a href="./themes/laoke/">LaoKe</a></strong> · <a href="./themes/laoke/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>zlemoni (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/lapis/"><img src="./themes/lapis/assets/media/preview.png" width="420" alt="Lapis 主题预览"></a>
 <br><strong><a href="./themes/lapis/">Lapis</a></strong> · <a href="./themes/lapis/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/leon-photo/"><img src="./themes/leon-photo/assets/media/preview.png" width="420" alt="Leon Photo 主题预览"></a>
 <br><strong><a href="./themes/leon-photo/">Leon Photo</a></strong> · <a href="./themes/leon-photo/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Loria
+</td>
+<td width="50%" valign="top">
+<a href="./themes/less/"><img src="./themes/less/assets/media/preview.png" width="420" alt="Less Rail 主题预览"></a>
+<br><strong><a href="./themes/less/">Less Rail</a></strong> · <a href="./themes/less/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
 <tr>
@@ -1705,162 +1796,193 @@
 <br><code>Jinja2</code> · v1.0.1<br>Ahmed Kaludi (ported by 陈知予 / Chloe)
 </td>
 <td width="50%" valign="top">
+<a href="./themes/life/"><img src="./themes/life/assets/media/preview.png" width="420" alt="Life Notes 主题预览"></a>
+<br><strong><a href="./themes/life/">Life Notes</a></strong> · <a href="./themes/life/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
+</tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### linen — macaron
+
+<table>
+<tr>
+<td width="50%" valign="top">
 <a href="./themes/linen/"><img src="./themes/linen/assets/media/preview.png" width="420" alt="亚麻 · Linen 主题预览"></a>
 <br><strong><a href="./themes/linen/">亚麻 · Linen</a></strong> · <a href="./themes/linen/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/linkhub-wordpress/"><img src="./themes/linkhub-wordpress/assets/media/preview.png" width="420" alt="Linkhub 主题预览"></a>
 <br><strong><a href="./themes/linkhub-wordpress/">Linkhub</a></strong> · <a href="./themes/linkhub-wordpress/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Digital Malayali (ported by 陈知予 / Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/liquid-glass/"><img src="./themes/liquid-glass/assets/media/preview.png" width="420" alt="liquid-glass 主题预览"></a>
 <br><strong><a href="./themes/liquid-glass/">liquid-glass</a></strong> · <a href="./themes/liquid-glass/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>jiewenhuang (upstream) / 陈知予 (Chloe) (port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/liushen/"><img src="./themes/liushen/assets/media/preview.png" width="420" alt="liushen 主题预览"></a>
 <br><strong><a href="./themes/liushen/">liushen</a></strong> · <a href="./themes/liushen/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/loria-writer/"><img src="./themes/loria-writer/assets/media/preview.png" width="420" alt="Loria Writer 主题预览"></a>
 <br><strong><a href="./themes/loria-writer/">Loria Writer</a></strong> · <a href="./themes/loria-writer/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
-</tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### loushi — mars
-
-<table>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/loushi/"><img src="./themes/loushi/assets/media/preview.png" width="420" alt="Loushi 主题预览"></a>
 <br><strong><a href="./themes/loushi/">Loushi</a></strong> · <a href="./themes/loushi/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>joyqi (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/lpisme-next/"><img src="./themes/lpisme-next/assets/media/preview.png" width="420" alt="lpisme-next 主题预览"></a>
 <br><strong><a href="./themes/lpisme-next/">lpisme-next</a></strong> · <a href="./themes/lpisme-next/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Chakhsu Lau (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/lumina/"><img src="./themes/lumina/assets/media/preview.png" width="420" alt="lumina 主题预览"></a>
 <br><strong><a href="./themes/lumina/">lumina</a></strong> · <a href="./themes/lumina/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Gugumeng727 (upstream) / 陈知予 (Chloe) (port)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/luye/"><img src="./themes/luye/assets/media/preview.png" width="420" alt="绿野 Luye 主题预览"></a>
 <br><strong><a href="./themes/luye/">绿野 Luye</a></strong> · <a href="./themes/luye/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.5.1<br>Ron567 / 陈知予 (Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/macaron/"><img src="./themes/macaron/assets/media/preview.png" width="420" alt="Macaron 主题预览"></a>
 <br><strong><a href="./themes/macaron/">Macaron</a></strong> · <a href="./themes/macaron/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>AbnerSC (upstream), 陈知予 (Chloe) (Gridea Pro port)
-</td>
-<td width="50%" valign="top">
-<a href="./themes/mainroad/"><img src="./themes/mainroad/assets/media/preview.png" width="420" alt="mainroad 主题预览"></a>
-<br><strong><a href="./themes/mainroad/">mainroad</a></strong> · <a href="./themes/mainroad/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>一个达不刘 (liuchangfitcloud) (upstream) / 陈知予 (Chloe) (port)
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="./themes/mango/"><img src="./themes/mango/assets/media/preview.png" width="420" alt="mango 主题预览"></a>
-<br><strong><a href="./themes/mango/">mango</a></strong> · <a href="./themes/mango/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.0<br>Eliauk
-</td>
-<td width="50%" valign="top">
-<a href="./themes/margin/"><img src="./themes/margin/assets/media/preview.png" width="420" alt="Margin 主题预览"></a>
-<br><strong><a href="./themes/margin/">Margin</a></strong> · <a href="./themes/margin/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>lzcer (upstream), 陈知予 (Chloe) (port)
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="./themes/marginalia/"><img src="./themes/marginalia/assets/media/preview.png" width="420" alt="旁注 · Marginalia 主题预览"></a>
-<br><strong><a href="./themes/marginalia/">旁注 · Marginalia</a></strong> · <a href="./themes/marginalia/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
-</td>
-<td width="50%" valign="top">
-<a href="./themes/mars/"><img src="./themes/mars/assets/media/preview.png" width="420" alt="Mars 主题预览"></a>
-<br><strong><a href="./themes/mars/">Mars</a></strong> · <a href="./themes/mars/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.0<br>seolcho0827
 </td>
 </tr>
 </table>
 
 [回到画廊](#主题画廊)
 
-#### matcha-next — mellow
+#### mainroad — materialyour
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="./themes/matcha-next/"><img src="./themes/matcha-next/assets/media/preview.png" width="420" alt="matcha-next 主题预览"></a>
-<br><strong><a href="./themes/matcha-next/">matcha-next</a></strong> · <a href="./themes/matcha-next/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>BigCoke233 (upstream) / 陈知予 (Chloe) (port)
+<a href="./themes/mainroad/"><img src="./themes/mainroad/assets/media/preview.png" width="420" alt="mainroad 主题预览"></a>
+<br><strong><a href="./themes/mainroad/">mainroad</a></strong> · <a href="./themes/mainroad/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>一个达不刘 (liuchangfitcloud) (upstream) / 陈知予 (Chloe) (port)
 </td>
 <td width="50%" valign="top">
-<a href="./themes/matecho/"><img src="./themes/matecho/assets/media/preview.png" width="420" alt="Matecho 主题预览"></a>
-<br><strong><a href="./themes/matecho/">Matecho</a></strong> · <a href="./themes/matecho/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>Zapic (upstream), 陈知予 (Chloe) (Gridea Pro port)
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="./themes/material/"><img src="./themes/material/assets/media/preview.png" width="420" alt="Material 主题预览"></a>
-<br><strong><a href="./themes/material/">Material</a></strong> · <a href="./themes/material/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.0<br>Loria
-</td>
-<td width="50%" valign="top">
-<a href="./themes/material-next/"><img src="./themes/material-next/assets/media/preview.png" width="420" alt="Material 原质 主题预览"></a>
-<br><strong><a href="./themes/material-next/">Material 原质</a></strong> · <a href="./themes/material-next/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>viosey (upstream), 陈知予 (Chloe) (Gridea Pro port)
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="./themes/materialyour/"><img src="./themes/materialyour/assets/media/preview.png" width="420" alt="MaterialYour 主题预览"></a>
-<br><strong><a href="./themes/materialyour/">MaterialYour</a></strong> · <a href="./themes/materialyour/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>daiyum / dnxrzl (upstream), 陈知予 (Chloe) (port)
-</td>
-<td width="50%" valign="top">
-<a href="./themes/mdui2333/"><img src="./themes/mdui2333/assets/media/preview.png" width="420" alt="MDUI2333 主题预览"></a>
-<br><strong><a href="./themes/mdui2333/">MDUI2333</a></strong> · <a href="./themes/mdui2333/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>ZigZagK (upstream), 陈知予 (Chloe) (Gridea Pro port)
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="./themes/meadow/"><img src="./themes/meadow/assets/media/preview.png" width="420" alt="草坡 · Meadow 主题预览"></a>
-<br><strong><a href="./themes/meadow/">草坡 · Meadow</a></strong> · <a href="./themes/meadow/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
-</td>
-<td width="50%" valign="top">
-<a href="./themes/meaword/"><img src="./themes/meaword/assets/media/preview.png" width="420" alt="meaword 主题预览"></a>
-<br><strong><a href="./themes/meaword/">meaword</a></strong> · <a href="./themes/meaword/assets/media/preview.png">大图</a>
+<a href="./themes/mango/"><img src="./themes/mango/assets/media/preview.png" width="420" alt="mango 主题预览"></a>
+<br><strong><a href="./themes/mango/">mango</a></strong> · <a href="./themes/mango/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
+<a href="./themes/margin/"><img src="./themes/margin/assets/media/preview.png" width="420" alt="Margin 主题预览"></a>
+<br><strong><a href="./themes/margin/">Margin</a></strong> · <a href="./themes/margin/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>lzcer (upstream), 陈知予 (Chloe) (port)
+</td>
+<td width="50%" valign="top">
+<a href="./themes/marginalia/"><img src="./themes/marginalia/assets/media/preview.png" width="420" alt="旁注 · Marginalia 主题预览"></a>
+<br><strong><a href="./themes/marginalia/">旁注 · Marginalia</a></strong> · <a href="./themes/marginalia/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/mars/"><img src="./themes/mars/assets/media/preview.png" width="420" alt="Mars 主题预览"></a>
+<br><strong><a href="./themes/mars/">Mars</a></strong> · <a href="./themes/mars/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>seolcho0827
+</td>
+<td width="50%" valign="top">
+<a href="./themes/matcha-next/"><img src="./themes/matcha-next/assets/media/preview.png" width="420" alt="matcha-next 主题预览"></a>
+<br><strong><a href="./themes/matcha-next/">matcha-next</a></strong> · <a href="./themes/matcha-next/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>BigCoke233 (upstream) / 陈知予 (Chloe) (port)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/matecho/"><img src="./themes/matecho/assets/media/preview.png" width="420" alt="Matecho 主题预览"></a>
+<br><strong><a href="./themes/matecho/">Matecho</a></strong> · <a href="./themes/matecho/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>Zapic (upstream), 陈知予 (Chloe) (Gridea Pro port)
+</td>
+<td width="50%" valign="top">
+<a href="./themes/material/"><img src="./themes/material/assets/media/preview.png" width="420" alt="Material 主题预览"></a>
+<br><strong><a href="./themes/material/">Material</a></strong> · <a href="./themes/material/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>Loria
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/material-next/"><img src="./themes/material-next/assets/media/preview.png" width="420" alt="Material 原质 主题预览"></a>
+<br><strong><a href="./themes/material-next/">Material 原质</a></strong> · <a href="./themes/material-next/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>viosey (upstream), 陈知予 (Chloe) (Gridea Pro port)
+</td>
+<td width="50%" valign="top">
+<a href="./themes/materialyour/"><img src="./themes/materialyour/assets/media/preview.png" width="420" alt="MaterialYour 主题预览"></a>
+<br><strong><a href="./themes/materialyour/">MaterialYour</a></strong> · <a href="./themes/materialyour/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>daiyum / dnxrzl (upstream), 陈知予 (Chloe) (port)
+</td>
+</tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### mdui2333 — mercury
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/mdui2333/"><img src="./themes/mdui2333/assets/media/preview.png" width="420" alt="MDUI2333 主题预览"></a>
+<br><strong><a href="./themes/mdui2333/">MDUI2333</a></strong> · <a href="./themes/mdui2333/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>ZigZagK (upstream), 陈知予 (Chloe) (Gridea Pro port)
+</td>
+<td width="50%" valign="top">
+<a href="./themes/meadow/"><img src="./themes/meadow/assets/media/preview.png" width="420" alt="草坡 · Meadow 主题预览"></a>
+<br><strong><a href="./themes/meadow/">草坡 · Meadow</a></strong> · <a href="./themes/meadow/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/meaword/"><img src="./themes/meaword/assets/media/preview.png" width="420" alt="meaword 主题预览"></a>
+<br><strong><a href="./themes/meaword/">meaword</a></strong> · <a href="./themes/meaword/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>Eliauk
+</td>
+<td width="50%" valign="top">
+<a href="./themes/meaword-next/"><img src="./themes/meaword-next/assets/media/preview.png" width="420" alt="Meaword Next 主题预览"></a>
+<br><strong><a href="./themes/meaword-next/">Meaword Next</a></strong> · <a href="./themes/meaword-next/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · 灵感源自 Meayair/Typecho-Theme-MeaWord (ported by 陈知予 / Chloe)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/meaword2019/"><img src="./themes/meaword2019/assets/media/preview.png" width="420" alt="Meaword 2019 主题预览"></a>
+<br><strong><a href="./themes/meaword2019/">Meaword 2019</a></strong> · <a href="./themes/meaword2019/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
+<td width="50%" valign="top">
 <a href="./themes/mego/"><img src="./themes/mego/assets/media/preview.png" width="420" alt="mego 主题预览"></a>
 <br><strong><a href="./themes/mego/">mego</a></strong> · <a href="./themes/mego/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>無.Flac (upstream) / 陈知予 (Chloe) (port)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/meizi/"><img src="./themes/meizi/assets/media/preview.png" width="420" alt="Meizi Grid 主题预览"></a>
+<br><strong><a href="./themes/meizi/">Meizi Grid</a></strong> · <a href="./themes/meizi/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · 灵感源自 tlerbao/Typecho-Theme-Meizi (ported by 陈知予 / Chloe)
 </td>
 <td width="50%" valign="top">
 <a href="./themes/mellow/"><img src="./themes/mellow/assets/media/preview.png" width="420" alt="Mellow 主题预览"></a>
@@ -1868,13 +1990,6 @@
 <br><code>Jinja2</code> · v1.0.1<br>thinks365 (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### memos — mizuki
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/memos/"><img src="./themes/memos/assets/media/preview.png" width="420" alt="memos 主题预览"></a>
@@ -1887,6 +2002,13 @@
 <br><code>Jinja2</code> · v1.0.0<br>seolcho0827
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### midday — moderna
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/midday/"><img src="./themes/midday/assets/media/preview.png" width="420" alt="Midday 主题预览"></a>
@@ -1935,13 +2057,6 @@
 <br><code>Jinja2</code> · v1.0.1<br>wananOwO (ported by 陈知予 / Chloe)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### mochi — mwordstar-next
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/mochi/"><img src="./themes/mochi/assets/media/preview.png" width="420" alt="mochi 主题预览"></a>
@@ -1954,6 +2069,13 @@
 <br><code>Jinja2</code> · v1.0.1<br>shrChang.Liu (upstream), 陈知予 (Chloe) (port)
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### moesora — nabo-theme
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/moesora/"><img src="./themes/moesora/assets/media/preview.png" width="420" alt="Moesora 主题预览"></a>
@@ -2002,13 +2124,6 @@
 <br><code>Jinja2</code> · v1.0.1<br>changbin1997 (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### myblog — nextmuse
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/myblog/"><img src="./themes/myblog/assets/media/preview.png" width="420" alt="MyBlog 主题预览"></a>
@@ -2016,387 +2131,406 @@
 <br><code>Jinja2</code> · v1.0.1<br>changbin1997 / gxywy (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
 <td width="50%" valign="top">
+<a href="./themes/nabo-theme/"><img src="./themes/nabo-theme/assets/media/preview.png" width="420" alt="Nabo Editorial 主题预览"></a>
+<br><strong><a href="./themes/nabo-theme/">Nabo Editorial</a></strong> · <a href="./themes/nabo-theme/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · 灵感源自 nakbo/Nabo-theme-typecho (ported by 陈知予 / Chloe)
+</td>
+</tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### nacre — nextpisces
+
+<table>
+<tr>
+<td width="50%" valign="top">
 <a href="./themes/nacre/"><img src="./themes/nacre/assets/media/preview.png" width="420" alt="Nacre 主题预览"></a>
 <br><strong><a href="./themes/nacre/">Nacre</a></strong> · <a href="./themes/nacre/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/nanohex/"><img src="./themes/nanohex/assets/media/preview.png" width="420" alt="NanoHEX 主题预览"></a>
 <br><strong><a href="./themes/nanohex/">NanoHEX</a></strong> · <a href="./themes/nanohex/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>UEGEE (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/narrate/"><img src="./themes/narrate/assets/media/preview.png" width="420" alt="Narrate · 叙 主题预览"></a>
 <br><strong><a href="./themes/narrate/">Narrate · 叙</a></strong> · <a href="./themes/narrate/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>晨阳 (ported by 陈知予 / Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/neobrutal/"><img src="./themes/neobrutal/assets/media/preview.png" width="420" alt="neobrutal 主题预览"></a>
 <br><strong><a href="./themes/neobrutal/">neobrutal</a></strong> · <a href="./themes/neobrutal/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.1.2<br>陈知予 (Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/neodark/"><img src="./themes/neodark/assets/media/preview.png" width="420" alt="NeoDark 主题预览"></a>
 <br><strong><a href="./themes/neodark/">NeoDark</a></strong> · <a href="./themes/neodark/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>TechyGeeksHome (ported by 陈知予 / Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/neptune/"><img src="./themes/neptune/assets/media/preview.png" width="420" alt="Neptune 主题预览"></a>
 <br><strong><a href="./themes/neptune/">Neptune</a></strong> · <a href="./themes/neptune/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>seolcho0827
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/nesoft/"><img src="./themes/nesoft/assets/media/preview.png" width="420" alt="Nesoft 主题预览"></a>
 <br><strong><a href="./themes/nesoft/">Nesoft</a></strong> · <a href="./themes/nesoft/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>daixl2010 (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/nexmoe/"><img src="./themes/nexmoe/assets/media/preview.png" width="420" alt="nexmoe 主题预览"></a>
 <br><strong><a href="./themes/nexmoe/">nexmoe</a></strong> · <a href="./themes/nexmoe/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Nexmoe (upstream) / 陈知予 (Chloe) (port)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/nextmuse/"><img src="./themes/nextmuse/assets/media/preview.png" width="420" alt="nextmuse 主题预览"></a>
 <br><strong><a href="./themes/nextmuse/">nextmuse</a></strong> · <a href="./themes/nextmuse/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>l1nxy (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### nextpisces — onemohrtime
-
-<table>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/nextpisces/"><img src="./themes/nextpisces/assets/media/preview.png" width="420" alt="nextpisces 主题预览"></a>
 <br><strong><a href="./themes/nextpisces/">nextpisces</a></strong> · <a href="./themes/nextpisces/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>newraina (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
+</tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### nirvana — oranges
+
+<table>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/nirvana/"><img src="./themes/nirvana/assets/media/preview.png" width="420" alt="nirvana 主题预览"></a>
 <br><strong><a href="./themes/nirvana/">nirvana</a></strong> · <a href="./themes/nirvana/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>michaelliunsky (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/nosky/"><img src="./themes/nosky/assets/media/preview.png" width="420" alt="nosky 主题预览"></a>
 <br><strong><a href="./themes/nosky/">nosky</a></strong> · <a href="./themes/nosky/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v2.0.1<br>ayorishy (ported by 陈知予 Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/notebook-next/"><img src="./themes/notebook-next/assets/media/preview.png" width="420" alt="Notebook 主题预览"></a>
 <br><strong><a href="./themes/notebook-next/">Notebook</a></strong> · <a href="./themes/notebook-next/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Chris Rudzki (ported by 陈知予 / Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/nothing-personal-wordpress/"><img src="./themes/nothing-personal-wordpress/assets/media/preview.png" width="420" alt="Nothing Personal 主题预览"></a>
 <br><strong><a href="./themes/nothing-personal-wordpress/">Nothing Personal</a></strong> · <a href="./themes/nothing-personal-wordpress/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>ArchimidisM (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/nuonuo/"><img src="./themes/nuonuo/assets/media/preview.png" width="420" alt="Nuonuo 主题预览"></a>
 <br><strong><a href="./themes/nuonuo/">Nuonuo</a></strong> · <a href="./themes/nuonuo/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/obsidian/"><img src="./themes/obsidian/assets/media/preview.png" width="420" alt="Obsidian 主题预览"></a>
 <br><strong><a href="./themes/obsidian/">Obsidian</a></strong> · <a href="./themes/obsidian/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>TriDiamond / Hilaru Liu (ported by 陈知予 / Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/old-fashion/"><img src="./themes/old-fashion/assets/media/preview.png" width="420" alt="old-fashion 主题预览"></a>
 <br><strong><a href="./themes/old-fashion/">old-fashion</a></strong> · <a href="./themes/old-fashion/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>MrXiaoM (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/oneblog-next/"><img src="./themes/oneblog-next/assets/media/preview.png" width="420" alt="OneBlog 主题预览"></a>
 <br><strong><a href="./themes/oneblog-next/">OneBlog</a></strong> · <a href="./themes/oneblog-next/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>OneBlog (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/onemohrtime/"><img src="./themes/onemohrtime/assets/media/preview.png" width="420" alt="OneMohrTime 主题预览"></a>
 <br><strong><a href="./themes/onemohrtime/">OneMohrTime</a></strong> · <a href="./themes/onemohrtime/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Derek Mohr (ported by 陈知予 / Chloe)
 </td>
-</tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### oranges — plain-next
-
-<table>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/oranges/"><img src="./themes/oranges/assets/media/preview.png" width="420" alt="Oranges 主题预览"></a>
 <br><strong><a href="./themes/oranges/">Oranges</a></strong> · <a href="./themes/oranges/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
+</tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### orin — pohutukawa
+
+<table>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/orin/"><img src="./themes/orin/assets/media/preview.png" width="420" alt="Orin · 橙隅 主题预览"></a>
 <br><strong><a href="./themes/orin/">Orin · 橙隅</a></strong> · <a href="./themes/orin/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>小橙同学 (ported by 陈知予 / Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/paper/"><img src="./themes/paper/assets/media/preview.png" width="420" alt="Paper 主题预览"></a>
 <br><strong><a href="./themes/paper/">Paper</a></strong> · <a href="./themes/paper/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Eliauk
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/paperback/"><img src="./themes/paperback/assets/media/preview.png" width="420" alt="平装本 · Paperback 主题预览"></a>
 <br><strong><a href="./themes/paperback/">平装本 · Paperback</a></strong> · <a href="./themes/paperback/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/parchment/"><img src="./themes/parchment/assets/media/preview.png" width="420" alt="素笺 · Parchment 主题预览"></a>
 <br><strong><a href="./themes/parchment/">素笺 · Parchment</a></strong> · <a href="./themes/parchment/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/patch/"><img src="./themes/patch/assets/media/preview.png" width="420" alt="Patch 主题预览"></a>
 <br><strong><a href="./themes/patch/">Patch</a></strong> · <a href="./themes/patch/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Pixelgrade (ported by 陈知予 / Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/patch-lite/"><img src="./themes/patch-lite/assets/media/preview.png" width="420" alt="Patch Lite 主题预览"></a>
 <br><strong><a href="./themes/patch-lite/">Patch Lite</a></strong> · <a href="./themes/patch-lite/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Pixelgrade (ported by 陈知予 / Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/peblog/"><img src="./themes/peblog/assets/media/preview.png" width="420" alt="Peblog 主题预览"></a>
 <br><strong><a href="./themes/peblog/">Peblog</a></strong> · <a href="./themes/peblog/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Emrah (ported by 陈知予 / Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/pekebyte-wp/"><img src="./themes/pekebyte-wp/assets/media/preview.png" width="420" alt="Pekebyte One 主题预览"></a>
 <br><strong><a href="./themes/pekebyte-wp/">Pekebyte One</a></strong> · <a href="./themes/pekebyte-wp/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Jeffrey van Rossum (ported by 陈知予 / Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/plain-next/"><img src="./themes/plain-next/assets/media/preview.png" width="420" alt="Plain 主题预览"></a>
 <br><strong><a href="./themes/plain-next/">Plain</a></strong> · <a href="./themes/plain-next/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>ShiYi (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### pohutukawa — pure-sky
-
-<table>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/pohutukawa/"><img src="./themes/pohutukawa/assets/media/preview.png" width="420" alt="Pohutukawa 主题预览"></a>
 <br><strong><a href="./themes/pohutukawa/">Pohutukawa</a></strong> · <a href="./themes/pohutukawa/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Elmastudio (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
+</tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### pomeloflow — puremc
+
+<table>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/pomeloflow/"><img src="./themes/pomeloflow/assets/media/preview.png" width="420" alt="PomeloFlow 主题预览"></a>
 <br><strong><a href="./themes/pomeloflow/">PomeloFlow</a></strong> · <a href="./themes/pomeloflow/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Yangsh888 (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/porcelain/"><img src="./themes/porcelain/assets/media/preview.png" width="420" alt="素瓷 · Porcelain 主题预览"></a>
 <br><strong><a href="./themes/porcelain/">素瓷 · Porcelain</a></strong> · <a href="./themes/porcelain/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/pressgrid-wordpress/"><img src="./themes/pressgrid-wordpress/assets/media/preview.png" width="420" alt="PressGrid 主题预览"></a>
 <br><strong><a href="./themes/pressgrid-wordpress/">PressGrid</a></strong> · <a href="./themes/pressgrid-wordpress/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Stanchev Digital (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/print-typecho/"><img src="./themes/print-typecho/assets/media/preview.png" width="420" alt="print-typecho 主题预览"></a>
 <br><strong><a href="./themes/print-typecho/">print-typecho</a></strong> · <a href="./themes/print-typecho/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Hsiao-Feng (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/printer/"><img src="./themes/printer/assets/media/preview.png" width="420" alt="Printer 主题预览"></a>
 <br><strong><a href="./themes/printer/">Printer</a></strong> · <a href="./themes/printer/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/protium/"><img src="./themes/protium/assets/media/preview.png" width="420" alt="protium 主题预览"></a>
 <br><strong><a href="./themes/protium/">protium</a></strong> · <a href="./themes/protium/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v2.0.1<br>link9596 (ported by 陈知予 Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/proton/"><img src="./themes/proton/assets/media/preview.png" width="420" alt="Proton 主题预览"></a>
 <br><strong><a href="./themes/proton/">Proton</a></strong> · <a href="./themes/proton/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Chris Yee (ported by 陈知予 / Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/pure-next/"><img src="./themes/pure-next/assets/media/preview.png" width="420" alt="pure-next 主题预览"></a>
 <br><strong><a href="./themes/pure-next/">pure-next</a></strong> · <a href="./themes/pure-next/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Daniel Zhang (upstream) / 陈知予 (Chloe) (port)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/pure-sky/"><img src="./themes/pure-sky/assets/media/preview.png" width="420" alt="Pure-sky 主题预览"></a>
 <br><strong><a href="./themes/pure-sky/">Pure-sky</a></strong> · <a href="./themes/pure-sky/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>skypyb (sorakylin) (ported by 陈知予 / Chloe)
 </td>
-</tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### puremc — ravon
-
-<table>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/puremc/"><img src="./themes/puremc/assets/media/preview.png" width="420" alt="PureMC 主题预览"></a>
 <br><strong><a href="./themes/puremc/">PureMC</a></strong> · <a href="./themes/puremc/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>JiuXia2025 (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
+</tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### puresuck — re-sakurairo
+
+<table>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/puresuck/"><img src="./themes/puresuck/assets/media/preview.png" width="420" alt="PureSuck 主题预览"></a>
 <br><strong><a href="./themes/puresuck/">PureSuck</a></strong> · <a href="./themes/puresuck/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>MoXiify (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/qingmo/"><img src="./themes/qingmo/assets/media/preview.png" width="420" alt="青墨 Qingmo 主题预览"></a>
 <br><strong><a href="./themes/qingmo/">青墨 Qingmo</a></strong> · <a href="./themes/qingmo/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/qiqi77-next/"><img src="./themes/qiqi77-next/assets/media/preview.png" width="420" alt="qiqi77 主题预览"></a>
 <br><strong><a href="./themes/qiqi77-next/">qiqi77</a></strong> · <a href="./themes/qiqi77-next/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>qiqi77 (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/quiet/"><img src="./themes/quiet/assets/media/preview.png" width="420" alt="Quiet 主题预览"></a>
 <br><strong><a href="./themes/quiet/">Quiet</a></strong> · <a href="./themes/quiet/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>motao / 陈知予 (Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/quiet-gazette/"><img src="./themes/quiet-gazette/assets/media/preview.png" width="420" alt="Quiet Gazette 主题预览"></a>
 <br><strong><a href="./themes/quiet-gazette/">Quiet Gazette</a></strong> · <a href="./themes/quiet-gazette/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>acidtmn (ported by 陈知予 / Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/quietude/"><img src="./themes/quietude/assets/media/preview.png" width="420" alt="静隅 · Quietude 主题预览"></a>
 <br><strong><a href="./themes/quietude/">静隅 · Quietude</a></strong> · <a href="./themes/quietude/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/quillwork/"><img src="./themes/quillwork/assets/media/preview.png" width="420" alt="Quillwork 主题预览"></a>
 <br><strong><a href="./themes/quillwork/">Quillwork</a></strong> · <a href="./themes/quillwork/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>thisismyurl (ported by 陈知予 / Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/rackora/"><img src="./themes/rackora/assets/media/preview.png" width="420" alt="Rackora 主题预览"></a>
 <br><strong><a href="./themes/rackora/">Rackora</a></strong> · <a href="./themes/rackora/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>everett7623 (ported by 陈知予 / Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/ravon/"><img src="./themes/ravon/assets/media/preview.png" width="420" alt="Ravon 主题预览"></a>
 <br><strong><a href="./themes/ravon/">Ravon</a></strong> · <a href="./themes/ravon/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Jaydip (ported by 陈知予 / Chloe)
+</td>
+<td width="50%" valign="top">
+<a href="./themes/re-sakurairo/"><img src="./themes/re-sakurairo/assets/media/preview.png" width="420" alt="Re:Sakurairo 主题预览"></a>
+<br><strong><a href="./themes/re-sakurairo/">Re:Sakurairo</a></strong> · <a href="./themes/re-sakurairo/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>Fuukei / xiaoluobo58 (ported by 陈知予 / Chloe)
 </td>
 </tr>
 </table>
 
 [回到画廊](#主题画廊)
 
-#### re-sakurairo — s1mp1e
+#### rebellion — s1mp1e
 
 <table>
 <tr>
-<td width="50%" valign="top">
-<a href="./themes/re-sakurairo/"><img src="./themes/re-sakurairo/assets/media/preview.png" width="420" alt="Re:Sakurairo 主题预览"></a>
-<br><strong><a href="./themes/re-sakurairo/">Re:Sakurairo</a></strong> · <a href="./themes/re-sakurairo/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>Fuukei / xiaoluobo58 (ported by 陈知予 / Chloe)
-</td>
 <td width="50%" valign="top">
 <a href="./themes/rebellion/"><img src="./themes/rebellion/assets/media/preview.png" width="420" alt="Rebellion 主题预览"></a>
 <br><strong><a href="./themes/rebellion/">Rebellion</a></strong> · <a href="./themes/rebellion/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Araz Gray (ported by 陈知予 / Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/reborn/"><img src="./themes/reborn/assets/media/preview.png" width="420" alt="Reborn 主题预览"></a>
 <br><strong><a href="./themes/reborn/">Reborn</a></strong> · <a href="./themes/reborn/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>ShawnZeng1996 (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/replicon/"><img src="./themes/replicon/assets/media/preview.png" width="420" alt="Replicon 主题预览"></a>
 <br><strong><a href="./themes/replicon/">Replicon</a></strong> · <a href="./themes/replicon/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Tribuarius / Typecho Team (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/retypeset/"><img src="./themes/retypeset/assets/media/preview.png" width="420" alt="Retypeset 主题预览"></a>
 <br><strong><a href="./themes/retypeset/">Retypeset</a></strong> · <a href="./themes/retypeset/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/rinvay/"><img src="./themes/rinvay/assets/media/preview.png" width="420" alt="Rinvay 主题预览"></a>
 <br><strong><a href="./themes/rinvay/">Rinvay</a></strong> · <a href="./themes/rinvay/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Rinvay (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/rising/"><img src="./themes/rising/assets/media/preview.png" width="420" alt="Rising 主题预览"></a>
 <br><strong><a href="./themes/rising/">Rising</a></strong> · <a href="./themes/rising/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Rising Sun (ported by 陈知予 / Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/roricaltheme/"><img src="./themes/roricaltheme/assets/media/preview.png" width="420" alt="Rorical 主题预览"></a>
 <br><strong><a href="./themes/roricaltheme/">Rorical</a></strong> · <a href="./themes/roricaltheme/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>little-gt (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/roricaltheme-blue/"><img src="./themes/roricaltheme-blue/assets/media/preview.png" width="420" alt="Rorical Blue 主题预览"></a>
 <br><strong><a href="./themes/roricaltheme-blue/">Rorical Blue</a></strong> · <a href="./themes/roricaltheme-blue/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>ocr655501 / little-gt (upstream), 陈知予 (Chloe) (Gridea Pro port)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/rozv-theme/"><img src="./themes/rozv-theme/assets/media/preview.png" width="420" alt="Rozv Minimal 主题预览"></a>
+<br><strong><a href="./themes/rozv-theme/">Rozv Minimal</a></strong> · <a href="./themes/rozv-theme/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 <td width="50%" valign="top">
 <a href="./themes/s1mp1e/"><img src="./themes/s1mp1e/assets/media/preview.png" width="420" alt="s1mp1e 主题预览"></a>
@@ -2408,7 +2542,7 @@
 
 [回到画廊](#主题画廊)
 
-#### saffron — shiwu
+#### saffron — shaneyu
 
 <table>
 <tr>
@@ -2449,6 +2583,18 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
+<a href="./themes/sax/"><img src="./themes/sax/assets/media/preview.png" width="420" alt="SAX News 主题预览"></a>
+<br><strong><a href="./themes/sax/">SAX News</a></strong> · <a href="./themes/sax/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
+<td width="50%" valign="top">
+<a href="./themes/seeltheme/"><img src="./themes/seeltheme/assets/media/preview.png" width="420" alt="SeeL Theme 主题预览"></a>
+<br><strong><a href="./themes/seeltheme/">SeeL Theme</a></strong> · <a href="./themes/seeltheme/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <a href="./themes/serenity-grace/"><img src="./themes/serenity-grace/assets/media/preview.png" width="420" alt="serenity-grace 主题预览"></a>
 <br><strong><a href="./themes/serenity-grace/">serenity-grace</a></strong> · <a href="./themes/serenity-grace/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Serenity (atangccc) (upstream) / 陈知予 (Chloe) (port)
@@ -2459,6 +2605,13 @@
 <br><code>Jinja2</code> · v1.0.1<br>ShaneYu (ported by 陈知予 / Chloe)
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### shanjian — simplicity-next
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/shanjian/"><img src="./themes/shanjian/assets/media/preview.png" width="420" alt="Shanjian 主题预览"></a>
@@ -2471,13 +2624,6 @@
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### shuzhai — skelet
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/shuzhai/"><img src="./themes/shuzhai/assets/media/preview.png" width="420" alt="书斋 Shuzhai 主题预览"></a>
@@ -2526,6 +2672,13 @@
 <br><code>Jinja2</code> · v1.0.1<br>iKirby (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### single-next — sora
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/single-next/"><img src="./themes/single-next/assets/media/preview.png" width="420" alt="single-next 主题预览"></a>
@@ -2538,13 +2691,6 @@
 <br><code>Jinja2</code> · v1.0.1<br>Sēlekkt. (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### skeleton-blog — soraglass
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/skeleton-blog/"><img src="./themes/skeleton-blog/assets/media/preview.png" width="420" alt="Skeleton Blog 主题预览"></a>
@@ -2593,6 +2739,13 @@
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### sora-to-ki — suiyin
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/sora-to-ki/"><img src="./themes/sora-to-ki/assets/media/preview.png" width="420" alt="Sora to Ki 主题预览"></a>
@@ -2605,13 +2758,6 @@
 <br><code>Jinja2</code> · v1.0.1<br>oyj135 (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### spring4all — suliko
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/spring4all/"><img src="./themes/spring4all/assets/media/preview.png" width="420" alt="spring4all 主题预览"></a>
@@ -2660,6 +2806,13 @@
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### sujian — the-clean-blog
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/sujian/"><img src="./themes/sujian/assets/media/preview.png" width="420" alt="sujian 主题预览"></a>
@@ -2672,13 +2825,6 @@
 <br><code>Jinja2</code> · v1.0.1<br>George Mamadashvili (ported by 陈知予 / Chloe)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### suyihang15-blong — themes-kmax
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/suyihang15-blong/"><img src="./themes/suyihang15-blong/assets/media/preview.png" width="420" alt="Suyihang15 Blong 主题预览"></a>
@@ -2717,21 +2863,40 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
+<a href="./themes/textonly/"><img src="./themes/textonly/assets/media/preview.png" width="420" alt="Text Only 主题预览"></a>
+<br><strong><a href="./themes/textonly/">Text Only</a></strong> · <a href="./themes/textonly/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
+<td width="50%" valign="top">
 <a href="./themes/the-clean-blog/"><img src="./themes/the-clean-blog/assets/media/preview.png" width="420" alt="The Clean Blog 主题预览"></a>
 <br><strong><a href="./themes/the-clean-blog/">The Clean Blog</a></strong> · <a href="./themes/the-clean-blog/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>LebCit (ported by 陈知予 / Chloe)
 </td>
+</tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### theme — tinye
+
+<table>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/theme/"><img src="./themes/theme/assets/media/preview.png" width="420" alt="Kratos 主题预览"></a>
 <br><strong><a href="./themes/theme/">Kratos</a></strong> · <a href="./themes/theme/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Vtrois (ported by 陈知予 / Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/theme-snowberry/"><img src="./themes/theme-snowberry/assets/media/preview.png" width="420" alt="Snowberry 主题预览"></a>
 <br><strong><a href="./themes/theme-snowberry/">Snowberry</a></strong> · <a href="./themes/theme-snowberry/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>stfalcon-studio (upstream), 陈知予 (Chloe) (Gridea Pro port)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/themelessfortypecho/"><img src="./themes/themelessfortypecho/assets/media/preview.png" width="420" alt="ThemeLess Blue 主题预览"></a>
+<br><strong><a href="./themes/themelessfortypecho/">ThemeLess Blue</a></strong> · <a href="./themes/themelessfortypecho/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 <td width="50%" valign="top">
 <a href="./themes/themes-kmax/"><img src="./themes/themes-kmax/assets/media/preview.png" width="420" alt="Kmax 主题预览"></a>
@@ -2739,13 +2904,6 @@
 <br><code>Jinja2</code> · v1.0.1<br>kuddy-ai (ported by 陈知予 / Chloe)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### thewhite — tp3-g
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/thewhite/"><img src="./themes/thewhite/assets/media/preview.png" width="420" alt="TheWhite 主题预览"></a>
@@ -2782,6 +2940,13 @@
 <br><code>Jinja2</code> · v1.0.1<br>Tinsur (ported by 陈知予 / Chloe)
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### tobpress — tp3-tina
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/tobpress/"><img src="./themes/tobpress/assets/media/preview.png" width="420" alt="TobPress 主题预览"></a>
@@ -2806,13 +2971,6 @@
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) (port of 季悠然 (youranreus))
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### tp3-lpisme — tp4-garfield
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/tp3-lpisme/"><img src="./themes/tp3-lpisme/assets/media/preview.png" width="420" alt="Lpisme 主题预览"></a>
@@ -2849,6 +3007,13 @@
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) (port of ouyangyanhuo (port of hugo-tania))
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### tp3-waxy — tp4-vergissmeinnicht
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/tp3-waxy/"><img src="./themes/tp3-waxy/assets/media/preview.png" width="420" alt="Waxy 主题预览"></a>
@@ -2873,13 +3038,6 @@
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### tp4-mdr — tv-bento
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/tp4-mdr/"><img src="./themes/tp4-mdr/assets/media/preview.png" width="420" alt="MDr 主题预览"></a>
@@ -2916,6 +3074,13 @@
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### tp4-vuecho — tv-teahouse
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/tp4-vuecho/"><img src="./themes/tp4-vuecho/assets/media/preview.png" width="420" alt="Vuecho 主题预览"></a>
@@ -2940,13 +3105,6 @@
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### tv-daydream — tv2-folio
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/tv-daydream/"><img src="./themes/tv-daydream/assets/media/preview.png" width="420" alt="Daydream 主题预览"></a>
@@ -2983,6 +3141,13 @@
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### tv-verdigris — tv2-starlog
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/tv-verdigris/"><img src="./themes/tv-verdigris/assets/media/preview.png" width="420" alt="Verdigris 主题预览"></a>
@@ -3007,13 +3172,6 @@
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### tv2-foundry — tvs-butterfly
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/tv2-foundry/"><img src="./themes/tv2-foundry/assets/media/preview.png" width="420" alt="Foundry · 铸坊 主题预览"></a>
@@ -3050,6 +3208,13 @@
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### tv2-transit — tvs-papermod
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/tv2-transit/"><img src="./themes/tv2-transit/assets/media/preview.png" width="420" alt="Transit · 轨线 主题预览"></a>
@@ -3074,13 +3239,6 @@
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### tvs-cactus — tvs2-bear
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/tvs-cactus/"><img src="./themes/tvs-cactus/assets/media/preview.png" width="420" alt="Cactus 主题预览"></a>
@@ -3117,6 +3275,13 @@
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### tvs-stack — tvs2-pure
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/tvs-stack/"><img src="./themes/tvs-stack/assets/media/preview.png" width="420" alt="Stack 主题预览"></a>
@@ -3141,13 +3306,6 @@
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### tvs2-blowfish — twentytwelve
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/tvs2-blowfish/"><img src="./themes/tvs2-blowfish/assets/media/preview.png" width="420" alt="Blowfish 主题预览"></a>
@@ -3184,6 +3342,13 @@
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### tvs2-tailwind — typecho-caifeng
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/tvs2-tailwind/"><img src="./themes/tvs2-tailwind/assets/media/preview.png" width="420" alt="Tailwind Starter 主题预览"></a>
@@ -3198,75 +3363,87 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
+<a href="./themes/twentyfifteen/"><img src="./themes/twentyfifteen/assets/media/preview.png" width="420" alt="Twenty Fifteen 主题预览"></a>
+<br><strong><a href="./themes/twentyfifteen/">Twenty Fifteen</a></strong> · <a href="./themes/twentyfifteen/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
+<td width="50%" valign="top">
 <a href="./themes/twentyfifteenpersonal/"><img src="./themes/twentyfifteenpersonal/assets/media/preview.png" width="420" alt="Twenty Fifteen Personal 主题预览"></a>
 <br><strong><a href="./themes/twentyfifteenpersonal/">Twenty Fifteen Personal</a></strong> · <a href="./themes/twentyfifteenpersonal/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>mkrdip / WordPress Team (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/twentytwelve/"><img src="./themes/twentytwelve/assets/media/preview.png" width="420" alt="twentytwelve 主题预览"></a>
 <br><strong><a href="./themes/twentytwelve/">twentytwelve</a></strong> · <a href="./themes/twentytwelve/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>困困鱼 (chengzhongxue) (upstream) / 陈知予 (Chloe) (port)
+</td>
+<td width="50%" valign="top">
+<a href="./themes/twinstar/"><img src="./themes/twinstar/assets/media/preview.png" width="420" alt="twinstar 主题预览"></a>
+<br><strong><a href="./themes/twinstar/">twinstar</a></strong> · <a href="./themes/twinstar/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v0.1.4<br>子青雨 / 移植：陈知予 (Chloe)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/twopro/"><img src="./themes/twopro/assets/media/preview.png" width="420" alt="TwoPro 主题预览"></a>
+<br><strong><a href="./themes/twopro/">TwoPro</a></strong> · <a href="./themes/twopro/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>idcxen (upstream), 陈知予 (Chloe) (Gridea Pro port)
+</td>
+<td width="50%" valign="top">
+<a href="./themes/typecho-akina/"><img src="./themes/typecho-akina/assets/media/preview.png" width="420" alt="Akina 主题预览"></a>
+<br><strong><a href="./themes/typecho-akina/">Akina</a></strong> · <a href="./themes/typecho-akina/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) (port of Zisbusy)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/typecho-aria/"><img src="./themes/typecho-aria/assets/media/preview.png" width="420" alt="Aria 主题预览"></a>
+<br><strong><a href="./themes/typecho-aria/">Aria</a></strong> · <a href="./themes/typecho-aria/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
+<td width="50%" valign="top">
+<a href="./themes/typecho-caifeng/"><img src="./themes/typecho-caifeng/assets/media/preview.png" width="420" alt="采风 Caifeng 主题预览"></a>
+<br><strong><a href="./themes/typecho-caifeng/">采风 Caifeng</a></strong> · <a href="./themes/typecho-caifeng/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>lovefc (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
 </tr>
 </table>
 
 [回到画廊](#主题画廊)
 
-#### twinstar — typecho-jasmine
+#### typecho-cuckoo — typecho-material-theme
 
 <table>
 <tr>
-<td width="50%" valign="top">
-<a href="./themes/twinstar/"><img src="./themes/twinstar/assets/media/preview.png" width="420" alt="twinstar 主题预览"></a>
-<br><strong><a href="./themes/twinstar/">twinstar</a></strong> · <a href="./themes/twinstar/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v0.1.4<br>子青雨 / 移植：陈知予 (Chloe)
-</td>
-<td width="50%" valign="top">
-<a href="./themes/twopro/"><img src="./themes/twopro/assets/media/preview.png" width="420" alt="TwoPro 主题预览"></a>
-<br><strong><a href="./themes/twopro/">TwoPro</a></strong> · <a href="./themes/twopro/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>idcxen (upstream), 陈知予 (Chloe) (Gridea Pro port)
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="./themes/typecho-akina/"><img src="./themes/typecho-akina/assets/media/preview.png" width="420" alt="Akina 主题预览"></a>
-<br><strong><a href="./themes/typecho-akina/">Akina</a></strong> · <a href="./themes/typecho-akina/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) (port of Zisbusy)
-</td>
-<td width="50%" valign="top">
-<a href="./themes/typecho-aria/"><img src="./themes/typecho-aria/assets/media/preview.png" width="420" alt="Aria 主题预览"></a>
-<br><strong><a href="./themes/typecho-aria/">Aria</a></strong> · <a href="./themes/typecho-aria/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="./themes/typecho-caifeng/"><img src="./themes/typecho-caifeng/assets/media/preview.png" width="420" alt="采风 Caifeng 主题预览"></a>
-<br><strong><a href="./themes/typecho-caifeng/">采风 Caifeng</a></strong> · <a href="./themes/typecho-caifeng/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>lovefc (upstream), 陈知予 (Chloe) (Gridea Pro port)
-</td>
 <td width="50%" valign="top">
 <a href="./themes/typecho-cuckoo/"><img src="./themes/typecho-cuckoo/assets/media/preview.png" width="420" alt="Cuckoo 主题预览"></a>
 <br><strong><a href="./themes/typecho-cuckoo/">Cuckoo</a></strong> · <a href="./themes/typecho-cuckoo/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/typecho-facile/"><img src="./themes/typecho-facile/assets/media/preview.png" width="420" alt="Facile 主题预览"></a>
 <br><strong><a href="./themes/typecho-facile/">Facile</a></strong> · <a href="./themes/typecho-facile/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) (port of changbin1997)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/typecho-fantasy/"><img src="./themes/typecho-fantasy/assets/media/preview.png" width="420" alt="Fantasy 主题预览"></a>
 <br><strong><a href="./themes/typecho-fantasy/">Fantasy</a></strong> · <a href="./themes/typecho-fantasy/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) (port of Seevil)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/typecho-g/"><img src="./themes/typecho-g/assets/media/preview.png" width="420" alt="G · Ink 主题预览"></a>
 <br><strong><a href="./themes/typecho-g/">G · Ink</a></strong> · <a href="./themes/typecho-g/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/typecho-jane/"><img src="./themes/typecho-jane/assets/media/preview.png" width="420" alt="Jane Charcoal 主题预览"></a>
+<br><strong><a href="./themes/typecho-jane/">Jane Charcoal</a></strong> · <a href="./themes/typecho-jane/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 <td width="50%" valign="top">
@@ -3275,13 +3452,6 @@
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### typecho-joe — typecho-sagiri
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/typecho-joe/"><img src="./themes/typecho-joe/assets/media/preview.png" width="420" alt="Joe 主题预览"></a>
@@ -3301,75 +3471,94 @@
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) (port of iblh)
 </td>
 <td width="50%" valign="top">
-<a href="./themes/typecho-miracles/"><img src="./themes/typecho-miracles/assets/media/preview.png" width="420" alt="Miracles 主题预览"></a>
-<br><strong><a href="./themes/typecho-miracles/">Miracles</a></strong> · <a href="./themes/typecho-miracles/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) (port of BigCoke233 (Eltrac))
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="./themes/typecho-miracles-amber/"><img src="./themes/typecho-miracles-amber/assets/media/preview.png" width="420" alt="Miracles · Amber 主题预览"></a>
-<br><strong><a href="./themes/typecho-miracles-amber/">Miracles · Amber</a></strong> · <a href="./themes/typecho-miracles-amber/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
-</td>
-<td width="50%" valign="top">
-<a href="./themes/typecho-moricolor/"><img src="./themes/typecho-moricolor/assets/media/preview.png" width="420" alt="Moricolor 主题预览"></a>
-<br><strong><a href="./themes/typecho-moricolor/">Moricolor</a></strong> · <a href="./themes/typecho-moricolor/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) (port of txperl)
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="./themes/typecho-oneblog/"><img src="./themes/typecho-oneblog/assets/media/preview.png" width="420" alt="OneBlog 主题预览"></a>
-<br><strong><a href="./themes/typecho-oneblog/">OneBlog</a></strong> · <a href="./themes/typecho-oneblog/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) (port of cnlaw)
-</td>
-<td width="50%" valign="top">
-<a href="./themes/typecho-pinghsu/"><img src="./themes/typecho-pinghsu/assets/media/preview.png" width="420" alt="Pinghsu 主题预览"></a>
-<br><strong><a href="./themes/typecho-pinghsu/">Pinghsu</a></strong> · <a href="./themes/typecho-pinghsu/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="./themes/typecho-plain/"><img src="./themes/typecho-plain/assets/media/preview.png" width="420" alt="Plain 主题预览"></a>
-<br><strong><a href="./themes/typecho-plain/">Plain</a></strong> · <a href="./themes/typecho-plain/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) (port of shiyiya)
-</td>
-<td width="50%" valign="top">
-<a href="./themes/typecho-sagiri/"><img src="./themes/typecho-sagiri/assets/media/preview.png" width="420" alt="Sagiri 主题预览"></a>
-<br><strong><a href="./themes/typecho-sagiri/">Sagiri</a></strong> · <a href="./themes/typecho-sagiri/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+<a href="./themes/typecho-material-theme/"><img src="./themes/typecho-material-theme/assets/media/preview.png" width="420" alt="Material Paper 主题预览"></a>
+<br><strong><a href="./themes/typecho-material-theme/">Material Paper</a></strong> · <a href="./themes/typecho-material-theme/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) · 灵感源自 Hanson/typecho_material_theme (ported by 陈知予 / Chloe)
 </td>
 </tr>
 </table>
 
 [回到画廊](#主题画廊)
 
-#### typecho-single — vblogi
+#### typecho-miracles — typecho-theme-jj
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="./themes/typecho-single/"><img src="./themes/typecho-single/assets/media/preview.png" width="420" alt="Single 主题预览"></a>
-<br><strong><a href="./themes/typecho-single/">Single</a></strong> · <a href="./themes/typecho-single/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) (port of Dreamer-Paul)
+<a href="./themes/typecho-miracles/"><img src="./themes/typecho-miracles/assets/media/preview.png" width="420" alt="Miracles 主题预览"></a>
+<br><strong><a href="./themes/typecho-miracles/">Miracles</a></strong> · <a href="./themes/typecho-miracles/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) (port of BigCoke233 (Eltrac))
 </td>
 <td width="50%" valign="top">
-<a href="./themes/typecho-single-mist/"><img src="./themes/typecho-single-mist/assets/media/preview.png" width="420" alt="Single · Mist 主题预览"></a>
-<br><strong><a href="./themes/typecho-single-mist/">Single · Mist</a></strong> · <a href="./themes/typecho-single-mist/assets/media/preview.png">大图</a>
+<a href="./themes/typecho-miracles-amber/"><img src="./themes/typecho-miracles-amber/assets/media/preview.png" width="420" alt="Miracles · Amber 主题预览"></a>
+<br><strong><a href="./themes/typecho-miracles-amber/">Miracles · Amber</a></strong> · <a href="./themes/typecho-miracles-amber/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
+<a href="./themes/typecho-moricolor/"><img src="./themes/typecho-moricolor/assets/media/preview.png" width="420" alt="Moricolor 主题预览"></a>
+<br><strong><a href="./themes/typecho-moricolor/">Moricolor</a></strong> · <a href="./themes/typecho-moricolor/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) (port of txperl)
+</td>
+<td width="50%" valign="top">
+<a href="./themes/typecho-oneblog/"><img src="./themes/typecho-oneblog/assets/media/preview.png" width="420" alt="OneBlog 主题预览"></a>
+<br><strong><a href="./themes/typecho-oneblog/">OneBlog</a></strong> · <a href="./themes/typecho-oneblog/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) (port of cnlaw)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/typecho-pinghsu/"><img src="./themes/typecho-pinghsu/assets/media/preview.png" width="420" alt="Pinghsu 主题预览"></a>
+<br><strong><a href="./themes/typecho-pinghsu/">Pinghsu</a></strong> · <a href="./themes/typecho-pinghsu/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
+<td width="50%" valign="top">
+<a href="./themes/typecho-plain/"><img src="./themes/typecho-plain/assets/media/preview.png" width="420" alt="Plain 主题预览"></a>
+<br><strong><a href="./themes/typecho-plain/">Plain</a></strong> · <a href="./themes/typecho-plain/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) (port of shiyiya)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/typecho-sagiri/"><img src="./themes/typecho-sagiri/assets/media/preview.png" width="420" alt="Sagiri 主题预览"></a>
+<br><strong><a href="./themes/typecho-sagiri/">Sagiri</a></strong> · <a href="./themes/typecho-sagiri/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
+<td width="50%" valign="top">
+<a href="./themes/typecho-single/"><img src="./themes/typecho-single/assets/media/preview.png" width="420" alt="Single 主题预览"></a>
+<br><strong><a href="./themes/typecho-single/">Single</a></strong> · <a href="./themes/typecho-single/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe) (port of Dreamer-Paul)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/typecho-single-mist/"><img src="./themes/typecho-single-mist/assets/media/preview.png" width="420" alt="Single · Mist 主题预览"></a>
+<br><strong><a href="./themes/typecho-single-mist/">Single · Mist</a></strong> · <a href="./themes/typecho-single-mist/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
+<td width="50%" valign="top">
 <a href="./themes/typecho-theme-jj/"><img src="./themes/typecho-theme-jj/assets/media/preview.png" width="420" alt="JJ (掘金风) 主题预览"></a>
 <br><strong><a href="./themes/typecho-theme-jj/">JJ (掘金风)</a></strong> · <a href="./themes/typecho-theme-jj/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>木灵鱼儿 (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
+</tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### typecho-void — vcard4
+
+<table>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/typecho-void/"><img src="./themes/typecho-void/assets/media/preview.png" width="420" alt="VOID 主题预览"></a>
 <br><strong><a href="./themes/typecho-void/">VOID</a></strong> · <a href="./themes/typecho-void/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
+<td width="50%" valign="top">
+<a href="./themes/ueno/"><img src="./themes/ueno/assets/media/preview.png" width="420" alt="Ueno Coral 主题预览"></a>
+<br><strong><a href="./themes/ueno/">Ueno Coral</a></strong> · <a href="./themes/ueno/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
@@ -3409,13 +3598,6 @@
 <br><code>Jinja2</code> · v1.0.1<br>Sauli Rajala (ported by 陈知予 / Chloe)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### vcard-portfolio — waterdrop
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/vcard-portfolio/"><img src="./themes/vcard-portfolio/assets/media/preview.jpg" width="420" alt="vcard-portfolio 主题预览"></a>
@@ -3428,6 +3610,13 @@
 <br><code>Jinja2</code> · v1.1.2<br>Anye / 陈知予 (Chloe)
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### vellum — waxy-next
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/vellum/"><img src="./themes/vellum/assets/media/preview.png" width="420" alt="羊皮卷 · Vellum 主题预览"></a>
@@ -3471,90 +3660,102 @@
 <br><code>Jinja2</code> · v1.0.0<br>Loria
 </td>
 <td width="50%" valign="top">
+<a href="./themes/wab/"><img src="./themes/wab/assets/media/preview.png" width="420" alt="WAB Mono 主题预览"></a>
+<br><strong><a href="./themes/wab/">WAB Mono</a></strong> · <a href="./themes/wab/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <a href="./themes/waterdrop/"><img src="./themes/waterdrop/assets/media/preview.png" width="420" alt="waterdrop 主题预览"></a>
 <br><strong><a href="./themes/waterdrop/">waterdrop</a></strong> · <a href="./themes/waterdrop/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>ZShijun (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### waxy-next — win10explore-updateforwp
-
-<table>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/waxy-next/"><img src="./themes/waxy-next/assets/media/preview.png" width="420" alt="waxy-next 主题预览"></a>
 <br><strong><a href="./themes/waxy-next/">waxy-next</a></strong> · <a href="./themes/waxy-next/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>dingzd (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
+</tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### webinar — win10explorer
+
+<table>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/webinar/"><img src="./themes/webinar/assets/media/preview.png" width="420" alt="webinar 主题预览"></a>
 <br><strong><a href="./themes/webinar/">webinar</a></strong> · <a href="./themes/webinar/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/weibo/"><img src="./themes/weibo/assets/media/preview.png" width="420" alt="weibo 主题预览"></a>
 <br><strong><a href="./themes/weibo/">weibo</a></strong> · <a href="./themes/weibo/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/weisay/"><img src="./themes/weisay/assets/media/preview.png" width="420" alt="weisay 主题预览"></a>
 <br><strong><a href="./themes/weisay/">weisay</a></strong> · <a href="./themes/weisay/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Mr.Seaning
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/wenjian/"><img src="./themes/wenjian/assets/media/preview.png" width="420" alt="文笺 Wenjian 主题预览"></a>
 <br><strong><a href="./themes/wenjian/">文笺 Wenjian</a></strong> · <a href="./themes/wenjian/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/whalefall/"><img src="./themes/whalefall/assets/media/preview.png" width="420" alt="WhaleFall 主题预览"></a>
 <br><strong><a href="./themes/whalefall/">WhaleFall</a></strong> · <a href="./themes/whalefall/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>零落山河 (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/whisper-next/"><img src="./themes/whisper-next/assets/media/preview.png" width="420" alt="Whisper Next 主题预览"></a>
 <br><strong><a href="./themes/whisper-next/">Whisper Next</a></strong> · <a href="./themes/whisper-next/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>FrostMiKu (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/wi-sonx-fse/"><img src="./themes/wi-sonx-fse/assets/media/preview.png" width="420" alt="WI Sonx 主题预览"></a>
 <br><strong><a href="./themes/wi-sonx-fse/">WI Sonx</a></strong> · <a href="./themes/wi-sonx-fse/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Urszula Wielgosz (ported by 陈知予 / Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/wiblog/"><img src="./themes/wiblog/assets/media/preview.png" width="420" alt="WiBlog 主题预览"></a>
 <br><strong><a href="./themes/wiblog/">WiBlog</a></strong> · <a href="./themes/wiblog/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>William-Z0314 (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/win10explore-updateforwp/"><img src="./themes/win10explore-updateforwp/assets/media/preview.png" width="420" alt="Win10 Explorer 主题预览"></a>
 <br><strong><a href="./themes/win10explore-updateforwp/">Win10 Explorer</a></strong> · <a href="./themes/win10explore-updateforwp/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>applek (ported by 陈知予 / Chloe)
+</td>
+<td width="50%" valign="top">
+<a href="./themes/win10explorer/"><img src="./themes/win10explorer/assets/media/preview.png" width="420" alt="win10explorer 主题预览"></a>
+<br><strong><a href="./themes/win10explorer/">win10explorer</a></strong> · <a href="./themes/win10explorer/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.1<br>roomanl (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
 </tr>
 </table>
 
 [回到画廊](#主题画廊)
 
-#### win10explorer — wuyu
+#### windows-95-theme-for — writecho
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="./themes/win10explorer/"><img src="./themes/win10explorer/assets/media/preview.png" width="420" alt="win10explorer 主题预览"></a>
-<br><strong><a href="./themes/win10explorer/">win10explorer</a></strong> · <a href="./themes/win10explorer/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.1<br>roomanl (upstream), 陈知予 (Chloe) (Gridea Pro port)
+<a href="./themes/windows-95-theme-for/"><img src="./themes/windows-95-theme-for/assets/media/preview.png" width="420" alt="Win95 Retro 主题预览"></a>
+<br><strong><a href="./themes/windows-95-theme-for/">Win95 Retro</a></strong> · <a href="./themes/windows-95-theme-for/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 <td width="50%" valign="top">
 <a href="./themes/winds/"><img src="./themes/winds/assets/media/preview.png" width="420" alt="WINDS 主题预览"></a>
@@ -3600,63 +3801,75 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
+<a href="./themes/write/"><img src="./themes/write/assets/media/preview.png" width="420" alt="Write Paper 主题预览"></a>
+<br><strong><a href="./themes/write/">Write Paper</a></strong> · <a href="./themes/write/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
+<td width="50%" valign="top">
 <a href="./themes/writecho/"><img src="./themes/writecho/assets/media/preview.png" width="420" alt="writecho 主题预览"></a>
 <br><strong><a href="./themes/writecho/">writecho</a></strong> · <a href="./themes/writecho/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>Eliauk
-</td>
-<td width="50%" valign="top">
-<a href="./themes/wuyu/"><img src="./themes/wuyu/assets/media/preview.png" width="420" alt="雾语 Wuyu 主题预览"></a>
-<br><strong><a href="./themes/wuyu/">雾语 Wuyu</a></strong> · <a href="./themes/wuyu/assets/media/preview.png">大图</a>
-<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 </tr>
 </table>
 
 [回到画廊](#主题画廊)
 
-#### x — yishun
+#### wuyu — yimd
 
 <table>
 <tr>
+<td width="50%" valign="top">
+<a href="./themes/wuyu/"><img src="./themes/wuyu/assets/media/preview.png" width="420" alt="雾语 Wuyu 主题预览"></a>
+<br><strong><a href="./themes/wuyu/">雾语 Wuyu</a></strong> · <a href="./themes/wuyu/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
 <td width="50%" valign="top">
 <a href="./themes/x/"><img src="./themes/x/assets/media/preview.png" width="420" alt="x 主题预览"></a>
 <br><strong><a href="./themes/x/">x</a></strong> · <a href="./themes/x/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.12.13<br>陈知予 (Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/xaink/"><img src="./themes/xaink/assets/media/preview.png" width="420" alt="Xaink 主题预览"></a>
 <br><strong><a href="./themes/xaink/">Xaink</a></strong> · <a href="./themes/xaink/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>awinds (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/xiyu/"><img src="./themes/xiyu/assets/media/preview.png" width="420" alt="xiyu 主题预览"></a>
 <br><strong><a href="./themes/xiyu/">xiyu</a></strong> · <a href="./themes/xiyu/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.22<br>拥抱日出 / 移植：陈知予 (Chloe)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/xpro/"><img src="./themes/xpro/assets/media/preview.png" width="420" alt="XPro 主题预览"></a>
 <br><strong><a href="./themes/xpro/">XPro</a></strong> · <a href="./themes/xpro/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>Astrsource (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/xucard/"><img src="./themes/xucard/assets/media/preview.png" width="420" alt="XuCard 主题预览"></a>
 <br><strong><a href="./themes/xucard/">XuCard</a></strong> · <a href="./themes/xucard/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.1<br>zhijiantv (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="./themes/yangtuo/"><img src="./themes/yangtuo/assets/media/preview.png" width="420" alt="yangtuo 主题预览"></a>
 <br><strong><a href="./themes/yangtuo/">yangtuo</a></strong> · <a href="./themes/yangtuo/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v2.0.1<br>wangbuhui (ported by 陈知予 Chloe)
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="./themes/yexing/"><img src="./themes/yexing/assets/media/preview.png" width="420" alt="夜行 Yexing 主题预览"></a>
 <br><strong><a href="./themes/yexing/">夜行 Yexing</a></strong> · <a href="./themes/yexing/assets/media/preview.png">大图</a>
+<br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="./themes/yilia-theme-port-to/"><img src="./themes/yilia-theme-port-to/assets/media/preview.png" width="420" alt="Yilia Rail 主题预览"></a>
+<br><strong><a href="./themes/yilia-theme-port-to/">Yilia Rail</a></strong> · <a href="./themes/yilia-theme-port-to/assets/media/preview.png">大图</a>
 <br><code>Jinja2</code> · v1.0.0<br>陈知予 (Chloe)
 </td>
 <td width="50%" valign="top">
@@ -3665,6 +3878,13 @@
 <br><code>Jinja2</code> · v1.0.1<br>danyim (ported by 陈知予 / Chloe)
 </td>
 </tr>
+</table>
+
+[回到画廊](#主题画廊)
+
+#### ying — ztheme
+
+<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/ying/"><img src="./themes/ying/assets/media/preview.png" width="420" alt="Ying 主题预览"></a>
@@ -3677,13 +3897,6 @@
 <br><code>Jinja2</code> · v1.0.1<br>yanjie233 (upstream), 陈知予 (Chloe) (Gridea Pro port)
 </td>
 </tr>
-</table>
-
-[回到画廊](#主题画廊)
-
-#### yixin-typechotheme — ztheme
-
-<table>
 <tr>
 <td width="50%" valign="top">
 <a href="./themes/yixin-typechotheme/"><img src="./themes/yixin-typechotheme/assets/media/preview.png" width="420" alt="忆心 Yixin 主题预览"></a>

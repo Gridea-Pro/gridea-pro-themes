@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="rz-wrap">
+  <header style="margin-bottom:18px;padding-bottom:12px;border-bottom:1px dashed var(--border);">
+    <h1 style="margin:0 0 4px;font-size:21px;color:var(--accent);">{{ site.siteName|default:"知予札记" }}</h1>
+    <p class="rz-meta" style="margin:0;">简洁响应式个人写作与日常记录。</p>
+  </header>
+  {% for post in posts|slice:":4" %}
+  <article class="rz-entry">
+    {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+    <h2 style="margin:0 0 4px;font-size:19px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+    <div class="rz-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+    <p style="margin:0;">{{ post.abstract }}</p>
+  </article>
+  {% empty %}<p class="rz-meta">暂无文章。</p>{% endfor %}
+</main>
+  <footer class="rz-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Rozv Minimal（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

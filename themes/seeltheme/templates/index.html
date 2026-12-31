@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <section class="sl-hero"><div class="sl-hero-in">
+  <h1 style="margin:0 0 4px;font-size:24px;">{{ site.siteName|default:"知予札记" }}</h1>
+  <div style="font-size:13px;opacity:.92;">简洁与通透兼具的现代个人博客</div>
+</div></section>
+<div class="sl-wrap"><div class="sl-tbl">
+  <main class="sl-cell-main">
+    {% for post in posts|slice:":4" %}
+    <article class="sl-glass">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <h2 style="margin:0 0 4px;font-size:19px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+      <div class="sl-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <p style="margin:0;">{{ post.abstract }}</p>
+    </article>
+    {% empty %}<p class="sl-meta">暂无文章。</p>{% endfor %}
+  </main>
+  <aside class="sl-cell-side">
+    <div class="sl-sidecard"><h3>栏目分类</h3>{% for cat in categories|slice:":6" %}<a class="sl-chip" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</div>
+    <div class="sl-sidecard"><h3>标签云</h3>{% for tag in tags|slice:":10" %}<a class="sl-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+  </aside>
+</div></div>
+  <footer class="sl-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · SeeL Theme（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

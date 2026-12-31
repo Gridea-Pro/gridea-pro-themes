@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="w9-wrap"><div class="w9-tbl">
+  <main class="w9-cell-main">
+    {% for post in posts|slice:":3" %}
+    <article class="w9-win">
+      <div class="w9-titlebar">{{ post.title }}</div>
+      <div class="w9-winbody">
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+        <div class="w9-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+        <p style="margin:0;font-size:13.5px;">{{ post.abstract }}</p>
+      </div>
+    </article>
+    {% empty %}<p class="w9-meta">暂无文档。</p>{% endfor %}
+  </main>
+  <aside class="w9-cell-side">
+    <div class="w9-win"><div class="w9-titlebar">系统信息</div><div class="w9-winbody" style="font-size:12.5px;">知予札记 95<br>陈知予 (Chloe)</div></div>
+    <div class="w9-win"><div class="w9-titlebar">分类目录</div><div class="w9-winbody">{% for cat in categories|slice:":6" %}<a class="w9-chip" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</div></div>
+    <div class="w9-win"><div class="w9-titlebar">标签</div><div class="w9-winbody">{% for tag in tags|slice:":8" %}<a class="w9-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div></div>
+  </aside>
+</div></div>
+  <footer class="w9-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Win95 Retro（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

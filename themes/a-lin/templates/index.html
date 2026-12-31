@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+{% include "partials/header.html" %}
+<div class="al-wrap"><div class="al-tbl">
+  <main class="al-cell-main">
+    {% for post in posts|slice:":4" %}
+    <article class="al-note">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <h2 style="margin:0 0 4px;font-size:19px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+      <div class="al-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <p style="margin:0;">{{ post.abstract }}</p>
+    </article>
+    {% endfor %}
+  </main>
+  <aside class="al-cell-side">
+    <div class="al-aside"><h3>作者手记</h3><p class="al-meta" style="margin:0;">记录生活里的器物、阅读与独立博客。</p></div>
+    <div class="al-aside"><h3>近期日志</h3><ul style="margin:0;padding-left:16px;font-size:13px;">{% for r in posts|slice:":3" %}<li style="margin-bottom:4px;"><a href="{{ r.link }}" style="color:var(--ink);">{{ r.title }}</a></li>{% endfor %}</ul></div>
+    <div class="al-aside"><h3>分类</h3>{% for cat in categories|slice:":6" %}<a class="al-chip" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</div>
+    <div class="al-aside"><h3>归档标签</h3>{% for tag in tags|slice:":10" %}<a class="al-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+  </aside>
+</div></div>
+<footer class="al-ftr">
+  © 2026 {{ site.siteName|default:"知予札记" }} · A-Lin Journal by 陈知予 (Chloe) · 灵感源自 yoniu/A-Lin · 移植：<a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>
+</footer>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

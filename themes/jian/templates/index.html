@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="jn-wrap"><div class="jn-tbl">
+  <main class="jn-cell-main">
+    <section style="background:var(--accent-soft);border-left:3px solid var(--accent);padding:10px 14px;margin-bottom:14px;font-size:13.5px;">简和 · 一盏清茶，数行小字。</section>
+    {% for post in posts|slice:":4" %}
+    <article class="jn-scroll">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <h2 style="margin:0 0 4px;font-size:19px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+      <div class="jn-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <p style="margin:0;">{{ post.abstract }}</p>
+    </article>
+    {% empty %}<p class="jn-meta">暂无文章。</p>{% endfor %}
+  </main>
+  <aside class="jn-cell-side">
+    <div class="jn-sbox"><h3>简和志</h3><p class="jn-meta" style="margin:0;">简以致静，和而不同。</p></div>
+    <div class="jn-sbox"><h3>分类</h3>{% for cat in categories|slice:":6" %}<a class="jn-chip" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</div>
+    <div class="jn-sbox"><h3>标签云</h3>{% for tag in tags|slice:":8" %}<a class="jn-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+    <div class="jn-sbox"><h3>近期篇目</h3><ul style="margin:0;padding-left:16px;font-size:13px;">{% for r in posts|slice:":3" %}<li><a href="{{ r.link }}">{{ r.title }}</a></li>{% endfor %}</ul></div>
+  </aside>
+</div></div>
+  <footer class="jn-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Jian Harmony（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

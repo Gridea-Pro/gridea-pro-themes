@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="ls-wrap"><div class="ls-grid">
+  <aside class="ls-rail">
+    <div class="ls-rbox"><h3>关于</h3><p class="ls-meta" style="margin:0;">Less is more · 少即是多。</p></div>
+    <div class="ls-rbox"><h3>分类</h3>{% for cat in categories|slice:":6" %}<a class="ls-chip" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</div>
+    <div class="ls-rbox"><h3>标签</h3>{% for tag in tags|slice:":10" %}<a class="ls-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+  </aside>
+  <main class="ls-main">
+    {% for post in posts|slice:":4" %}
+    <article class="ls-row">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <h2 style="margin:0 0 4px;font-size:19px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+      <div class="ls-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <p style="margin:0;">{{ post.abstract }}</p>
+    </article>
+    {% empty %}<p class="ls-meta">暂无文章。</p>{% endfor %}
+  </main>
+</div></div>
+  <footer class="ls-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Less Rail（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

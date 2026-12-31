@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="yl-wrap"><div class="yl-grid">
+  <aside class="yl-rail">
+    <div class="yl-profile"><h2 style="margin:0 0 6px;font-size:18px;color:#fff;">{{ site.siteName|default:"知予札记" }}</h2><p style="margin:0;font-size:12.5px;opacity:.85;">陈知予 (Chloe) · 独立博客</p></div>
+    <div class="yl-card" style="padding:14px;"><h3 style="margin:0 0 8px;font-size:13px;">分类目录</h3>{% for cat in categories|slice:":6" %}<a class="yl-chip" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</div>
+    <div class="yl-card" style="padding:14px;"><h3 style="margin:0 0 8px;font-size:13px;">标签索引</h3>{% for tag in tags|slice:":10" %}<a class="yl-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+  </aside>
+  <main class="yl-stream">
+    {% for post in posts|slice:":4" %}
+    <article class="yl-post">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <h2 style="margin:0 0 4px;font-size:19px;"><a href="{{ post.link }}" style="color:var(--ink);">{{ post.title }}</a></h2>
+      <div class="yl-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <p style="margin:0;">{{ post.abstract }}</p>
+    </article>
+    {% empty %}<p class="yl-meta">暂无文章。</p>{% endfor %}
+  </main>
+</div></div>
+  <footer class="yl-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Yilia Rail（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>
