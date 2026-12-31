@@ -81,12 +81,12 @@
 window.__BAROMETER_SEARCH_INDEX__ = [
   {% if posts %}{% for p in posts %}
   {
-    "title": "{{ p.title|escape }}",
+    "title": "{{ p.title|escapejs }}",
     "link": "{{ p.link }}",
     "date": "{{ p.dateFormat }}",
     "words": {{ p.stats.words|default:0 }},
     "tags": "{{ p.tagsString|default:"" }}",
-    "desc": {{ p.description|default:""|to_json }}
+    "desc": {{ p.description|default:""|to_json|safe }}
   }{% if not forloop.Last %},{% endif %}
   {% endfor %}{% endif %}
 ];

@@ -226,7 +226,7 @@
     var mainW = innerW - gaugeW - Math.max(16, innerW * 0.02);
 
     // Left column (barometer + barograph drum)
-    var leftW = Math.max(250, mainW * 0.365);
+    var leftW = Math.min(Math.max(250, mainW * 0.365), mainW * 0.42);
     var rightX = padX + leftW + Math.max(18, mainW * 0.024);
     var rightW = mainW - leftW - Math.max(18, mainW * 0.024);
 
@@ -249,7 +249,7 @@
     // Bottom sub-instrument bay under radar
     var subY = padY + radarZoneH + Math.max(10, innerH * 0.018);
     var subH = padY + innerH - subY;
-    var gap = Math.max(12, rightW * 0.022);
+    var gap = Math.min(Math.max(12, rightW * 0.022), rightW * 0.065);
     var col1W = rightW * 0.32; // wind-rose
     var col2W = rightW * 0.33; // hygrometer + signal flags
     var col3W = rightW - col1W - col2W - gap * 2; // telegraph
@@ -1416,8 +1416,9 @@
     }
 
     // Emerging cream telegraph paper tape
-    var tapeX = tg.x + 12;
-    var tapeW = tg.w - 24;
+    var tapeInset = Math.min(12, tg.w * 0.20);
+    var tapeX = tg.x + tapeInset;
+    var tapeW = tg.w - tapeInset * 2;
     var tapeY = tg.y + tg.h - 46;
     var tapeH = 28;
     ctx.fillStyle = p.paperTop;

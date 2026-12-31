@@ -45,9 +45,9 @@
 
   <script>
     window.__HERBARIUM_DATA__ = {
-      siteName: {{ site_name|to_json }},
-      curatorName: {{ curator|to_json }},
-      archiveYear: {{ archive_year|to_json }},
+      siteName: {{ site_name|to_json|safe }},
+      curatorName: {{ curator|to_json|safe }},
+      archiveYear: {{ archive_year|to_json|safe }},
       urls: {
         blog: "{{ domain }}/{{ theme_config.postPath|default:"post" }}/",
         archives: "{{ domain }}/archives/",
@@ -61,12 +61,12 @@
       posts: [
         {%- for p in home_posts|slice:":6" -%}
         {
-          title: {{ p.title|to_json }},
-          url: {{ p.link|to_json }},
-          date: {{ p.dateFormat|default:""|to_json }},
+          title: {{ p.title|to_json|safe }},
+          url: {{ p.link|to_json|safe }},
+          date: {{ p.dateFormat|default:""|to_json|safe }},
           tags: [
             {%- if p.tags -%}
-              {%- for t in p.tags -%}{{ t.name|to_json }}{%- if not forloop.Last -%},{%- endif -%}{%- endfor -%}
+              {%- for t in p.tags -%}{{ t.name|to_json|safe }}{%- if not forloop.Last -%},{%- endif -%}{%- endfor -%}
             {%- endif -%}
           ]
         }{%- if not forloop.Last -%},{%- endif -%}

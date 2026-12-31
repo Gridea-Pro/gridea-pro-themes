@@ -26,15 +26,15 @@
 
   <script id="press-data" type="application/json">
   {
-    "siteName": {{ _site_name|to_json }},
-    "subtitle": {{ _subtitle|to_json }},
+    "siteName": {{ _site_name|to_json|safe }},
+    "subtitle": {{ _subtitle|to_json|safe }},
     "posts": [
       {% if posts %}
       {% for p in posts|slice:":12" %}
       {
-        "title": {{ p.title|default:""|to_json }},
-        "date": {{ p.dateFormat|default:""|to_json }},
-        "url": {{ p.link|default:"/post/"|to_json }},
+        "title": {{ p.title|default:""|to_json|safe }},
+        "date": {{ p.dateFormat|default:""|to_json|safe }},
+        "url": {{ p.link|default:"/post/"|to_json|safe }},
         "length": {{ p.content|default:""|length|default:1000 }}
       }{% if not forloop.Last %},{% endif %}
       {% endfor %}
@@ -42,7 +42,7 @@
     ],
     "years": [
       {% if archives|length > 0 %}
-        {% for g in archives|slice:":4" %}{{ g.Year|to_json }}{% if not forloop.Last %},{% endif %}{% endfor %}
+        {% for g in archives|slice:":4" %}{{ g.Year|to_json|safe }}{% if not forloop.Last %},{% endif %}{% endfor %}
       {% else %}
         "2026", "2025", "2024"
       {% endif %}

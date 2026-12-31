@@ -56,10 +56,10 @@
 
   <script>
     window.__BAROMETER_DATA__ = {
-      siteName: "{{ site.siteName|escape }}",
-      stationCode: "{% if site.customConfig.stationCode %}{{ site.customConfig.stationCode|escape }}{% else %}ZY-1013{% endif %}",
-      elevation: "{% if site.customConfig.elevationMeters %}{{ site.customConfig.elevationMeters|escape }} m{% else %}1420 m{% endif %}",
-      coordinates: "{% if site.customConfig.coordinates %}{{ site.customConfig.coordinates|escape }}{% else %}30.67° N · 104.06° E{% endif %}",
+      siteName: "{{ site.siteName|escapejs }}",
+      stationCode: "{% if site.customConfig.stationCode %}{{ site.customConfig.stationCode|escapejs }}{% else %}ZY-1013{% endif %}",
+      elevation: "{% if site.customConfig.elevationMeters %}{{ site.customConfig.elevationMeters|escapejs }} m{% else %}1420 m{% endif %}",
+      coordinates: "{% if site.customConfig.coordinates %}{{ site.customConfig.coordinates|escapejs }}{% else %}30.67° N · 104.06° E{% endif %}",
       memosCount: {{ memos|length|default:0 }},
       tagsCount: {{ tags|length|default:0 }},
       linksCount: {{ site.customConfig.links|length|default:0 }},
@@ -73,11 +73,11 @@
       posts: [
         {% if posts %}{% for p in posts %}
         {
-          "title": "{{ p.title|escape }}",
+          "title": "{{ p.title|escapejs }}",
           "link": "{{ p.link }}",
           "dateFormat": "{{ p.dateFormat }}",
           "words": {{ p.stats.words|default:400 }},
-          "primaryTag": "{% if p.tags|length > 0 %}{{ p.tags.0.name|escape }}{% else %}观测{% endif %}"
+          "primaryTag": "{% if p.tags|length > 0 %}{{ p.tags.0.name|escapejs }}{% else %}观测{% endif %}"
         }{% if not forloop.Last %},{% endif %}
         {% endfor %}{% endif %}
       ]
