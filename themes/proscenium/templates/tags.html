@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>色纸标签 · {{ site.siteName|default:"舞台" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="page-inner">
+  {% include "partials/header.html" %}
+
+  <main class="stage-shell">
+    <header class="act-header">
+      <p class="act-kicker">ROSCO GEL SWATCHES · 滤光色纸</p>
+      <h1 class="act-title">色纸标签</h1>
+      <p class="act-desc">暖琥、暮蓝、绯红、冷月——以滤光色卡归类剧场里的每一次情绪与技法索引。</p>
+    </header>
+
+    <section class="gel-grid" aria-label="标签色卡列表">
+      {% for tag in site.tags %}
+      <a class="gel-card {% if forloop.Counter0 == 1 or forloop.Counter0 == 5 %}swatch-1{% elif forloop.Counter0 == 2 or forloop.Counter0 == 6 %}swatch-2{% elif forloop.Counter0 == 3 or forloop.Counter0 == 7 %}swatch-3{% else %}swatch-0{% endif %}" href="{{ tag.link }}">
+        <span class="gel-card-code">GEL · {{ forloop.Counter|stringformat:"%02d" }}</span>
+        <span class="gel-card-name">{{ tag.name }}</span>
+        <span class="gel-card-count">{{ tag.count|default:0 }} 场</span>
+      </a>
+      {% empty %}
+      <div class="empty-state">尚未登记任何滤光色纸标签。</div>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/footer.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/app.js"></script>
+</body>
+</html>

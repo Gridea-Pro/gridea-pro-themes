@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="page-inner" data-default-theme="{{ site.customConfig.defaultAppearance|default:'dark' }}">
+  {% include "partials/header.html" %}
+
+  <main class="sonar-main narrow">
+    <header class="telemetry-header">
+      <span class="telemetry-code">02 · CRUISE LOG TAPE REELS</span>
+      <h1 class="telemetry-title">航次归档</h1>
+      <p class="telemetry-subtitle">按年份卷盘整理的历次深海测绘与记录档案。</p>
+    </header>
+
+    {% if archives %}
+      {% for archive in archives %}
+        <section class="cruise-year">
+          <div class="cruise-year-head">
+            <h2 class="cruise-year-label">{{ archive.Year }}</h2>
+            <span class="cruise-year-count">{{ archive.Posts|length }} 篇记录</span>
+          </div>
+          <div class="cruise-list">
+            {% for post in archive.Posts %}
+              <a class="cruise-item" href="{{ post.link }}">
+                <time class="cruise-item-date">{{ post.dateFormat }}</time>
+                <span class="cruise-item-title">{{ post.title }}</span>
+              </a>
+            {% endfor %}
+          </div>
+        </section>
+      {% endfor %}
+    {% else %}
+      <div class="empty-echo">NO ECHO · 暂无归档磁带记录</div>
+    {% endif %}
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>

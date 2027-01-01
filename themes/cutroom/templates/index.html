@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  {% include "partials/header.html" %}
+  <title>{{ site.siteName|default:"剪辑台" }}</title>
+  <meta name="description" content="{{ site.siteDescription|default:"16mm 胶片剪辑灯台与赛璐珞片条工作台" }}">
+</head>
+<body class="cr-bench-body" data-bench-label="{{ theme_config.benchLabel|default:"UNIT A · 16MM" }}" data-film-stock="{{ theme_config.filmStock|default:"KODAK 5219 · 24FPS" }}" data-loupe="{{ theme_config.enableLoupe|default:true }}">
+  <main class="cr-bench-stage" id="crBenchStage" aria-label="16mm 胶片剪辑灯台">
+    <canvas id="crBenchCanvas" class="cr-bench-canvas" aria-hidden="true"></canvas>
+
+    <!-- Accessible invisible/tactile hit-target layer synchronized with Canvas 2D bench objects -->
+    <div class="cr-hit-layer" id="crHitLayer">
+      <a class="cr-hit-object" data-bench-object="archives" href="/archives/" aria-label="片盒归档"></a>
+      <a class="cr-hit-object" data-bench-object="memos" href="/memos/" aria-label="蜡笔场记"></a>
+      <a class="cr-hit-object" data-bench-object="tags" href="/tags/" aria-label="色片色卡"></a>
+      <a class="cr-hit-object" data-bench-object="categories" href="/categories/" aria-label="分卷隔板"></a>
+      <a class="cr-hit-object" data-bench-object="links" href="/links/" aria-label="片盒交换友链"></a>
+      <a class="cr-hit-object" data-bench-object="about" href="/about/" aria-label="导演拍板关于"></a>
+      <a class="cr-hit-object" data-bench-object="guestbook" href="/guestbook/" aria-label="声画同步留言单"></a>
+    </div>
+
+    <!-- Subtle hover-only frame pill (zero visible text on first load) -->
+    <div class="cr-hover-pill" id="crHoverPill" aria-live="polite" hidden>
+      <span class="cr-pill-code" id="crPillCode"></span>
+      <span class="cr-pill-title" id="crPillTitle"></span>
+      <span class="cr-pill-date" id="crPillDate"></span>
+    </div>
+
+    <!-- Tiny matte amber sprocket dot to toggle the blueprint overlay -->
+    <button type="button" class="cr-blueprint-dot" data-cr-open-blueprint aria-label="打开剪辑台索引蓝图" title="索引蓝图"></button>
+  </main>
+
+  <script id="crBenchData" type="application/json">
+  {
+    "siteName": "{{ site.siteName|default:"剪辑台"|escapejs }}",
+    "benchLabel": "{{ theme_config.benchLabel|default:"UNIT A · 16MM"|escapejs }}",
+    "filmStock": "{{ theme_config.filmStock|default:"KODAK 5219 · 24FPS"|escapejs }}",
+    "posts": [
+      {% for p in site.posts|slice:":12" %}
+      {
+        "title": "{{ p.title|escapejs }}",
+        "link": "{{ p.link|default:"/post/"|escapejs }}",
+        "date": "{{ p.dateFormat|default:p.date|slice:":10"|escapejs }}",
+        "feature": "{{ p.feature|default:""|escapejs }}",
+        "frame": "{{ forloop.Counter|stringformat:"%02d" }}A"
+      }{% if not forloop.Last %},{% endif %}
+      {% endfor %}
+    ],
+    "counts": {
+      "posts": {{ site.posts|length|default:0 }},
+      "archives": {{ site.archives|length|default:0 }},
+      "tags": {{ site.tags|length|default:0 }},
+      "categories": {{ site.categories|length|default:0 }}
+    }
+  }
+  </script>
+
+  {% include "partials/blueprint.html" %}
+  <script src="/js/cutroom.js" defer></script>
+  <script src="/js/cutroom-bench.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>测温环归档 · {{ config.siteName|default:"泥塑台" }}</title>
+  <link rel="stylesheet" href="/css/foundry.css">
+</head>
+<body class="foundry-inner">
+  {% include "partials/header.html" %}
+
+  <main class="bench-shell is-narrow">
+    <header class="specimen-head">
+      <div class="specimen-eyebrow">BISQUE TEST RINGS · 测温环架</div>
+      <h1 class="specimen-title">按年归档</h1>
+      <p class="specimen-lead">每一只素坯测温环记录一年的收缩率与窑火走向。</p>
+    </header>
+
+    <section class="ring-shelf-list">
+      {% for arch in site.archives %}
+        <div class="ring-shelf">
+          <div class="ring-shelf-head">
+            <span class="ring-disc">{{ arch.Year }}</span>
+            <span class="ring-shelf-count">{{ arch.Posts|length|default:0 }} 件烧成记录</span>
+          </div>
+          <div>
+            {% for post in arch.Posts %}
+              <a class="ring-entry" href="{{ post.link }}">
+                <span class="ring-entry-title">{{ post.title }}</span>
+                <span class="ring-entry-date">{{ post.dateFormat|default:"" }}</span>
+              </a>
+            {% empty %}
+              <div class="empty-state">该年份暂无记录。</div>
+            {% endfor %}
+          </div>
+        </div>
+      {% empty %}
+        <div class="empty-state">测温环架暂空。</div>
+      {% endfor %}
+    </section>
+
+    <div class="bench-colophon">
+      <span>{{ config.siteName|default:"泥塑台" }} · 测温环架</span>
+      <a href="/">返回拉坯台</a>
+    </div>
+  </main>
+
+  <button type="button" class="foundry-dot-trigger" data-blueprint-open="1" aria-label="打开泥塑台目录"></button>
+  {% include "partials/data-bridge.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/foundry-ui.js"></script>
+</body>
+</html>

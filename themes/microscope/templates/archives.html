@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-dark="{% if site.customConfig.enableDarkField %}true{% else %}false{% endif %}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>玻片归档架 · {{ site.siteName|default:"玻片台" }}</title>
+  <link rel="stylesheet" href="/css/microscope.css">
+</head>
+<body class="inner-body">
+  {% include "partials/chrome.html" %}
+
+  <main class="stage-shell">
+    <section class="specimen-sheet">
+      <header class="page-head">
+        <div class="page-eyebrow"><span class="page-eyebrow-dot dot-emerald"></span>ALUMINUM SLIDE RACK · 归档架</div>
+        <h1 class="page-title">玻片归档架</h1>
+        <p class="page-subtitle">按年份垂直收纳的全部实验与观察记录</p>
+      </header>
+
+      {% for group in archives %}
+        <div class="rack-group">
+          <div class="rack-year-head">
+            <span class="rack-year">{{ group.Year }}</span>
+            <span class="rack-count">{{ group.Posts|length }} 枚</span>
+          </div>
+          <div class="rack-slots">
+            {% for p in group.Posts %}
+              <a class="rack-slot" href="{{ p.link }}">
+                <div class="rack-slot-left">
+                  <span class="bp-dot {% if forloop.Counter0 == 0 %}dot-indigo{% elif forloop.Counter0 == 1 %}dot-emerald{% elif forloop.Counter0 == 2 %}dot-amber{% else %}dot-coral{% endif %}"></span>
+                  <span class="rack-slot-title">{{ p.title }}</span>
+                </div>
+                <span class="rack-slot-date">{{ p.dateFormat|default:p.date }}</span>
+              </a>
+            {% endfor %}
+          </div>
+        </div>
+      {% empty %}
+        <div class="comment-hint">归档架当前为空。</div>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/stage-map.html" %}
+  {% include "partials/search.html" %}
+  <script src="/js/microscope-ui.js"></script>
+</body>
+</html>

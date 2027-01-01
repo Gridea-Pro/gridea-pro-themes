@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-theme="{{ theme_config.defaultMode|default:"light" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>檐下短笺 · {{ config.siteName|default:"沙盘室" }}</title>
+  <link rel="stylesheet" href="/css/sandtray.css">
+</head>
+<body class="is-inner">
+  <div class="room-frame">
+    {% include "partials/header.html" with page_kind="inner" %}
+
+    <main class="linen-sheet">
+      <div class="sheet-header">
+        <div class="sheet-kicker">檐下短笺 · 随记</div>
+        <h1 class="sheet-title">夹在木框边缘的亚麻纸条</h1>
+        <p class="sheet-lead">还没有长成文章的片段，先放在这里风干。</p>
+      </div>
+
+      <div class="slip-stream">
+        {% for memo in site.memos %}
+        <article class="whisper-slip">
+          <div class="whisper-slip-time">{{ memo.dateFormat|default:memo.createdAt }}</div>
+          <div class="whisper-slip-body">{{ memo.content|safe }}</div>
+        </article>
+        {% empty %}
+        <p class="tray-empty-msg">木框边缘还没有夹入短笺。</p>
+        {% endfor %}
+      </div>
+    </main>
+  </div>
+  <script src="/js/sandtray-app.js"></script>
+</body>
+</html>

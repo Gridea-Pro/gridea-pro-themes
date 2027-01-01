@@ -1,0 +1,1513 @@
+/* ============================================================================
+   contour（《等高图》）— Gridea Pro Flagship Theme #20/30
+   Alpine Topographic Survey / Sienna Contours / Sage Tyvek / Baseplate Compass
+   Zero external CDN · Light & Dark · Mobile-first >= 15px body
+   ============================================================================ */
+
+:root {
+  --table-bg: #3b4438;
+  --table-deep: #2a3128;
+  --paper: #f3efe4;
+  --paper-elev: #faf7ef;
+  --paper-sage: #e4e8dc;
+  --paper-edge: #cfc8b5;
+  --ink: #222620;
+  --ink-muted: #555c50;
+  --ink-faint: #7b8274;
+  --sienna: #9e472a;
+  --sienna-soft: rgba(158, 71, 42, 0.14);
+  --sienna-line: rgba(158, 71, 42, 0.34);
+  --orange: #d95d39;
+  --orange-hover: #c14b29;
+  --creek: #3f6f8a;
+  --creek-soft: rgba(63, 111, 138, 0.12);
+  --sage: #5c6e58;
+  --sage-soft: rgba(92, 110, 88, 0.12);
+  --brass: #a88743;
+  --rule: rgba(45, 52, 42, 0.16);
+  --rule-strong: rgba(45, 52, 42, 0.32);
+  --blueprint-bg: rgba(25, 36, 30, 0.94);
+  --blueprint-ink: #f1ede0;
+  --blueprint-muted: #b7c2b3;
+  --blueprint-line: rgba(241, 237, 224, 0.18);
+  --shadow-sheet: 0 24px 60px rgba(18, 22, 16, 0.32);
+  --shadow-pill: 0 8px 24px rgba(18, 22, 16, 0.22);
+
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "Georgia", serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: "SFMono-Regular", "JetBrains Mono", "Menlo", "Consolas", "Courier New", monospace;
+
+  --body-size: 16px;
+  --line-height: 1.84;
+  --max-read: 760px;
+  --max-wide: 1080px;
+}
+
+[data-theme="dark"] {
+  --table-bg: #171c17;
+  --table-deep: #0f1310;
+  --paper: #1d221c;
+  --paper-elev: #242b23;
+  --paper-sage: #262f26;
+  --paper-edge: #394237;
+  --ink: #ebe7da;
+  --ink-muted: #b6bcae;
+  --ink-faint: #848c7c;
+  --sienna: #e07b55;
+  --sienna-soft: rgba(224, 123, 85, 0.16);
+  --sienna-line: rgba(224, 123, 85, 0.36);
+  --orange: #e66f4a;
+  --orange-hover: #f2825e;
+  --creek: #73aac7;
+  --creek-soft: rgba(115, 170, 199, 0.14);
+  --sage: #8da587;
+  --sage-soft: rgba(141, 165, 135, 0.15);
+  --brass: #cfaa5c;
+  --rule: rgba(235, 231, 218, 0.14);
+  --rule-strong: rgba(235, 231, 218, 0.28);
+  --blueprint-bg: rgba(14, 19, 15, 0.96);
+  --blueprint-ink: #f1ede0;
+  --blueprint-muted: #a6b2a3;
+  --blueprint-line: rgba(241, 237, 224, 0.16);
+  --shadow-sheet: 0 24px 60px rgba(0, 0, 0, 0.52);
+  --shadow-pill: 0 8px 24px rgba(0, 0, 0, 0.44);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--line-height);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--sienna);
+  text-decoration: none;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+a:hover {
+  color: var(--orange);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ============================================================================
+   INDEX PAGE — Zero-skeleton 100vw x 100vh Topographic Map
+   ============================================================================ */
+
+body.is-map-home {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--table-bg);
+}
+
+.map-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--table-bg);
+  touch-action: manipulation;
+}
+
+#contour-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: default;
+}
+
+/* Hover / focus elevation pill (hidden until pointer interacts with a pin) */
+.map-pill {
+  position: fixed;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -120%) scale(0.96);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  background: rgba(34, 38, 32, 0.92);
+  color: #f4f0e4;
+  border: 1px solid rgba(217, 93, 57, 0.65);
+  border-radius: 3px;
+  padding: 7px 12px;
+  box-shadow: var(--shadow-pill);
+  max-width: 280px;
+  backdrop-filter: blur(6px);
+}
+
+.map-pill.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -125%) scale(1);
+}
+
+.map-pill-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #f09574;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.map-pill-title {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 1.35;
+  color: #faf7ef;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tiny matte trail-orange dot trigger — sole persistent corner element on index */
+.legend-dot {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 40;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35), 0 0 0 3px rgba(217, 93, 57, 0.24);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+/* Expand invisible touch hit area to >= 44px without enlarging visual dot */
+.legend-dot::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+}
+
+.legend-dot:hover,
+.legend-dot:focus-visible {
+  transform: scale(1.22);
+  background: var(--orange-hover);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.42), 0 0 0 5px rgba(217, 93, 57, 0.34);
+  outline: none;
+}
+
+/* Accessible keyboard/screen-reader link mirror inside DOM (visually hidden) */
+.map-a11y-links {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* ============================================================================
+   BLUEPRINT TOPO-LEGEND OVERLAY (shared by index & inner pages)
+   ============================================================================ */
+
+.blueprint-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 20, 16, 0.62);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.blueprint-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.blueprint-sheet {
+  width: 100%;
+  max-width: 780px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--blueprint-bg);
+  color: var(--blueprint-ink);
+  border: 1px solid var(--blueprint-line);
+  border-radius: 4px;
+  padding: 28px 32px;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+  background-image:
+    linear-gradient(rgba(241, 237, 224, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(241, 237, 224, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.blueprint-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--blueprint-line);
+  margin-bottom: 22px;
+}
+
+.blueprint-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #f09574;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.blueprint-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--blueprint-ink);
+}
+
+.blueprint-close {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--blueprint-line);
+  background: transparent;
+  color: var(--blueprint-ink);
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.blueprint-close:hover {
+  border-color: var(--orange);
+  color: #f09574;
+}
+
+.blueprint-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.blueprint-section-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--blueprint-muted);
+  text-transform: uppercase;
+  margin: 0 0 10px 0;
+}
+
+.blueprint-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.blueprint-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--blueprint-line);
+  border-radius: 3px;
+  color: var(--blueprint-ink);
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 15px;
+}
+
+.blueprint-links a:hover {
+  border-color: var(--orange);
+  background: rgba(217, 93, 57, 0.14);
+  color: #fff;
+}
+
+.blueprint-sym {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #f09574;
+}
+
+.blueprint-foot {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--blueprint-line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--blueprint-muted);
+}
+
+.blueprint-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--blueprint-line);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--blueprint-ink);
+  font-size: 13px;
+}
+
+.blueprint-theme-btn:hover {
+  border-color: var(--orange);
+}
+
+/* Search modal */
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 80px 18px 24px;
+  background: rgba(15, 20, 16, 0.58);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+
+.search-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.search-panel {
+  width: 100%;
+  max-width: 580px;
+  background: var(--paper-elev);
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+  border-radius: 4px;
+  box-shadow: var(--shadow-sheet);
+  overflow: hidden;
+}
+
+.search-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.search-input-row input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 16px;
+  font-family: var(--font-sans);
+  outline: none;
+  min-height: 36px;
+}
+
+.search-results {
+  max-height: 55vh;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.search-result-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 3px;
+  color: var(--ink);
+}
+
+.search-result-item:hover {
+  background: var(--sienna-soft);
+  color: var(--sienna);
+}
+
+.search-result-date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+  flex-shrink: 0;
+}
+
+.search-empty {
+  padding: 18px 12px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 15px;
+}
+
+/* ============================================================================
+   INNER PAGES — Unified Topographic Sheet Architecture
+   ============================================================================ */
+
+body.is-inner-page {
+  min-height: 100vh;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 12% 16%, rgba(158, 71, 42, 0.055) 0, rgba(158, 71, 42, 0.055) 1px, transparent 1px),
+    radial-gradient(circle at 88% 72%, rgba(63, 111, 138, 0.05) 0, rgba(63, 111, 138, 0.05) 1px, transparent 1px),
+    repeating-radial-gradient(ellipse at 18% 12%, transparent 0 34px, var(--sienna-line) 34px 35px, transparent 35px 72px),
+    repeating-radial-gradient(ellipse at 86% 86%, transparent 0 42px, rgba(92, 110, 88, 0.14) 42px 43px, transparent 43px 86px);
+  background-size: 100% 100%;
+  background-attachment: fixed;
+  display: flex;
+  flex-direction: column;
+}
+
+[data-theme="dark"] body.is-inner-page {
+  background-image:
+    repeating-radial-gradient(ellipse at 18% 12%, transparent 0 34px, rgba(224, 123, 85, 0.08) 34px 35px, transparent 35px 72px),
+    repeating-radial-gradient(ellipse at 86% 86%, transparent 0 42px, rgba(141, 165, 135, 0.07) 42px 43px, transparent 43px 86px);
+}
+
+/* Discreet corner chrome header for inner pages */
+.topo-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.topo-header-inner {
+  max-width: var(--max-wide);
+  margin: 0 auto;
+  padding: 12px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.topo-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  min-height: 44px;
+}
+
+.topo-brand:hover {
+  color: var(--sienna);
+}
+
+.topo-brand-mark {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--orange);
+}
+
+.topo-nav-inline {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.topo-nav-inline a {
+  padding: 8px 11px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  color: var(--ink-muted);
+  border-radius: 3px;
+}
+
+.topo-nav-inline a:hover,
+.topo-nav-inline a.is-active {
+  color: var(--sienna);
+  background: var(--sienna-soft);
+}
+
+.topo-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  border-radius: 3px;
+}
+
+.icon-btn:hover {
+  color: var(--sienna);
+  border-color: var(--rule);
+  background: var(--paper-elev);
+}
+
+.icon-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.icon-sun { display: none; }
+.icon-moon { display: block; }
+[data-theme="dark"] .icon-sun { display: block; }
+[data-theme="dark"] .icon-moon { display: none; }
+
+.topo-menu-btn {
+  display: none;
+}
+
+/* Main content sheet */
+.topo-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--max-wide);
+  margin: 0 auto;
+  padding: 36px 22px 68px;
+}
+
+.topo-main.is-narrow {
+  max-width: var(--max-read);
+}
+
+.sheet-head {
+  margin-bottom: 30px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule-strong);
+  position: relative;
+}
+
+.sheet-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 68px;
+  height: 3px;
+  background: var(--orange);
+}
+
+.sheet-kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--sienna);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.sheet-title {
+  margin: 0 0 8px 0;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 4vw, 36px);
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sheet-sub {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-muted);
+  max-width: 620px;
+}
+
+/* Trail entry list (blog, tag, category) */
+.trail-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.trail-entry {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 18px;
+  padding: 20px 14px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.trail-entry:hover {
+  background: var(--sienna-soft);
+  border-bottom-color: var(--sienna-line);
+}
+
+.trail-elev {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--sienna);
+  white-space: nowrap;
+}
+
+.trail-body {
+  min-width: 0;
+}
+
+.trail-title {
+  margin: 0 0 5px 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 1.38;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.trail-entry:hover .trail-title {
+  color: var(--sienna);
+}
+
+.trail-excerpt {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.trail-date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.trail-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--paper-elev);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.chip-creek {
+  border-color: rgba(63, 111, 138, 0.34);
+  background: var(--creek-soft);
+  color: var(--creek);
+}
+
+.chip-sage {
+  border-color: rgba(92, 110, 88, 0.32);
+  background: var(--sage-soft);
+  color: var(--sage);
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+
+.page-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
+  color: var(--ink);
+  background: var(--paper-elev);
+  font-size: 14px;
+}
+
+.page-btn:hover {
+  border-color: var(--orange);
+  color: var(--sienna);
+}
+
+/* ============================================================================
+   POST PAGE + Vertical Elevation (m) Scroll Ruler
+   ============================================================================ */
+
+.post-shell {
+  position: relative;
+}
+
+.elevation-ruler {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 66px;
+  height: min(56vh, 380px);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.elevation-ruler-track {
+  position: absolute;
+  right: 6px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--rule);
+}
+
+.elevation-ruler-fill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0%;
+  background: var(--orange);
+}
+
+.elevation-ruler-readout {
+  position: absolute;
+  right: 14px;
+  top: 0%;
+  transform: translateY(-50%);
+  background: var(--paper-elev);
+  border: 1px solid var(--orange);
+  color: var(--sienna);
+  padding: 2px 6px;
+  border-radius: 2px;
+  font-size: 11px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.elevation-tick {
+  padding-right: 16px;
+  position: relative;
+  line-height: 1;
+}
+
+.elevation-tick::after {
+  content: "";
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  width: 9px;
+  height: 1px;
+  background: var(--rule-strong);
+}
+
+.post-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-top: 12px;
+}
+
+.post-content {
+  font-size: 16.5px;
+  line-height: 1.9;
+  color: var(--ink);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.post-content h2,
+.post-content h3,
+.post-content h4 {
+  font-family: var(--font-serif);
+  color: var(--ink);
+  margin: 1.9em 0 0.7em;
+  line-height: 1.35;
+}
+
+.post-content h2 {
+  font-size: 24px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.post-content h3 {
+  font-size: 20px;
+}
+
+.post-content p {
+  margin: 0 0 1.25em;
+}
+
+.post-content blockquote {
+  margin: 1.5em 0;
+  padding: 12px 18px;
+  border-left: 3px solid var(--orange);
+  background: var(--sienna-soft);
+  color: var(--ink-muted);
+}
+
+.post-content pre {
+  padding: 16px;
+  overflow-x: auto;
+  border-radius: 3px;
+  background: #232822;
+  color: #eeeade;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.post-content code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: 2px 5px;
+  border-radius: 2px;
+  background: var(--sage-soft);
+  color: var(--sienna);
+}
+
+.post-content pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.post-content ul,
+.post-content ol {
+  padding-left: 1.4em;
+  margin: 0 0 1.25em;
+}
+
+.post-content img {
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  margin: 1.4em auto;
+}
+
+.post-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.4em 0;
+  display: block;
+  overflow-x: auto;
+}
+
+.post-content th,
+.post-content td {
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  text-align: left;
+  font-size: 14.5px;
+}
+
+.post-content th {
+  background: var(--paper-sage);
+  font-weight: 600;
+}
+
+.post-nav-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 42px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.post-nav-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper-elev);
+  color: var(--ink);
+  min-height: 68px;
+}
+
+.post-nav-card:hover {
+  border-color: var(--orange);
+}
+
+.post-nav-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+
+.post-nav-title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--ink);
+}
+
+/* ============================================================================
+   ARCHIVES, MEMOS, TAGS, CATEGORIES, LINKS, ABOUT, 404
+   ============================================================================ */
+
+.archive-year-block {
+  margin-bottom: 34px;
+}
+
+.archive-year-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 12px 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--sienna);
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--rule-strong);
+}
+
+.archive-year-count {
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.archive-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  min-height: 44px;
+}
+
+.archive-row:hover {
+  background: var(--sienna-soft);
+  color: var(--sienna);
+}
+
+.archive-row-title {
+  font-family: var(--font-serif);
+  font-size: 17px;
+}
+
+.archive-row-date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+/* Memos — waterproof trailhead memo tags */
+.memo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.memo-tag {
+  background: var(--paper-elev);
+  border: 1px solid var(--rule-strong);
+  border-top: 3px solid var(--orange);
+  border-radius: 2px;
+  padding: 18px 20px;
+  position: relative;
+}
+
+.memo-tag-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+  margin-bottom: 10px;
+}
+
+.memo-tag-body {
+  font-size: 15.5px;
+  line-height: 1.78;
+  color: var(--ink);
+}
+
+.memo-tag-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Elevation band legend keys (Tags & Categories) */
+.band-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.band-key {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid var(--sienna);
+  border-radius: 2px;
+  background: var(--paper-elev);
+  color: var(--ink);
+  min-height: 52px;
+}
+
+.band-key:nth-child(4n+2) { border-left-color: var(--sage); }
+.band-key:nth-child(4n+3) { border-left-color: var(--creek); }
+.band-key:nth-child(4n+4) { border-left-color: var(--brass); }
+
+.band-key:hover {
+  background: var(--sienna-soft);
+  border-color: var(--orange);
+}
+
+.band-name {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.band-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+/* Links — neighboring hut/trail-club stamps */
+.hut-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.hut-stamp {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  border: 1px dashed var(--rule-strong);
+  border-radius: 3px;
+  background: var(--paper-elev);
+  color: var(--ink);
+  min-height: 88px;
+}
+
+.hut-stamp:hover {
+  border-style: solid;
+  border-color: var(--orange);
+  background: var(--sienna-soft);
+}
+
+.hut-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+  flex-shrink: 0;
+  background: var(--paper-sage);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--sienna);
+}
+
+.hut-name {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 3px 0;
+}
+
+.hut-desc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+/* Benchmark trig-point plaque (About page) */
+.trig-plaque {
+  padding: 26px 28px;
+  border: 2px solid var(--rule-strong);
+  border-radius: 6px;
+  background: linear-gradient(145deg, var(--paper-elev), var(--paper-sage));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.trig-plaque-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.trig-plaque-meta strong {
+  display: block;
+  color: var(--sienna);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  margin-bottom: 2px;
+}
+
+/* 404 — OFF TRAIL */
+.offtrail-box {
+  max-width: 560px;
+  margin: 6vh auto;
+  padding: 36px 32px;
+  border: 1px solid var(--rule-strong);
+  border-top: 4px solid var(--orange);
+  background: var(--paper-elev);
+  text-align: center;
+}
+
+.offtrail-code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: var(--orange);
+  margin-bottom: 10px;
+}
+
+.offtrail-title {
+  margin: 0 0 12px 0;
+  font-family: var(--font-serif);
+  font-size: 30px;
+}
+
+.offtrail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* Minimalist survey footer on inner pages */
+.topo-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--rule);
+  padding: 20px 22px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.topo-footer-inner {
+  max-width: var(--max-wide);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Empty state */
+.empty-datum {
+  padding: 36px 20px;
+  border: 1px dashed var(--rule-strong);
+  border-radius: 3px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 15px;
+  background: var(--paper-elev);
+}
+
+/* ============================================================================
+   COMMENT WIDGETS — Waline v3 / Twikoo / Giscus (Light & Dark)
+   ============================================================================ */
+
+.comment-section {
+  margin-top: 48px;
+  padding-top: 26px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.comment-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.comment-section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  color: var(--ink);
+}
+
+.comment-section-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--sienna);
+}
+
+.comment-hint {
+  padding: 16px 18px;
+  border: 1px dashed var(--rule-strong);
+  border-radius: 3px;
+  background: var(--paper-elev);
+  color: var(--ink-muted);
+  font-size: 14.5px;
+}
+
+/* Waline v3 theme tokens */
+:root,
+#waline,
+.wl-panel,
+.wl-card {
+  --waline-theme-color: var(--orange);
+  --waline-active-color: var(--sienna);
+  --waline-color: var(--ink);
+  --waline-bg-color: var(--paper-elev);
+  --waline-bg-color-light: var(--paper-sage);
+  --waline-bg-color-hover: var(--sienna-soft);
+  --waline-border-color: var(--rule-strong);
+  --waline-info-bg-color: var(--paper-sage);
+  --waline-info-color: var(--ink-muted);
+  --waline-font-size: 15px;
+  --waline-box-shadow: none;
+}
+
+.wl-editor,
+.wl-input,
+.wl-card-item {
+  border-color: var(--rule) !important;
+  color: var(--ink) !important;
+}
+
+.wl-btn.primary {
+  background: var(--orange) !important;
+  border-color: var(--orange) !important;
+  color: #fff !important;
+}
+
+/* Twikoo theme overrides */
+#twikoo .tk-input textarea,
+#twikoo .el-input__inner,
+#twikoo .el-textarea__inner {
+  background: var(--paper-elev) !important;
+  border-color: var(--rule-strong) !important;
+  color: var(--ink) !important;
+  font-size: 15px !important;
+}
+
+#twikoo .tk-content {
+  color: var(--ink) !important;
+  font-size: 15px !important;
+  line-height: 1.75 !important;
+}
+
+#twikoo .tk-comment {
+  border-bottom: 1px solid var(--rule) !important;
+  padding-bottom: 14px !important;
+}
+
+#twikoo .tk-nick {
+  color: var(--sienna) !important;
+  font-family: var(--font-serif) !important;
+}
+
+#twikoo .tk-time,
+#twikoo .tk-extras {
+  color: var(--ink-faint) !important;
+  font-family: var(--font-mono) !important;
+}
+
+#twikoo .tk-submit {
+  background: var(--orange) !important;
+  border-color: var(--orange) !important;
+  color: #fff !important;
+}
+
+.giscus-wrap {
+  margin-top: 8px;
+}
+
+/* ============================================================================
+   MOBILE RESPONSIVENESS (<= 768px, verified at 390x844)
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  body.is-inner-page {
+    font-size: 15.5px;
+  }
+
+  .topo-header-inner {
+    padding: 10px 14px;
+  }
+
+  .topo-nav-inline {
+    display: none;
+  }
+
+  .topo-menu-btn {
+    display: inline-flex;
+  }
+
+  .topo-main {
+    padding: 24px 16px 52px;
+  }
+
+  .trail-entry {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 16px 8px;
+  }
+
+  .trail-date {
+    order: -1;
+  }
+
+  .trail-elev {
+    font-size: 12px;
+  }
+
+  .memo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .post-nav-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .blueprint-sheet {
+    padding: 20px 18px;
+    max-height: 92vh;
+  }
+
+  .blueprint-title {
+    font-size: 19px;
+    line-height: 1.35;
+  }
+
+  .blueprint-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .elevation-ruler {
+    display: none;
+  }
+
+  .legend-dot {
+    right: 18px;
+    bottom: 18px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .map-pill {
+    max-width: calc(100vw - 32px);
+  }
+
+  .trig-plaque {
+    padding: 20px 18px;
+  }
+
+  .offtrail-box {
+    margin: 24px 0;
+    padding: 28px 18px;
+  }
+
+  .archive-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}

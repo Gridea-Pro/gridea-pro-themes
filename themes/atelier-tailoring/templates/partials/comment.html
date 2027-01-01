@@ -1,0 +1,77 @@
+<section class="atelier-comments" aria-label="量体与裁缝批注">
+  <div class="comments-kicker">TAILOR'S NOTES · 批注与留言</div>
+  {% if site.commentSetting.showComment %}
+    {% if site.commentSetting.commentPlatform|lower == "waline" and site.commentSetting.serverURLs %}
+      <div id="waline"></div>
+      <script>
+        (function () {
+          var serverURL = '{{ site.commentSetting.serverURLs|escapejs }}';
+          if (!serverURL) return;
+          var link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = 'https://unpkg.com/@waline/client@v3/dist/waline.css';
+          document.head.appendChild(link);
+          var s = document.createElement('script');
+          s.type = 'module';
+          s.textContent = 'import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";' +
+            'window.__atelierWaline = init({ el: "#waline", serverURL: ' + JSON.stringify(serverURL) + ', dark: document.documentElement.getAttribute("data-theme") === "dark", lang: "zh-CN" });';
+          document.body.appendChild(s);
+          var obs = new MutationObserver(function () {
+            if (window.__atelierWaline && window.__atelierWaline.update) {
+              window.__atelierWaline.update({ dark: document.documentElement.getAttribute('data-theme') === 'dark' });
+            }
+          });
+          obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        })();
+      </script>
+    {% elif site.commentSetting.commentPlatform|lower == "twikoo" and site.commentSetting.envId %}
+      <div id="twikoo"></div>
+      <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js" defer></script>
+      <script>
+        window.addEventListener('load', function () {
+          if (window.twikoo) {
+            window.twikoo.init({
+              envId: '{{ site.commentSetting.envId|escapejs }}',
+              el: '#twikoo'
+            });
+          }
+        });
+      </script>
+    {% elif site.commentSetting.commentPlatform|lower == "giscus" and site.commentSetting.repo %}
+      <div id="giscus-container"></div>
+      <script>
+        (function () {
+          function mountGiscus() {
+            var box = document.getElementById('giscus-container');
+            if (!box) return;
+            box.innerHTML = '';
+            var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            var sc = document.createElement('script');
+            sc.src = 'https://giscus.app/client.js';
+            sc.setAttribute('data-repo', '{{ site.commentSetting.repo|escapejs }}');
+            sc.setAttribute('data-repo-id', '{{ site.commentSetting.repoId|escapejs }}');
+            sc.setAttribute('data-category', '{{ site.commentSetting.category|escapejs }}');
+            sc.setAttribute('data-category-id', '{{ site.commentSetting.categoryId|escapejs }}');
+            sc.setAttribute('data-mapping', 'pathname');
+            sc.setAttribute('data-theme', isDark ? 'dark' : 'light');
+            sc.setAttribute('data-lang', 'zh-CN');
+            sc.crossOrigin = 'anonymous';
+            sc.async = true;
+            box.appendChild(sc);
+          }
+          mountGiscus();
+          new MutationObserver(mountGiscus).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        })();
+      </script>
+    {% else %}
+      <div class="comment-empty-hint">
+        尚未在后台填写评论服务地址（<code>serverURLs</code> / <code>envId</code> / <code>repo</code>）。配置后即可在此启用原生主题化的 Waline v3、Twikoo 或 Giscus 留言系统。
+      </div>
+    {% endif %}
+  {% else %}
+    <div id="waline"></div>
+    <div class="comment-empty-hint">
+      当前站点已关闭评论显示。在 Gridea Pro 后台开启 Waline v3、Twikoo 或 Giscus 后将自动接管此区域。
+    </div>
+  {% endif %}
+</section>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>处理法与分类 · {{ config.siteName|default:"杯测桌" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-inner-page">
+  {% include "partials/header.html" %}
+
+  <main class="desk-shell">
+    <header class="sheet-header">
+      <p class="sheet-eyebrow">PROCESS &amp; COLUMNS · 处理法分类</p>
+      <h1 class="sheet-title">处理法与栏目</h1>
+      <p class="sheet-subtitle">如同水洗、日晒与蜜处理，不同栏目各自呈现独特的风味结构。</p>
+    </header>
+
+    <div class="category-grid">
+      {% for cat in categories %}
+        <a class="category-card" href="{{ cat.link }}">
+          <span class="category-card-name">{{ cat.name }}</span>
+          <span class="flavor-pill-count">{{ cat.count|default:0 }}</span>
+        </a>
+      {% empty %}
+        {% for cat in site.categories %}
+          <a class="category-card" href="{{ cat.link }}">
+            <span class="category-card-name">{{ cat.name }}</span>
+            <span class="flavor-pill-count">{{ cat.count|default:0 }}</span>
+          </a>
+        {% empty %}
+          <p class="sheet-subtitle">暂未建立处理法分类。</p>
+        {% endfor %}
+      {% endfor %}
+    </div>
+
+    <div class="sheet-colophon">
+      <a href="/">&larr; 返回杯测桌</a>
+      <a href="/tags/">查看风味标签</a>
+    </div>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+  <script src="/js/cupping-ui.js"></script>
+</body>
+</html>

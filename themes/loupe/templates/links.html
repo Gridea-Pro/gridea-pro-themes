@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ site.customConfig.defaultAppearance|default:"dark" }}" data-accent="{{ site.customConfig.accentMetal|default:"champagne" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>合作工坊 · {{ site.customConfig.atelierTitle|default:config.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/loupe.css">
+</head>
+<body class="loupe-inner-body">
+  {% include "partials/header.html" %}
+  <main class="loupe-main">
+    <div class="loupe-page-head">
+      <p class="loupe-kicker">PARTNER ATELIER HALLMARKS</p>
+      <h1 class="loupe-page-title">合作工坊名录</h1>
+      <p class="loupe-page-desc">往来切磋的独立站点与同行工坊字印。</p>
+    </div>
+
+    <div class="loupe-hallmark-grid">
+      {% for link in links %}
+      <a class="loupe-hallmark-card" href="{{ link.siteLink }}" target="_blank" rel="noopener">
+        {% if link.avatar %}
+        <img class="loupe-hallmark-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}">
+        {% else %}
+        <div class="loupe-hallmark-avatar" aria-hidden="true">Au</div>
+        {% endif %}
+        <div>
+          <h3>{{ link.siteName }}</h3>
+          <p>{{ link.description|default:"独立工坊与同行记录。" }}</p>
+        </div>
+      </a>
+      {% empty %}
+      <div class="loupe-empty-box" style="grid-column:1 / -1;">尚未登记合作工坊字印。</div>
+      {% endfor %}
+    </div>
+  </main>
+  {% include "partials/footer.html" %}
+  <script src="/js/loupe-app.js" defer></script>
+</body>
+</html>

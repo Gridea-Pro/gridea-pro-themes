@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{% if site.customConfig.defaultAppearance == 'dark' %}dark{% else %}light{% endif %}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全部文章 · {% if theme_config.siteName %}{{ theme_config.siteName }}{% elif config.siteName %}{{ config.siteName }}{% else %}知予札记{% endif %}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="catalog-inner-page">
+  {% include "partials/header.html" %}
+  <main class="folio-shell">
+    <article class="folio-card folio-card--plain">
+      <div class="folio-header">
+        <span class="folio-kicker">010 · GENERAL CATALOG</span>
+        <h1 class="folio-title">馆藏文章总目</h1>
+        <div class="folio-meta">
+          <span>共收录 {{ posts|length }} 张索引卡</span>
+          <span class="stamp-seal">{{ site.customConfig.stampText|default:"阅讫存档" }}</span>
+        </div>
+      </div>
+
+      <div class="card-stack">
+        {% for post in posts %}
+        <a class="index-row-card" href="{{ post.link }}">
+          <div class="index-row-head">
+            <span class="index-row-call">{{ site.customConfig.callNumberPrefix|default:"Z 695" }} .{{ forloop.Counter|stringformat:"%02d" }}</span>
+            <span class="index-row-date">{{ post.dateFormat }}</span>
+          </div>
+          <h2 class="index-row-title">{{ post.title }}</h2>
+          {% if post.abstract %}
+          <p class="index-row-excerpt">{{ post.abstract|strip_html|truncatechars:120 }}</p>
+          {% elif post.content %}
+          <p class="index-row-excerpt">{{ post.content|excerpt:110 }}</p>
+          {% endif %}
+        </a>
+        {% empty %}
+        <p class="folio-prose">抽屉暂空，尚未录入索引卡片。</p>
+        {% endfor %}
+      </div>
+
+      {% if pagination %}
+      <nav class="pagination-bar" aria-label="分页">
+        {% if pagination.prev %}
+        <a href="{{ pagination.prev }}">← 上一抽屉</a>
+        {% else %}
+        <span></span>
+        {% endif %}
+        {% if pagination.next %}
+        <a href="{{ pagination.next }}">下一抽屉 →</a>
+        {% endif %}
+      </nav>
+      {% endif %}
+    </article>
+  </main>
+  {% include "partials/blueprint.html" %}
+  <script src="/js/catalog-ui.js" defer></script>
+</body>
+</html>

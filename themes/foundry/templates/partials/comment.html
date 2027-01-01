@@ -1,0 +1,98 @@
+<section class="kiln-comments" id="comments" aria-label="窑录评注">
+  <div class="kiln-comments-head">
+    <h2 class="kiln-comments-title">窑录评注</h2>
+    <span class="kiln-comments-sub">FIRING LOG · NOTES</span>
+  </div>
+
+  {% if site.commentSetting.showComment %}
+    {% if site.commentSetting.commentPlatform|lower == "waline" %}
+      {% if site.commentSetting.serverURLs %}
+        <div id="waline"></div>
+        <script type="module">
+          (function () {
+            var server = "{{ site.commentSetting.serverURLs|escapejs }}";
+            if (!server) return;
+            var link = document.createElement("link");
+            link.rel = "stylesheet";
+            link.href = server.replace(/\/$/, "") + "/waline.css";
+            document.head.appendChild(link);
+            import(server.replace(/\/$/, "") + "/waline.js").then(function (mod) {
+              if (!mod || !mod.init) return;
+              var inst = mod.init({
+                el: "#waline",
+                serverURL: server,
+                lang: "zh-CN",
+                dark: 'html[data-theme="dark"]'
+              });
+              var obs = new MutationObserver(function () {
+                if (inst && inst.update) inst.update({ dark: 'html[data-theme="dark"]' });
+              });
+              obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+            }).catch(function () {});
+          })();
+        </script>
+      {% else %}
+        <div class="kiln-comment-hint">请在 Gridea Pro 评论设置中填写 Waline <code>serverURLs</code> 后启用窑录评注。</div>
+      {% endif %}
+    {% elif site.commentSetting.commentPlatform|lower == "twikoo" %}
+      {% if site.commentSetting.envId %}
+        <div id="twikoo"></div>
+        <script>
+          (function () {
+            var envId = "{{ site.commentSetting.envId|escapejs }}";
+            if (!envId) return;
+            var s = document.createElement("script");
+            s.src = envId.replace(/\/$/, "") + "/twikoo.all.min.js";
+            s.onload = function () {
+              if (window.twikoo && window.twikoo.init) {
+                window.twikoo.init({ envId: envId, el: "#twikoo", lang: "zh-CN" });
+              }
+            };
+            document.body.appendChild(s);
+          })();
+        </script>
+      {% else %}
+        <div class="kiln-comment-hint">请在 Gridea Pro 评论设置中填写 Twikoo <code>envId</code> 后启用窑录评注。</div>
+      {% endif %}
+    {% elif site.commentSetting.commentPlatform|lower == "giscus" %}
+      {% if site.commentSetting.repo %}
+        <div class="giscus" id="giscus-container"></div>
+        <script>
+          (function () {
+            var box = document.getElementById("giscus-container");
+            if (!box) return;
+            var getTheme = function () {
+              return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+            };
+            var s = document.createElement("script");
+            s.src = "https://giscus.app/client.js";
+            s.async = true;
+            s.crossOrigin = "anonymous";
+            s.setAttribute("data-repo", "{{ site.commentSetting.repo|escapejs }}");
+            s.setAttribute("data-repo-id", "{{ site.commentSetting.repoId|default:""|escapejs }}");
+            s.setAttribute("data-category", "{{ site.commentSetting.category|default:"Announcements"|escapejs }}");
+            s.setAttribute("data-category-id", "{{ site.commentSetting.categoryId|default:""|escapejs }}");
+            s.setAttribute("data-mapping", "pathname");
+            s.setAttribute("data-theme", getTheme());
+            s.setAttribute("data-lang", "zh-CN");
+            box.appendChild(s);
+
+            var obs = new MutationObserver(function () {
+              var frame = document.querySelector("iframe.giscus-frame");
+              if (frame && frame.contentWindow) {
+                frame.contentWindow.postMessage({ giscus: { setConfig: { theme: getTheme() } } }, "https://giscus.app");
+              }
+            });
+            obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+          })();
+        </script>
+      {% else %}
+        <div class="kiln-comment-hint">请在 Gridea Pro 评论设置中填写 Giscus 仓库信息后启用窑录评注。</div>
+      {% endif %}
+    {% else %}
+      <div class="kiln-comment-hint">当前评论平台尚未匹配（支持 Waline v3、Twikoo、Giscus）。</div>
+    {% endif %}
+  {% else %}
+    <div class="kiln-comment-hint">窑录评注暂未开启，可在后台评论设置中启用 Waline、Twikoo 或 Giscus。</div>
+  {% endif %}
+</section>

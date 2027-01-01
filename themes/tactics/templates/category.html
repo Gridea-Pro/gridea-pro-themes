@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>{{ category.name|default:"分类" }} · {{ theme_config.siteName|default:site.theme_config.siteName|default:"知予札记" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-inner">
+  {% include "partials/header.html" %}
+  <main class="page-shell">
+    <div class="scoresheet">
+      <div class="page-head">
+        <p class="page-kicker">DIVISION FILTER · 分类筛选</p>
+        <h1 class="page-title">{{ category.name|default:"未命名分类" }}</h1>
+        <p class="page-desc"><a href="/categories/" style="color:var(--brass);">← 返回全部研习分类</a></p>
+      </div>
+
+      <ul class="ledger-list">
+        {% for p in posts %}
+        <li class="ledger-row">
+          <span class="ledger-num">{{ forloop.Counter|stringformat:"%02d" }}.</span>
+          <div class="ledger-main">
+            <a class="ledger-title" href="{{ p.link }}">{{ p.title }}</a>
+            {% if p.abstract or p.content %}
+            <p class="ledger-excerpt">{{ p.abstract|default:p.content|strip_html|excerpt:90 }}</p>
+            {% endif %}
+          </div>
+          <span class="ledger-date">{{ p.dateFormat|default:p.date }}</span>
+        </li>
+        {% empty %}
+        <li class="empty-state">该分类下暂无棋谱。</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </main>
+  {% include "partials/footer.html" %}
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-theme="{{ theme_config.defaultMode|default:"light" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>四象沙区 · {{ config.siteName|default:"沙盘室" }}</title>
+  <link rel="stylesheet" href="/css/sandtray.css">
+</head>
+<body class="is-inner">
+  <div class="room-frame">
+    {% include "partials/header.html" with page_kind="inner" %}
+
+    <main class="linen-sheet">
+      <div class="sheet-header">
+        <div class="sheet-kicker">四象沙区 · 分类</div>
+        <h1 class="sheet-title">梦境 · 关系 · 观察 · 独白</h1>
+        <p class="sheet-lead">细竹线把整盘石英砂分成四个安静的角落。</p>
+      </div>
+
+      <div class="quadrant-grid">
+        {% for cat in site.categories %}
+        <a class="quadrant-cell" href="{{ cat.link }}">
+          <span class="quadrant-axis">沙区 {{ forloop.Counter|stringformat:"%02d" }}</span>
+          <h2 class="quadrant-name">{{ cat.name }}</h2>
+          <span class="quadrant-meta">{{ cat.count|default:cat.posts|length }} 件器物</span>
+        </a>
+        {% empty %}
+        <div class="quadrant-cell">
+          <span class="quadrant-axis">沙区</span>
+          <h2 class="quadrant-name">尚未划分</h2>
+          <span class="quadrant-meta">0 件器物</span>
+        </div>
+        {% endfor %}
+      </div>
+    </main>
+  </div>
+  <script src="/js/sandtray-app.js"></script>
+</body>
+</html>

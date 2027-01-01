@@ -1,0 +1,59 @@
+<div class="blueprint-overlay" id="blueprint-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="测绘图例与导航">
+  <div class="blueprint-sheet">
+    <div class="blueprint-head">
+      <div>
+        <div class="blueprint-kicker">{{ theme_config.mapScale|default:"1:25,000" }} · {{ theme_config.coordinates|default:"27°06′N · 100°11′E" }}</div>
+        <h2 class="blueprint-title">{{ theme_config.mapSheetTitle|default:"云岭山脊图幅" }} · 图例索引</h2>
+      </div>
+      <button type="button" class="blueprint-close" data-blueprint-close aria-label="关闭图例">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="blueprint-grid">
+      <div>
+        <h3 class="blueprint-section-title">主脊与日志路线</h3>
+        <ul class="blueprint-links">
+          <li><a href="/"><span>地形图首页</span><span class="blueprint-sym">MAP</span></a></li>
+          <li><a href="/{{ theme_config.postPath|default:"post" }}/"><span>全部山行日志</span><span class="blueprint-sym">▲</span></a></li>
+          <li><a href="/archives/"><span>编年卷折归档</span><span class="blueprint-sym">2024–26</span></a></li>
+          <li><a href="/memos/"><span>防水山径随记</span><span class="blueprint-sym">MEMO</span></a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="blueprint-section-title">海拔带与山屋坐标</h3>
+        <ul class="blueprint-links">
+          <li><a href="/categories/"><span>海拔带分类</span><span class="blueprint-sym">林线/垭口</span></a></li>
+          <li><a href="/tags/"><span>地形标签</span><span class="blueprint-sym">谷地/顶峰</span></a></li>
+          <li><a href="/links/"><span>邻近山屋友链</span><span class="blueprint-sym">◎</span></a></li>
+          <li><a href="/about/"><span>三角点铭牌 · 关于</span><span class="blueprint-sym">BM</span></a></li>
+          <li><a href="/guestbook/"><span>登顶登记簿 · 留言</span><span class="blueprint-sym">LOG</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="blueprint-foot">
+      <span>{{ theme_config.datumLabel|default:"WGS-84 · 50m 等高距" }}</span>
+      <button type="button" class="blueprint-theme-btn" data-theme-toggle aria-label="切换主题">
+        <span>晨光 / 夜营模式</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="search-overlay" id="search-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="检索图幅日志">
+  <div class="search-panel">
+    <div class="search-input-row">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="M20 20l-3.5-3.5"/>
+      </svg>
+      <input type="search" id="search-input" placeholder="检索峰名、标题、摘要或标签…" autocomplete="off">
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<script type="application/json" id="contour-search-data">[{% for p in site.posts %}{"title":"{{ p.title|escapejs }}","url":"{{ p.link|default:""|escapejs }}","date":"{{ p.dateFormat|default:""|escapejs }}","excerpt":"{{ p.abstract|default:""|strip_html|truncatechars:90|escapejs }}","tags":"{% for t in p.tags %}{{ t.name|escapejs }} {% endfor %}"}{% if not forloop.Last %},{% endif %}{% endfor %}]</script>

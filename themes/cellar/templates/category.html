@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultScheme|default:"dark" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ category.name|default:"分类" }} · {{ config.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/cellar.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="cellar-main">
+    <p class="page-kicker">VESSEL · CATEGORY</p>
+    <h1 class="page-title">{{ category.name|default:"分类筛选" }}</h1>
+    <p class="page-lead">归属于「{{ category.name|default:"当前" }}」桶位的全部酿造与陈酿日志。</p>
+
+    <ul class="lot-list">
+      {% for p in posts %}
+      <li class="lot-row">
+        <a class="lot-link" href="{{ p.link }}">
+          <span class="lot-num">#{{ forloop.Counter|stringformat:"%02d" }}</span>
+          <div>
+            <div class="lot-title">{{ p.title }}</div>
+            {% if p.description %}<p class="lot-desc">{{ p.description }}</p>{% endif %}
+          </div>
+          <span class="lot-meta">{{ p.dateFormat }}</span>
+        </a>
+      </li>
+      {% empty %}
+      <li class="empty-state">该分类桶位暂无记录</li>
+      {% endfor %}
+    </ul>
+  </main>
+  <footer class="cellar-footer">
+    <span><a href="/categories/">← 全部发酵分类</a></span>
+    <span><a href="/">返回品鉴台</a></span>
+  </footer>
+  {% include "partials/blueprint.html" %}
+  <script src="/js/cellar-ui.js"></script>
+</body>
+</html>

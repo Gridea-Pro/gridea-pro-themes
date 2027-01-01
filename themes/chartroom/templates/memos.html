@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>甲板随记 · {{ site.siteName|default:"知予札记" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-chart-inner">
+  {% include "partials/chrome.html" with is_home=false %}
+  <main class="chart-folio">
+    <header class="folio-header">
+      <div class="folio-kicker">
+        <span>FOLIO 03 · 甲板随记</span>
+        <span>DECK LOG SLIPS</span>
+      </div>
+      <h1 class="folio-title">甲板随记</h1>
+      <p class="folio-subtitle">黄铜镇纸压住的短笺——海况、潮汐、一瞬间的天气与未成形的念头。</p>
+    </header>
+
+    <div class="memo-slips">
+      {% for memo in site.memos %}
+      <article class="memo-slip">
+        <div class="memo-slip__time">{{ memo.date|default:memo.createdAt|default:"值班记录" }}</div>
+        <div class="memo-slip__body">{{ memo.content|safe }}</div>
+      </article>
+      {% empty %}
+      <div class="log-empty">甲板便笺匣目前为空，等待下一次值班记录。</div>
+      {% endfor %}
+    </div>
+
+    <div class="folio-colophon">
+      <span>{{ site.siteName|default:"知予札记" }}</span>
+      <span><a href="/">返回海图桌面</a></span>
+    </div>
+  </main>
+</body>
+</html>

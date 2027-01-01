@@ -1,0 +1,42 @@
+<div id="tuner-blueprint" class="blueprint-overlay" aria-hidden="true" role="dialog" aria-label="台面跳线图">
+  <div class="blueprint-sheet">
+    <div class="bp-head">
+      <h2>台面跳线图 · PATCH BAY</h2>
+      <button type="button" class="bp-close" data-blueprint-close aria-label="关闭跳线图">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="bp-grid">
+      <a class="bp-link" href="/"><span class="bp-code">CH 00</span><span class="bp-name">调谐台首页</span></a>
+      <a class="bp-link" href="/{{ theme_config.postPath|default:"post" }}/"><span class="bp-code">CH 01</span><span class="bp-name">节目录音单</span></a>
+      <a class="bp-link" href="/archives/"><span class="bp-code">CH 02</span><span class="bp-name">磁带库归档</span></a>
+      <a class="bp-link" href="/memos/"><span class="bp-code">CH 03</span><span class="bp-name">通联随记</span></a>
+      <a class="bp-link" href="/tags/"><span class="bp-code">CH 04</span><span class="bp-name">频段与标签</span></a>
+      <a class="bp-link" href="/categories/"><span class="bp-code">CH 05</span><span class="bp-name">频道分类</span></a>
+      <a class="bp-link" href="/links/"><span class="bp-code">CH 06</span><span class="bp-name">邻台 QSL 卡</span></a>
+      <a class="bp-link" href="/about/"><span class="bp-code">CH 07</span><span class="bp-name">演播室铭牌</span></a>
+      <a class="bp-link" href="/guestbook/"><span class="bp-code">CH 08</span><span class="bp-name">听众通联簿</span></a>
+    </div>
+    <div class="bp-actions">
+      <button type="button" class="bp-tool-btn" data-theme-toggle>切换棚内灯光（深 / 浅）</button>
+      <button type="button" class="bp-tool-btn" data-search-open>检索节目单</button>
+    </div>
+  </div>
+</div>
+
+<div id="tuner-search" class="search-overlay" aria-hidden="true" role="dialog" aria-label="检索节目单">
+  <div class="search-box">
+    <div class="search-bar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
+      <input id="tuner-search-input" type="search" placeholder="输入频点或标题关键词…" aria-label="搜索关键词" autocomplete="off">
+      <button type="button" class="icon-btn" data-search-close aria-label="关闭搜索">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <ul id="tuner-search-results" class="search-results"></ul>
+  </div>
+</div>
+
+<script id="tuner-search-data" type="application/json">[
+  {% for p in site.posts %}{"title":"{{ p.title|escapejs }}","date":"{{ p.dateFormat|default:p.date }}","link":"{{ p.link }}","summary":"{{ p.abstract|default:""|strip_html|truncatechars:80|escapejs }}"}{% if not forloop.Last %},{% endif %}{% endfor %}
+]</script>

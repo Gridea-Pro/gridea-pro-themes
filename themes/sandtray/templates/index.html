@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-theme="{{ theme_config.defaultMode|default:"light" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{{ config.siteName|default:"沙盘室" }}</title>
+  <meta name="description" content="{{ config.siteDescription|default:"轻触砂面，慢读一则念头" }}">
+  <link rel="stylesheet" href="/css/sandtray.css">
+</head>
+<body class="is-tray">
+  <canvas id="sandtray-canvas" data-ripple="{{ theme_config.rippleStrength|default:"gentle" }}" aria-label="{{ config.siteName|default:"沙盘室" }}俯拍沙盘交互桌面"></canvas>
+
+  <div id="tray-pill" class="tray-pill" role="status" aria-live="polite">
+    <span id="tray-pill-kicker" class="tray-pill-kicker"></span>
+    <span id="tray-pill-title" class="tray-pill-title"></span>
+    <a id="tray-pill-action" class="tray-pill-action" href="/{{ theme_config.postPath|default:"post" }}/" style="display:none">打开</a>
+  </div>
+
+  <button type="button" class="pebble-trigger" data-blueprint-open aria-label="打开沙盘索引图" title="打开沙盘索引图"></button>
+
+  <nav class="sr-only" aria-label="沙盘语义导航">
+    <a href="/{{ theme_config.postPath|default:"post" }}/">器物志（全部文章）</a>
+    <a href="/archives/">年轮叠石（归档）</a>
+    <a href="/memos/">檐下短笺（随记）</a>
+    <a href="/tags/">色玻璃珠（标签）</a>
+    <a href="/categories/">四象沙区（分类）</a>
+    <a href="/links/">邻室木牌（友链）</a>
+    <a href="/about/">房间铭牌（关于）</a>
+    <a href="/guestbook/">留痕本（留言板）</a>
+    {% for p in site.posts|slice:":10" %}
+    <a href="{{ p.link }}">{{ p.title }}</a>
+    {% endfor %}
+  </nav>
+
+  <script id="sandtray-data" type="application/json">
+  {
+    "roomName": "{{ config.siteName|default:"沙盘室"|escapejs }}",
+    "roomNo": "{{ theme_config.roomNo|default:"ROOM 04"|escapejs }}",
+    "quadrants": ["梦境", "关系", "观察", "独白"],
+    "urls": {
+      "blog": "/{{ theme_config.postPath|default:"post" }}/",
+      "archives": "/archives/",
+      "memos": "/memos/",
+      "tags": "/tags/",
+      "categories": "/categories/",
+      "links": "/links/",
+      "about": "/about/",
+      "guestbook": "/guestbook/"
+    },
+    "posts": [
+      {% for p in site.posts|slice:":10" %}{
+        "title": "{{ p.title|escapejs }}",
+        "url": "{{ p.link|escapejs }}",
+        "date": "{{ p.dateFormat|escapejs }}"
+      }{% if not forloop.Last %},{% endif %}{% endfor %}
+    ]
+  }
+  </script>
+
+  {% include "partials/header.html" with page_kind="tray" %}
+
+  <script src="/js/sandtray-app.js"></script>
+  <script src="/js/sandtray-desk.js"></script>
+</body>
+</html>

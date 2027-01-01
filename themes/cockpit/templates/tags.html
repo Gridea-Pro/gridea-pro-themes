@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultTheme|default:"dark" }}">
+<head>
+  <title>频率信标 · {{ site.siteName|default:"仪表盘" }}</title>
+  <meta name="description" content="全部航线标签与频率信标开关">
+  {% include "partials/head.html" %}
+</head>
+<body class="inner-body">
+  {% include "partials/header.html" %}
+
+  <main class="inner-shell">
+    <header class="panel-heading">
+      <div>
+        <div class="panel-kicker">
+          <span class="corner-led" aria-hidden="true"></span>
+          <span>BEACON SELECTOR · TAGS</span>
+        </div>
+        <h1 class="panel-title">频率信标 · 标签</h1>
+        <p class="panel-subtitle">选择任意信标开关，切换至对应频率下的航路进程单。</p>
+      </div>
+      <span class="panel-badge">{{ tags|length }} BEACONS</span>
+    </header>
+
+    <section class="switch-grid" aria-label="标签频率开关矩阵">
+      {% for tag in tags %}
+        <a class="freq-switch" href="{{ tag.link }}">
+          <div class="freq-switch__left">
+            <span class="freq-switch__name">{{ tag.name }}</span>
+            <span class="freq-switch__freq">11{{ forloop.Counter|stringformat:"%d" }}.{{ forloop.Counter|add:2 }}0 MHz</span>
+          </div>
+          <div class="freq-switch__indicator">
+            <span class="freq-switch__led" aria-hidden="true"></span>
+            <span class="freq-switch__count">{{ tag.count }}</span>
+          </div>
+        </a>
+      {% empty %}
+        <div class="empty-panel">STANDBY · 暂无已调谐的频率信标</div>
+      {% endfor %}
+    </section>
+
+    <div class="tail-stamp">
+      <span>{{ theme_config.callsign|default:"B-2026" }} · BEACONS</span>
+      <span><a href="/">返回仪表盘</a> · <a href="#" data-checklist-open>检查单</a></span>
+    </div>
+  </main>
+
+  {% include "partials/checklist.html" %}
+  <script src="/js/cockpit-inner.js"></script>
+</body>
+</html>

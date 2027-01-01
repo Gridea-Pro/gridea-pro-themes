@@ -1,0 +1,64 @@
+<!doctype html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>全部文章 · {{ site.siteName|default:"砚台" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="ink-main" id="main-content">
+    <div class="ink-page-head">
+      <div>
+        <div class="ink-kicker">墨迹 · 全部文章</div>
+        <h1 class="ink-page-title">案头墨稿</h1>
+        <p class="ink-page-desc">依时序陈列于宣纸之上，轻展细读。</p>
+      </div>
+      <span class="ink-count-pill">共 {{ posts|length }} 篇</span>
+    </div>
+
+    {% if site.categories %}
+    <nav class="ink-filter-ribbon" aria-label="门类筛选">
+      <a class="ink-filter-chip is-active" href="/{{ theme_config.postPath|default:"post" }}/">全部</a>
+      {% for cat in site.categories %}
+      <a class="ink-filter-chip" href="{{ cat.link|default:"/categories/" }}">{{ cat.name }}</a>
+      {% endfor %}
+    </nav>
+    {% endif %}
+
+    <section class="ink-post-list">
+      {% for p in posts %}
+      <article class="ink-post-row">
+        <time class="ink-post-row-date">{{ p.dateFormat|default:"" }}</time>
+        <div>
+          <h2 class="ink-post-row-title"><a href="{{ p.link }}">{{ p.title }}</a></h2>
+          {% if p.abstract %}
+          <p class="ink-post-row-excerpt">{{ p.abstract|strip_html|truncatechars:120 }}</p>
+          {% endif %}
+          <div class="ink-post-row-meta">
+            {% if p.categories %}
+            <span class="ink-mini-seal">{{ p.categories.0.name }}</span>
+            {% endif %}
+            {% if p.readingTime %}
+            <span>约 {{ p.readingTime }}</span>
+            {% endif %}
+            {% for t in p.tags|slice:":3" %}
+            <a href="{{ t.link|default:"/tags/" }}">#{{ t.name }}</a>
+            {% endfor %}
+          </div>
+        </div>
+      </article>
+      {% empty %}
+      <div class="ink-empty">案头宣纸尚白，暂未落墨。</div>
+      {% endfor %}
+    </section>
+
+    {% if pagination.prev or pagination.next %}
+    <nav class="ink-pagination" aria-label="翻页">
+      {% if pagination.prev %}<a class="ink-page-btn" href="{{ pagination.prev }}">← 上一卷</a>{% else %}<span></span>{% endif %}
+      {% if pagination.next %}<a class="ink-page-btn" href="{{ pagination.next }}">下一卷 →</a>{% else %}<span></span>{% endif %}
+    </nav>
+    {% endif %}
+  </main>
+  {% include "partials/footer.html" %}
+</body>
+</html>

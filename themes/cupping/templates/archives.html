@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>年度烘焙台账 · {{ config.siteName|default:"杯测桌" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-inner-page">
+  {% include "partials/header.html" %}
+
+  <main class="desk-shell">
+    <header class="sheet-header">
+      <p class="sheet-eyebrow">ROAST TINS · 烘焙锡罐归档</p>
+      <h1 class="sheet-title">年度烘焙台账</h1>
+      <p class="sheet-subtitle">按年份叠放的烘焙锡罐，保存每一批值得回味的文字与风味。</p>
+    </header>
+
+    {% for archive in archives %}
+      <section class="archive-year-block">
+        <div class="archive-year-heading">
+          <h2>{{ archive.Year }}</h2>
+          <span class="archive-year-count">{{ archive.Posts|length|default:0 }} 批次</span>
+        </div>
+        <ul class="archive-list">
+          {% for post in archive.Posts %}
+            <li class="archive-item">
+              <a class="archive-item-title" href="{{ post.link }}">{{ post.title }}</a>
+              <span class="archive-item-date">{{ post.dateFormat|default:post.date|slice:":10" }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% empty %}
+      <p class="sheet-subtitle">锡罐还是空的，等待第一批烘焙记录落档。</p>
+    {% endfor %}
+
+    <div class="sheet-colophon">
+      <a href="/">&larr; 返回杯测桌</a>
+      <a href="/{{ theme_config.postPath|default:"post" }}/">杯测批次总表</a>
+    </div>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+  <script src="/js/cupping-ui.js"></script>
+</body>
+</html>

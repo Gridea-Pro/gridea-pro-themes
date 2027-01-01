@@ -1,0 +1,1902 @@
+/* breadboard (《电路台》) — Matte-Black / Deep-Emerald PCB Workbench Theme
+ * Author: 陈知予 (Chloe) — https://chloe-card.vercel.app/
+ * Zero external CDN. Unified dark PCB & light schematic sheet palettes.
+ */
+
+:root {
+  /* Dark PCB Default (Matte-Black / Deep-Emerald Soldermask) */
+  --mat-bg: #0c1110;
+  --mat-grid: rgba(143, 161, 154, 0.065);
+  --mat-grid-major: rgba(212, 168, 79, 0.085);
+  --pcb-bg: #0f1b17;
+  --pcb-emerald: #0f241c;
+  --pcb-surface: #14221d;
+  --pcb-surface-raised: #192a24;
+  --pcb-border: rgba(212, 168, 79, 0.22);
+  --pcb-border-dim: rgba(143, 161, 154, 0.16);
+  --pcb-border-strong: rgba(212, 168, 79, 0.52);
+
+  --gold: #d4a84f;
+  --gold-bright: #ecc775;
+  --copper: #c88246;
+  --copper-dim: rgba(200, 130, 70, 0.24);
+  --led-amber: #ffb340;
+  --led-amber-glow: rgba(255, 179, 64, 0.42);
+  --led-cyan: #36d6e7;
+  --led-cyan-glow: rgba(54, 214, 231, 0.38);
+  --led-emerald: #38d399;
+
+  --ink: #eaece7;
+  --ink-secondary: #a8b7b0;
+  --ink-muted: #72857d;
+  --ink-dim: #54665f;
+
+  --code-bg: #090f0d;
+  --overlay-bg: rgba(10, 18, 15, 0.94);
+  --shadow-chip: 0 18px 48px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+
+  --radius-pcb: 4px;
+  --radius-sm: 2px;
+  --content-max: 960px;
+  --post-max: 740px;
+}
+
+[data-theme="light"] {
+  /* Light Drafting Sheet / Bare FR-4 Schematic Mode */
+  --mat-bg: #ecefe9;
+  --mat-grid: rgba(16, 60, 44, 0.06);
+  --mat-grid-major: rgba(154, 102, 26, 0.10);
+  --pcb-bg: #f6f8f4;
+  --pcb-emerald: #e4ede8;
+  --pcb-surface: #fbfcfa;
+  --pcb-surface-raised: #ffffff;
+  --pcb-border: rgba(13, 74, 54, 0.24);
+  --pcb-border-dim: rgba(13, 74, 54, 0.14);
+  --pcb-border-strong: rgba(154, 102, 26, 0.62);
+
+  --gold: #9a661a;
+  --gold-bright: #7d500e;
+  --copper: #a85c24;
+  --copper-dim: rgba(168, 92, 36, 0.20);
+  --led-amber: #c76e00;
+  --led-amber-glow: rgba(199, 110, 0, 0.26);
+  --led-cyan: #0b7d8c;
+  --led-cyan-glow: rgba(11, 125, 140, 0.24);
+  --led-emerald: #0f7652;
+
+  --ink: #13201b;
+  --ink-secondary: #354c43;
+  --ink-muted: #5a7067;
+  --ink-dim: #7b8f87;
+
+  --code-bg: #e8ede7;
+  --overlay-bg: rgba(242, 245, 240, 0.96);
+  --shadow-chip: 0 12px 32px rgba(15, 36, 28, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--mat-bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  line-height: 1.78;
+  color: var(--ink);
+  background-color: var(--mat-bg);
+  background-image:
+    linear-gradient(var(--mat-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--mat-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-grid) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  background-position: -1px -1px;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--gold);
+  color: #0b110f;
+}
+
+/* =====================================================================
+   INDEX.HTML — ZERO-SKELETON 100vw x 100vh 3D PCB WORKBENCH
+   ===================================================================== */
+body.workbench-home {
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+  background: #0b100f;
+}
+
+#pcb-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  background: radial-gradient(circle at 52% 46%, #13221c 0%, #0b1110 62%, #060908 100%);
+}
+
+#pcb-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: grab;
+}
+
+#pcb-stage canvas:active {
+  cursor: grabbing;
+}
+
+/* Hover signal pill — invisible at first load, shown ONLY on component hover */
+#node-tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -140%);
+  transition: opacity 0.14s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(11, 20, 17, 0.92);
+  border: 1px solid rgba(212, 168, 79, 0.58);
+  border-radius: 2px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+  max-width: 320px;
+}
+
+#node-tooltip.is-visible {
+  opacity: 1;
+}
+
+#node-tooltip .tip-ref {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--led-amber);
+  font-weight: 600;
+}
+
+#node-tooltip .tip-label {
+  font-size: 13px;
+  color: #f0f2ed;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tiny matte amber LED dot at bottom-right corner — the ONLY visible control on first load */
+.led-trigger {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 40;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  outline: none;
+}
+
+.led-trigger::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffb340;
+  box-shadow:
+    0 0 0 2px rgba(255, 179, 64, 0.22),
+    0 0 10px rgba(255, 179, 64, 0.72),
+    0 0 20px rgba(255, 179, 64, 0.34);
+  animation: ledPulse 3.2s ease-in-out infinite;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.led-trigger:hover::before,
+.led-trigger:focus-visible::before {
+  transform: scale(1.3);
+  box-shadow:
+    0 0 0 3px rgba(255, 179, 64, 0.34),
+    0 0 16px rgba(255, 179, 64, 0.92),
+    0 0 30px rgba(255, 179, 64, 0.48);
+}
+
+@keyframes ledPulse {
+  0%, 100% { opacity: 0.78; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+/* Static High-Res Fallback (only shown if WebGL is unavailable) */
+.webgl-fallback {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(20, 48, 38, 0.85) 0%, rgba(9, 14, 12, 0.98) 72%),
+    linear-gradient(rgba(212, 168, 79, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 168, 79, 0.06) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+  place-items: center;
+  padding: 28px;
+}
+
+.webgl-fallback.is-active {
+  display: grid;
+}
+
+.fallback-board {
+  width: min(92vw, 980px);
+  aspect-ratio: 16 / 10;
+  border: 1px solid rgba(212, 168, 79, 0.45);
+  border-radius: 6px;
+  background: linear-gradient(145deg, #0f251d 0%, #0d1714 100%);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72), inset 0 0 0 6px rgba(10, 18, 15, 0.65);
+  position: relative;
+  overflow: hidden;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto 1fr auto;
+  gap: 16px;
+}
+
+.fallback-board svg.trace-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.fallback-chip {
+  position: relative;
+  z-index: 2;
+  border: 1px solid rgba(212, 168, 79, 0.34);
+  background: rgba(15, 22, 20, 0.9);
+  padding: 12px 14px;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.fallback-chip span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gold);
+}
+
+.fallback-chip strong {
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* =====================================================================
+   DISCREET CORNER CHROME (Inner Pages ONLY — NO full navbar / NO footer)
+   ===================================================================== */
+.corner-brand {
+  position: fixed;
+  top: 20px;
+  left: 24px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 12px;
+  background: var(--pcb-surface);
+  border: 1px solid var(--pcb-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-chip);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  backdrop-filter: blur(8px);
+}
+
+.corner-brand:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+.corner-brand .pcb-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--led-amber);
+  box-shadow: 0 0 8px var(--led-amber-glow);
+  flex-shrink: 0;
+}
+
+.corner-tools {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--pcb-surface);
+  border: 1px solid var(--pcb-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-chip);
+  backdrop-filter: blur(8px);
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-secondary);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.icon-btn:hover,
+.icon-btn:focus-visible {
+  color: var(--gold-bright);
+  border-color: var(--pcb-border);
+  background: var(--pcb-surface-raised);
+  outline: none;
+}
+
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-theme="dark"] .icon-sun { display: block; }
+[data-theme="dark"] .icon-moon { display: none; }
+[data-theme="light"] .icon-sun { display: none; }
+[data-theme="light"] .icon-moon { display: block; }
+
+/* =====================================================================
+   SCHEMATIC BLUEPRINT OVERLAY (Triggered by LED dot / M / Space / Menu)
+   ===================================================================== */
+.schematic-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: var(--overlay-bg);
+  backdrop-filter: blur(12px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  overflow-y: auto;
+}
+
+.schematic-overlay.is-open {
+  display: flex;
+}
+
+.schematic-sheet {
+  width: min(100%, 920px);
+  background: var(--pcb-bg);
+  border: 1px solid var(--pcb-border-strong);
+  border-radius: var(--radius-pcb);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+  position: relative;
+  overflow: hidden;
+  padding: 28px 32px 26px;
+  background-image:
+    linear-gradient(var(--mat-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.schematic-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--pcb-border);
+  margin-bottom: 22px;
+}
+
+.schematic-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.schematic-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.schematic-sub {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.schematic-close {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--pcb-border);
+  border-radius: var(--radius-sm);
+  background: var(--pcb-surface);
+  color: var(--ink-secondary);
+  display: grid;
+  place-items: center;
+}
+
+.schematic-close:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+.schematic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.schematic-node {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 15px;
+  background: var(--pcb-surface);
+  border: 1px solid var(--pcb-border-dim);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius-sm);
+}
+
+.schematic-node:hover {
+  border-color: var(--gold);
+  background: var(--pcb-surface-raised);
+}
+
+.schematic-node .ref {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--led-cyan);
+  letter-spacing: 0.08em;
+}
+
+.schematic-node .name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.schematic-node .desc {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.schematic-bus-list {
+  border-top: 1px dashed var(--pcb-border);
+  padding-top: 16px;
+}
+
+.schematic-bus-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin: 0 0 10px;
+}
+
+.schematic-posts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 20px;
+}
+
+.schematic-post-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--pcb-border-dim);
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+.schematic-post-link:hover {
+  color: var(--gold-bright);
+  border-bottom-color: var(--gold);
+}
+
+.schematic-post-link .pin {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--led-amber);
+  flex-shrink: 0;
+  min-width: 30px;
+}
+
+.schematic-post-link .t {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Search Modal */
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  background: var(--overlay-bg);
+  backdrop-filter: blur(10px);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 96px 24px 24px;
+}
+
+.search-overlay.is-open {
+  display: flex;
+}
+
+.search-panel {
+  width: min(100%, 620px);
+  background: var(--pcb-bg);
+  border: 1px solid var(--pcb-border-strong);
+  border-radius: var(--radius-pcb);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.search-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--pcb-border);
+}
+
+.search-input-row input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+}
+
+.search-input-row input::placeholder {
+  color: var(--ink-dim);
+}
+
+.search-results {
+  max-height: 55vh;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.search-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+}
+
+.search-item:hover {
+  background: var(--pcb-surface-raised);
+  border-color: var(--pcb-border);
+}
+
+.search-item .title {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.search-item .date {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.search-empty {
+  padding: 20px 12px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* =====================================================================
+   INNER PAGES — UNIFIED MATTE PCB SHEET WORKSPACE
+   ===================================================================== */
+.pcb-shell {
+  width: min(100% - 40px, var(--content-max));
+  margin: 0 auto;
+  padding: 88px 0 72px;
+}
+
+.pcb-shell--narrow {
+  width: min(100% - 40px, var(--post-max));
+}
+
+.pcb-board {
+  background: var(--pcb-bg);
+  border: 1px solid var(--pcb-border);
+  border-radius: var(--radius-pcb);
+  box-shadow: var(--shadow-chip);
+  position: relative;
+  padding: 36px 40px 44px;
+}
+
+/* Corner mounting hole / brass pad marks on the PCB board */
+.pcb-board::before,
+.pcb-board::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: var(--mat-bg);
+  opacity: 0.7;
+}
+
+.pcb-board::before { top: 12px; left: 12px; }
+.pcb-board::after { top: 12px; right: 12px; }
+
+.sheet-header {
+  padding-bottom: 22px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--pcb-border);
+  position: relative;
+}
+
+.sheet-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 88px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--copper));
+}
+
+.silk-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.silk-kicker .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--led-cyan);
+  box-shadow: 0 0 8px var(--led-cyan-glow);
+}
+
+.sheet-title {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 4vw, 36px);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.sheet-desc {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+}
+
+.sheet-stats {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.sheet-stats strong {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+/* Subtle bottom silkscreen return line (NOT a footer bar) */
+.sheet-tail {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--pcb-border-dim);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-dim);
+}
+
+.sheet-tail a:hover {
+  color: var(--gold-bright);
+}
+
+/* =====================================================================
+   BLOG.HTML — IC PACKAGE & COPPER BUS DIRECTORY
+   ===================================================================== */
+.bus-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.bus-row {
+  display: grid;
+  grid-template-columns: 76px 1fr auto;
+  align-items: start;
+  gap: 18px;
+  padding: 20px 14px;
+  border-bottom: 1px solid var(--pcb-border-dim);
+  position: relative;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.bus-row:hover {
+  background: var(--pcb-surface-raised);
+  border-bottom-color: var(--gold);
+}
+
+.bus-pin {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gold);
+  padding-top: 3px;
+}
+
+.bus-pin .led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--led-amber);
+  box-shadow: 0 0 8px var(--led-amber-glow);
+}
+
+.bus-row:nth-child(even) .bus-pin .led {
+  background: var(--led-cyan);
+  box-shadow: 0 0 8px var(--led-cyan-glow);
+}
+
+.bus-body {
+  min-width: 0;
+}
+
+.bus-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.bus-row:hover .bus-title {
+  color: var(--gold-bright);
+}
+
+.bus-excerpt {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.bus-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pin-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 8px;
+  border: 1px solid var(--pcb-border-dim);
+  background: var(--pcb-surface);
+  color: var(--ink-muted);
+  border-radius: 2px;
+}
+
+.pin-tag:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+.bus-meta {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  padding-top: 4px;
+}
+
+.bus-meta .read-time {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-dim);
+}
+
+.bus-thumb {
+  display: block;
+  width: 120px;
+  height: 80px;
+  border: 1px solid var(--pcb-border-dim);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 8px;
+  margin-left: auto;
+}
+
+.bus-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Pagination */
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.pager a {
+  padding: 8px 14px;
+  border: 1px solid var(--pcb-border);
+  background: var(--pcb-surface);
+  border-radius: var(--radius-sm);
+}
+
+.pager a:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+/* =====================================================================
+   POST.HTML — DATASHEET READER + VERTICAL BUS / LINE-NUMBER SCROLL GAUGE
+   ===================================================================== */
+.bus-gauge {
+  position: fixed;
+  left: max(14px, calc(50% - 432px));
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: min(56vh, 380px);
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.bus-gauge-line {
+  position: relative;
+  width: 2px;
+  flex: 1;
+  background: var(--pcb-border-dim);
+}
+
+.bus-gauge-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, var(--led-cyan), var(--gold), var(--led-amber));
+  box-shadow: 0 0 8px var(--led-amber-glow);
+}
+
+.bus-gauge-head {
+  position: absolute;
+  left: 50%;
+  top: 0%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--led-amber);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px var(--led-amber-glow);
+}
+
+.bus-gauge-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+
+.post-feature {
+  margin: 0 0 28px;
+  border: 1px solid var(--pcb-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--code-bg);
+}
+
+.post-feature img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+}
+
+.prose {
+  font-size: 16px;
+  line-height: 1.88;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.prose h1, .prose h2, .prose h3, .prose h4 {
+  color: var(--ink);
+  line-height: 1.38;
+  margin: 1.9em 0 0.7em;
+  font-weight: 600;
+}
+
+.prose h2 {
+  font-size: 1.38rem;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--pcb-border);
+}
+
+.prose h2::before {
+  content: "// ";
+  font-family: var(--font-mono);
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.prose h3 {
+  font-size: 1.15rem;
+  color: var(--gold-bright);
+}
+
+.prose p {
+  margin: 0 0 1.25em;
+}
+
+.prose a {
+  color: var(--led-cyan);
+  border-bottom: 1px dashed rgba(54, 214, 231, 0.45);
+}
+
+.prose a:hover {
+  color: var(--gold-bright);
+  border-bottom-color: var(--gold);
+}
+
+.prose blockquote {
+  margin: 1.5em 0;
+  padding: 14px 18px;
+  background: var(--pcb-surface);
+  border-left: 3px solid var(--gold);
+  color: var(--ink-secondary);
+  font-size: 0.96em;
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 2px 6px;
+  background: var(--code-bg);
+  border: 1px solid var(--pcb-border-dim);
+  border-radius: 2px;
+  color: var(--gold-bright);
+}
+
+.prose pre {
+  margin: 1.6em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  border: 1px solid var(--pcb-border);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.62;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+}
+
+.prose pre code {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--ink);
+}
+
+.prose ul, .prose ol {
+  margin: 0 0 1.3em;
+  padding-left: 1.4em;
+}
+
+.prose li {
+  margin-bottom: 0.45em;
+}
+
+.prose img {
+  margin: 1.6em auto;
+  border: 1px solid var(--pcb-border-dim);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 14px;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border: 1px solid var(--pcb-border-dim);
+  text-align: left;
+}
+
+.prose th {
+  background: var(--pcb-surface);
+  font-family: var(--font-mono);
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.post-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid var(--pcb-border);
+}
+
+.post-nav-card {
+  padding: 14px 16px;
+  background: var(--pcb-surface);
+  border: 1px solid var(--pcb-border-dim);
+  border-radius: var(--radius-sm);
+}
+
+.post-nav-card:hover {
+  border-color: var(--gold);
+}
+
+.post-nav-card .lbl {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.post-nav-card .ttl {
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.post-nav-card.is-next {
+  text-align: right;
+}
+
+/* =====================================================================
+   ARCHIVES.HTML — FIRMWARE / REVISION CHANGELOG
+   ===================================================================== */
+.rev-group {
+  margin-bottom: 30px;
+}
+
+.rev-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--pcb-border);
+}
+
+.rev-badge {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #0b120f;
+  background: var(--gold);
+  padding: 3px 10px;
+  border-radius: 2px;
+}
+
+.rev-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.rev-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.rev-item {
+  display: grid;
+  grid-template-columns: 98px 18px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px;
+  border-bottom: 1px dashed var(--pcb-border-dim);
+}
+
+.rev-item:hover {
+  background: var(--pcb-surface-raised);
+}
+
+.rev-date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.rev-node {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: var(--pcb-bg);
+}
+
+.rev-item:hover .rev-node {
+  background: var(--led-amber);
+  border-color: var(--led-amber);
+}
+
+.rev-title {
+  font-size: 15px;
+  color: var(--ink);
+}
+
+/* =====================================================================
+   MEMOS.HTML — BREADBOARD JUMPER-PIN LOGBOOK
+   ===================================================================== */
+.memo-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.memo-block {
+  background: var(--pcb-surface);
+  border: 1px solid var(--pcb-border-dim);
+  border-left: 3px solid var(--led-cyan);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+}
+
+.memo-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--gold);
+}
+
+.memo-body {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.memo-body p:last-child {
+  margin-bottom: 0;
+}
+
+.memo-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+/* =====================================================================
+   TAGS.HTML — COLOR-CODED RESISTOR BAND INDEX
+   ===================================================================== */
+.resistor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 14px;
+}
+
+.resistor-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--pcb-surface);
+  border: 1px solid var(--pcb-border-dim);
+  border-radius: var(--radius-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.resistor-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: linear-gradient(180deg, #b85d19 0% 25%, #d4a84f 25% 50%, #36d6e7 50% 75%, #38d399 75% 100%);
+}
+
+.resistor-card:nth-child(3n+2)::before {
+  background: linear-gradient(180deg, #36d6e7 0% 33%, #ffb340 33% 66%, #d4a84f 66% 100%);
+}
+
+.resistor-card:nth-child(3n)::before {
+  background: linear-gradient(180deg, #38d399 0% 33%, #c88246 33% 66%, #b85d19 66% 100%);
+}
+
+.resistor-card:hover {
+  border-color: var(--gold);
+  background: var(--pcb-surface-raised);
+}
+
+.resistor-name {
+  padding-left: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.resistor-val {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--gold);
+}
+
+/* =====================================================================
+   CATEGORIES.HTML — DIP SWITCH ARRAY MATRIX
+   ===================================================================== */
+.dip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.dip-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px;
+  background: var(--pcb-surface);
+  border: 1px solid var(--pcb-border);
+  border-radius: var(--radius-sm);
+}
+
+.dip-card:hover {
+  border-color: var(--gold-bright);
+  background: var(--pcb-surface-raised);
+}
+
+.dip-toggle {
+  width: 24px;
+  height: 36px;
+  border: 1px solid var(--pcb-border);
+  background: var(--code-bg);
+  border-radius: 2px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.dip-toggle::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 4px;
+  height: 12px;
+  background: var(--gold);
+  border-radius: 1px;
+}
+
+.dip-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.dip-title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dip-desc {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+/* =====================================================================
+   LINKS.HTML — EDGE GOLD-FINGER CONNECTOR PINOUT
+   ===================================================================== */
+.finger-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.finger-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  background: var(--pcb-surface);
+  border: 1px solid var(--pcb-border-dim);
+  border-bottom: 4px solid var(--gold);
+  border-radius: var(--radius-sm);
+}
+
+.finger-card:hover {
+  border-color: var(--gold-bright);
+  background: var(--pcb-surface-raised);
+}
+
+.finger-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 2px;
+  border: 1px solid var(--pcb-border);
+  background: var(--code-bg);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--gold);
+}
+
+.finger-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.finger-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.finger-name {
+  margin: 0 0 3px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.finger-url {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--led-cyan);
+  margin-bottom: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.finger-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+/* =====================================================================
+   PAGES/ABOUT.HTML — SILKSCREEN BOARD-INFO PLATE
+   ===================================================================== */
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 28px;
+  font-size: 14px;
+}
+
+.spec-table th,
+.spec-table td {
+  padding: 10px 14px;
+  border: 1px solid var(--pcb-border-dim);
+  text-align: left;
+}
+
+.spec-table th {
+  width: 150px;
+  background: var(--pcb-surface);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.pinout-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.pinout-cell {
+  padding: 12px 14px;
+  background: var(--pcb-surface);
+  border: 1px solid var(--pcb-border-dim);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pinout-cell:hover {
+  border-color: var(--gold);
+}
+
+.pinout-cell code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--led-amber);
+}
+
+.pinout-cell span {
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+/* =====================================================================
+   404.HTML — NO SIGNAL · 404 OSCILLOSCOPE SCREEN
+   ===================================================================== */
+.nosignal-screen {
+  padding: 40px 28px;
+  text-align: center;
+  background: var(--code-bg);
+  border: 1px solid var(--pcb-border);
+  border-radius: var(--radius-sm);
+}
+
+.nosignal-code {
+  font-family: var(--font-mono);
+  font-size: clamp(44px, 9vw, 84px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--led-amber);
+  line-height: 1.05;
+  margin: 0 0 10px;
+  text-shadow: 0 0 24px var(--led-amber-glow);
+}
+
+.nosignal-wave {
+  width: min(100%, 460px);
+  height: 76px;
+  margin: 18px auto 22px;
+  display: block;
+}
+
+.pcb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border: 1px solid var(--gold);
+  background: var(--pcb-surface);
+  color: var(--gold-bright);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  border-radius: var(--radius-sm);
+}
+
+.pcb-btn:hover {
+  background: var(--gold);
+  color: #0a110e;
+}
+
+.empty-state {
+  padding: 36px 20px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-muted);
+  border: 1px dashed var(--pcb-border-dim);
+  border-radius: var(--radius-sm);
+}
+
+/* Responsive */
+@media (max-width: 1020px) {
+  .bus-gauge { display: none; }
+}
+
+@media (max-width: 768px) {
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Index.html mobile touch target >= 44x44px (LED visual dot remains crisp & discreet) */
+  .led-trigger {
+    right: 16px;
+    bottom: 18px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .led-trigger::before {
+    width: 11px;
+    height: 11px;
+  }
+
+  #node-tooltip {
+    max-width: calc(100vw - 32px);
+    padding: 7px 12px;
+  }
+
+  /* Mobile static fallback board */
+  .fallback-board {
+    grid-template-columns: repeat(2, 1fr);
+    aspect-ratio: auto;
+    padding: 18px;
+    gap: 10px;
+  }
+
+  /* Discreet corner chrome with >= 44x44px touch targets */
+  .corner-brand {
+    top: 12px;
+    left: 10px;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+
+  .corner-tools {
+    top: 12px;
+    right: 10px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  /* Schematic Blueprint Overlay — one-hand friendly on portrait mobile */
+  .schematic-overlay {
+    align-items: flex-end;
+    padding: 12px;
+  }
+
+  .schematic-sheet {
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 18px 16px 22px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .schematic-head {
+    position: sticky;
+    top: 0;
+    background: var(--pcb-bg);
+    z-index: 2;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+
+  .schematic-title {
+    font-size: 14px;
+  }
+
+  .schematic-close {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .schematic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .schematic-node {
+    min-height: 64px;
+    padding: 10px 12px;
+    justify-content: center;
+  }
+
+  .schematic-node .name {
+    font-size: 14px;
+  }
+
+  .schematic-posts {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .schematic-post-link {
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  /* Search overlay mobile */
+  .search-overlay {
+    padding: 72px 12px 16px;
+  }
+
+  .search-input-row input {
+    font-size: 16px;
+  }
+
+  .search-item {
+    min-height: 44px;
+  }
+
+  /* Inner pages container & card */
+  .pcb-shell,
+  .pcb-shell--narrow {
+    width: calc(100% - 20px);
+    padding: 72px 0 40px;
+  }
+
+  .pcb-board {
+    padding: 22px 16px 28px;
+    overflow: hidden;
+  }
+
+  .sheet-header {
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+  }
+
+  .sheet-title {
+    font-size: 24px;
+    line-height: 1.3;
+  }
+
+  .sheet-desc {
+    font-size: 14.5px;
+  }
+
+  .sheet-stats {
+    gap: 8px 14px;
+    font-size: 11.5px;
+  }
+
+  /* Readable prose >= 15px and overflow-safe code/tables */
+  .prose {
+    font-size: 15.5px;
+    line-height: 1.82;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .prose pre {
+    max-width: 100%;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    overflow-x: auto;
+  }
+
+  .prose table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .prose img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* List & grid stacking */
+  .bus-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 16px 6px;
+  }
+
+  .bus-pin {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding-top: 0;
+  }
+
+  .bus-title {
+    font-size: 17px;
+  }
+
+  .bus-meta {
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 2px;
+  }
+
+  .bus-meta .read-time {
+    display: inline;
+    margin-top: 0;
+  }
+
+  .bus-thumb {
+    margin: 6px 0 0;
+    width: 100%;
+    max-width: 100%;
+    height: 160px;
+  }
+
+  .post-nav {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .post-nav-card {
+    min-height: 52px;
+  }
+
+  .post-nav-card.is-next {
+    text-align: left;
+  }
+
+  .rev-item {
+    grid-template-columns: 78px 12px 1fr;
+    gap: 8px;
+    padding: 10px 4px;
+  }
+
+  .rev-title {
+    font-size: 14.5px;
+  }
+
+  .resistor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .resistor-card {
+    min-height: 48px;
+    padding: 12px 12px;
+  }
+
+  .dip-grid,
+  .finger-grid,
+  .pinout-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .spec-table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .spec-table th {
+    width: 112px;
+    font-size: 11px;
+    padding: 8px 10px;
+  }
+
+  .spec-table td {
+    font-size: 13.5px;
+    padding: 8px 10px;
+  }
+
+  .pager a,
+  .pcb-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .nosignal-screen {
+    padding: 28px 16px;
+  }
+}
+
+@media (max-width: 440px) {
+  .schematic-grid {
+    grid-template-columns: 1fr;
+  }
+}

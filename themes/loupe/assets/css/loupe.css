@@ -1,0 +1,1232 @@
+/* ==========================================================================
+   Loupe · 戒台 — Charcoal Velvet / Diamond Parcel / Gold Bezel Design System
+   Author: 陈知予 (Chloe) — https://chloe-card.vercel.app/
+   Zero external CDN dependencies.
+   ========================================================================== */
+
+:root,
+:root[data-theme="dark"] {
+  --bg: #111317;
+  --bg-elev: #191c22;
+  --bg-slot: #14161b;
+  --bg-paper: #1e2128;
+  --ink: #ece7dc;
+  --ink-muted: #b3aa99;
+  --ink-faint: #7d7567;
+  --line: rgba(208, 178, 118, 0.20);
+  --line-soft: rgba(235, 224, 198, 0.10);
+  --gold: #d4b270;
+  --gold-bright: #ebd096;
+  --gold-dim: #9a7c44;
+  --rose: #d99b8c;
+  --sapphire: #5e98f2;
+  --emerald: #34d18e;
+  --morganite: #f0b3bd;
+  --citrine: #f2b43b;
+  --parcel-bg: #20232b;
+  --shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+  --radius: 6px;
+}
+
+:root[data-theme="light"] {
+  --bg: #f6f2ea;
+  --bg-elev: #ffffff;
+  --bg-slot: #efe9dc;
+  --bg-paper: #fdfbf7;
+  --ink: #1f1c17;
+  --ink-muted: #5a5245;
+  --ink-faint: #8c8272;
+  --line: rgba(140, 108, 52, 0.24);
+  --line-soft: rgba(50, 40, 26, 0.10);
+  --gold: #8c6a2e;
+  --gold-bright: #6e521f;
+  --gold-dim: #b49253;
+  --rose: #a86457;
+  --sapphire: #2254ad;
+  --emerald: #0e784c;
+  --morganite: #b05c6c;
+  --citrine: #a8620c;
+  --parcel-bg: #fffdf9;
+  --shadow: 0 14px 36px rgba(42, 32, 18, 0.08);
+  --radius: 6px;
+}
+
+:root[data-accent="rose"] {
+  --gold: #d89b8a;
+  --gold-bright: #f0c0b2;
+}
+:root[data-theme="light"][data-accent="rose"] {
+  --gold: #a65e4d;
+  --gold-bright: #8a4839;
+}
+:root[data-accent="platinum"] {
+  --gold: #b8c2d1;
+  --gold-bright: #dce3ee;
+}
+:root[data-theme="light"][data-accent="platinum"] {
+  --gold: #536073;
+  --gold-bright: #3c4757;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.82;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--gold-bright);
+  text-decoration: none;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+a:hover {
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   HOME — ZERO SKELETON (100vw × 100vh Canvas + Tiny Gold Bezel Dot)
+   ========================================================================== */
+
+body.loupe-home-body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0e0f12;
+  position: relative;
+}
+
+#loupe-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  touch-action: manipulation;
+}
+
+.loupe-tooltip {
+  position: fixed;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(16, 18, 23, 0.90);
+  border: 1px solid rgba(212, 178, 112, 0.48);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  max-width: 260px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.loupe-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.loupe-tooltip-title {
+  display: block;
+  font-family: "Noto Serif CJK SC", "Songti SC", serif;
+  font-size: 13px;
+  color: #f3ede0;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.loupe-tooltip-meta {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: #d4b270;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+/* Single tiny matte gold bezel dot at bottom-right corner */
+.loupe-bezel-dot {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.loupe-bezel-dot::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #f0d79c 0%, #c49f59 55%, #7e612d 100%);
+  box-shadow: 0 0 0 2px rgba(212, 178, 112, 0.25), 0 4px 12px rgba(0, 0, 0, 0.65);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.loupe-bezel-dot:hover::before,
+.loupe-bezel-dot:focus-visible::before {
+  transform: scale(1.22);
+  box-shadow: 0 0 0 4px rgba(212, 178, 112, 0.36), 0 0 18px rgba(235, 208, 150, 0.45);
+}
+
+/* Hidden-by-default Chinese grading-sheet blueprint overlay */
+.loupe-blueprint {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 12, 16, 0.80);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+.loupe-blueprint.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.loupe-blueprint-sheet {
+  width: 100%;
+  max-width: 720px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #14171d;
+  border: 1px solid rgba(212, 178, 112, 0.42);
+  border-radius: 8px;
+  padding: 28px 30px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.62);
+  position: relative;
+}
+.loupe-blueprint-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(212, 178, 112, 0.14);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.loupe-blueprint-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(212, 178, 112, 0.22);
+}
+.loupe-blueprint-title {
+  margin: 0;
+  font-family: "Noto Serif CJK SC", "Songti SC", serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #f3ede0;
+  letter-spacing: 0.04em;
+}
+.loupe-blueprint-sub {
+  margin: 4px 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: #d4b270;
+}
+.loupe-blueprint-close {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 178, 112, 0.34);
+  background: transparent;
+  color: #e8dec8;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.loupe-blueprint-close:hover {
+  border-color: #ebd096;
+  color: #ebd096;
+}
+.loupe-blueprint-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+  margin-top: 18px;
+}
+.loupe-blueprint-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  min-height: 48px;
+  border: 1px solid rgba(212, 178, 112, 0.16);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.02);
+  color: #efe9dc;
+  font-size: 15px;
+}
+.loupe-blueprint-link:hover {
+  border-color: rgba(212, 178, 112, 0.56);
+  background: rgba(212, 178, 112, 0.07);
+  color: #ffffff;
+}
+.loupe-blueprint-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: #c9a86c;
+}
+.loupe-blueprint-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(212, 178, 112, 0.16);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: #a89f8f;
+}
+
+/* ==========================================================================
+   INNER PAGES — Discreet Corner Chrome Only
+   ========================================================================== */
+
+body.loupe-inner-body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 85% 55% at 50% 0%, rgba(212, 178, 112, 0.06), transparent 60%);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.loupe-chrome {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.loupe-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-family: "Noto Serif CJK SC", "Songti SC", serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  min-height: 44px;
+}
+.loupe-brand-gem {
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold-dim));
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  flex-shrink: 0;
+}
+.loupe-chrome-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 14px;
+}
+.loupe-chrome-nav a {
+  color: var(--ink-muted);
+  padding: 6px 2px;
+  border-bottom: 1px solid transparent;
+}
+.loupe-chrome-nav a:hover,
+.loupe-chrome-nav a.is-active {
+  color: var(--gold-bright);
+  border-bottom-color: var(--gold);
+}
+.loupe-chrome-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.loupe-icon-btn {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line-soft);
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+.loupe-icon-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  background: rgba(212, 178, 112, 0.08);
+}
+.loupe-icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+:root[data-theme="dark"] .loupe-icon-sun { display: block; }
+:root[data-theme="dark"] .loupe-icon-moon { display: none; }
+:root[data-theme="light"] .loupe-icon-sun { display: none; }
+:root[data-theme="light"] .loupe-icon-moon { display: block; }
+.loupe-menu-btn { display: none; }
+
+/* Mobile drawer */
+.loupe-mobile-drawer {
+  display: none;
+  width: 100%;
+  padding: 8px 20px 18px;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-elev);
+}
+.loupe-mobile-drawer.is-open {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.loupe-mobile-drawer a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 4px;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+/* Search modal */
+.loupe-search-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(10, 12, 16, 0.72);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 18px 24px;
+}
+.loupe-search-modal.is-open {
+  display: flex;
+}
+.loupe-search-panel {
+  width: 100%;
+  max-width: 560px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.loupe-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.loupe-search-bar input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 16px;
+  outline: none;
+  font-family: inherit;
+}
+.loupe-search-results {
+  max-height: 50vh;
+  overflow-y: auto;
+  padding: 8px 10px;
+}
+.loupe-search-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  color: var(--ink);
+  min-height: 44px;
+}
+.loupe-search-item:hover {
+  background: rgba(212, 178, 112, 0.08);
+  color: var(--gold-bright);
+}
+.loupe-search-item small {
+  color: var(--ink-faint);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  flex-shrink: 0;
+}
+
+/* Main container */
+.loupe-main {
+  flex: 1;
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 20px 24px 68px;
+}
+.loupe-page-head {
+  padding-bottom: 22px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--line);
+}
+.loupe-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 8px;
+}
+.loupe-page-title {
+  margin: 0;
+  font-family: "Noto Serif CJK SC", "Songti SC", serif;
+  font-size: clamp(26px, 3.6vw, 36px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.loupe-page-desc {
+  margin: 10px 0 0;
+  color: var(--ink-muted);
+  font-size: 15.5px;
+}
+
+/* Parcel ledger rows (blog.html / tag.html / category.html) */
+.loupe-parcel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.loupe-parcel-row {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 20px;
+  align-items: start;
+  padding: 22px 24px;
+  background: var(--parcel-bg);
+  border: 1px solid var(--line-soft);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.loupe-parcel-row:hover {
+  border-color: var(--line);
+  border-left-color: var(--gold-bright);
+  transform: translateY(-2px);
+}
+.loupe-lot-stamp {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--gold);
+  line-height: 1.6;
+}
+.loupe-gem-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  margin-right: 6px;
+  background: var(--sapphire);
+}
+.loupe-gem-dot.gem-1 { background: var(--emerald); }
+.loupe-gem-dot.gem-2 { background: var(--morganite); }
+.loupe-gem-dot.gem-3 { background: var(--citrine); }
+.loupe-parcel-title {
+  margin: 0;
+  font-family: "Noto Serif CJK SC", "Songti SC", serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.loupe-parcel-title a {
+  color: var(--ink);
+}
+.loupe-parcel-title a:hover {
+  color: var(--gold-bright);
+}
+.loupe-parcel-excerpt {
+  margin: 8px 0 0;
+  color: var(--ink-muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+.loupe-parcel-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+/* Mineral badges */
+.loupe-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  min-height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--ink);
+  font-size: 13.5px;
+}
+.loupe-badge:hover {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+.loupe-badge-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Article reading sheet + vertical millimeter/carat gauge scroll ruler */
+.loupe-post-wrap {
+  position: relative;
+}
+.loupe-article-card {
+  background: var(--bg-paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 36px 40px;
+  box-shadow: var(--shadow);
+}
+.loupe-article-header {
+  padding-bottom: 24px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.loupe-article-title {
+  margin: 0;
+  font-family: "Noto Serif CJK SC", "Songti SC", serif;
+  font-size: clamp(25px, 3.4vw, 34px);
+  font-weight: 600;
+  line-height: 1.38;
+}
+.loupe-article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  color: var(--ink-faint);
+}
+.loupe-prose {
+  font-size: 16.5px;
+  line-height: 1.92;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.loupe-prose h2,
+.loupe-prose h3 {
+  font-family: "Noto Serif CJK SC", "Songti SC", serif;
+  margin: 1.8em 0 0.7em;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.loupe-prose p {
+  margin: 0 0 1.25em;
+}
+.loupe-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  border: 1px solid var(--line-soft);
+}
+.loupe-prose blockquote {
+  margin: 1.5em 0;
+  padding: 12px 18px;
+  border-left: 3px solid var(--gold);
+  background: rgba(212, 178, 112, 0.06);
+  color: var(--ink-muted);
+}
+.loupe-prose pre {
+  padding: 16px 18px;
+  border-radius: 5px;
+  background: var(--bg-slot);
+  border: 1px solid var(--line-soft);
+  overflow-x: auto;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.loupe-prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  color: var(--gold-bright);
+}
+.loupe-prose pre code {
+  color: var(--ink);
+}
+.loupe-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  display: block;
+  overflow-x: auto;
+}
+.loupe-prose th,
+.loupe-prose td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line-soft);
+  text-align: left;
+  font-size: 14.5px;
+}
+
+/* Vertical millimeter/carat gauge scroll ruler on desktop */
+.loupe-gauge {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 220px;
+  width: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 30;
+  pointer-events: none;
+}
+.loupe-gauge-track {
+  position: relative;
+  width: 2px;
+  height: 100%;
+  background: var(--line);
+}
+.loupe-gauge-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: var(--gold-bright);
+}
+.loupe-gauge-marker {
+  position: absolute;
+  left: 50%;
+  top: 0%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  border: 2px solid var(--bg);
+}
+.loupe-gauge-readout {
+  margin-top: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+/* Post prev/next nav */
+.loupe-post-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 26px;
+}
+.loupe-post-nav a {
+  display: block;
+  padding: 14px 18px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  color: var(--ink);
+}
+.loupe-post-nav a:hover {
+  border-color: var(--gold);
+}
+.loupe-post-nav small {
+  display: block;
+  font-size: 12px;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+/* Archives numbered velvet drawers */
+.loupe-drawer-group {
+  margin-bottom: 28px;
+  padding: 20px 24px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.loupe-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.loupe-drawer-year {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+.loupe-drawer-pull {
+  width: 34px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--gold-dim), var(--gold-bright), var(--gold-dim));
+}
+.loupe-drawer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.loupe-drawer-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line-soft);
+}
+.loupe-drawer-list li:last-child {
+  border-bottom: none;
+}
+.loupe-drawer-list time {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  color: var(--ink-faint);
+  flex-shrink: 0;
+}
+
+/* Memos bench slips */
+.loupe-memo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.loupe-memo-slip {
+  padding: 20px 22px;
+  background: var(--parcel-bg);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.loupe-memo-slip time {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.loupe-memo-body {
+  font-size: 15.5px;
+  line-height: 1.78;
+  color: var(--ink);
+}
+.loupe-memo-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Partner atelier hallmark cards (links.html) */
+.loupe-hallmark-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.loupe-hallmark-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 22px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+.loupe-hallmark-card:hover {
+  border-color: var(--gold-bright);
+  transform: translateY(-2px);
+}
+.loupe-hallmark-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--gold);
+  background: var(--bg-slot);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 13px;
+  color: var(--gold-bright);
+}
+.loupe-hallmark-card h3 {
+  margin: 0;
+  font-family: "Noto Serif CJK SC", "Songti SC", serif;
+  font-size: 17px;
+  color: var(--ink);
+}
+.loupe-hallmark-card p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+  line-height: 1.58;
+}
+
+/* About brushed-gold bench plaque */
+.loupe-plaque {
+  padding: 36px 38px;
+  background: var(--bg-paper);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.loupe-plaque::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.loupe-plaque-stamp {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--gold-bright);
+  margin-bottom: 14px;
+}
+
+/* Categories tray cards */
+.loupe-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.loupe-cat-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 22px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  min-height: 68px;
+}
+.loupe-cat-card:hover {
+  border-color: var(--gold-bright);
+}
+.loupe-cat-count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  color: var(--gold);
+}
+
+/* Pagination */
+.loupe-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-soft);
+}
+.loupe-pagination a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--ink);
+  font-size: 14.5px;
+}
+.loupe-pagination a:hover {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+/* Empty state & 404 */
+.loupe-empty-box {
+  padding: 48px 28px;
+  text-align: center;
+  background: var(--bg-elev);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+}
+.loupe-404-ring {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 0 8px rgba(212, 178, 112, 0.08), inset 0 0 24px rgba(0, 0, 0, 0.28);
+  position: relative;
+}
+.loupe-404-ring::after {
+  content: "404";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+/* Footer (inner pages only) */
+.loupe-footer {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+.loupe-footer-mark {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--gold);
+}
+
+/* ==========================================================================
+   COMMENT SECTION — Waline v3 / Twikoo / Giscus (Light & Dark Modes)
+   ========================================================================== */
+
+.loupe-comments {
+  margin-top: 38px;
+  padding: 28px 30px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.loupe-comments-title {
+  margin: 0 0 18px;
+  font-family: "Noto Serif CJK SC", "Songti SC", serif;
+  font-size: 18px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.loupe-comments-title::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: var(--gold);
+}
+.loupe-comment-hint {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-muted);
+}
+
+/* Waline v3 overrides */
+:root[data-theme="dark"] .loupe-comments {
+  --waline-theme-color: #d4b270;
+  --waline-active-color: #ebd096;
+  --waline-color: #ece7dc;
+  --waline-bg-color: #14161b;
+  --waline-bg-color-light: #1e2128;
+  --waline-bg-color-hover: #262a33;
+  --waline-border-color: rgba(212, 178, 112, 0.24);
+  --waline-disable-bg-color: #1a1c21;
+  --waline-disable-color: #7d7567;
+  --waline-info-bg-color: #191c22;
+  --waline-info-color: #b3aa99;
+}
+:root[data-theme="light"] .loupe-comments {
+  --waline-theme-color: #8c6a2e;
+  --waline-active-color: #6e521f;
+  --waline-color: #1f1c17;
+  --waline-bg-color: #fdfbf7;
+  --waline-bg-color-light: #f3eee4;
+  --waline-bg-color-hover: #ebe4d7;
+  --waline-border-color: rgba(140, 108, 52, 0.26);
+  --waline-disable-bg-color: #f3eee4;
+  --waline-disable-color: #8c8272;
+  --waline-info-bg-color: #f6f2ea;
+  --waline-info-color: #5a5245;
+}
+.loupe-comments .wl-panel {
+  background: var(--waline-bg-color) !important;
+  border: 1px solid var(--waline-border-color) !important;
+  border-radius: 6px !important;
+}
+.loupe-comments .wl-header {
+  border-bottom: 1px solid var(--waline-border-color) !important;
+}
+.loupe-comments .wl-header input,
+.loupe-comments .wl-editor {
+  background: transparent !important;
+  color: var(--waline-color) !important;
+  font-size: 15px !important;
+}
+.loupe-comments .wl-btn.primary {
+  background: var(--gold) !important;
+  border-color: var(--gold) !important;
+  color: #14120e !important;
+  font-weight: 600 !important;
+  border-radius: 4px !important;
+  min-height: 38px !important;
+  padding: 0 18px !important;
+}
+:root[data-theme="light"] .loupe-comments .wl-btn.primary {
+  color: #fffdf9 !important;
+}
+.loupe-comments .wl-card {
+  border-bottom: 1px solid var(--waline-border-color) !important;
+  padding: 16px 0 !important;
+}
+.loupe-comments .wl-nick {
+  color: var(--gold-bright) !important;
+  font-weight: 600 !important;
+}
+.loupe-comments .wl-time {
+  color: var(--ink-faint) !important;
+  font-size: 12px !important;
+}
+.loupe-comments .wl-content {
+  color: var(--ink) !important;
+  font-size: 15px !important;
+  line-height: 1.75 !important;
+}
+.loupe-comments .wl-quote {
+  border-left: 2px solid var(--gold) !important;
+  padding-left: 14px !important;
+  margin-left: 6px !important;
+}
+
+/* Twikoo overrides */
+.loupe-comments #twikoo .tk-input,
+.loupe-comments #twikoo .el-textarea__inner,
+.loupe-comments #twikoo .el-input__inner {
+  background: var(--bg-slot) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+.loupe-comments #twikoo .tk-submit {
+  background: var(--gold) !important;
+  color: #14120e !important;
+  border: none !important;
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVENESS (@media max-width: 768px / 390×844 QA)
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .loupe-gauge {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  html, body {
+    font-size: 15.5px;
+  }
+  .loupe-chrome {
+    padding: 14px 16px;
+  }
+  .loupe-chrome-nav {
+    display: none;
+  }
+  .loupe-menu-btn {
+    display: inline-flex;
+  }
+  .loupe-icon-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+  }
+  .loupe-main {
+    padding: 16px 16px 52px;
+  }
+  .loupe-article-card,
+  .loupe-plaque,
+  .loupe-comments {
+    padding: 22px 18px;
+  }
+  .loupe-parcel-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 18px;
+  }
+  .loupe-memo-grid,
+  .loupe-hallmark-grid,
+  .loupe-cat-grid,
+  .loupe-post-nav,
+  .loupe-blueprint-grid {
+    grid-template-columns: 1fr;
+  }
+  .loupe-blueprint-sheet {
+    padding: 22px 18px;
+  }
+  .loupe-drawer-group {
+    padding: 18px 16px;
+  }
+  .loupe-drawer-list li {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .loupe-footer {
+    padding: 20px 16px 32px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

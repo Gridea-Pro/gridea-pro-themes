@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{{ config.siteName|default:"知予札记" }}</title>
+  <meta name="description" content="{{ config.siteDescription|default:"酒窖品鉴台 · 酿造、精酿与发酵手记" }}">
+  <link rel="stylesheet" href="/css/cellar.css">
+</head>
+<body class="is-vault-home">
+  <canvas id="cellar-canvas" aria-hidden="true"></canvas>
+  <div id="cellar-hit-layer" aria-label="酒窖实物导航"></div>
+  <div id="cellar-pill" role="tooltip" aria-live="polite"></div>
+
+  <button type="button" class="vault-wax-dot" data-blueprint-open aria-label="打开酒窖平面蓝图" title="酒窖平面蓝图"></button>
+
+  {% include "partials/blueprint.html" %}
+
+  <script id="cellar-data" type="application/json">
+  {
+    "vaultCode": "{{ theme_config.vaultCode|default:"VAULT · 26"|escapejs }}",
+    "humidity": "{{ theme_config.cellarHumidity|default:"68% RH · 13°C"|escapejs }}",
+    "years": [{% for yr in site.archives %}"{{ yr.Year|escapejs }}"{% if not forloop.Last %},{% endif %}{% endfor %}],
+    "posts": [{% for p in site.posts|slice:":6" %}{"title":"{{ p.title|escapejs }}","link":"{{ p.link|escapejs }}","dateFormat":"{{ p.dateFormat|escapejs }}","categories":[{% for c in p.categories %}{"name":"{{ c.name|escapejs }}"}{% if not forloop.Last %},{% endif %}{% endfor %}]}{% if not forloop.Last %},{% endif %}{% endfor %}]
+  }
+  </script>
+  <script src="/js/cellar-vault.js"></script>
+  <script src="/js/cellar-ui.js"></script>
+</body>
+</html>

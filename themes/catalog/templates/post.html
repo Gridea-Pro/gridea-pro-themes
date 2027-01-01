@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{% if site.customConfig.defaultAppearance == 'dark' %}dark{% else %}light{% endif %}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ post.title }} · {% if theme_config.siteName %}{{ theme_config.siteName }}{% elif config.siteName %}{{ config.siteName }}{% else %}知予札记{% endif %}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="catalog-inner-page">
+  {% include "partials/header.html" %}
+
+  {% if site.customConfig.showReadingRuler != false %}
+  <aside id="folio-ruler" class="folio-ruler" aria-hidden="true">
+    <span class="folio-ruler-call">{{ site.customConfig.callNumberPrefix|default:"Z 695" }}</span>
+    <div class="folio-ruler-track">
+      <div id="folio-ruler-fill" class="folio-ruler-fill"></div>
+    </div>
+    <span id="folio-ruler-pct" class="folio-ruler-pct">0%</span>
+  </aside>
+  {% endif %}
+
+  <main class="folio-shell">
+    <article class="folio-card">
+      <header class="folio-header">
+        <span class="folio-kicker">{{ site.customConfig.callNumberPrefix|default:"Z 695" }} · FOLIO ENTRY</span>
+        <h1 class="folio-title">{{ post.title }}</h1>
+        <div class="folio-meta">
+          <time>{{ post.dateFormat }}</time>
+          {% if post.stats %}
+          <span>{{ post.stats.text }}</span>
+          {% else %}
+          <span>约 {{ post.content|reading_time }}</span>
+          {% endif %}
+          {% if post.tags %}
+            {% for tag in post.tags|slice:":3" %}
+            <a href="{{ tag.link }}" style="color: var(--crimson); text-decoration: none;">#{{ tag.name }}</a>
+            {% endfor %}
+          {% endif %}
+          <span class="stamp-seal">{{ site.customConfig.stampText|default:"阅讫存档" }}</span>
+        </div>
+      </header>
+
+      {% if post.feature %}
+      <figure class="folio-cover">
+        <img src="{{ post.feature }}" alt="{{ post.title }}">
+      </figure>
+      {% endif %}
+
+      <div class="folio-prose">
+        {{ post.content|safe }}
+      </div>
+
+      {% if post.prevPost or post.nextPost %}
+      <nav class="post-nav" aria-label="相邻索引卡">
+        {% if post.prevPost %}
+        <a href="{{ post.prevPost.link }}">
+          <small>← 上一张卡片</small>
+          <span>{{ post.prevPost.title }}</span>
+        </a>
+        {% else %}
+        <div></div>
+        {% endif %}
+        {% if post.nextPost %}
+        <a href="{{ post.nextPost.link }}">
+          <small>下一张卡片 →</small>
+          <span>{{ post.nextPost.title }}</span>
+        </a>
+        {% endif %}
+      </nav>
+      {% endif %}
+
+      {% include "partials/comment.html" %}
+    </article>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+  <script src="/js/catalog-ui.js" defer></script>
+</body>
+</html>

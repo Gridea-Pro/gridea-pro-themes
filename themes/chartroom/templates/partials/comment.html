@@ -1,0 +1,100 @@
+<section class="chart-comments" id="comments" aria-label="航志留言">
+  <div class="chart-comments__head">
+    <h2 class="chart-comments__title">航志留言与港簿登记</h2>
+    <span class="chart-comments__code">LOG · REMARKS</span>
+  </div>
+
+  {% if site.commentSetting %}
+    {% if site.commentSetting.showComment != false %}
+      {% if site.commentSetting.commentPlatform|lower == "waline" %}
+        {% if site.site.commentSetting.serverURLs %}
+          <div id="waline"></div>
+          <script type="module">
+            import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+            var serverURL = "{{ site.commentSetting.serverURLs|escapejs }}";
+            var isNight = document.documentElement.getAttribute("data-watch") === "night";
+            var instance = init({
+              el: "#waline",
+              serverURL: serverURL,
+              dark: isNight,
+              lang: "zh-CN",
+              placeholder: "写下航程备注、经纬坐标或致意…"
+            });
+            var obs = new MutationObserver(function () {
+              var n = document.documentElement.getAttribute("data-watch") === "night";
+              if (instance && typeof instance.update === "function") {
+                instance.update({ dark: n });
+              }
+            });
+            obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-watch"] });
+          </script>
+        {% else %}
+          <div class="chart-comments__hint">尚未配置 Waline 服务地址（<code>serverURLs</code>），请在后台「评论设置」中填入后启用。</div>
+        {% endif %}
+      {% elif site.commentSetting.commentPlatform|lower == "twikoo" %}
+        {% if site.site.commentSetting.envId %}
+          <div id="twikoo"></div>
+          <script>
+            (function () {
+              var s = document.createElement("script");
+              s.src = "https://cdn.staticfile.org/twikoo/1.6.39/twikoo.all.min.js";
+              s.onload = function () {
+                if (window.twikoo) {
+                  window.twikoo.init({
+                    envId: "{{ site.commentSetting.envId|escapejs }}",
+                    el: "#twikoo"
+                  });
+                }
+              };
+              document.head.appendChild(s);
+            })();
+          </script>
+        {% else %}
+          <div class="chart-comments__hint">尚未配置 Twikoo 环境 ID（<code>envId</code>），请在后台「评论设置」中填入后启用。</div>
+        {% endif %}
+      {% elif site.commentSetting.commentPlatform|lower == "giscus" %}
+        {% if site.site.commentSetting.repo %}
+          <div id="giscus-mount"></div>
+          <script>
+            (function () {
+              function themeName() {
+                return document.documentElement.getAttribute("data-watch") === "night" ? "dark_dimmed" : "light";
+              }
+              var sc = document.createElement("script");
+              sc.src = "https://giscus.app/client.js";
+              sc.setAttribute("data-repo", "{{ site.commentSetting.repo|escapejs }}");
+              sc.setAttribute("data-repo-id", "{{ site.commentSetting.repoId|default:""|escapejs }}");
+              sc.setAttribute("data-category", "{{ site.commentSetting.category|default:"Announcements"|escapejs }}");
+              sc.setAttribute("data-category-id", "{{ site.commentSetting.categoryId|default:""|escapejs }}");
+              sc.setAttribute("data-mapping", "pathname");
+              sc.setAttribute("data-theme", themeName());
+              sc.setAttribute("data-lang", "zh-CN");
+              sc.crossOrigin = "anonymous";
+              sc.async = true;
+              document.getElementById("giscus-mount").appendChild(sc);
+
+              var obs = new MutationObserver(function () {
+                var iframe = document.querySelector("iframe.giscus-frame");
+                if (iframe && iframe.contentWindow) {
+                  iframe.contentWindow.postMessage(
+                    { giscus: { setConfig: { theme: themeName() } } },
+                    "https://giscus.app"
+                  );
+                }
+              });
+              obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-watch"] });
+            })();
+          </script>
+        {% else %}
+          <div class="chart-comments__hint">尚未配置 Giscus 仓库信息（<code>repo</code>），请在后台「评论设置」中填入后启用。</div>
+        {% endif %}
+      {% else %}
+        <div class="chart-comments__hint">暂未启用外部评论平台。如需开放港簿登记，请在后台选择 Waline、Twikoo 或 Giscus。</div>
+      {% endif %}
+    {% else %}
+      <div class="chart-comments__hint">当前站点已暂停港簿留言登记。</div>
+    {% endif %}
+  {% else %}
+    <div class="chart-comments__hint">当前站点尚未配置评论服务。如需开放港簿登记，请在后台「评论设置」中启用 Waline、Twikoo 或 Giscus。</div>
+  {% endif %}
+</section>

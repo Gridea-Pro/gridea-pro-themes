@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-accent="{{ theme_config.accentChalk|default:"yellow" }}">
+<head>
+  {% with page_title="学科分类" %}
+    {% include "partials/head.html" %}
+  {% endwith %}
+</head>
+<body class="cb-inner">
+  <canvas id="chalkboard-canvas" data-slate-mode="ambient" data-formulas="false" data-dust="false" aria-hidden="true"></canvas>
+  {% include "partials/header.html" %}
+
+  <main class="cb-main">
+    <header class="cb-page-header">
+      <div class="cb-page-kicker">DISCIPLINES · 学科分类册</div>
+      <h1 class="cb-page-title">学科分类</h1>
+      <p class="cb-page-desc">按代数、几何、物理与教学随笔整理的专题脉络。</p>
+    </header>
+
+    {% if categories %}
+      <div class="cb-specimen-grid">
+        {% for c in categories %}
+          <a class="cb-specimen" href="/category/{{ c.slug }}/">
+            <span class="cb-specimen-name">{{ c.name }}</span>
+            <span class="cb-specimen-count">{% if c.count %}{{ c.count }}{% else %}·{% endif %}</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% elif site.categories %}
+      <div class="cb-specimen-grid">
+        {% for c in site.categories %}
+          <a class="cb-specimen" href="/category/{{ c.slug }}/">
+            <span class="cb-specimen-name">{{ c.name }}</span>
+            <span class="cb-specimen-count">{% if c.count %}{{ c.count }}{% else %}·{% endif %}</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="cb-empty">暂未建立学科分类。</div>
+    {% endif %}
+  </main>
+
+  <div class="cb-oak-rail" aria-hidden="true"></div>
+  {% include "partials/blueprint.html" %}
+  <script src="/js/chalkboard-slate.js"></script>
+  <script src="/js/chalkboard-ui.js"></script>
+</body>
+</html>

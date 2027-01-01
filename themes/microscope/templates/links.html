@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-dark="{% if site.customConfig.enableDarkField %}true{% else %}false{% endif %}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>合作实验室 · {{ site.siteName|default:"玻片台" }}</title>
+  <link rel="stylesheet" href="/css/microscope.css">
+</head>
+<body class="inner-body">
+  {% include "partials/chrome.html" %}
+
+  <main class="stage-shell">
+    <section class="specimen-sheet">
+      <header class="page-head">
+        <div class="page-eyebrow"><span class="page-eyebrow-dot dot-emerald"></span>PARTNER LAB LABELS · 友情链接</div>
+        <h1 class="page-title">合作实验室</h1>
+        <p class="page-subtitle">与本站交换观察样本与手记的独立站点</p>
+      </header>
+
+      <div class="lab-links-grid">
+        {% for link in links %}
+          <a class="lab-label-card" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
+            {% if link.avatar %}
+              <img class="lab-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}">
+            {% else %}
+              <div class="lab-avatar">{{ link.siteName|slice:":1"|default:"L" }}</div>
+            {% endif %}
+            <div class="lab-label-info">
+              <h2 class="lab-label-name">{{ link.siteName }}</h2>
+              <p class="lab-label-desc">{{ link.description|default:"独立观察实验室" }}</p>
+            </div>
+          </a>
+        {% empty %}
+          <div class="comment-hint">尚未添加合作实验室样本标签。</div>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+  {% include "partials/stage-map.html" %}
+  {% include "partials/search.html" %}
+  <script src="/js/microscope-ui.js"></script>
+</body>
+</html>

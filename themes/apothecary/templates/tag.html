@@ -1,0 +1,53 @@
+<!doctype html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-theme="{{ theme_config.defaultTheme|default:"light" }}" data-theme="{{ theme_config.defaultTheme|default:"light" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title># {{ tag.name }} · {{ site.siteName|default:"闻香柜" }}</title>
+  <link rel="stylesheet" href="/css/apothecary.css">
+</head>
+<body class="ap-inner">
+  {% include "partials/header.html" %}
+
+  <main class="ap-main">
+    <header class="ap-page-head">
+      <div>
+        <p class="ap-eyebrow">Wax Seal Tag · 香调索引</p>
+        <h1 class="ap-page-title"># {{ tag.name }}</h1>
+        <p class="ap-page-desc">收录所有带有「{{ tag.name }}」香调蜡封的配方瓶签。</p>
+      </div>
+      <span class="ap-page-count">{{ posts|length }} 支瓶签</span>
+    </header>
+
+    <ul class="ap-ledger">
+      {% for post in posts %}
+      <li class="ap-ledger-item">
+        <a class="ap-ledger-link" href="{{ post.link }}">
+          <span class="ap-ledger-no">No. {{ forloop.Counter|stringformat:"%02d" }}</span>
+          <div>
+            <h2 class="ap-ledger-title">{{ post.title }}</h2>
+            {% if post.abstract %}
+            <p class="ap-ledger-excerpt">{{ post.abstract|strip_html|truncatechars:118 }}</p>
+            {% endif %}
+            <div class="ap-ledger-meta">
+              <time>{{ post.dateFormat|default:post.date }}</time>
+            </div>
+          </div>
+          {% if post.feature %}
+          <img class="ap-ledger-thumb" src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy">
+          {% endif %}
+        </a>
+      </li>
+      {% empty %}
+      <li class="ap-empty-state">此香调蜡封下尚无瓶签。</li>
+      {% endfor %}
+    </ul>
+
+    <p style="margin-top:2rem;"><a class="ap-btn-brass" href="/tags/">← 返回香调金字塔</a></p>
+  </main>
+
+  {% include "partials/footer.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/apothecary-app.js"></script>
+</body>
+</html>

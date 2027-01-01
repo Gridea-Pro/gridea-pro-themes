@@ -1,0 +1,1180 @@
+/* ==========================================================================
+   海图室 · Chartroom — Gridea Pro Flagship Zero-Skeleton Theme #5/30
+   Author: 陈知予 (Chloe) https://chloe-card.vercel.app/
+   Palette: Aged Vellum Parchment · Bathymetric Slate-Blue · Brushed Brass · Warm Teak
+   Zero external CDN — local CJK Serif / Sans / Mono stacks only
+   ========================================================================== */
+
+:root,
+[data-watch="lamp"] {
+  --teak-deep: #1b130d;
+  --teak-mid: #281b12;
+  --teak-grain: #372619;
+  --parchment-lit: #f1e8d0;
+  --parchment: #e5d8b8;
+  --parchment-mid: #d7c79e;
+  --parchment-edge: #bfa97b;
+  --bath-shallow: #c2d0d1;
+  --bath-shelf: #98aeb5;
+  --bath-trench: #688390;
+  --bath-abyss: #3e5968;
+  --ink-primary: #231a12;
+  --ink-secondary: #4a3a29;
+  --ink-muted: #6e5b44;
+  --ink-faint: rgba(63, 49, 34, 0.22);
+  --rule-ink: rgba(63, 49, 34, 0.26);
+  --rule-strong: rgba(63, 49, 34, 0.52);
+  --brass-bright: #e9cd86;
+  --brass-mid: #b68c3e;
+  --brass-dark: #6d4f1f;
+  --vermilion: #9b3527;
+  --vermilion-soft: rgba(155, 53, 39, 0.14);
+  --paper-shadow: 0 22px 60px rgba(10, 7, 4, 0.52), 0 4px 14px rgba(10, 7, 4, 0.34);
+  --lamp-glow: radial-gradient(ellipse 72% 66% at 38% 30%, rgba(255, 232, 184, 0.34) 0%, rgba(255, 214, 148, 0.10) 44%, rgba(24, 15, 8, 0.38) 88%, rgba(16, 10, 5, 0.62) 100%);
+  --folio-bg: rgba(240, 231, 206, 0.94);
+  --folio-slip: rgba(247, 240, 222, 0.88);
+  --overlay-bg: rgba(21, 32, 40, 0.93);
+  --overlay-ink: #e8dcc0;
+  --overlay-muted: #9eb3bd;
+  --overlay-line: rgba(218, 198, 150, 0.24);
+  --font-serif: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-sans: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "Noto Sans Mono CJK SC", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+[data-watch="night"] {
+  --teak-deep: #0b0e11;
+  --teak-mid: #12181d;
+  --teak-grain: #1a232a;
+  --parchment-lit: #1c2a34;
+  --parchment: #16222b;
+  --parchment-mid: #111b23;
+  --parchment-edge: #0c141a;
+  --bath-shallow: #233540;
+  --bath-shelf: #1d2e38;
+  --bath-trench: #16252f;
+  --bath-abyss: #101c24;
+  --ink-primary: #dfd2b2;
+  --ink-secondary: #b9aa89;
+  --ink-muted: #8499a6;
+  --ink-faint: rgba(217, 200, 159, 0.16);
+  --rule-ink: rgba(185, 170, 137, 0.22);
+  --rule-strong: rgba(212, 168, 87, 0.48);
+  --brass-bright: #e4c174;
+  --brass-mid: #b3893b;
+  --brass-dark: #5f451c;
+  --vermilion: #d26249;
+  --vermilion-soft: rgba(210, 98, 73, 0.18);
+  --paper-shadow: 0 24px 66px rgba(0, 0, 0, 0.72), 0 4px 16px rgba(0, 0, 0, 0.5);
+  --lamp-glow: radial-gradient(ellipse 68% 64% at 40% 28%, rgba(216, 128, 72, 0.16) 0%, rgba(168, 78, 48, 0.06) 44%, rgba(5, 9, 13, 0.46) 86%, rgba(2, 4, 7, 0.78) 100%);
+  --folio-bg: rgba(22, 34, 43, 0.94);
+  --folio-slip: rgba(28, 42, 52, 0.90);
+  --overlay-bg: rgba(10, 17, 22, 0.95);
+  --overlay-ink: #e5d6b3;
+  --overlay-muted: #879eac;
+  --overlay-line: rgba(212, 168, 87, 0.24);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--teak-deep);
+  color: var(--ink-primary);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+/* ==========================================================================
+   INDEX — ZERO-SKELETON 100vw × 100vh OVERHEAD CHART
+   ========================================================================== */
+body.is-chart-home {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  user-select: none;
+}
+
+.chart-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--teak-deep);
+}
+
+#chartroom-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+/* Subtle hover coordinate/title pill (hidden until waypoint/object hover) */
+.chart-pill {
+  position: fixed;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -115%);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  padding: 7px 12px 6px;
+  border-radius: 3px;
+  background: var(--folio-slip);
+  border: 1px solid var(--rule-strong);
+  box-shadow: 0 8px 24px rgba(14, 9, 5, 0.34);
+  backdrop-filter: blur(4px);
+  max-width: 280px;
+  white-space: nowrap;
+}
+
+.chart-pill.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -128%);
+}
+
+.chart-pill__coord {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--vermilion);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.chart-pill__title {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   DISCREET CORNER CHROME (ZERO NAVBAR, ZERO FOOTER, ZERO keycap  BADGES)
+   ========================================================================== */
+.corner-dot-wrap {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.corner-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, var(--brass-bright) 0%, var(--brass-mid) 52%, var(--brass-dark) 100%);
+  border: 1px solid rgba(255, 240, 200, 0.45);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42), inset 0 1px 1px rgba(255, 248, 224, 0.55);
+  color: #24180c;
+  opacity: 0.78;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.corner-icon-btn:hover {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.corner-icon-btn--subtle {
+  width: 26px;
+  height: 26px;
+  background: rgba(36, 26, 17, 0.58);
+  border: 1px solid rgba(212, 168, 87, 0.36);
+  color: var(--brass-bright);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32);
+}
+
+[data-watch="lamp"] body.is-chart-home .corner-icon-btn--subtle {
+  background: rgba(42, 30, 19, 0.55);
+}
+
+.corner-return {
+  position: fixed;
+  left: 18px;
+  top: 18px;
+  z-index: 60;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(36, 26, 17, 0.62);
+  border: 1px solid rgba(212, 168, 87, 0.42);
+  color: var(--brass-bright);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32);
+  opacity: 0.82;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.corner-return:hover { opacity: 1; transform: scale(1.06); }
+
+.sun-icon { display: inline-flex; }
+.moon-icon { display: none; }
+[data-watch="night"] .sun-icon { display: none; }
+[data-watch="night"] .moon-icon { display: inline-flex; }
+
+/* Tiny brass compass dot only on index.html */
+body.is-chart-home .corner-icon-btn--compass {
+  width: 22px;
+  height: 22px;
+  opacity: 0.72;
+}
+body.is-chart-home .corner-icon-btn--compass svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ==========================================================================
+   NAUTICAL-CHART BLUEPRINT OVERLAY (Triggered by Brass Dot / M / Space)
+   ========================================================================== */
+.blueprint-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background: var(--overlay-bg);
+  background-image:
+    linear-gradient(rgba(158, 179, 189, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(158, 179, 189, 0.08) 1px, transparent 1px);
+  background-size: 36px 36px;
+  color: var(--overlay-ink);
+}
+
+.blueprint-overlay.is-open { display: flex; }
+
+.blueprint-sheet {
+  width: min(860px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  border: 1px solid var(--overlay-line);
+  padding: 32px 34px 28px;
+  position: relative;
+  background: rgba(15, 25, 32, 0.78);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+}
+
+.blueprint-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(212, 168, 87, 0.14);
+  pointer-events: none;
+}
+
+.blueprint-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed var(--overlay-line);
+  margin-bottom: 22px;
+}
+
+.blueprint-folio {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--brass-bright);
+  margin-bottom: 6px;
+}
+
+.blueprint-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.06em;
+  color: var(--overlay-ink);
+}
+
+.blueprint-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--overlay-muted);
+}
+
+.blueprint-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--overlay-line);
+  color: var(--overlay-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.blueprint-close:hover { border-color: var(--brass-bright); color: var(--brass-bright); }
+
+.blueprint-search-wrap {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.blueprint-search {
+  width: 100%;
+  padding: 10px 14px 10px 38px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--overlay-line);
+  color: var(--overlay-ink);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  outline: none;
+}
+.blueprint-search:focus { border-color: var(--brass-bright); }
+.blueprint-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--overlay-muted);
+  pointer-events: none;
+}
+
+.blueprint-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.blueprint-link {
+  display: flex;
+  flex-direction: column;
+  padding: 13px 14px;
+  border: 1px solid rgba(212, 168, 87, 0.22);
+  background: rgba(255, 255, 255, 0.02);
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+.blueprint-link:hover {
+  border-color: var(--brass-bright);
+  background: rgba(212, 168, 87, 0.09);
+}
+.blueprint-link__code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--brass-bright);
+  margin-bottom: 4px;
+}
+.blueprint-link__name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--overlay-ink);
+}
+.blueprint-link__desc {
+  font-size: 12px;
+  color: var(--overlay-muted);
+  margin-top: 3px;
+}
+
+.blueprint-results {
+  border-top: 1px dashed var(--overlay-line);
+  padding-top: 14px;
+}
+.blueprint-results-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--overlay-muted);
+  margin-bottom: 8px;
+}
+.blueprint-result-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 4px;
+  border-bottom: 1px solid rgba(158, 179, 189, 0.12);
+  font-size: 13px;
+}
+.blueprint-result-item:hover { color: var(--brass-bright); }
+.blueprint-result-date {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--overlay-muted);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   INNER PAGES — UNIFIED AGED PARCHMENT CHART FOLIO
+   ========================================================================== */
+body.is-chart-inner {
+  min-height: 100vh;
+  background-color: var(--teak-mid);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.09) 0px, rgba(0, 0, 0, 0.09) 2px, transparent 2px, transparent 46px),
+    linear-gradient(180deg, var(--teak-deep) 0%, var(--teak-mid) 50%, var(--teak-deep) 100%);
+  position: relative;
+  padding: 36px 24px 72px;
+}
+
+body.is-chart-inner::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: var(--lamp-glow);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.chart-folio {
+  position: relative;
+  z-index: 2;
+  width: min(920px, 100%);
+  margin: 0 auto;
+  background-color: var(--parchment);
+  background-image:
+    radial-gradient(ellipse 80% 55% at 32% 14%, var(--parchment-lit) 0%, transparent 72%),
+    linear-gradient(var(--ink-faint) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ink-faint) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(191, 169, 123, 0.18) 0%, transparent 45%, rgba(104, 131, 144, 0.12) 100%);
+  background-size: 100% 100%, 64px 64px, 64px 64px, 100% 100%;
+  box-shadow: var(--paper-shadow);
+  border: 1px solid var(--parchment-edge);
+  padding: 52px 58px 56px;
+}
+
+/* Double-ruled latitude/longitude chart border */
+.chart-folio::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1.5px solid var(--rule-strong);
+  pointer-events: none;
+}
+.chart-folio::after {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border: 0.75px solid var(--rule-ink);
+  pointer-events: none;
+}
+
+.folio-header {
+  border-bottom: 1.5px solid var(--rule-strong);
+  padding-bottom: 22px;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.folio-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--vermilion);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.folio-title {
+  font-size: clamp(26px, 3.8vw, 38px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.28;
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.folio-subtitle {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: var(--ink-secondary);
+  line-height: 1.75;
+}
+
+.folio-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.folio-meta-row span { display: inline-flex; align-items: center; gap: 5px; }
+
+/* Small inline brass rule divider */
+.brass-rule {
+  height: 1px;
+  margin: 26px 0;
+  background: linear-gradient(90deg, transparent 0%, var(--brass-mid) 25%, var(--brass-dark) 50%, var(--brass-mid) 75%, transparent 100%);
+  opacity: 0.65;
+}
+
+/* Engraved section index / log list */
+.log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.log-row {
+  display: grid;
+  grid-template-columns: 112px 1fr auto;
+  align-items: baseline;
+  gap: 16px;
+  padding: 15px 6px;
+  border-bottom: 1px dashed var(--rule-ink);
+  transition: background 0.16s ease, padding-left 0.16s ease;
+}
+
+.log-row:hover {
+  background: var(--vermilion-soft);
+  padding-left: 12px;
+}
+
+.log-row__coord {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--vermilion);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.log-row__main { min-width: 0; }
+
+.log-row__title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  display: inline-block;
+  line-height: 1.5;
+}
+
+.log-row__excerpt {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  line-height: 1.7;
+}
+
+.log-row__date {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.log-empty {
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 15px;
+  border: 1px dashed var(--rule-ink);
+}
+
+/* Archive year tube groups */
+.archive-year-block { margin-bottom: 34px; }
+.archive-year-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink-primary);
+}
+.archive-year-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  background: linear-gradient(180deg, var(--brass-bright) 0%, var(--brass-mid) 100%);
+  color: #26190d;
+  border: 1px solid var(--brass-dark);
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 2px;
+}
+
+/* Deck log slips (memos) */
+.memo-slips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.memo-slip {
+  position: relative;
+  background: var(--folio-slip);
+  border: 1px solid var(--rule-strong);
+  padding: 22px 18px 16px;
+  box-shadow: 0 8px 20px rgba(20, 14, 8, 0.14);
+}
+
+.memo-slip::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--brass-bright) 0%, var(--brass-mid) 58%, var(--brass-dark) 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.memo-slip__time {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--vermilion);
+  margin-bottom: 8px;
+}
+
+.memo-slip__body {
+  font-size: 14.5px;
+  line-height: 1.82;
+  color: var(--ink-primary);
+}
+.memo-slip__body p { margin: 0 0 8px; }
+.memo-slip__body p:last-child { margin-bottom: 0; }
+
+/* Bathymetric depth zone legend bars (categories) */
+.depth-zones {
+  display: grid;
+  gap: 14px;
+}
+.depth-zone-bar {
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--rule-strong);
+  background: var(--folio-slip);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.depth-zone-bar:hover {
+  transform: translateX(4px);
+  border-color: var(--vermilion);
+}
+.depth-swatch {
+  width: 18px;
+  height: 44px;
+  border: 1px solid var(--rule-strong);
+}
+.depth-swatch--1 { background: var(--bath-shallow); }
+.depth-swatch--2 { background: var(--bath-shelf); }
+.depth-swatch--3 { background: var(--bath-trench); }
+.depth-swatch--4 { background: var(--bath-abyss); }
+.depth-zone-name { font-size: 18px; font-weight: 600; }
+.depth-zone-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+.depth-zone-count {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--vermilion);
+}
+
+/* Compass bearing tags */
+.bearing-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.bearing-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--rule-strong);
+  background: var(--folio-slip);
+  font-size: 14px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.bearing-chip:hover {
+  background: var(--vermilion-soft);
+  border-color: var(--vermilion);
+}
+.bearing-chip__deg {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--vermilion);
+}
+.bearing-chip__count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* Sister ports / lighthouse beacons (links) */
+.ports-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+.port-beacon {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid var(--rule-strong);
+  background: var(--folio-slip);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.port-beacon:hover {
+  border-color: var(--vermilion);
+  background: var(--vermilion-soft);
+}
+.port-beacon__avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--brass-mid);
+  flex-shrink: 0;
+  background: var(--bath-shallow);
+}
+.port-beacon__avatar--fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+.port-beacon__name { font-size: 16px; font-weight: 600; margin-bottom: 3px; }
+.port-beacon__desc { font-size: 13px; color: var(--ink-secondary); line-height: 1.6; }
+
+/* Post prose reading typography */
+.post-prose {
+  font-size: 16.5px;
+  line-height: 1.92;
+  color: var(--ink-primary);
+}
+.post-prose h2, .post-prose h3, .post-prose h4 {
+  font-family: var(--font-serif);
+  margin: 1.8em 0 0.7em;
+  color: var(--ink-primary);
+  letter-spacing: 0.03em;
+}
+.post-prose h2 {
+  font-size: 22px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--rule-ink);
+}
+.post-prose h3 { font-size: 18px; }
+.post-prose p { margin: 0 0 1.2em; }
+.post-prose a {
+  color: var(--vermilion);
+  border-bottom: 1px solid rgba(155, 53, 39, 0.35);
+}
+.post-prose blockquote {
+  margin: 1.4em 0;
+  padding: 12px 18px;
+  border-left: 3px solid var(--brass-mid);
+  background: var(--vermilion-soft);
+  color: var(--ink-secondary);
+}
+.post-prose img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 22px auto;
+  border: 1px solid var(--rule-strong);
+  padding: 4px;
+  background: var(--folio-slip);
+}
+.post-prose pre {
+  padding: 14px 16px;
+  overflow-x: auto;
+  background: rgba(21, 32, 40, 0.92);
+  color: #e6dac0;
+  border: 1px solid var(--brass-dark);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.post-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 1px 5px;
+  background: rgba(63, 49, 34, 0.09);
+  border-radius: 2px;
+}
+.post-prose pre code { background: none; padding: 0; }
+.post-prose ul, .post-prose ol { padding-left: 1.5em; margin: 0 0 1.2em; }
+.post-prose li { margin-bottom: 0.35em; }
+
+.post-feature-cover {
+  margin: 0 0 26px;
+  border: 1px solid var(--rule-strong);
+  padding: 6px;
+  background: var(--folio-slip);
+}
+.post-feature-cover img {
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+  display: block;
+}
+
+.post-course-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--rule-strong);
+}
+.post-course-link {
+  display: block;
+  padding: 12px 14px;
+  border: 1px solid var(--rule-ink);
+  background: var(--folio-slip);
+}
+.post-course-link:hover { border-color: var(--vermilion); }
+.post-course-link--next { text-align: right; }
+.post-course-dir {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--vermilion);
+  margin-bottom: 4px;
+}
+
+/* Vertical latitude / nautical-mile scroll ruler on post.html */
+.lat-ruler {
+  position: fixed;
+  right: 16px;
+  top: 72px;
+  bottom: 72px;
+  width: 44px;
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-right: 4px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--brass-bright);
+  opacity: 0.72;
+}
+.lat-ruler__track {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(212, 168, 87, 0.55) 0px,
+    rgba(212, 168, 87, 0.55) 1px,
+    transparent 1px,
+    transparent 12px
+  );
+}
+.lat-ruler__marker {
+  position: absolute;
+  right: -3px;
+  top: 0%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--vermilion);
+  border: 1px solid var(--brass-bright);
+  box-shadow: 0 0 8px rgba(210, 98, 73, 0.65);
+  transition: top 0.08s linear;
+}
+.lat-ruler__label {
+  position: relative;
+  padding-right: 10px;
+  white-space: nowrap;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Meridian plaque (about.html) */
+.meridian-plaque {
+  border: 2px solid var(--brass-mid);
+  background: linear-gradient(145deg, rgba(233, 205, 134, 0.24) 0%, rgba(182, 140, 62, 0.14) 55%, rgba(109, 79, 31, 0.16) 100%);
+  padding: 22px 24px;
+  margin-bottom: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+}
+.meridian-plaque__coord {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.16em;
+  color: var(--vermilion);
+  font-weight: 700;
+}
+
+/* Pagination */
+.folio-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule-ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.folio-pagination a {
+  padding: 6px 12px;
+  border: 1px solid var(--rule-strong);
+  background: var(--folio-slip);
+}
+.folio-pagination a:hover { border-color: var(--vermilion); color: var(--vermilion); }
+
+/* Uncharted 404 */
+.uncharted-box {
+  text-align: center;
+  padding: 46px 20px 38px;
+}
+.uncharted-code {
+  font-family: var(--font-mono);
+  font-size: 58px;
+  letter-spacing: 0.22em;
+  color: var(--vermilion);
+  line-height: 1.1;
+  margin: 0 0 12px;
+}
+.uncharted-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 10px 22px;
+  border: 1.5px solid var(--brass-dark);
+  background: linear-gradient(180deg, var(--brass-bright) 0%, var(--brass-mid) 100%);
+  color: #24180c;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Inner folio quiet footer colophon */
+.folio-colophon {
+  margin-top: 38px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--rule-ink);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .lat-ruler { display: none; }
+  .chart-folio { padding: 34px 24px 38px; }
+  .blueprint-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  body.is-chart-inner { padding: 18px 10px 64px; }
+  .chart-folio { padding: 26px 18px 32px; }
+  .log-row { grid-template-columns: 1fr; gap: 4px; }
+  .post-course-nav { grid-template-columns: 1fr; }
+  .blueprint-grid { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVE POLISH (<= 768px & 390×844 portrait)
+   Zero horizontal overflow · >=44px touch targets · Comfortable reading
+   ========================================================================== */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  /* Ensure discreet chrome buttons remain crisp & easy to tap (>=44px hit area) */
+  .corner-dot-wrap {
+    right: 12px;
+    bottom: 12px;
+    gap: 10px;
+  }
+  .corner-icon-btn,
+  .corner-icon-btn--subtle,
+  body.is-chart-home .corner-icon-btn--compass {
+    position: relative;
+    width: 36px;
+    height: 36px;
+  }
+  .corner-icon-btn::after,
+  .corner-return::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+  body.is-chart-home .corner-icon-btn--compass svg {
+    width: 16px;
+    height: 16px;
+  }
+  .corner-return {
+    left: 12px;
+    top: 12px;
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Blueprint overlay optimized for one-handed mobile tap & close */
+  .blueprint-overlay {
+    padding: 12px;
+    align-items: flex-end;
+  }
+  .blueprint-sheet {
+    width: 100%;
+    max-height: 88vh;
+    padding: 20px 16px 24px;
+    border-radius: 4px;
+  }
+  .blueprint-head {
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+  }
+  .blueprint-title {
+    font-size: 20px;
+  }
+  .blueprint-close {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+  .blueprint-search {
+    min-height: 44px;
+    font-size: 15px;
+  }
+  .blueprint-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .blueprint-link {
+    min-height: 64px;
+    padding: 12px;
+    justify-content: center;
+  }
+  .blueprint-result-item {
+    min-height: 44px;
+    align-items: center;
+    font-size: 14px;
+  }
+
+  /* Inner parchment folios: zero overflow, comfortable margins, >=15px prose */
+  body.is-chart-inner {
+    padding: 58px 10px 68px;
+  }
+  .chart-folio {
+    width: 100%;
+    max-width: 100%;
+    padding: 28px 18px 34px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .chart-folio::before { inset: 6px; }
+  .chart-folio::after { inset: 10px; }
+  .folio-header {
+    padding-bottom: 16px;
+    margin-bottom: 22px;
+  }
+  .folio-kicker {
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    gap: 6px;
+  }
+  .folio-title {
+    font-size: 24px;
+    line-height: 1.32;
+  }
+  .folio-subtitle {
+    font-size: 14.5px;
+    line-height: 1.72;
+  }
+  .folio-meta-row {
+    gap: 10px 14px;
+    font-size: 11.5px;
+  }
+
+  /* Guaranteed hide of vertical latitude ruler on mobile so it never covers text */
+  .lat-ruler {
+    display: none !important;
+  }
+
+  /* Readable mobile article typography */
+  .post-prose {
+    font-size: 15.5px;
+    line-height: 1.88;
+    overflow-wrap: anywhere;
+  }
+  .post-prose h2 { font-size: 20px; }
+  .post-prose h3 { font-size: 17px; }
+  .post-prose pre {
+    max-width: 100%;
+    font-size: 12.5px;
+    padding: 12px;
+  }
+  .post-prose table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  /* Single-column adaptive grids & log rows */
+  .log-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 13px 2px;
+  }
+  .log-row__title { font-size: 16px; }
+  .log-row__excerpt { font-size: 14px; }
+  .memo-slips { grid-template-columns: 1fr; gap: 14px; }
+  .memo-slip__body { font-size: 15px; }
+  .ports-grid { grid-template-columns: 1fr; gap: 12px; }
+  .depth-zone-bar { padding: 14px; gap: 12px; }
+  .bearing-chip { min-height: 40px; padding: 8px 12px; }
+  .meridian-plaque { padding: 16px; gap: 10px; }
+  .post-course-nav { grid-template-columns: 1fr; gap: 12px; }
+  .post-course-link--next { text-align: left; }
+  .folio-colophon { font-size: 10.5px; gap: 6px; }
+
+  /* Mobile chart pill stays neatly inside viewport */
+  .chart-pill {
+    max-width: calc(100vw - 32px);
+    white-space: normal;
+    text-align: center;
+  }
+}

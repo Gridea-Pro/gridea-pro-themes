@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>泥浆便签 · {{ config.siteName|default:"泥塑台" }}</title>
+  <link rel="stylesheet" href="/css/foundry.css">
+</head>
+<body class="foundry-inner">
+  {% include "partials/header.html" %}
+
+  <main class="bench-shell is-narrow">
+    <header class="specimen-head">
+      <div class="specimen-eyebrow">CLAY-SLIP MEMOS · 泥浆便签</div>
+      <h1 class="specimen-title">窑间短笺</h1>
+      <p class="specimen-lead">随手捏在手边的配方灵光、天候湿度与开窑絮语。</p>
+    </header>
+
+    <section class="slip-stack">
+      {% for memo in site.memos %}
+        <article class="slip-card">
+          <div class="slip-date">{{ memo.dateFormat|default:memo.date }}</div>
+          <div class="slip-body">{{ memo.content|safe }}</div>
+        </article>
+      {% empty %}
+        <div class="empty-state">暂未贴下泥浆便签。</div>
+      {% endfor %}
+    </section>
+
+    <div class="bench-colophon">
+      <span>{{ config.siteName|default:"泥塑台" }} · 泥浆便签</span>
+      <a href="/">返回拉坯台</a>
+    </div>
+  </main>
+
+  <button type="button" class="foundry-dot-trigger" data-blueprint-open="1" aria-label="打开泥塑台目录"></button>
+  {% include "partials/data-bridge.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/foundry-ui.js"></script>
+</body>
+</html>

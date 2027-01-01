@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ site.customConfig.defaultTheme|default:"light" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ post.title }} · {{ config.siteName|default:"知予札记" }}</title>
+  <meta name="description" content="{{ post.abstract|default:post.content|strip_html|truncatechars:120 }}">
+  <link rel="stylesheet" href="/css/tuner.css">
+</head>
+<body class="is-inner">
+  <div class="studio-shell">
+    {% include "partials/header.html" %}
+    <div class="dial-banner">
+      <div class="dial-banner-code">ON AIR · {{ post.dateFormat|default:post.date }}</div>
+      <h1>{{ post.title }}</h1>
+    </div>
+    <main class="studio-main">
+      <div class="post-stage">
+        <article id="post-article" class="post-paper">
+          <div class="post-meta-bar">
+            <span>{{ post.dateFormat|default:post.date }}</span>
+            <span>{{ post.content|word_count }} 字</span>
+            <span>约 {{ post.content|reading_time }} 分钟</span>
+          </div>
+          <div class="post-content">
+            {{ post.content|safe }}
+          </div>
+          {% if post.tags %}
+          <div class="post-tags">
+            {% for tag in post.tags %}
+            <a href="{{ tag.link }}" class="tag-chip"># {{ tag.name }}</a>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </article>
+        <aside class="db-ruler" aria-hidden="true">
+          <span>+3dB</span>
+          <div class="db-ruler-track">
+            <div id="db-ruler-cursor"></div>
+          </div>
+          <span id="db-ruler-tc">00:00 · -20dB</span>
+        </aside>
+      </div>
+
+      {% include "partials/comment.html" %}
+
+      <div class="pager">
+        {% if post.prevPost %}<a href="{{ post.prevPost.link }}">← {{ post.prevPost.title|truncatechars:22 }}</a>{% else %}<span></span>{% endif %}
+        {% if post.nextPost %}<a href="{{ post.nextPost.link }}">{{ post.nextPost.title|truncatechars:22 }} →</a>{% else %}<span></span>{% endif %}
+      </div>
+    </main>
+    <footer class="studio-footer">
+      <span>{{ site.customConfig.callsign|default:"BI7ZYN" }} · {{ config.siteName|default:"知予札记" }}</span>
+      <span><a href="/{{ theme_config.postPath|default:"post" }}/">节目录音单</a> · <a href="/">调谐台</a></span>
+    </footer>
+  </div>
+  {% include "partials/blueprint.html" %}
+  <script src="/js/tuner-ui.js"></script>
+</body>
+</html>

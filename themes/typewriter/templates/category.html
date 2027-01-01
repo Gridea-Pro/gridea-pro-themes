@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.colorScheme|default:"light" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ category.name|default:"栏目" }} · {{ config.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="is-inner">
+  {% include "partials/header.html" %}
+  <main class="manuscript-shell">
+    <article class="manuscript-sheet">
+      <header class="sheet-header">
+        <p class="sheet-kicker">{{ theme_config.deskEdition|default:"VOL. IV · NO. 28" }} · SECTION FILE</p>
+        <h1 class="sheet-title">{{ category.name }}</h1>
+        <p class="sheet-subtitle">该分栏下已校订发稿 {{ posts|length|default:0 }} 篇。</p>
+      </header>
+
+      <ul class="dispatch-list">
+        {% for post in posts %}
+        <li class="dispatch-row">
+          <a class="dispatch-link" href="{{ post.link|default:"#" }}">
+            <span class="dispatch-date">{{ post.dateFormat|default:post.date }}</span>
+            <span class="dispatch-title">{{ post.title }}</span>
+            {% if post.tags %}
+            <span class="stamp-pill blue">#{{ post.tags.0.name }}</span>
+            {% endif %}
+          </a>
+        </li>
+        {% empty %}
+        <li class="dispatch-row"><p class="comment-hint">此栏目暂无发稿。</p></li>
+        {% endfor %}
+      </ul>
+    </article>
+  </main>
+  {% include "partials/footer.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/newsroom.js"></script>
+</body>
+</html>

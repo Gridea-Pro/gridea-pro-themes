@@ -1,0 +1,118 @@
+<!-- Chinese Cockpit Checklist Blueprint Overlay (hidden until dot / M / Space) -->
+<div class="checklist-overlay" id="checklist-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="座舱检查单">
+  <div class="checklist-sheet">
+    <div class="checklist-head">
+      <div>
+        <div class="checklist-kicker">{{ theme_config.homeIcao|default:"ZBAA" }} · {{ theme_config.callsign|default:"B-2026" }} · FLIGHT CHECKLIST</div>
+        <h2 class="checklist-title">{{ site.siteName|default:"仪表盘日志" }} · 检查单蓝图</h2>
+      </div>
+      <button type="button" class="checklist-close" data-checklist-close aria-label="关闭检查单">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="checklist-grid">
+      <a class="checklist-item" href="/">
+        <span class="checklist-item__left">
+          <span class="checklist-item__code">CKL-01 · PANEL</span>
+          <span class="checklist-item__label">主仪表盘</span>
+        </span>
+        <span class="checklist-item__status">ONLINE</span>
+      </a>
+      <a class="checklist-item" href="/{{ theme_config.postPath|default:"post" }}/">
+        <span class="checklist-item__left">
+          <span class="checklist-item__code">CKL-02 · STRIPS</span>
+          <span class="checklist-item__label">航路总览 · 文章</span>
+        </span>
+        <span class="checklist-item__status">READY</span>
+      </a>
+      <a class="checklist-item" href="/archives/">
+        <span class="checklist-item__left">
+          <span class="checklist-item__code">CKL-03 · LOGBOOK</span>
+          <span class="checklist-item__label">飞行记录本 · 归档</span>
+        </span>
+        <span class="checklist-item__status">LOGGED</span>
+      </a>
+      <a class="checklist-item" href="/memos/">
+        <span class="checklist-item__left">
+          <span class="checklist-item__code">CKL-04 · NOTAM</span>
+          <span class="checklist-item__label">航行通告 · 随记</span>
+        </span>
+        <span class="checklist-item__status">ACTIVE</span>
+      </a>
+      <a class="checklist-item" href="/categories/">
+        <span class="checklist-item__left">
+          <span class="checklist-item__code">CKL-05 · SECTOR</span>
+          <span class="checklist-item__label">空域扇区 · 分类</span>
+        </span>
+        <span class="checklist-item__status">SET</span>
+      </a>
+      <a class="checklist-item" href="/tags/">
+        <span class="checklist-item__left">
+          <span class="checklist-item__code">CKL-06 · BEACON</span>
+          <span class="checklist-item__label">频率信标 · 标签</span>
+        </span>
+        <span class="checklist-item__status">TUNED</span>
+      </a>
+      <a class="checklist-item" href="/links/">
+        <span class="checklist-item__left">
+          <span class="checklist-item__code">CKL-07 · TOWER</span>
+          <span class="checklist-item__label">邻近塔台 · 友链</span>
+        </span>
+        <span class="checklist-item__status">LINKED</span>
+      </a>
+      <a class="checklist-item" href="/about/">
+        <span class="checklist-item__left">
+          <span class="checklist-item__code">CKL-08 · TAIL</span>
+          <span class="checklist-item__label">机尾铭牌 · 关于</span>
+        </span>
+        <span class="checklist-item__status">ID OK</span>
+      </a>
+      <a class="checklist-item" href="/guestbook/">
+        <span class="checklist-item__left">
+          <span class="checklist-item__code">CKL-09 · DEBRIEF</span>
+          <span class="checklist-item__label">复盘日志 · 留言板</span>
+        </span>
+        <span class="checklist-item__status">OPEN</span>
+      </a>
+      {% if theme_config.feedEnabled %}<a class="checklist-item" href="/feed.xml">
+        <span class="checklist-item__left">
+          <span class="checklist-item__code">CKL-10 · TELEMETRY</span>
+          <span class="checklist-item__label">RSS 遥测订阅</span>
+        </span>
+        <span class="checklist-item__status">FEED</span>
+      </a>{% endif %}
+    </div>
+
+    <div class="checklist-foot">
+      <span>FREQ {{ theme_config.stationFreq|default:"118.700 MHz" }} · {{ site.author|default:"陈知予" }}</span>
+      <div class="checklist-actions">
+        <button type="button" class="checklist-chip-btn" data-search-open>检索航路</button>
+        <button type="button" class="checklist-chip-btn" data-theme-toggle>夜航 / 白昼</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Search Frequency Modal -->
+<div class="search-overlay" id="search-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="航路检索">
+  <div class="search-box">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="M20 20l-3.5-3.5"></path>
+      </svg>
+      <input type="search" id="search-input" class="search-input" placeholder="输入标题或关键词调频检索..." autocomplete="off">
+      <button type="button" class="checklist-chip-btn" data-search-close aria-label="关闭搜索">关闭</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+
+<script>
+window.COCKPIT_SEARCH_INDEX = [
+  {% for p in site.posts %}{"title":"{{ p.title|escapejs }}","url":"{{ p.link|escapejs }}","date":"{{ p.dateFormat|escapejs }}","excerpt":"{{ p.abstract|strip_html|truncatechars:80|escapejs }}"}{% if not forloop.Last %},{% endif %}{% endfor %}
+];
+</script>

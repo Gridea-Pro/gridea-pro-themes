@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultScheme|default:"dark" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ post.title|default:"酿造手记" }} · {{ config.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/cellar.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+  {% if theme_config.showAgingRuler %}
+  <aside class="aging-ruler" aria-label="陈酿时间阅读标尺">
+    <span class="aging-ruler-label">00M</span>
+    <div class="aging-ruler-track">
+      <div id="aging-ruler-fill" class="aging-ruler-fill"></div>
+    </div>
+    <span id="aging-ruler-readout" class="aging-ruler-label">00M</span>
+  </aside>
+  {% endif %}
+
+  <main class="cellar-main">
+    <article>
+      <p class="page-kicker">{{ theme_config.vaultCode|default:"VAULT · 26" }} · TASTING SHEET</p>
+      <h1 class="page-title">{{ post.title|default:"未命名批次手记" }}</h1>
+      <div class="post-meta-bar">
+        {% if post.dateFormat %}<span>{{ post.dateFormat }}</span>{% endif %}
+        {% for cat in post.categories %}
+        <a href="{{ cat.link }}">{{ cat.name }}</a>
+        {% endfor %}
+        <span>约 {{ post.content|word_count }} 字</span>
+        <span>阅读 {{ post.content|reading_time }} 分钟</span>
+      </div>
+
+      <div class="post-prose">
+        {{ post.content|safe }}
+      </div>
+
+      {% if post.tags %}
+      <div class="post-tags" aria-label="火漆标签">
+        {% for t in post.tags %}
+        <a class="wax-chip" href="{{ t.link }}">
+          <span class="bp-dot {% if forloop.Counter == 1 %}bp-dot--burgundy{% elif forloop.Counter == 2 %}bp-dot--amber{% elif forloop.Counter == 3 %}bp-dot--straw{% else %}bp-dot--cassis{% endif %}" aria-hidden="true"></span>
+          <span>{{ t.name }}</span>
+        </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </article>
+
+    {% include "partials/comment.html" %}
+  </main>
+
+  <footer class="cellar-footer">
+    <span><a href="/{{ theme_config.postPath|default:"post" }}/">← 返回批次目录</a></span>
+    <span><a href="/">返回品鉴台</a></span>
+  </footer>
+  {% include "partials/blueprint.html" %}
+  <script src="/js/cellar-ui.js"></script>
+</body>
+</html>

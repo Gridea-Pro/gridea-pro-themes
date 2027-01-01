@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="page-console">
+  <h1 class="sr-only">{{ site.siteName|default:"声呐" }}</h1>
+
+  <canvas id="sonar-console-canvas" aria-label="深海声呐控制台画布"></canvas>
+
+  <div class="sonar-reticle-pill" id="sonar-reticle-pill" role="status" aria-live="polite">
+    <span class="sonar-reticle-meta"></span>
+    <span class="sonar-reticle-title"></span>
+  </div>
+
+  <button class="ping-dot-trigger" type="button" data-sonar-blueprint-open aria-label="打开声呐航图索引" title="航图索引">
+    <span class="ping-dot-core" aria-hidden="true"></span>
+  </button>
+
+  {% include "partials/blueprint.html" %}
+
+  <script>
+  window.__SONAR_DATA__ = {
+    vessel: "{{ site.customConfig.vesselName|default:'R/V PELAGOS · IV'|escapejs }}",
+    coords: "{{ site.customConfig.vesselCoords|default:"33°42'N 118°24'W"|escapejs }}",
+    maxDepth: "{{ site.customConfig.maxDepthLabel|default:'4000'|escapejs }}",
+    sweepSpeed: "{{ site.customConfig.sweepSpeed|default:'normal'|escapejs }}",
+    archivesCount: {{ site.posts|length|default:0 }},
+    memosCount: {{ site.memos|length|default:0 }},
+    tagsCount: {{ site.tags|length|default:0 }},
+    categoriesCount: {{ site.categories|length|default:0 }},
+    linksCount: {{ site.links|length|default:0 }},
+    posts: [
+    {% for p in site.posts|slice:":14" %}
+      {
+        "slug": "{{ p.fileName|default:''|escapejs }}",
+        "title": "{{ p.title|default:''|escapejs }}",
+        "url": "{{ p.link|default:'/post/'|escapejs }}",
+        "date": "{{ p.dateFormat|default:''|escapejs }}"
+      }{% if not forloop.Last %},{% endif %}
+    {% endfor %}
+    ]
+  };
+  </script>
+  <script src="/js/sonar-console.js"></script>
+  <script src="/js/sonar-ui.js"></script>
+</body>
+</html>

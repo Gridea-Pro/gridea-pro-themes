@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>对弈友部 · {{ theme_config.siteName|default:site.theme_config.siteName|default:"知予札记" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-inner">
+  {% include "partials/header.html" %}
+  <main class="page-shell page-shell--wide">
+    <div class="scoresheet">
+      <div class="page-head">
+        <p class="page-kicker">SPARRING PENNANTS · 友部锦旗</p>
+        <h1 class="page-title">友情链接</h1>
+        <p class="page-desc">常年对弈、复盘与切磋的棋友与俱乐部站点。</p>
+      </div>
+
+      <div class="pennant-grid">
+        {% for item in links %}
+        <a class="pennant-card" href="{{ item.siteLink }}" target="_blank" rel="noopener">
+          {% if item.avatar %}
+            <img class="pennant-avatar" src="{{ item.avatar }}" alt="{{ item.siteName }}">
+          {% else %}
+            <div class="pennant-avatar" aria-hidden="true">{{ item.siteName|slice:":1"|default:"棋" }}</div>
+          {% endif %}
+          <div class="pennant-info">
+            <h2 class="pennant-name">{{ item.siteName }}</h2>
+            <p class="pennant-desc">{{ item.description|default:"常来切磋对弈。" }}</p>
+          </div>
+        </a>
+        {% empty %}
+        <div class="empty-state" style="grid-column:1/-1;">尚未悬挂友部锦旗。</div>
+        {% endfor %}
+      </div>
+    </div>
+  </main>
+  {% include "partials/footer.html" %}
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.colorModeDefault|default:'light' }}">
+<head>
+  <title>亚麻速写本归档 · {{ site.siteName|default:"知予札记" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-inner-page">
+  {% include "partials/corner-chrome.html" %}
+
+  <main class="studio-shell">
+    <section class="canvas-sheet">
+      <header class="sheet-header">
+        <p class="sheet-eyebrow"><span class="sheet-eyebrow-dot"></span>SKETCHBOOK ARCHIVES · 速写本归档</p>
+        <h1 class="sheet-title">按年份叠放的亚麻速写本</h1>
+        <p class="sheet-subtitle">每一册布脊速写本封存当年调出的色彩与落笔手记。</p>
+      </header>
+
+      {% if archives %}
+      <div class="sketchbook-stack">
+        {% for archive in archives %}
+        <section class="sketchbook-volume">
+          <div class="volume-spine">
+            <span class="volume-year">{{ archive.Year }}</span>
+            <span class="volume-count">{{ archive.Posts|length }} 篇色稿</span>
+          </div>
+          <ul class="volume-list">
+            {% for post in archive.Posts %}
+            <li class="volume-item">
+              <a class="volume-link" href="{{ post.link }}">
+                <span class="volume-title">{{ post.title }}</span>
+                <span class="volume-date">{{ post.dateFormat|default:post.date }}</span>
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">书架上尚无装订成册的速写本。</div>
+      {% endif %}
+    </section>
+  </main>
+
+  {% include "partials/colophon.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/palette-inner.js"></script>
+</body>
+</html>

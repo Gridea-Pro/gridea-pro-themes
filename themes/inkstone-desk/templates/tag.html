@@ -1,0 +1,34 @@
+<!doctype html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>印文：{{ tag.name|default:"标签" }} · {{ site.siteName|default:"砚台" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="ink-main" id="main-content">
+    <div class="ink-page-head">
+      <div>
+        <div class="ink-kicker">印文 · 标签筛选</div>
+        <h1 class="ink-page-title">{{ tag.name|default:"标签" }}</h1>
+      </div>
+      <span class="ink-count-pill">共 {{ posts|length }} 篇</span>
+    </div>
+
+    <section class="ink-post-list">
+      {% for p in posts %}
+      <article class="ink-post-row">
+        <time class="ink-post-row-date">{{ p.dateFormat|default:"" }}</time>
+        <div>
+          <h2 class="ink-post-row-title"><a href="{{ p.link }}">{{ p.title }}</a></h2>
+          {% if p.abstract %}<p class="ink-post-row-excerpt">{{ p.abstract|strip_html|truncatechars:110 }}</p>{% endif %}
+        </div>
+      </article>
+      {% empty %}
+      <div class="ink-empty">此印之下尚无墨稿。</div>
+      {% endfor %}
+    </section>
+  </main>
+  {% include "partials/footer.html" %}
+</body>
+</html>

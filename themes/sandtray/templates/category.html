@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-theme="{{ theme_config.defaultMode|default:"light" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{{ category.name|default:"沙区" }} · {{ config.siteName|default:"沙盘室" }}</title>
+  <link rel="stylesheet" href="/css/sandtray.css">
+</head>
+<body class="is-inner">
+  <div class="room-frame">
+    {% include "partials/header.html" with page_kind="inner" %}
+
+    <main class="linen-sheet linen-sheet--wide">
+      <div class="sheet-header">
+        <div class="sheet-kicker">沙区记录 · 分类</div>
+        <h1 class="sheet-title">{{ category.name|default:"沙区" }}</h1>
+        <p class="sheet-lead">此象限内安放了 {{ posts|length }} 件器物。</p>
+      </div>
+
+      <ul class="entry-ledger">
+        {% for post in posts %}
+        <li class="entry-row">
+          <div class="entry-row-meta">
+            <span class="clay-dot clay-dot--amber"></span>
+            <span class="entry-row-date">{{ post.dateFormat }}</span>
+          </div>
+          <h2 class="entry-row-title">
+            <a href="{{ post.link }}">{{ post.title }}</a>
+          </h2>
+          {% if post.abstract %}
+          <p class="entry-row-excerpt">{{ post.abstract|strip_html|truncatechars:120 }}</p>
+          {% elif post.content %}
+          <p class="entry-row-excerpt">{{ post.content|excerpt|truncatechars:120 }}</p>
+          {% endif %}
+        </li>
+        {% empty %}
+        <li class="tray-empty-msg">这片沙区暂时还没有落下器物。</li>
+        {% endfor %}
+      </ul>
+    </main>
+  </div>
+  <script src="/js/sandtray-app.js"></script>
+</body>
+</html>

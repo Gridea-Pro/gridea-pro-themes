@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lamp="{{ theme_config.defaultLampMode|default:'lamp' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>归档台账 · {{ theme_config.chambersTitle|default:config.siteName|default:"知予卷宗室" }}</title>
+  <link rel="stylesheet" href="/css/docket.css">
+</head>
+<body class="docket-inner">
+  {% include "partials/header.html" %}
+
+  <main class="brief-stage">
+    <article class="brief-sheet">
+      <div class="brief-brad" aria-hidden="true"></div>
+      <div class="brief-ribbon" aria-hidden="true"></div>
+
+      <header class="brief-head">
+        <div class="brief-meta-top">
+          <span class="docket-stamp">{{ theme_config.chambersSubtitle|default:"DOCKET · ZY" }} · ARCHIVES</span>
+          <span class="docket-stamp docket-stamp--brass">CASE LEDGER</span>
+        </div>
+        <h1 class="brief-title">归档台账</h1>
+        <p class="brief-subtitle">按年盖章装盒的历史案卷索引。</p>
+      </header>
+
+      {% for archive in archives %}
+      <section class="archive-year-block">
+        <div class="archive-year-head">
+          <span class="archive-year-head__box">{{ archive.Year }}</span>
+          <span class="archive-year-head__count">收档 {{ archive.Posts|length }} 宗</span>
+        </div>
+        <ul class="docket-ledger">
+          {% for post in archive.Posts %}
+          <li class="docket-ledger__row">
+            <a class="docket-ledger__link" href="{{ post.link }}">
+              <span class="docket-ledger__no">{{ archive.Year }}-{{ forloop.Counter|stringformat:"%02d" }}</span>
+              <span class="docket-ledger__title">{{ post.title }}</span>
+              <span class="docket-ledger__date">{{ post.dateFormat|default:"" }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% empty %}
+      <div class="brief-empty">归档卷盒当前为空。</div>
+      {% endfor %}
+    </article>
+
+    <div class="brief-colophon">
+      <span>{{ theme_config.chambersTitle|default:config.siteName|default:"知予卷宗室" }}</span>
+      <a href="/">返回绿绒桌面</a>
+    </div>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+  {% include "partials/data.html" %}
+  <script src="/js/docket-inner.js"></script>
+</body>
+</html>

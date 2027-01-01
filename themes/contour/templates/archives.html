@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultTheme|default:"light" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>归档 · {{ site.siteName|default:"等高图" }}</title>
+  <link rel="stylesheet" href="/css/contour.css">
+</head>
+<body class="is-inner-page">
+  {% include "partials/header.html" %}
+
+  <main class="topo-main is-narrow">
+    <header class="sheet-head">
+      <div class="sheet-kicker">FOLDED YEARS · ARCHIVES</div>
+      <h1 class="sheet-title">编年卷折归档</h1>
+      <p class="sheet-sub">按测绘年份折叠整理的历年山行记录与路线编号。</p>
+    </header>
+
+    {% for archive in archives %}
+      <section class="archive-year-block">
+        <h2 class="archive-year-heading">
+          <span>{{ archive.Year }}</span>
+          <span class="archive-year-count">{{ archive.Posts|length }} 篇航点</span>
+        </h2>
+        {% for post in archive.Posts %}
+          <a class="archive-row" href="{{ post.link }}">
+            <span class="archive-row-title">{{ post.title }}</span>
+            <span class="archive-row-date">{{ post.dateFormat }}</span>
+          </a>
+        {% endfor %}
+      </section>
+    {% empty %}
+      <div class="empty-datum">尚无归档年份记录。</div>
+    {% endfor %}
+  </main>
+
+  {% include "partials/footer.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/contour-ui.js"></script>
+</body>
+</html>

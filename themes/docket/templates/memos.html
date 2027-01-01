@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lamp="{{ theme_config.defaultLampMode|default:'lamp' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>批注便签 · {{ theme_config.chambersTitle|default:config.siteName|default:"知予卷宗室" }}</title>
+  <link rel="stylesheet" href="/css/docket.css">
+</head>
+<body class="docket-inner">
+  {% include "partials/header.html" %}
+
+  <main class="brief-stage">
+    <article class="brief-sheet">
+      <div class="brief-brad" aria-hidden="true"></div>
+      <div class="brief-ribbon" aria-hidden="true"></div>
+
+      <header class="brief-head">
+        <div class="brief-meta-top">
+          <span class="docket-stamp">{{ theme_config.chambersSubtitle|default:"DOCKET · ZY" }} · MEMOS</span>
+          <span class="docket-stamp docket-stamp--brass">MARGIN SLIPS</span>
+        </div>
+        <h1 class="brief-title">批注便签</h1>
+        <p class="brief-subtitle">夹在卷宗页边的黄色草签、即兴摘录与庭外备忘。</p>
+      </header>
+
+      <div class="memo-board">
+        {% for memo in memos %}
+        <article class="memo-slip">
+          <span class="memo-slip__pin" aria-hidden="true"></span>
+          <div class="memo-slip__time">{{ memo.dateFormat|default:"" }}</div>
+          <div class="memo-slip__body">{{ memo.content|safe }}</div>
+          {% if memo.tags %}
+          <div class="memo-slip__tags">
+            {% for tag in memo.tags %}
+            <span class="memo-slip__tag">#{{ tag }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </article>
+        {% empty %}
+        <div class="brief-empty" style="grid-column: 1 / -1;">当前尚无批注便签记录。</div>
+        {% endfor %}
+      </div>
+    </article>
+
+    <div class="brief-colophon">
+      <span>{{ theme_config.chambersTitle|default:config.siteName|default:"知予卷宗室" }}</span>
+      <a href="/">返回绿绒桌面</a>
+    </div>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+  {% include "partials/data.html" %}
+  <script src="/js/docket-inner.js"></script>
+</body>
+</html>

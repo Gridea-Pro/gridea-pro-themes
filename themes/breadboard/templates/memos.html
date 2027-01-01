@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultTheme|default:"dark" }}" data-default-theme="{{ theme_config.defaultTheme|default:"dark" }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>跳线随记 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+  <main class="pcb-shell pcb-shell--narrow">
+    <div class="pcb-board">
+      <header class="sheet-header">
+        <div class="silk-kicker"><span class="dot" aria-hidden="true"></span><span>BREADBOARD // JP1–JP4</span></div>
+        <h1 class="sheet-title">跳线随记</h1>
+        <p class="sheet-desc">调试间隙随手插下的面包板短记录与灵感引脚。</p>
+      </header>
+
+      <div class="memo-stream">
+        {% for memo in memos %}
+        <article class="memo-block">
+          <div class="memo-meta">
+            <span>JP{{ forloop.Counter }} · PIN LOG</span>
+            <time>{{ memo.dateFormat|default:memo.date|default:memo.createdAt|slice:":16" }}</time>
+          </div>
+          <div class="memo-body">
+            {{ memo.content|safe }}
+          </div>
+          {% if memo.tags %}
+          <div class="memo-tags">
+            {% for tag in memo.tags %}
+            <span class="pin-tag">#{{ tag }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </article>
+        {% empty %}
+        <div class="empty-state">NO JUMPER LOGS · 暂无随记排针</div>
+        {% endfor %}
+      </div>
+
+      <div class="sheet-tail">
+        <a href="/">← 返回 3D 电路台</a>
+        <a href="/guestbook/">串口留言板 →</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/site.js"></script>
+</body>
+</html>

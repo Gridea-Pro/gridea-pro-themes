@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-theme="{{ theme_config.defaultMode|default:"light" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{{ tag.name|default:"标签" }} · {{ config.siteName|default:"沙盘室" }}</title>
+  <link rel="stylesheet" href="/css/sandtray.css">
+</head>
+<body class="is-inner">
+  <div class="room-frame">
+    {% include "partials/header.html" with page_kind="inner" %}
+
+    <main class="linen-sheet linen-sheet--wide">
+      <div class="sheet-header">
+        <div class="sheet-kicker">单色珠集 · 标签</div>
+        <h1 class="sheet-title">{{ tag.name|default:"标签记录" }}</h1>
+        <p class="sheet-lead">归在这一枚玻璃珠下的 {{ posts|length }} 则记录。</p>
+      </div>
+
+      <ul class="entry-ledger">
+        {% for post in posts %}
+        <li class="entry-row">
+          <div class="entry-row-meta">
+            <span class="clay-dot clay-dot--cyan"></span>
+            <span class="entry-row-date">{{ post.dateFormat }}</span>
+          </div>
+          <h2 class="entry-row-title">
+            <a href="{{ post.link }}">{{ post.title }}</a>
+          </h2>
+          {% if post.abstract %}
+          <p class="entry-row-excerpt">{{ post.abstract|strip_html|truncatechars:120 }}</p>
+          {% elif post.content %}
+          <p class="entry-row-excerpt">{{ post.content|excerpt|truncatechars:120 }}</p>
+          {% endif %}
+        </li>
+        {% empty %}
+        <li class="tray-empty-msg">这枚玻璃珠下暂时没有记录。</li>
+        {% endfor %}
+      </ul>
+    </main>
+  </div>
+  <script src="/js/sandtray-app.js"></script>
+</body>
+</html>

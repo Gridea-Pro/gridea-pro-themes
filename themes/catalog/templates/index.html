@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{% if site.customConfig.defaultAppearance == 'dark' %}dark{% else %}light{% endif %}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if theme_config.siteName %}{{ theme_config.siteName }}{% elif config.siteName %}{{ config.siteName }}{% else %}知予札记{% endif %}</title>
+  <meta name="description" content="{% if theme_config.siteDescription %}{{ theme_config.siteDescription }}{% elif config.siteDescription %}{{ config.siteDescription }}{% else %}阅览室 · 卡片总目{% endif %}">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="catalog-desk-page">
+  <canvas id="catalog-desk" aria-label="俯视油润橡木图书馆卡片柜书桌"></canvas>
+  <div id="desk-hotspots" class="desk-hotspots" aria-label="卡片柜交互物件"></div>
+  <div id="desk-pill" class="desk-pill" role="status" aria-live="polite"></div>
+
+  <button type="button" class="stamp-dot-trigger" data-blueprint-toggle aria-label="展开目录索引蓝图" title="目录索引"></button>
+
+  {% include "partials/blueprint.html" %}
+
+  <script id="catalog-data" type="application/json">
+  {
+    "siteName": "{% if theme_config.siteName %}{{ theme_config.siteName|escapejs }}{% elif config.siteName %}{{ config.siteName|escapejs }}{% else %}知予札记{% endif %}",
+    "subtitle": "{{ site.customConfig.plaqueSubtitle|default:"阅览室 · 卡片总目"|escapejs }}",
+    "callPrefix": "{{ site.customConfig.callNumberPrefix|default:"Z 695"|escapejs }}",
+    "stampText": "{{ site.customConfig.stampText|default:"阅讫存档"|escapejs }}",
+    "enableDust": {% if site.customConfig.enableDustBeams == false %}false{% else %}true{% endif %},
+    "postCount": {{ site.posts|length }},
+    "memoCount": {{ site.memos|length }},
+    "linkCount": {{ site.links|length }},
+    "years": [{% for yr in site.archives|slice:":2" %}"{{ yr.Year|escapejs }}"{% if not forloop.Last %},{% endif %}{% endfor %}],
+    "tabs": [
+      {"name": "文学", "url": "/categories/", "color": "#B64E3E"},
+      {"name": "历史", "url": "/tags/", "color": "#496F5A"},
+      {"name": "观察", "url": "/categories/", "color": "#426685"},
+      {"name": "书评", "url": "/tags/", "color": "#B88636"}
+    ],
+    "posts": [
+      {% for post in site.posts|slice:":6" %}
+      {
+        "title": "{{ post.title|escapejs }}",
+        "url": "{{ post.link|escapejs }}",
+        "date": "{{ post.dateFormat|escapejs }}",
+        "callNumber": "{{ site.customConfig.callNumberPrefix|default:"Z 695"|escapejs }} .0{{ forloop.Counter }}"
+      }{% if not forloop.Last %},{% endif %}
+      {% endfor %}
+    ]
+  }
+  </script>
+  <script src="/js/catalog-ui.js" defer></script>
+  <script src="/js/catalog-desk.js" defer></script>
+</body>
+</html>

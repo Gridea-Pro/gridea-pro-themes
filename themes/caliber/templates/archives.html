@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+  <title>零件归档 · {{ theme_config.siteName|default:"知予札记" }}</title>
+</head>
+<body class="caliber-inner-body">
+  {% include "partials/header.html" %}
+
+  <main class="caliber-shell">
+    <header class="caliber-plate-header">
+      <div class="caliber-spec-kicker">
+        <span>02 · NUMBERED PART TRAYS</span>
+        <span>{{ theme_config.caliberCode|default:"CAL. 28800-A" }}</span>
+      </div>
+      <h1 class="caliber-plate-title">零件归档托盘</h1>
+      <p class="caliber-plate-desc">按年份编号分格存放历年机芯笔记与工程检定记录。</p>
+    </header>
+
+    {% for archive in archives %}
+      <section class="caliber-tray-year" aria-label="{{ archive.Year }} 年托盘">
+        <div class="caliber-tray-head">
+          <h2>{{ archive.Year }}</h2>
+          <span>{{ archive.Posts|length }} 枚归档</span>
+        </div>
+        <div class="caliber-tray-grid">
+          {% for post in archive.Posts %}
+            <a class="caliber-tray-cell" href="{{ post.link }}">
+              <div class="cell-num">
+                <span>#{{ forloop.Counter|stringformat:"%02d" }}</span>
+                <span>{{ post.dateFormat }}</span>
+              </div>
+              <div class="cell-title">{{ post.title }}</div>
+            </a>
+          {% empty %}
+            <div class="caliber-tray-cell">
+              <div class="cell-title">此年托盘暂空</div>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    {% empty %}
+      <div class="caliber-comment-empty">归档零件托盘尚未装入记录。</div>
+    {% endfor %}
+  </main>
+
+  {% include "partials/blueprint.html" %}
+</body>
+</html>

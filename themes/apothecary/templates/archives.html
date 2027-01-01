@@ -1,0 +1,50 @@
+<!doctype html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-theme="{{ theme_config.defaultTheme|default:"light" }}" data-theme="{{ theme_config.defaultTheme|default:"light" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>历年账册 · {{ site.siteName|default:"闻香柜" }}</title>
+  <link rel="stylesheet" href="/css/apothecary.css">
+</head>
+<body class="ap-inner">
+  {% include "partials/header.html" %}
+
+  <main class="ap-main ap-main--narrow">
+    <header class="ap-page-head">
+      <div>
+        <p class="ap-eyebrow">Drawer Ledger · 药柜抽屉</p>
+        <h1 class="ap-page-title">历年账册</h1>
+        <p class="ap-page-desc">按年份归置的胡桃木抽屉，每条记录对应一支已封存的配方瓶签。</p>
+      </div>
+      <span class="ap-page-count">{{ archives|length }} 个年份抽屉</span>
+    </header>
+
+    {% for archive in archives %}
+    <section class="ap-drawer-group" aria-label="{{ archive.Year }} 年归档">
+      <div class="ap-drawer-header">
+        <span class="ap-drawer-year">{{ archive.Year }}</span>
+        <span class="ap-drawer-pull" aria-hidden="true"></span>
+        <span class="ap-page-count" style="color:#d3b46c;">{{ archive.Posts|length }} 支</span>
+      </div>
+      <ul class="ap-drawer-list">
+        {% for post in archive.Posts %}
+        <li>
+          <a href="{{ post.link }}">
+            <span class="ap-drawer-date">{{ post.dateFormat|default:post.date }}</span>
+            <span>{{ post.title }}</span>
+            <span class="ap-drawer-cat">{% if post.categories %}{% for cat in post.categories|slice:":1" %}{{ cat.name }}{% endfor %}{% endif %}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% empty %}
+    <div class="ap-empty-state">抽屉账册尚未落笔。</div>
+    {% endfor %}
+  </main>
+
+  {% include "partials/footer.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/apothecary-app.js"></script>
+</body>
+</html>

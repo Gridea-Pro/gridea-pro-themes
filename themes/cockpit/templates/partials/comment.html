@@ -1,0 +1,102 @@
+<section class="cockpit-comments" aria-label="机组复盘与留言">
+  <div class="cockpit-comments__head">
+    <div class="cockpit-comments__title">
+      <span class="corner-led" aria-hidden="true"></span>
+      <span>CREW DEBRIEF · 机组通联记录</span>
+    </div>
+    <span class="panel-badge">{{ theme_config.stationFreq|default:"118.700 MHz" }}</span>
+  </div>
+
+  {% if config.commentSetting.commentPlatform %}
+    {% if config.commentSetting.commentPlatform|lower == "waline" %}
+      {% if config.commentSetting.serverURLs %}
+        <div id="waline"></div>
+        <script type="module">
+          (async function () {
+            const serverURL = "{{ config.commentSetting.serverURLs|escapejs }}";
+            const cssLink = document.createElement("link");
+            cssLink.rel = "stylesheet";
+            cssLink.href = serverURL.replace(/\/$/, "") + "/waline.css";
+            document.head.appendChild(cssLink);
+            try {
+              const mod = await import(serverURL.replace(/\/$/, "") + "/waline.js");
+              const initFn = mod.init || window.Waline && window.Waline.init;
+              if (!initFn) return;
+              const darkNow = function () { return document.documentElement.getAttribute("data-theme") !== "light"; };
+              const inst = initFn({
+                el: "#waline",
+                serverURL: serverURL,
+                dark: darkNow(),
+                lang: "zh-CN",
+                pageSize: 10
+              });
+              const mo = new MutationObserver(function () {
+                if (inst && inst.update) inst.update({ dark: darkNow() });
+              });
+              mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+            } catch (err) {
+              console.warn("Waline init error:", err);
+            }
+          })();
+        </script>
+      {% else %}
+        <div class="cockpit-comments__hint">通讯频率尚未标定：请在后台评论设置中填写 Waline 的 serverURLs 地址后启用通联记录。</div>
+      {% endif %}
+    {% elif config.commentSetting.commentPlatform|lower == "twikoo" %}
+      {% if config.commentSetting.envId %}
+        <div id="twikoo"></div>
+        <script>
+          (function () {
+            var envId = "{{ config.commentSetting.envId|escapejs }}";
+            var s = document.createElement("script");
+            s.src = envId.replace(/\/$/, "") + "/twikoo.all.min.js";
+            s.onload = function () {
+              if (window.twikoo) {
+                window.twikoo.init({ envId: envId, el: "#twikoo", lang: "zh-CN" });
+              }
+            };
+            document.head.appendChild(s);
+          })();
+        </script>
+      {% else %}
+        <div class="cockpit-comments__hint">通讯频率尚未标定：请在后台评论设置中填写 Twikoo 的 envId 后启用通联记录。</div>
+      {% endif %}
+    {% elif config.commentSetting.commentPlatform|lower == "giscus" %}
+      {% if config.commentSetting.repo %}
+        <div id="giscus-container"></div>
+        <script>
+          (function () {
+            var getTheme = function () {
+              return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark_dimmed";
+            };
+            var s = document.createElement("script");
+            s.src = "https://giscus.app/client.js";
+            s.setAttribute("data-repo", "{{ config.commentSetting.repo|escapejs }}");
+            s.setAttribute("data-repo-id", "{{ config.commentSetting.repoId|escapejs }}");
+            s.setAttribute("data-category", "{{ config.commentSetting.category|escapejs }}");
+            s.setAttribute("data-category-id", "{{ config.commentSetting.categoryId|escapejs }}");
+            s.setAttribute("data-mapping", "pathname");
+            s.setAttribute("data-theme", getTheme());
+            s.setAttribute("data-lang", "zh-CN");
+            s.crossOrigin = "anonymous";
+            s.async = true;
+            document.getElementById("giscus-container").appendChild(s);
+            var mo = new MutationObserver(function () {
+              var frame = document.querySelector("iframe.giscus-frame");
+              if (frame && frame.contentWindow) {
+                frame.contentWindow.postMessage({ giscus: { setConfig: { theme: getTheme() } } }, "https://giscus.app");
+              }
+            });
+            mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+          })();
+        </script>
+      {% else %}
+        <div class="cockpit-comments__hint">通讯频率尚未标定：请在后台评论设置中填写 Giscus 仓库参数后启用通联记录。</div>
+      {% endif %}
+    {% else %}
+      <div class="cockpit-comments__hint">当前评论平台未接入（支持 Waline v3 / Twikoo / Giscus）。</div>
+    {% endif %}
+  {% else %}
+    <div class="cockpit-comments__hint">当前尚未启用外部评论服务。支持在后台配置 Waline v3、Twikoo 或 Giscus 后自动同步夜航/白昼座舱配色。</div>
+  {% endif %}
+</section>

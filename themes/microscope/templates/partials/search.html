@@ -1,0 +1,35 @@
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="检索玻片标本">
+  <div class="search-card">
+    <div class="blueprint-head" style="margin-bottom: 14px; padding-bottom: 12px;">
+      <div>
+        <div class="blueprint-eyebrow">SPECIMEN INDEX</div>
+        <h2 class="blueprint-title" style="font-size: 19px;">检索玻片标本</h2>
+      </div>
+      <button class="overlay-close" type="button" data-close-overlay aria-label="关闭检索">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="search-input-wrap">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" style="color: var(--ink-muted); flex: none;">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="M20 20l-3.5-3.5"></path>
+      </svg>
+      <input class="search-input" id="search-input" type="search" placeholder="输入标题、分类或日期..." autocomplete="off">
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<script>
+window.__MICROSCOPE_SEARCH__ = [
+  {% for p in posts %}
+  {
+    title: "{{ p.title|escapejs }}",
+    date: "{{ p.dateFormat|default:p.date|escapejs }}",
+    link: "{{ p.link|escapejs }}",
+    category: "{% if p.categories %}{{ p.categories.0.name|escapejs }}{% endif %}"
+  }{% if not forloop.Last %},{% endif %}
+  {% endfor %}
+];
+</script>

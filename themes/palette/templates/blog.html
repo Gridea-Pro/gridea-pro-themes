@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.colorModeDefault|default:'light' }}">
+<head>
+  <title>绷布色稿 · {{ site.siteName|default:"知予札记" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-inner-page">
+  {% include "partials/corner-chrome.html" %}
+
+  <main class="studio-shell">
+    <section class="canvas-sheet">
+      <header class="sheet-header">
+        <p class="sheet-eyebrow"><span class="sheet-eyebrow-dot"></span>OIL STUDIES · 绷布色稿</p>
+        <h1 class="sheet-title">全部画稿与笔记</h1>
+        <p class="sheet-subtitle">钉在画室墙面与工作台边缘的色稿研究、颜料配比与修复札记。</p>
+      </header>
+
+      {% if posts %}
+      <div class="study-grid">
+        {% for post in posts %}
+        <article class="study-card">
+          <div class="study-swatch-bar {% if forloop.Counter == 1 or forloop.Counter == 6 %}bar-0{% elif forloop.Counter == 2 or forloop.Counter == 7 %}bar-1{% elif forloop.Counter == 3 or forloop.Counter == 8 %}bar-2{% elif forloop.Counter == 4 or forloop.Counter == 9 %}bar-3{% else %}bar-4{% endif %}"></div>
+          <div class="study-meta-row">
+            <span>{{ post.dateFormat|default:post.date }}</span>
+            {% if post.readingTime %}<span>约 {{ post.readingTime }} 分钟</span>{% endif %}
+          </div>
+          <h2 class="study-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          {% if post.abstract %}
+            <p class="study-excerpt">{{ post.abstract|strip_html|truncatechars:96 }}</p>
+          {% elif post.content %}
+            <p class="study-excerpt">{{ post.content|strip_html|truncatechars:96 }}</p>
+          {% endif %}
+          <div class="study-tags">
+            {% for tag in post.tags|slice:":3" %}
+              <a class="pigment-pill" href="{{ tag.link }}"><span class="pigment-dot {% if forloop.Counter == 1 %}dot-0{% elif forloop.Counter == 2 %}dot-1{% else %}dot-3{% endif %}"></span>{{ tag.name }}</a>
+            {% endfor %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">画布尚未起稿，敬请期待第一幅色稿落笔。</div>
+      {% endif %}
+
+      {% if pagination %}
+        {% if pagination.prev or pagination.next %}
+        <nav class="studio-pagination" aria-label="分页">
+          {% if pagination.prev %}<a class="page-link" href="{{ pagination.prev }}">上一组色稿</a>{% endif %}
+          {% if pagination.next %}<a class="page-link" href="{{ pagination.next }}">下一组色稿</a>{% endif %}
+        </nav>
+        {% endif %}
+      {% endif %}
+    </section>
+  </main>
+
+  {% include "partials/colophon.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/palette-inner.js"></script>
+</body>
+</html>

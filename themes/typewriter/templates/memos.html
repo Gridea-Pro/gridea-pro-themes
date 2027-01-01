@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.colorScheme|default:"light" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>电讯便条 · {{ config.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="is-inner">
+  {% include "partials/header.html" %}
+  <main class="manuscript-shell">
+    <article class="manuscript-sheet">
+      <header class="sheet-header">
+        <p class="sheet-kicker">{{ theme_config.deskEdition|default:"VOL. IV · NO. 28" }} · PRESS-WIRE</p>
+        <h1 class="sheet-title">电讯便条</h1>
+        <p class="sheet-subtitle">黄色打孔纸带上的即时观察、短句与现场速记。</p>
+      </header>
+
+      <div class="memo-stack">
+        {% for memo in site.memos %}
+        <div class="memo-strip">
+          <p class="memo-strip-date">WIRE · {{ memo.dateFormat|default:memo.date }}</p>
+          <div class="memo-strip-body">{{ memo.content|safe }}</div>
+        </div>
+        {% empty %}
+        <p class="comment-hint">电讯机安静待命，暂无新纸带到达。</p>
+        {% endfor %}
+      </div>
+    </article>
+  </main>
+  {% include "partials/footer.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/newsroom.js"></script>
+</body>
+</html>

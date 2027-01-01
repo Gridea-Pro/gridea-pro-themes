@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ site.customConfig.defaultScheme|default:'light' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>土质色卡 · {{ site.siteName|default:"探方" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+  <main class="trench-page">
+    <header class="page-header">
+      <div class="page-kicker">{{ site.customConfig.unitCode|default:"T104" }} · MUNSELL SWATCHES</div>
+      <h1 class="page-title">土质色卡</h1>
+      <p class="page-lead">以孟塞尔土色与器物特征为索引，快速归拢同类出土记录。</p>
+    </header>
+
+    <div class="scale-bar" aria-hidden="true">
+      <div class="scale-bar-track"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <span class="scale-bar-label">TAG INDEX</span>
+      <span class="scale-bar-rule"></span>
+    </div>
+
+    <section class="swatch-grid" aria-label="标签色卡">
+      {% for tag in site.tags|default:tags %}
+        <a class="swatch-card" href="{{ tag.link|default:'#' }}">
+          <div class="swatch-chip" aria-hidden="true"></div>
+          <span class="swatch-name">{{ tag.name }}</span>
+          <span class="swatch-count">{{ tag.count|default:tag.posts.length|default:0 }} 件记录</span>
+        </a>
+      {% empty %}
+        <div class="empty-stratum" style="grid-column: 1 / -1;">尚未建立土质色卡索引。</div>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/footer.html" %}
+  <script src="/js/site.js" defer></script>
+</body>
+</html>

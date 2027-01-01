@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.colorScheme|default:"light" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>驻站名片 · {{ config.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="is-inner">
+  {% include "partials/header.html" %}
+  <main class="manuscript-shell">
+    <article class="manuscript-sheet">
+      <header class="sheet-header">
+        <p class="sheet-kicker">{{ theme_config.deskEdition|default:"VOL. IV · NO. 28" }} · PRESS CREDENTIALS</p>
+        <h1 class="sheet-title">驻站名片</h1>
+        <p class="sheet-subtitle">互换采访证的独立写作者与同行站点存根。</p>
+      </header>
+
+      <div class="presscard-grid">
+        {% for link in site.links %}
+        <a class="presscard" href="{{ link.siteLink|default:"#" }}" target="_blank" rel="noopener">
+          <div class="presscard-bar">
+            <span>PRESS · 驻站证</span>
+            <span>NO. {{ forloop.Counter|stringformat:"%02d" }}</span>
+          </div>
+          <div class="presscard-body">
+            {% if link.avatar %}
+            <img class="presscard-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy">
+            {% else %}
+            <div class="presscard-avatar">{{ link.siteName|slice:":1"|default:"印" }}</div>
+            {% endif %}
+            <div>
+              <h2 class="presscard-name">{{ link.siteName }}</h2>
+              <p class="presscard-desc">{{ link.description|default:"独立站点" }}</p>
+            </div>
+          </div>
+        </a>
+        {% empty %}
+        <p class="comment-hint">驻站名片夹尚空。</p>
+        {% endfor %}
+      </div>
+    </article>
+  </main>
+  {% include "partials/footer.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/newsroom.js"></script>
+</body>
+</html>

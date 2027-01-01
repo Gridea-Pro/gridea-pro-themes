@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultTheme|default:"dark" }}" data-cruise-fl="{{ theme_config.cruiseAltitude|default:"360" }}">
+<head>
+  <title>{{ post.title }} · {{ site.siteName|default:"仪表盘" }}</title>
+  <meta name="description" content="{{ post.abstract|strip_html|truncatechars:140 }}">
+  {% include "partials/head.html" %}
+</head>
+<body class="inner-body">
+  <div class="fl-mobile-bar" aria-hidden="true">
+    <div class="fl-mobile-bar__fill" id="fl-mobile-fill"></div>
+  </div>
+
+  <!-- Live Vertical Altitude FL Scroll Ruler (Desktop) -->
+  <aside class="fl-ruler" aria-hidden="true">
+    <div class="fl-ruler__ticks">
+      <span>FL{{ theme_config.cruiseAltitude|default:"360" }}</span>
+      <span>FL270</span>
+      <span>FL180</span>
+      <span>FL090</span>
+      <span>FL000</span>
+    </div>
+    <div class="fl-ruler__track">
+      <div class="fl-ruler__fill" id="fl-ruler-fill"></div>
+      <div class="fl-ruler__bug" id="fl-ruler-bug">FL{{ theme_config.cruiseAltitude|default:"360" }}</div>
+    </div>
+  </aside>
+
+  {% include "partials/header.html" %}
+
+  <main class="inner-shell inner-shell--narrow">
+    <article>
+      <header class="briefing-header rivet-panel">
+        <div class="briefing-strip-meta">
+          <span>BRIEFING · {{ theme_config.homeIcao|default:"ZBAA" }}</span>
+          <span>{{ post.dateFormat }}</span>
+          {% if post.readingTime %}
+            <span>预计航时 {{ post.readingTime }} 分钟</span>
+          {% endif %}
+          {% if post.categories %}
+            <span>{{ post.categories.0.name }}</span>
+          {% endif %}
+        </div>
+        <h1 class="briefing-title">{{ post.title }}</h1>
+        {% if post.abstract %}
+          <p class="briefing-abstract">{{ post.abstract|strip_html }}</p>
+        {% endif %}
+        {% if post.tags %}
+          <div class="briefing-tags">
+            {% for tag in post.tags %}
+              <a class="freq-pill" href="{{ tag.link }}"># {{ tag.name }}</a>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </header>
+
+      {% if post.feature %}
+        <figure class="briefing-feature">
+          <img src="{{ post.feature }}" alt="{{ post.title }}" loading="eager">
+        </figure>
+      {% endif %}
+
+      <div class="briefing-prose rivet-panel">
+        {{ post.content|safe }}
+      </div>
+    </article>
+
+    {% if post.prevPost or post.nextPost %}
+      <nav class="leg-nav" aria-label="相邻航段">
+        {% if post.prevPost %}
+          <a class="leg-nav__card" href="{{ post.prevPost.link }}">
+            <span class="leg-nav__dir">← 上一航段</span>
+            <span class="leg-nav__title">{{ post.prevPost.title }}</span>
+          </a>
+        {% else %}
+          <div></div>
+        {% endif %}
+        {% if post.nextPost %}
+          <a class="leg-nav__card leg-nav__card--next" href="{{ post.nextPost.link }}">
+            <span class="leg-nav__dir">下一航段 →</span>
+            <span class="leg-nav__title">{{ post.nextPost.title }}</span>
+          </a>
+        {% endif %}
+      </nav>
+    {% endif %}
+
+    {% include "partials/comment.html" %}
+
+    <div class="tail-stamp">
+      <span>{{ theme_config.callsign|default:"B-2026" }} · FLIGHT BRIEFING</span>
+      <span><a href="/{{ theme_config.postPath|default:"post" }}/">航路总览</a> · <a href="/">仪表盘</a></span>
+    </div>
+  </main>
+
+  {% include "partials/checklist.html" %}
+  <script src="/js/cockpit-inner.js"></script>
+</body>
+</html>

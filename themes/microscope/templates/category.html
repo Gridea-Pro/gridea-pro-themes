@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-dark="{% if site.customConfig.enableDarkField %}true{% else %}false{% endif %}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ category.name|default:"托盘分区" }} · {{ site.siteName|default:"玻片台" }}</title>
+  <link rel="stylesheet" href="/css/microscope.css">
+</head>
+<body class="inner-body">
+  {% include "partials/chrome.html" %}
+
+  <main class="stage-shell">
+    <section class="specimen-sheet">
+      <header class="page-head">
+        <div class="page-eyebrow"><span class="page-eyebrow-dot dot-emerald"></span>SECTION VIEW · 分区标本</div>
+        <h1 class="page-title">{{ category.name }}</h1>
+        <p class="page-subtitle">该分区下共收纳 {{ posts|length }} 枚玻片</p>
+      </header>
+
+      <div class="slide-ledger">
+        {% for p in posts %}
+          <a class="slide-row" href="{{ p.link }}">
+            <div class="slide-accession">
+              <span class="bp-dot dot-emerald"></span>
+              <span>SL-{{ forloop.Counter|stringformat:"%02d" }}</span>
+            </div>
+            <div class="slide-row-body">
+              <h2 class="slide-row-title">{{ p.title }}</h2>
+              {% if p.abstract %}
+                <p class="slide-row-excerpt">{{ p.abstract|strip_html }}</p>
+              {% endif %}
+            </div>
+            <div class="slide-row-meta">
+              <span>{{ p.dateFormat|default:p.date }}</span>
+            </div>
+          </a>
+        {% empty %}
+          <div class="comment-hint">该分区下暂无玻片。</div>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+  {% include "partials/stage-map.html" %}
+  {% include "partials/search.html" %}
+  <script src="/js/microscope-ui.js"></script>
+</body>
+</html>

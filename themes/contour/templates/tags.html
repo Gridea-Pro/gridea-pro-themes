@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultTheme|default:"light" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>地形标签 · {{ site.siteName|default:"等高图" }}</title>
+  <link rel="stylesheet" href="/css/contour.css">
+</head>
+<body class="is-inner-page">
+  {% include "partials/header.html" %}
+
+  <main class="topo-main">
+    <header class="sheet-head">
+      <div class="sheet-kicker">LEGEND KEYS · TAGS</div>
+      <h1 class="sheet-title">地形标签</h1>
+      <p class="sheet-sub">从谷地、林线到垭口与顶峰的海拔带图例索引。</p>
+    </header>
+
+    <section class="band-grid" aria-label="标签图例">
+      {% for tag in tags %}
+        <a class="band-key" href="{{ tag.link }}">
+          <span class="band-name">{{ tag.name }}</span>
+          <span class="band-count">{{ tag.count|default:0 }} 处</span>
+        </a>
+      {% empty %}
+        <div class="empty-datum">尚无地形标签。</div>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/footer.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/contour-ui.js"></script>
+</body>
+</html>

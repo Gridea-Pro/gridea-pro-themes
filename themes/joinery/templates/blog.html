@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-theme="{{ theme_config.defaultColorMode|default:"light" }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>工单索引 · {{ config.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/joinery.css" />
+</head>
+<body class="is-inner">
+  {% include "partials/header.html" %}
+
+  <main class="workshop-shell">
+    <header class="shop-header">
+      <p class="shop-eyebrow">SHOP TICKETS · 工单索引</p>
+      <h1 class="shop-title">全部木作笔记</h1>
+      <p class="shop-subtitle">每一篇长文都是一份编号工单，记录选材、开榫、打磨与器物背后的思考。</p>
+    </header>
+
+    <ul class="ticket-list">
+      {% for post in site.posts %}
+      <li class="ticket-item">
+        <a class="ticket-link" href="{{ post.link|default:"/post/" }}">
+          <span class="ticket-code">J-{{ forloop.Counter|stringformat:"%02d" }}</span>
+          <div>
+            <h2 class="ticket-title">{{ post.title|default:"未命名工单" }}</h2>
+            {% if post.abstract %}
+            <p class="ticket-excerpt">{{ post.abstract|strip_html|truncatechars:110 }}</p>
+            {% endif %}
+            <div class="ticket-meta">
+              {% if post.categories %}
+              <span>{% for cat in post.categories|slice:":1" %}{{ cat.name }}{% endfor %}</span>
+              {% endif %}
+              <span>约 {{ post.content|reading_time }} 分钟</span>
+            </div>
+          </div>
+          <span class="ticket-date">{{ post.dateFormat|default:"" }}</span>
+        </a>
+      </li>
+      {% empty %}
+      <li class="ticket-item" style="padding: 36px 8px; color: var(--ink-muted);">工单架上暂时还没有木作记录。</li>
+      {% endfor %}
+    </ul>
+
+    {% if pagination %}
+    <nav class="pagination-bar" aria-label="分页导航">
+      {% if pagination.prev %}
+      <a class="pagination-btn" href="{{ pagination.prev }}">&larr; 上一页</a>
+      {% else %}
+      <span></span>
+      {% endif %}
+      <span>第 {{ pagination.current|default:"1" }} 页</span>
+      {% if pagination.next %}
+      <a class="pagination-btn" href="{{ pagination.next }}">下一页 &rarr;</a>
+      {% else %}
+      <span></span>
+      {% endif %}
+    </nav>
+    {% endif %}
+  </main>
+
+  {% include "partials/footer.html" %}
+  <script src="/js/joinery-ui.js"></script>
+</body>
+</html>

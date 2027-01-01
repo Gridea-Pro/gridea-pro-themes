@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>分区：{{ category.name|default:"分类" }} · {{ site.siteName|default:"知予札记" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-chart-inner">
+  {% include "partials/chrome.html" with is_home=false %}
+  <main class="chart-folio">
+    <header class="folio-header">
+      <div class="folio-kicker">
+        <span>BATHYMETRY · 单一水深分区</span>
+        <span><a href="/categories/">返回全部分区</a></span>
+      </div>
+      <h1 class="folio-title">{{ category.name|default:"水深分区" }}</h1>
+      <p class="folio-subtitle">{{ category.description|default:"此等深线区间内的全部航志。" }}</p>
+    </header>
+
+    <ul class="log-list">
+      {% for post in category.posts %}
+      <li class="log-row">
+        <span class="log-row__coord">DEPTH · {{ forloop.Counter|stringformat:"%02d" }}</span>
+        <div class="log-row__main">
+          <a class="log-row__title" href="{{ post.link }}">{{ post.title }}</a>
+          {% if post.abstract %}
+          <p class="log-row__excerpt">{{ post.abstract|strip_html|truncatechars:90 }}</p>
+          {% endif %}
+        </div>
+        <span class="log-row__date">{{ post.dateFormat|default:post.date }}</span>
+      </li>
+      {% empty %}
+      {% for post in site.posts %}
+      <li class="log-row">
+        <span class="log-row__coord">DEPTH · {{ forloop.Counter|stringformat:"%02d" }}</span>
+        <div class="log-row__main"><a class="log-row__title" href="{{ post.link }}">{{ post.title }}</a></div>
+        <span class="log-row__date">{{ post.dateFormat|default:post.date }}</span>
+      </li>
+      {% empty %}
+      <li class="log-empty">该分区暂无航志。</li>
+      {% endfor %}
+      {% endfor %}
+    </ul>
+
+    <div class="folio-colophon">
+      <span>{{ site.siteName|default:"知予札记" }}</span>
+      <span><a href="/categories/">全部水深分区</a></span>
+    </div>
+  </main>
+</body>
+</html>

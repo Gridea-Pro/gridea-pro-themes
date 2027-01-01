@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="page-inner" data-default-theme="{{ site.customConfig.defaultAppearance|default:'dark' }}">
+  {% include "partials/header.html" %}
+
+  <main class="sonar-main">
+    <header class="telemetry-header">
+      <span class="telemetry-code">01 · SONAR CONTACTS</span>
+      <h1 class="telemetry-title">文章日志</h1>
+      <p class="telemetry-subtitle">全部声呐回波目标与航次测绘记录，按发射时间倒序排列。</p>
+      <div class="telemetry-stats">
+        <span>目标总数 <strong>{{ posts|length|default:0 }}</strong></span>
+        <span>最大量程 <strong>{{ site.customConfig.maxDepthLabel|default:"4000" }}m</strong></span>
+        <span>呼号 <strong>{{ site.customConfig.vesselName|default:"R/V PELAGOS · IV" }}</strong></span>
+      </div>
+    </header>
+
+    <div class="contact-stream">
+      {% for post in posts %}
+        <a class="contact-row" href="{{ post.link }}">
+          <div class="contact-bearing">
+            <span>BRG {{ forloop.Counter|stringformat:"%03d" }}°</span>
+            <span class="depth-val">{{ forloop.Counter|add:"2" }}40m</span>
+          </div>
+          <div class="contact-body">
+            <h2 class="contact-title">{{ post.title }}</h2>
+            {% if post.abstract %}
+              <p class="contact-excerpt">{{ post.abstract|strip_html|truncatechars:120 }}</p>
+            {% endif %}
+            <div class="contact-meta">
+              {% if post.tags %}
+                {% for tag in post.tags|slice:":3" %}
+                  <span class="zone-pill">{{ tag.name }}</span>
+                {% endfor %}
+              {% endif %}
+              <span>{{ post.content|reading_time }} min read</span>
+            </div>
+          </div>
+          <time class="contact-date">{{ post.dateFormat }}</time>
+        </a>
+      {% empty %}
+        <div class="empty-echo">NO ECHO · 暂无声呐观测记录</div>
+      {% endfor %}
+    </div>
+
+    {% if pagination %}
+      <nav class="sonar-pagination" aria-label="分页导航">
+        {% if pagination.prev %}
+          <a class="page-btn" href="{{ pagination.prev }}">← 上一航段</a>
+        {% else %}
+          <span></span>
+        {% endif %}
+        {% if pagination.next %}
+          <a class="page-btn" href="{{ pagination.next }}">下一航段 →</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>

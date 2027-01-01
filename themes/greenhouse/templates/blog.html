@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{% if theme_config.benchMood == 'evening' %}dark{% else %}light{% endif %}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全部文章 · {{ config.siteName|default:"温室札记" }}</title>
+  <link rel="stylesheet" href="/css/greenhouse.css" />
+</head>
+<body class="gh-inner">
+  {% include "partials/header.html" %}
+
+  <main class="gh-main">
+    <header class="gh-page-header">
+      <div class="gh-specimen-code">SEED PACKET INDEX</div>
+      <h1 class="gh-page-title">全部种子袋</h1>
+      <p class="gh-page-desc">收录于温室台面上的全部植物手记、栽植记录与田野观察。</p>
+    </header>
+
+    {% if site.posts %}
+    <section class="gh-packet-list" aria-label="文章列表">
+      {% for post in site.posts %}
+      <article class="gh-packet">
+        {% if post.feature %}
+        <a class="gh-packet-thumb" href="{{ post.link }}" aria-label="{{ post.title }}">
+          <img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy" />
+        </a>
+        {% endif %}
+        <div class="gh-packet-body">
+          <div class="gh-packet-meta">
+            <span>{{ post.dateFormat|default:"" }}</span>
+            {% if post.categories %}
+              <span class="gh-zinc-pill">{{ post.categories.0.name }}</span>
+            {% endif %}
+          </div>
+          <h2 class="gh-packet-title">
+            <a href="{{ post.link }}">{{ post.title }}</a>
+          </h2>
+          {% if post.abstract %}
+          <p class="gh-packet-excerpt">{{ post.abstract|strip_html|truncatechars:100 }}</p>
+          {% elif post.content %}
+          <p class="gh-packet-excerpt">{{ post.content|strip_html|truncatechars:100 }}</p>
+          {% endif %}
+          {% if post.tags %}
+          <div class="gh-packet-tags">
+            {% for tag in post.tags|slice:":3" %}
+            <a class="gh-tag-chip" href="{{ tag.link }}"># {{ tag.name }}</a>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+    {% else %}
+    <div class="gh-empty-state">温室台面上还没有收纳种子袋，写下第一篇植物手记吧。</div>
+    {% endif %}
+
+    {% if pagination and (pagination.prev or pagination.next) %}
+    <nav class="gh-pagination" aria-label="分页导航">
+      {% if pagination.prev %}<a class="gh-page-btn" href="{{ pagination.prev }}">上一页</a>{% endif %}
+      {% if pagination.next %}<a class="gh-page-btn" href="{{ pagination.next }}">下一页</a>{% endif %}
+    </nav>
+    {% endif %}
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>

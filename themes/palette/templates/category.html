@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.colorModeDefault|default:'light' }}">
+<head>
+  <title>{{ category.name }} · 色系分类 · {{ site.siteName|default:"知予札记" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-inner-page">
+  {% include "partials/corner-chrome.html" %}
+
+  <main class="studio-shell">
+    <section class="canvas-sheet">
+      <header class="sheet-header">
+        <p class="sheet-eyebrow"><span class="sheet-eyebrow-dot"></span>COLOR FAMILY · 色系分类</p>
+        <h1 class="sheet-title">{{ category.name }}</h1>
+        <p class="sheet-subtitle">归入「{{ category.name }}」画架隔层的全部色稿与研究。</p>
+      </header>
+
+      {% if posts %}
+      <div class="study-grid">
+        {% for post in posts %}
+        <article class="study-card">
+          <div class="study-swatch-bar {% if forloop.Counter == 1 or forloop.Counter == 6 %}bar-3{% elif forloop.Counter == 2 or forloop.Counter == 7 %}bar-0{% elif forloop.Counter == 3 %}bar-1{% else %}bar-2{% endif %}"></div>
+          <div class="study-meta-row">
+            <span>{{ post.dateFormat|default:post.date }}</span>
+          </div>
+          <h2 class="study-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          {% if post.abstract %}
+            <p class="study-excerpt">{{ post.abstract|strip_html|truncatechars:90 }}</p>
+          {% elif post.content %}
+            <p class="study-excerpt">{{ post.content|strip_html|truncatechars:90 }}</p>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">该分类隔层下暂无色稿。</div>
+      {% endif %}
+    </section>
+  </main>
+
+  {% include "partials/colophon.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/palette-inner.js"></script>
+</body>
+</html>

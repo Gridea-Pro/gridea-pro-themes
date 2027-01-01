@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultTheme|default:"light" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{{ site.siteName|default:"等高图" }}</title>
+  <meta name="description" content="{{ site.siteDescription|default:"面向登山者、测绘师与户外摄影师的地形图个人志" }}">
+  <link rel="stylesheet" href="/css/contour.css">
+</head>
+<body class="is-map-home">
+  <main class="map-stage" aria-label="{{ theme_config.mapSheetTitle|default:"云岭山脊图幅" }}">
+    <canvas id="contour-canvas" aria-hidden="true"></canvas>
+
+    <div class="map-pill" id="map-pill" role="status" aria-live="polite">
+      <div class="map-pill-meta" id="map-pill-meta"></div>
+      <div class="map-pill-title" id="map-pill-title"></div>
+    </div>
+
+    <div class="map-a11y-links">
+      <a href="/{{ theme_config.postPath|default:"post" }}/">全部山行日志</a>
+      <a href="/archives/">归档</a>
+      <a href="/memos/">随记</a>
+      <a href="/tags/">标签</a>
+      <a href="/categories/">分类</a>
+      <a href="/links/">友链</a>
+      <a href="/about/">关于</a>
+      <a href="/guestbook/">留言板</a>
+      {% for post in site.posts %}
+        <a href="{{ post.link|default:"/post/" }}">{{ post.title }}</a>
+      {% endfor %}
+    </div>
+  </main>
+
+  <button type="button" class="legend-dot" data-blueprint-open aria-label="打开地形图图例与导航" title="打开图例"></button>
+
+  {% include "partials/blueprint.html" %}
+
+  <script type="application/json" id="contour-data">{"title":"{{ theme_config.mapSheetTitle|default:site.siteName|default:"云岭山脊图幅"|escapejs }}","scale":"{{ theme_config.mapScale|default:"1:25,000"|escapejs }}","coords":"{{ theme_config.coordinates|default:"27°06′N · 100°11′E"|escapejs }}","datum":"{{ theme_config.datumLabel|default:"WGS-84 · 50m 等高距"|escapejs }}","posts":[{% for post in site.posts|slice:":12" %}{"title":"{{ post.title|escapejs }}","url":"{{ post.link|default:"/post/"|escapejs }}","date":"{{ post.dateFormat|default:""|escapejs }}"}{% if not forloop.Last %},{% endif %}{% endfor %}]}</script>
+  <script src="/js/contour-ui.js"></script>
+  <script src="/js/contour-map.js"></script>
+</body>
+</html>

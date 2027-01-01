@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  {% include "partials/header.html" %}
+  <title>分卷隔板 · {{ site.siteName|default:"剪辑台" }}</title>
+</head>
+<body class="cr-inner-body">
+  <div class="cr-table-shell">
+    {% include "partials/rail.html" %}
+    <main class="cr-light-surface">
+      <header class="cr-sheet-header">
+        <div class="cr-sheet-kicker">
+          <span class="cr-wax-dot" aria-hidden="true"></span>
+          <span>EDITING RACK DIVIDERS · {{ site.categories|length|default:0 }} REELS</span>
+        </div>
+        <h1 class="cr-sheet-title">金属分卷隔板</h1>
+        <p class="cr-sheet-sub">阳极氧化铝剪辑架导轨，按 A卷 / B卷 / 剪余 / 样片 等主题分拣胶片。</p>
+      </header>
+
+      <section class="cr-rack-grid" aria-label="分类隔板列表">
+        {% for cat in site.categories %}
+        <a class="cr-rack-tab" href="{{ cat.link|default:"/categories/" }}">
+          <div class="cr-rack-ear">
+            <span class="cr-rack-slot">REEL 0{{ forloop.Counter }}</span>
+            <span class="cr-rack-screw" aria-hidden="true"></span>
+          </div>
+          <div class="cr-rack-plate">
+            <h2 class="cr-rack-name">{{ cat.name }}</h2>
+            <span class="cr-rack-count">{% if cat.count %}{{ cat.count|to_int }} 格{% else %}{% if cat.posts %}{{ cat.posts|length }} 格{% else %}查看卷内{% endif %}{% endif %}</span>
+          </div>
+        </a>
+        {% empty %}
+        <div class="cr-empty-slate">
+          <p class="cr-empty-code">NO RACKS</p>
+          <p>剪辑架上暂未设置分卷隔板。</p>
+        </div>
+        {% endfor %}
+      </section>
+    </main>
+  </div>
+
+  {% include "partials/blueprint.html" %}
+  <script src="/js/cutroom.js" defer></script>
+</body>
+</html>

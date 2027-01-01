@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ site.customConfig.defaultScheme|default:'light' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>发掘简报 · {{ site.siteName|default:"探方" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+  <main class="trench-page">
+    <header class="page-header">
+      <div class="page-kicker">{{ site.customConfig.unitCode|default:"T104" }} · FIELD REPORT</div>
+      <h1 class="page-title">发掘简报</h1>
+      <p class="page-lead">自探方各文化层位清理编目的全部遗物、考证札记与展陈观察。</p>
+    </header>
+
+    <div class="scale-bar" aria-hidden="true">
+      <div class="scale-bar-track"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <span class="scale-bar-label">0 — 50 cm</span>
+      <span class="scale-bar-rule"></span>
+    </div>
+
+    <section class="find-list" aria-label="出土遗物列表">
+      {% for post in posts|default:site.posts %}
+        <a class="find-row" href="{{ post.link|default:post.url|default:'#' }}">
+          <span class="find-code">{{ site.customConfig.unitCode|default:"T104" }}③:{{ forloop.Counter|stringformat:"%02d" }}</span>
+          <div>
+            <h2 class="find-title">{{ post.title }}</h2>
+            {% if post.abstract or post.excerpt %}
+              <p class="find-excerpt">{{ post.abstract|default:post.excerpt|strip_html|truncatechars:96 }}</p>
+            {% endif %}
+            {% if post.tags %}
+              <div class="find-meta">
+                {% for t in post.tags %}
+                  <span class="tyvek-tag">{{ t.name }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+          <span class="find-date">{{ post.dateFormat|default:post.date }}</span>
+        </a>
+      {% empty %}
+        <div class="empty-stratum">当前层位尚未编目出土报告。</div>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/footer.html" %}
+  <script src="/js/site.js" defer></script>
+</body>
+</html>

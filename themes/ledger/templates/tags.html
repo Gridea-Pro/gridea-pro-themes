@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-theme="{{ theme_config.defaultTheme|default:"light" }}">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="ledger-page">
+  {% include "partials/chrome.html" %}
+
+  <div class="binder-tabs" role="tablist" aria-label="分册栏目">
+    <a class="binder-tab" href="/{{ theme_config.postPath|default:"post" }}/">总账</a>
+    <a class="binder-tab" href="/archives/">年卷</a>
+    <a class="binder-tab" href="/categories/">分类</a>
+    <a class="binder-tab is-active" href="/tags/">色签</a>
+    <a class="binder-tab" href="/memos/">回执</a>
+    <a class="binder-tab" href="/links/">往来</a>
+  </div>
+
+  <main class="ledger-shell">
+    <div class="ledger-carbon-under" aria-hidden="true"></div>
+    <div class="brass-clip" aria-hidden="true"></div>
+
+    <article class="ledger-sheet">
+      <header class="sheet-head">
+        <div class="sheet-meta-row">
+          <span class="sheet-folio-badge">INDEX FLAGS · 索引色签</span>
+          <span class="sheet-audit-stamp">红 / 蓝 / 绿 / 琥</span>
+        </div>
+        <h1 class="sheet-title">主题索引色签</h1>
+        <p class="sheet-subtitle">以四色边缘索引签标记跨年复现的研究母题与观察线索。</p>
+      </header>
+
+      {% if tags %}
+      <div class="flag-board">
+        {% for t in tags %}
+        <a class="index-flag {% if forloop.Counter0|divisibleby:4 %}flag-red{% elif forloop.Counter|divisibleby:2 %}flag-blue{% elif forloop.Counter|divisibleby:3 %}flag-green{% else %}flag-amber{% endif %}" href="{{ t.link|default:"#" }}">
+          <span>{{ t.name }}</span>
+          {% if t.count %}<span class="flag-count">{{ t.count }}</span>{% endif %}
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-ledger-note">暂未粘贴任何索引色签。</div>
+      {% endif %}
+    </article>
+  </main>
+
+  <script src="/js/ledger-ui.js" defer></script>
+</body>
+</html>

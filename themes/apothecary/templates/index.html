@@ -1,0 +1,71 @@
+<!doctype html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-theme="{{ theme_config.defaultTheme|default:"light" }}" data-theme="{{ theme_config.defaultTheme|default:"light" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.siteName|default:"闻香柜" }}</title>
+  <meta name="description" content="{{ site.siteDescription|default:"胡桃木闻香柜 · 调香与精油手札" }}">
+  <link rel="stylesheet" href="/css/apothecary.css">
+</head>
+<body class="ap-stage-body">
+  <main id="ap-stage" aria-label="{{ site.siteName|default:"闻香柜" }} 3D 闻香柜">
+    <canvas id="ap-canvas" aria-label="交互式胡桃木闻香柜场景"></canvas>
+
+    <div id="ap-hover-pill" aria-live="polite"></div>
+
+    <div id="ap-fallback" aria-label="静态闻香柜降级视图">
+      <div class="ap-fallback-cabinet">
+        <div class="ap-fallback-tier">
+          {% for post in site.posts|slice:":5" %}
+          <a class="ap-fb-bottle" href="{{ post.link }}" title="{{ post.title }}">
+            <span>{{ post.title|slice:":6" }}</span>
+          </a>
+          {% empty %}
+          <a class="ap-fb-bottle" href="/{{ theme_config.postPath|default:"post" }}/"><span>配方手札</span></a>
+          {% endfor %}
+        </div>
+        <div class="ap-fallback-tier">
+          <a class="ap-fb-bottle" href="/links/" title="友链"><span>邻柜友链</span></a>
+          <a class="ap-fb-bottle" href="/memos/" title="随记"><span>试香随记</span></a>
+          <a class="ap-fb-bottle" href="/tags/" title="标签"><span>香调标签</span></a>
+          <a class="ap-fb-bottle" href="/about/" title="关于"><span>闻香人</span></a>
+          <a class="ap-fb-bottle" href="/guestbook/" title="留言板"><span>留言笔记</span></a>
+        </div>
+        <div class="ap-fb-drawer-row">
+          <a class="ap-fb-drawer" href="/archives/">2026</a>
+          <a class="ap-fb-drawer" href="/archives/">2025</a>
+          <a class="ap-fb-drawer" href="/categories/">分类</a>
+          <a class="ap-fb-drawer" href="/{{ theme_config.postPath|default:"post" }}/">手札</a>
+          <a class="ap-fb-drawer" href="/tags/">香调</a>
+          <a class="ap-fb-drawer" href="/guestbook/">留言</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <button id="ap-dot-trigger" type="button" data-ap-open-blueprint aria-label="展开配方蓝图索引"></button>
+
+  {% include "partials/blueprint.html" %}
+
+  <script>
+    window.__APOTHECARY_DATA__ = {
+      siteName: "{{ site.siteName|default:"闻香柜"|escapejs }}",
+      perfumer: "{{ theme_config.perfumerName|default:site.author|default:"陈知予"|escapejs }}",
+      atmosphere: {% if theme_config.enableAtmosphere %}true{% else %}false{% endif %},
+      posts: [
+        {% for post in site.posts|slice:":10" %}
+        {
+          title: "{{ post.title|escapejs }}",
+          url: "{{ post.link|escapejs }}",
+          date: "{{ post.dateFormat|default:post.date|escapejs }}",
+          batch: "No. {{ forloop.Counter|stringformat:"%02d" }}"
+        }{% if not forloop.Last %},{% endif %}
+        {% endfor %}
+      ]
+    };
+  </script>
+  <script src="/js/vendor/three.min.js"></script>
+  <script src="/js/apothecary-scene.js"></script>
+  <script src="/js/apothecary-app.js"></script>
+</body>
+</html>

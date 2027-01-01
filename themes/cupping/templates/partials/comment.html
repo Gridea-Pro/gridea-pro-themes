@@ -1,0 +1,109 @@
+<section class="cupping-comments" id="comments" aria-label="评论区">
+  <h3 class="cupping-comments-title">杯测留言 · 感官回应</h3>
+
+  {% if site.commentSetting %}
+    {% if site.commentSetting.commentPlatform|lower == "waline" %}
+      {% if site.commentSetting.serverURLs %}
+        <div id="waline-comments"></div>
+        <script type="module">
+          import { init } from "{{ site.commentSetting.serverURLs|escapejs }}/waline.js";
+          const cssId = "waline-runtime-css";
+          if (!document.getElementById(cssId)) {
+            const link = document.createElement("link");
+            link.id = cssId;
+            link.rel = "stylesheet";
+            link.href = "{{ site.commentSetting.serverURLs|escapejs }}/waline.css";
+            document.head.appendChild(link);
+          }
+          const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+          const inst = init({
+            el: "#waline-comments",
+            serverURL: "{{ site.commentSetting.serverURLs|escapejs }}",
+            dark: isDark(),
+            lang: "zh-CN",
+            pageview: true
+          });
+          const obs = new MutationObserver(() => {
+            if (inst && typeof inst.update === "function") {
+              inst.update({ dark: isDark() });
+            }
+          });
+          obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+        </script>
+      {% else %}
+        <div class="comment-hint">尚未配置 Waline 服务端地址（serverURLs），请在 Gridea Pro 后台评论设置中填写后启用。</div>
+      {% endif %}
+
+    {% elif site.commentSetting.commentPlatform|lower == "twikoo" %}
+      {% if site.commentSetting.envId %}
+        <div id="twikoo"></div>
+        <script>
+          (function () {
+            var s = document.createElement("script");
+            s.src = "{{ site.commentSetting.envId|escapejs }}/twikoo.all.min.js";
+            s.async = true;
+            s.onload = function () {
+              if (window.twikoo && window.twikoo.init) {
+                window.twikoo.init({
+                  envId: "{{ site.commentSetting.envId|escapejs }}",
+                  el: "#twikoo",
+                  lang: "zh-CN"
+                });
+              }
+            };
+            document.body.appendChild(s);
+          })();
+        </script>
+      {% else %}
+        <div class="comment-hint">尚未配置 Twikoo 环境地址（envId），请在 Gridea Pro 后台评论设置中填写后启用。</div>
+      {% endif %}
+
+    {% elif site.commentSetting.commentPlatform|lower == "giscus" %}
+      {% if site.commentSetting.repo %}
+        <div id="giscus-comments"></div>
+        <script>
+          (function () {
+            function getTheme() {
+              return document.documentElement.getAttribute("data-theme") === "dark" ? "dark_dimmed" : "light";
+            }
+            var wrap = document.getElementById("giscus-comments");
+            var s = document.createElement("script");
+            s.src = "https://giscus.app/client.js";
+            s.setAttribute("data-repo", "{{ site.commentSetting.repo|escapejs }}");
+            s.setAttribute("data-repo-id", "{{ site.commentSetting.repoId|escapejs }}");
+            s.setAttribute("data-category", "{{ site.commentSetting.category|escapejs }}");
+            s.setAttribute("data-category-id", "{{ site.commentSetting.categoryId|escapejs }}");
+            s.setAttribute("data-mapping", "pathname");
+            s.setAttribute("data-strict", "0");
+            s.setAttribute("data-reactions-enabled", "1");
+            s.setAttribute("data-emit-metadata", "0");
+            s.setAttribute("data-input-position", "top");
+            s.setAttribute("data-theme", getTheme());
+            s.setAttribute("data-lang", "zh-CN");
+            s.crossOrigin = "anonymous";
+            s.async = true;
+            wrap.appendChild(s);
+
+            var obs = new MutationObserver(function () {
+              var iframe = document.querySelector("iframe.giscus-frame");
+              if (iframe && iframe.contentWindow) {
+                iframe.contentWindow.postMessage(
+                  { giscus: { setConfig: { theme: getTheme() } } },
+                  "https://giscus.app"
+                );
+              }
+            });
+            obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+          })();
+        </script>
+      {% else %}
+        <div class="comment-hint">尚未配置 Giscus 仓库信息，请在 Gridea Pro 后台评论设置中填写后启用。</div>
+      {% endif %}
+
+    {% else %}
+      <div class="comment-hint">评论系统尚未开启，可在 Gridea Pro 后台选择 Waline、Twikoo 或 Giscus。</div>
+    {% endif %}
+  {% else %}
+    <div class="comment-hint">评论系统尚未开启，可在 Gridea Pro 后台选择 Waline、Twikoo 或 Giscus。</div>
+  {% endif %}
+</section>

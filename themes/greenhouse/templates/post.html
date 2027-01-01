@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{% if theme_config.benchMood == 'evening' %}dark{% else %}light{% endif %}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ post.title }} · {{ config.siteName|default:"温室札记" }}</title>
+  <link rel="stylesheet" href="/css/greenhouse.css" />
+</head>
+<body class="gh-inner">
+  {% include "partials/header.html" %}
+
+  {% if theme_config.showGrowthRuler != false %}
+  <aside class="gh-growth-ruler" aria-hidden="true">
+    <div class="gh-growth-track"></div>
+    <div class="gh-growth-stem" id="gh-growth-stem"></div>
+    <span class="gh-growth-mark">冬</span>
+    <span class="gh-growth-mark">秋</span>
+    <span class="gh-growth-mark">夏</span>
+    <span class="gh-growth-mark">春</span>
+  </aside>
+  {% endif %}
+
+  <main class="gh-main gh-main-read">
+    <article class="gh-article-card">
+      <header>
+        <div class="gh-article-meta">
+          <span>{{ post.dateFormat|default:"" }}</span>
+          {% if post.stats and post.stats.text %}
+          <span>{{ post.stats.text }}</span>
+          {% elif post.content %}
+          <span>{{ post.content|reading_time }} 分钟阅读</span>
+          {% endif %}
+          {% if post.categories %}
+          <a class="gh-zinc-pill" href="{{ post.categories.0.link }}">{{ post.categories.0.name }}</a>
+          {% endif %}
+        </div>
+        <h1 class="gh-article-title">{{ post.title }}</h1>
+      </header>
+
+      {% if post.feature %}
+      <figure class="gh-article-cover">
+        <img src="{{ post.feature }}" alt="{{ post.title }}" />
+      </figure>
+      {% endif %}
+
+      <div class="gh-prose">
+        {{ post.content|safe }}
+      </div>
+
+      {% if post.tags %}
+      <div class="gh-packet-tags" style="margin-top: 28px;">
+        {% for tag in post.tags %}
+        <a class="gh-tag-chip" href="{{ tag.link }}"># {{ tag.name }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </article>
+
+    {% if post.prevPost or post.nextPost %}
+    <nav class="gh-post-nav" aria-label="相邻文章">
+      {% if post.prevPost %}
+      <a class="gh-post-nav-item" href="{{ post.prevPost.link }}">
+        <span class="gh-post-nav-label">← 上一袋</span>
+        <span class="gh-post-nav-title">{{ post.prevPost.title }}</span>
+      </a>
+      {% endif %}
+      {% if post.nextPost %}
+      <a class="gh-post-nav-item" href="{{ post.nextPost.link }}">
+        <span class="gh-post-nav-label">下一袋 →</span>
+        <span class="gh-post-nav-title">{{ post.nextPost.title }}</span>
+      </a>
+      {% endif %}
+    </nav>
+    {% endif %}
+
+    {% include "partials/comment.html" %}
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>

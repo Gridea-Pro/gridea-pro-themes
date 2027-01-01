@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{% if site.customConfig.defaultAppearance == 'dark' %}dark{% else %}light{% endif %}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>馆际互借 · {% if theme_config.siteName %}{{ theme_config.siteName }}{% elif config.siteName %}{{ config.siteName }}{% else %}知予札记{% endif %}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="catalog-inner-page">
+  {% include "partials/header.html" %}
+  <main class="folio-shell">
+    <section class="folio-card folio-card--plain">
+      <div class="folio-header">
+        <span class="folio-kicker">060 · INTERLIBRARY LOAN</span>
+        <h1 class="folio-title">馆际互借交换单</h1>
+        <div class="folio-meta">
+          <span>友邻书房与独立站交换名录</span>
+          <span>共 {{ links|length }} 馆</span>
+        </div>
+      </div>
+
+      <div class="ill-grid">
+        {% for link in links %}
+        <a class="ill-card" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
+          {% if link.avatar %}
+          <img class="ill-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy">
+          {% else %}
+          <span class="ill-avatar ill-avatar--fallback">{{ link.siteName|slice:":1" }}</span>
+          {% endif %}
+          <div>
+            <h2 class="ill-name">{{ link.siteName }}</h2>
+            {% if link.description %}
+            <p class="ill-desc">{{ link.description }}</p>
+            {% endif %}
+          </div>
+        </a>
+        {% empty %}
+        <p class="folio-prose">尚未登记馆际互借交换单。</p>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+  {% include "partials/blueprint.html" %}
+  <script src="/js/catalog-ui.js" defer></script>
+</body>
+</html>

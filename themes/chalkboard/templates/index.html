@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-accent="{{ theme_config.accentChalk|default:"yellow" }}">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="cb-home">
+  <canvas id="chalkboard-canvas" data-slate-mode="full" data-formulas="{% if theme_config.showFormulaHints == false %}false{% else %}true{% endif %}" data-dust="{% if theme_config.chalkDust == false %}false{% else %}true{% endif %}" aria-hidden="true"></canvas>
+
+  <main class="cb-stage" aria-label="{{ site.siteName|default:"黑板" }}">
+    <!-- Margin reminder slip -> /memos/ -->
+    <a class="cb-memo-slip" href="/memos/" aria-label="随记便签">
+      <span class="cb-memo-slip-mark">NOTE</span>
+      <span class="cb-memo-slip-text">页边随记</span>
+    </a>
+
+    <!-- Engraved brass classroom room-number plate -> /about/ -->
+    <a class="cb-brass-plate" href="/about/" aria-label="关于与研究室铭牌">
+      <span>{{ theme_config.roomNumber|default:"ROOM 304" }}</span>
+    </a>
+
+    <!-- Chalk-boxed lemma / lecture panels -> /post/<slug>/ -->
+    {% for post in site.posts|slice:":4" %}
+      <a class="cb-lemma cb-lemma-{{ forloop.Counter }}" href="/post/{{ post.fileName }}/">
+        <span class="cb-lemma-idx">§{{ forloop.Counter|stringformat:"%02d" }}</span>
+        <span class="cb-lemma-title">{{ post.title }}</span>
+        <span class="cb-lemma-pill">{{ post.dateFormat|default:post.date }}</span>
+      </a>
+    {% empty %}
+      <a class="cb-lemma cb-lemma-1" href="/{{ theme_config.postPath|default:"post" }}/">
+        <span class="cb-lemma-idx">§01</span>
+        <span class="cb-lemma-title">尚无讲义粉笔板书</span>
+        <span class="cb-lemma-pill">前往全部讲义</span>
+      </a>
+    {% endfor %}
+
+    <!-- Neighboring seminar slip -> /links/ -->
+    <a class="cb-seminar-slip" href="/links/" aria-label="同行研讨小组与友链">研讨小组</a>
+
+    <!-- Chronological semester syllabus binders -> /archives/ -->
+    <a class="cb-binder-stack" href="/archives/" aria-label="学期归档装订册">
+      {% for arch in site.archives|slice:":3" %}
+        <span class="cb-binder-spine">{{ arch.Year }}</span>
+      {% empty %}
+        <span class="cb-binder-spine">归档</span>
+      {% endfor %}
+    </a>
+
+    <!-- Open office-hours student Q&A sheet -> /guestbook/ -->
+    <a class="cb-qa-sheet" href="/guestbook/" aria-label="答疑时间与留言板">
+      <span class="cb-qa-sheet-label">Q&amp;A</span>
+      <span class="cb-qa-sheet-title">答疑留言</span>
+    </a>
+  </main>
+
+  <!-- Colored chalk stick markers on bottom oak tray -> /tags/ & /categories/ -->
+  <nav class="cb-tray-hotspots" aria-label="学科粉笔标记">
+    <a class="cb-chalk-marker" data-chalk="white" href="/tags/" aria-label="代数与标签索引">
+      <span class="cb-chalk-tip">代数 · 标签</span>
+    </a>
+    <a class="cb-chalk-marker" data-chalk="yellow" href="/categories/" aria-label="几何与学科分类">
+      <span class="cb-chalk-tip">几何 · 分类</span>
+    </a>
+    <a class="cb-chalk-marker" data-chalk="coral" href="/{{ theme_config.postPath|default:"post" }}/" aria-label="物理与全部讲义">
+      <span class="cb-chalk-tip">物理 · 讲义</span>
+    </a>
+    <a class="cb-chalk-marker" data-chalk="sky" href="/memos/" aria-label="随笔与页边随记">
+      <span class="cb-chalk-tip">随笔 · 随记</span>
+    </a>
+  </nav>
+
+  <!-- Tiny matte yellow-chalk dot at bottom-left corner -> blueprint overlay -->
+  <button type="button" class="cb-blueprint-dot" data-action="toggle-blueprint" aria-label="打开课程大纲蓝图索引" title="课程大纲蓝图索引"></button>
+
+  {% include "partials/blueprint.html" %}
+  <script src="/js/chalkboard-slate.js"></script>
+  <script src="/js/chalkboard-ui.js"></script>
+</body>
+</html>

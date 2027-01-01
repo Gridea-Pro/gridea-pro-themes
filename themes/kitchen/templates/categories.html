@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>食谱分类盒 · {{ site.siteName|default:"备菜台" }}</title>
+  <link rel="stylesheet" href="/css/kitchen.css">
+</head>
+<body class="page-inner">
+  {% include "partials/header.html" %}
+
+  <main class="bench-shell">
+    <section class="recipe-slab">
+      <p class="recipe-slab-kicker">RECIPE BOX · 胡桃木隔板分类</p>
+      <h1 class="recipe-slab-title">食谱分类盒</h1>
+      <p class="recipe-slab-sub">前菜、主菜、烘焙与酱料——各安其位的木盒隔板。</p>
+
+      {% if site.categories %}
+      <div class="box-tab-grid">
+        {% for c in site.categories %}
+        <a class="box-tab-card" href="{{ c.link }}" data-tab-index="TAB {{ forloop.Counter|stringformat:"%02d" }}">
+          <strong style="font-family: var(--font-serif); font-size: 19px;">{{ c.name }}</strong>
+          <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted);">{{ c.count|default:0 }} 张</span>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">木盒里还没有放入分类隔板。</div>
+      {% endif %}
+    </section>
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>

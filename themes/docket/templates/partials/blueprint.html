@@ -1,0 +1,94 @@
+<div id="docket-blueprint" class="docket-blueprint" role="dialog" aria-modal="true" aria-hidden="true" aria-label="卷宗总目录">
+  <div class="docket-blueprint__sheet">
+    <div class="docket-blueprint__head">
+      <div>
+        <div class="docket-blueprint__eyebrow">{{ theme_config.chambersSubtitle|default:"DOCKET · ZY" }} · INDEX BLUEPRINT</div>
+        <h2 class="docket-blueprint__title">{{ theme_config.chambersTitle|default:config.siteName|default:"知予卷宗室" }}</h2>
+      </div>
+      <button type="button" id="docket-bp-close" class="docket-blueprint__close" aria-label="关闭目录">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="docket-blueprint__search-wrap">
+      <svg class="docket-blueprint__search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+      </svg>
+      <input type="search" id="docket-bp-search" class="docket-blueprint__search" placeholder="检索卷宗题名、分类或年份…" aria-label="检索卷宗">
+      <ul id="docket-bp-results" class="bp-search-results"></ul>
+    </div>
+
+    <div class="docket-blueprint__grid">
+      <a class="bp-link" href="/">
+        <span class="bp-link__no">00 · DESK</span>
+        <span class="bp-link__label">卷宗桌面</span>
+        <span class="bp-link__meta">俯视主案台</span>
+      </a>
+      <a class="bp-link" href="/{{ theme_config.postPath|default:"post" }}/">
+        <span class="bp-link__no">01 · INDEX</span>
+        <span class="bp-link__label">案卷总目</span>
+        <span class="bp-link__meta">全部诉状与文章</span>
+      </a>
+      <a class="bp-link" href="/archives/">
+        <span class="bp-link__no">02 · LEDGER</span>
+        <span class="bp-link__label">归档台账</span>
+        <span class="bp-link__meta">按年盖章卷盒</span>
+      </a>
+      <a class="bp-link" href="/categories/">
+        <span class="bp-link__no">03 · DIVIDERS</span>
+        <span class="bp-link__label">分类隔页</span>
+        <span class="bp-link__meta">法理 · 判例 · 笔录 · 备忘</span>
+      </a>
+      <a class="bp-link" href="/tags/">
+        <span class="bp-link__no">04 · EXHIBITS</span>
+        <span class="bp-link__label">证物标签</span>
+        <span class="bp-link__meta">火漆印章索引</span>
+      </a>
+      <a class="bp-link" href="/memos/">
+        <span class="bp-link__no">05 · MEMOS</span>
+        <span class="bp-link__label">批注便签</span>
+        <span class="bp-link__meta">黄纸随记与摘录</span>
+      </a>
+      <a class="bp-link" href="/links/">
+        <span class="bp-link__no">06 · COUNSEL</span>
+        <span class="bp-link__label">顾问名录</span>
+        <span class="bp-link__meta">参考友链卡片</span>
+      </a>
+      <a class="bp-link" href="/about/">
+        <span class="bp-link__no">07 · CHAMBERS</span>
+        <span class="bp-link__label">关于本室</span>
+        <span class="bp-link__meta">黄铜铭牌档案</span>
+      </a>
+      <a class="bp-link" href="/guestbook/">
+        <span class="bp-link__no">08 · REGISTRY</span>
+        <span class="bp-link__label">来访登记簿</span>
+        <span class="bp-link__meta">签署留言</span>
+      </a>
+    </div>
+
+    {% if posts %}
+    <div class="docket-blueprint__recent">
+      <div class="docket-blueprint__sub">RECENT FILINGS · 近期入卷</div>
+      <ul class="bp-recent-list">
+        {% for post in posts|slice:":4" %}
+        <li>
+          <a href="{{ post.link }}">
+            <span class="bp-date">{{ post.dateFormat|default:"" }}</span>
+            <span>{{ post.title }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <div class="docket-blueprint__foot">
+      <span>{{ theme_config.counselName|default:"陈知予" }} · 自 {{ theme_config.filingYear|default:"2024" }} 年立卷</span>
+      <span>Docket Theme</span>
+    </div>
+  </div>
+</div>

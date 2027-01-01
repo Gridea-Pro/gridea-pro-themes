@@ -1,0 +1,73 @@
+<section class="cb-comments-wrap" aria-label="课堂答疑与讨论">
+  <h2 class="cb-comments-heading">课堂答疑 · 讨论区</h2>
+  {% if site.commentSetting.commentPlatform|lower == "waline" %}
+    {% if site.commentSetting.serverURLs %}
+      <div id="waline"></div>
+      <script type="module">
+        import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+        const wlEl = document.getElementById('waline');
+        if (wlEl) {
+          init({
+            el: '#waline',
+            serverURL: '{{ site.commentSetting.serverURLs|escapejs }}',
+            dark: 'html[data-theme="dark"]',
+            lang: 'zh-CN',
+            placeholder: '写下你的证明疑问、勘误或补充思考……'
+          });
+        }
+      </script>
+    {% else %}
+      <div class="cb-comment-hint">请在 Gridea Pro 后台配置 Waline `serverURLs` 以启用评论区。</div>
+    {% endif %}
+  {% elif site.commentSetting.commentPlatform|lower == "twikoo" %}
+    {% if site.commentSetting.envId %}
+      <div id="twikoo"></div>
+      <script src="https://cdn.staticfile.org/twikoo/1.6.39/twikoo.all.min.js"></script>
+      <script>
+        if (window.twikoo) {
+          twikoo.init({
+            envId: '{{ site.commentSetting.envId|escapejs }}',
+            el: '#twikoo'
+          });
+        }
+      </script>
+    {% else %}
+      <div class="cb-comment-hint">请在 Gridea Pro 后台配置 Twikoo `envId` 以启用评论区。</div>
+    {% endif %}
+  {% elif site.commentSetting.commentPlatform|lower == "giscus" %}
+    {% if site.commentSetting.repo %}
+      <div id="giscus-container"></div>
+      <script>
+        (function () {
+          var box = document.getElementById('giscus-container');
+          if (!box) return;
+          var s = document.createElement('script');
+          s.src = 'https://giscus.app/client.js';
+          s.setAttribute('data-repo', '{{ site.commentSetting.repo|escapejs }}');
+          s.setAttribute('data-repo-id', '{{ site.commentSetting.repoId|escapejs }}');
+          s.setAttribute('data-category', '{{ site.commentSetting.category|escapejs }}');
+          s.setAttribute('data-category-id', '{{ site.commentSetting.categoryId|escapejs }}');
+          s.setAttribute('data-mapping', 'pathname');
+          s.setAttribute('data-reactions-enabled', '1');
+          s.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark_dimmed' : 'transparent_dark');
+          s.setAttribute('data-lang', 'zh-CN');
+          s.crossOrigin = 'anonymous';
+          s.async = true;
+          box.appendChild(s);
+
+          var obs = new MutationObserver(function () {
+            var iframe = document.querySelector('iframe.giscus-frame');
+            if (!iframe || !iframe.contentWindow) return;
+            var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark_dimmed' : 'transparent_dark';
+            iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: t } } }, 'https://giscus.app');
+          });
+          obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        })();
+      </script>
+    {% else %}
+      <div class="cb-comment-hint">请在 Gridea Pro 后台配置 Giscus 仓库参数以启用评论区。</div>
+    {% endif %}
+  {% else %}
+    <div id="waline" class="cb-comment-hint">评论系统尚未开启，可在站点设置中选择 Waline、Twikoo 或 Giscus。</div>
+  {% endif %}
+</section>

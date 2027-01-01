@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{% if site.customConfig.defaultAppearance == 'dark' %}dark{% else %}light{% endif %}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>主题标签 · {% if theme_config.siteName %}{{ theme_config.siteName }}{% elif config.siteName %}{{ config.siteName }}{% else %}知予札记{% endif %}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="catalog-inner-page">
+  {% include "partials/header.html" %}
+  <main class="folio-shell">
+    <section class="folio-card">
+      <div class="folio-header">
+        <span class="folio-kicker">040 · SUBJECT TABS</span>
+        <h1 class="folio-title">主题标签隔片</h1>
+        <div class="folio-meta">
+          <span>彩纸导引片按主题索引全部卡片</span>
+        </div>
+      </div>
+
+      <div class="tab-cloud">
+        {% for tag in site.tags %}
+        <a class="guide-tab-pill" href="{{ tag.link }}">
+          <span>{{ tag.name }}</span>
+          <span class="guide-tab-count">{{ tag.count|default:0 }}</span>
+        </a>
+        {% empty %}
+        <p class="folio-prose">暂无标签隔片。</p>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+  {% include "partials/blueprint.html" %}
+  <script src="/js/catalog-ui.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  {% include "partials/header.html" %}
+  <title>蜡笔场记 · {{ site.siteName|default:"剪辑台" }}</title>
+</head>
+<body class="cr-inner-body">
+  <div class="cr-table-shell">
+    {% include "partials/rail.html" %}
+    <main class="cr-light-surface">
+      <header class="cr-sheet-header">
+        <div class="cr-sheet-kicker">
+          <span class="cr-wax-dot" aria-hidden="true"></span>
+          <span>GREASE-PENCIL SLATES · {{ site.memos|length|default:0 }} NOTES</span>
+        </div>
+        <h1 class="cr-sheet-title">蜡笔场记纸条</h1>
+        <p class="cr-sheet-sub">用红白蜡笔与美纹胶带贴在灯台边缘的即时镜头笔记与碎念。</p>
+      </header>
+
+      <section class="cr-slate-wall" aria-label="随记纸条">
+        {% for memo in site.memos %}
+        <article class="cr-slate-slip cr-tilt-{{ forloop.Counter0|divisibleby:3|yesno:"a,b" }}">
+          <span class="cr-tape" aria-hidden="true"></span>
+          <header class="cr-slate-head">
+            <span class="cr-slate-no">SLATE {{ forloop.Counter|stringformat:"%02d" }}</span>
+            <time>{{ memo.dateFormat|default:memo.date|slice:":16" }}</time>
+          </header>
+          <div class="cr-slate-content">{{ memo.content|safe }}</div>
+          {% if memo.tags %}
+          <footer class="cr-slate-tags">
+            {% for t in memo.tags %}
+            <span class="cr-wax-tag">#{{ t }}</span>
+            {% endfor %}
+          </footer>
+          {% endif %}
+        </article>
+        {% empty %}
+        <div class="cr-empty-slate">
+          <p class="cr-empty-code">NO SLATES</p>
+          <p>灯台边缘暂未粘贴新的场记纸条。</p>
+        </div>
+        {% endfor %}
+      </section>
+    </main>
+  </div>
+
+  {% include "partials/blueprint.html" %}
+  <script src="/js/cutroom.js" defer></script>
+</body>
+</html>

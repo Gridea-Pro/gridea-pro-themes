@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-dark="{% if site.customConfig.enableDarkField %}true{% else %}false{% endif %}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>染色编码 · {{ site.siteName|default:"玻片台" }}</title>
+  <link rel="stylesheet" href="/css/microscope.css">
+</head>
+<body class="inner-body">
+  {% include "partials/chrome.html" %}
+
+  <main class="stage-shell">
+    <section class="specimen-sheet">
+      <header class="page-head">
+        <div class="page-eyebrow"><span class="page-eyebrow-dot dot-coral"></span>STAIN CODE WELLS · 标签索引</div>
+        <h1 class="page-title">染色编码</h1>
+        <p class="page-subtitle">以靛 · 翠 · 琥 · 珊 四色染色试剂归类的主题标签</p>
+      </header>
+
+      <div class="stain-wells">
+        {% for t in tags %}
+          <a class="stain-well" href="{{ t.link }}">
+            <span class="stain-well-left">
+              <span class="stain-well-dot {% if forloop.Counter0 == 0 %}dot-indigo{% elif forloop.Counter0 == 1 %}dot-emerald{% elif forloop.Counter0 == 2 %}dot-amber{% else %}dot-coral{% endif %}"></span>
+              <span class="stain-well-name">{{ t.name }}</span>
+            </span>
+            <span class="stain-well-count">{{ t.count|default:0 }}</span>
+          </a>
+        {% empty %}
+          <div class="comment-hint">暂无染色标签记录。</div>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+  {% include "partials/stage-map.html" %}
+  {% include "partials/search.html" %}
+  <script src="/js/microscope-ui.js"></script>
+</body>
+</html>

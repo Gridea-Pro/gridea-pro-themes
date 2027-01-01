@@ -1,0 +1,44 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="{{ site.siteDescription|default:"北纬三十一度 · 独立航志与地理笔记" }}" />
+<link rel="stylesheet" href="/css/chartroom.css" />
+<link rel="stylesheet" href="/css/comment.css" />
+<script>
+  (function () {
+    var def = "{{ theme_config.defaultWatch|default:"lamp"|escapejs }}";
+    var saved = null;
+    try { saved = localStorage.getItem("chartroom_watch_mode"); } catch (e) {}
+    var mode = (saved === "night" || saved === "lamp") ? saved : (def === "night" ? "night" : "lamp");
+    document.documentElement.setAttribute("data-watch", mode);
+  })();
+</script>
+<script>
+  window.__CHARTROOM_DATA__ = {
+    chartTitle: "{{ theme_config.chartTitle|default:"东海水深测绘总图"|escapejs }}",
+    homeMeridian: "{{ theme_config.homeMeridian|default:"31°14′N · 121°28′E"|escapejs }}",
+    enableCompassDrift: {% if theme_config.enableCompassDrift == false %}false{% else %}true{% endif %},
+    posts: [
+      {% for p in site.posts %}{% if forloop.Counter0 < 24 %}{
+        "title": "{{ p.title|escapejs }}",
+        "url": "{{ p.link|default:"/post/"|escapejs }}",
+        "date": "{{ p.dateFormat|default:p.date|escapejs }}",
+        "excerpt": "{{ p.abstract|default:""|strip_html|truncatechars:72|escapejs }}"
+      }{% if not forloop.Last and forloop.Counter0 < 23 %},{% endif %}{% endif %}{% endfor %}
+    ],
+    archiveYears: [
+      {% for g in site.archives %}{% if forloop.Counter0 < 6 %}"{{ g.Year|escapejs }}"{% if not forloop.Last and forloop.Counter0 < 5 %},{% endif %}{% endif %}{% endfor %}
+    ],
+    links: [
+      {% for l in site.links %}{% if forloop.Counter0 < 8 %}{
+        "name": "{{ l.siteName|escapejs }}",
+        "url": "{{ l.siteLink|escapejs }}"
+      }{% if not forloop.Last and forloop.Counter0 < 7 %},{% endif %}{% endif %}{% endfor %}
+    ],
+    categories: [
+      {% for c in site.categories %}{% if forloop.Counter0 < 8 %}{
+        "name": "{{ c.name|escapejs }}",
+        "slug": "{{ c.slug|escapejs }}"
+      }{% if not forloop.Last and forloop.Counter0 < 7 %},{% endif %}{% endif %}{% endfor %}
+    ]
+  };
+</script>

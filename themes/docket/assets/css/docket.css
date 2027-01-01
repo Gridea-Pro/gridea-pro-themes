@@ -1,0 +1,1812 @@
+/* ==========================================================================
+   Docket (《卷宗桌》) — Flagship Zero-Skeleton Legal Desk Theme for Gridea Pro
+   Author: 陈知予 (Chloe) | https://chloe-card.vercel.app/
+   Zero external CDN · Pure CJK system font stacks · Pongo2/v6 compatible
+   ========================================================================== */
+
+:root {
+  /* Core library green baize & brass palette */
+  --baize-deep: #0b1812;
+  --baize-base: #14281f;
+  --baize-lit: #1e3a2d;
+  --baize-edge: #0f2018;
+  --brass: #c9a45c;
+  --brass-bright: #e4cb8e;
+  --brass-dark: #87682c;
+  --brass-line: rgba(201, 164, 92, 0.34);
+
+  /* Legal brief paper & ink */
+  --paper: #f4eee1;
+  --paper-alt: #ece3d0;
+  --paper-edge: #d8cbb0;
+  --manila: #d9c091;
+  --manila-dark: #b99d68;
+  --legal-yellow: #efe09c;
+  --legal-yellow-line: rgba(130, 110, 48, 0.28);
+  --crimson: #8f2121;
+  --crimson-bright: #b12e2e;
+  --crimson-dark: #5e1313;
+  --ink: #1e1a15;
+  --ink-soft: #4d453a;
+  --ink-muted: #766c5d;
+  --ink-on-baize: #f2ead8;
+  --ink-on-baize-soft: #c9c0ac;
+  --ruling: rgba(143, 33, 33, 0.16);
+  --hairline: rgba(30, 26, 21, 0.14);
+  --hairline-strong: rgba(30, 26, 21, 0.28);
+
+  /* Exhibit sticker hues */
+  --ex-cobalt: #284b6e;
+  --ex-ochre: #9a6b1e;
+  --ex-sage: #2f5b46;
+  --ex-burgundy: #7a2330;
+
+  /* Typography */
+  --font-serif: "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", "Georgia", "Times New Roman", serif;
+  --font-sans: "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "Noto Sans Mono CJK SC", "SFMono-Regular", "Consolas", "Liberation Mono", "Courier New", monospace;
+
+  /* Surface shadows */
+  --shadow-brief: 0 28px 60px rgba(4, 10, 7, 0.56), 0 6px 18px rgba(4, 10, 7, 0.36);
+  --shadow-slip: 0 12px 26px rgba(4, 10, 7, 0.34);
+
+  /* Waline v3 base tokens (lamp / dark desk surround with cream paper sheet) */
+  --waline-theme-color: #8f2121;
+  --waline-active-color: #b12e2e;
+  --waline-bgcolor: #efe7d7;
+  --waline-bgcolor-light: #e7dcc7;
+  --waline-bgcolor-hover: #dfd2b9;
+  --waline-border-color: rgba(30, 26, 21, 0.2);
+  --waline-color: #1e1a15;
+  --waline-info-color: #5c5346;
+  --waline-info-bgcolor: rgba(201, 164, 92, 0.16);
+  --waline-disable-bgcolor: #e2d8c5;
+  --waline-disable-color: #8e8372;
+  --waline-font-size: 15px;
+}
+
+/* Daylight mode: brighter morning chambers linen + crisp paper */
+html[data-lamp="daylight"] {
+  --baize-deep: #cfc5ae;
+  --baize-base: #dcd3bf;
+  --baize-lit: #e8e0cf;
+  --baize-edge: #c4b89f;
+  --ink-on-baize: #1f1b15;
+  --ink-on-baize-soft: #4e463a;
+  --brass-line: rgba(135, 104, 44, 0.42);
+  --shadow-brief: 0 22px 50px rgba(38, 30, 18, 0.18), 0 4px 12px rgba(38, 30, 18, 0.1);
+  --paper: #faf6ee;
+  --paper-alt: #f1eadc;
+  --paper-edge: #dbd0ba;
+  --waline-bgcolor: #faf6ee;
+  --waline-bgcolor-light: #f0e8d8;
+  --waline-bgcolor-hover: #e7dcc6;
+  --waline-border-color: rgba(30, 26, 21, 0.18);
+  --waline-color: #1e1a15;
+  --waline-info-color: #5c5346;
+}
+
+/* Dark inner-page reading surface override for Waline & Twikoo when lamp mode is dark desk card */
+html[data-lamp="lamp"] .comment-zone--desk {
+  --waline-bgcolor: #182f25;
+  --waline-bgcolor-light: #1f3b2e;
+  --waline-bgcolor-hover: #254637;
+  --waline-border-color: rgba(201, 164, 92, 0.32);
+  --waline-color: #f2ead8;
+  --waline-info-color: #c9c0ac;
+  --waline-info-bgcolor: rgba(201, 164, 92, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--baize-base);
+  color: var(--ink-on-baize);
+  font-family: var(--font-sans);
+  line-height: 1.78;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   INDEX.HTML — ZERO-SKELETON 100vw × 100vh OVERHEAD DESK
+   ========================================================================== */
+body.docket-home {
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  background: var(--baize-deep);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.docket-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(228, 203, 142, 0.14), transparent 46%),
+    radial-gradient(circle at 50% 50%, var(--baize-lit) 0%, var(--baize-base) 58%, var(--baize-deep) 100%);
+}
+
+#docket-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+  cursor: default;
+}
+
+/* Subtle hover pill rendered on desktop/tap */
+.docket-pill {
+  position: fixed;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -115%) scale(0.96);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  background: rgba(244, 238, 225, 0.97);
+  color: #1e1a15;
+  border: 1px solid #b5924c;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42), inset 0 0 0 2px rgba(201, 164, 92, 0.22);
+  padding: 6px 12px 6px 10px;
+  border-radius: 3px;
+  max-width: min(290px, calc(100vw - 32px));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.docket-pill.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -122%) scale(1);
+}
+
+.docket-pill__code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #8f2121;
+  border: 1px solid rgba(143, 33, 33, 0.45);
+  padding: 1px 5px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.docket-pill__title {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tiny matte crimson seal dot at bottom-right corner (NO visible menu text) */
+.docket-seal-trigger {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 60;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  outline: none;
+}
+
+.docket-seal-trigger__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #b43434 0%, #8f2121 58%, #581111 100%);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.55),
+    0 0 0 1.5px rgba(228, 203, 142, 0.45),
+    inset 0 1px 1px rgba(255, 220, 200, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.docket-seal-trigger:hover .docket-seal-trigger__dot,
+.docket-seal-trigger:focus-visible .docket-seal-trigger__dot {
+  transform: scale(1.24);
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.65),
+    0 0 0 2px rgba(228, 203, 142, 0.85),
+    inset 0 1px 2px rgba(255, 220, 200, 0.4);
+}
+
+/* ==========================================================================
+   BLUEPRINT OVERLAY DRAWER (opened by crimson seal dot / M / Space)
+   ========================================================================== */
+.docket-blueprint {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(7, 16, 12, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.docket-blueprint.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.docket-blueprint__sheet {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: min(86vh, 720px);
+  overflow-y: auto;
+  background: #10241c;
+  color: #f2ead8;
+  border: 1px solid rgba(201, 164, 92, 0.65);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.68), inset 0 0 0 5px rgba(201, 164, 92, 0.12);
+  padding: 28px 30px 24px;
+  background-image:
+    linear-gradient(rgba(201, 164, 92, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 164, 92, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.docket-blueprint__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(201, 164, 92, 0.35);
+}
+
+.docket-blueprint__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--brass-bright);
+  text-transform: uppercase;
+}
+
+.docket-blueprint__title {
+  margin: 4px 0 0;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: #f6efe0;
+}
+
+.docket-blueprint__close {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(201, 164, 92, 0.45);
+  background: rgba(11, 24, 18, 0.6);
+  color: #f2ead8;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.docket-blueprint__close:hover {
+  border-color: var(--brass-bright);
+  background: rgba(143, 33, 33, 0.65);
+}
+
+.docket-blueprint__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.bp-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 14px;
+  min-height: 68px;
+  border: 1px solid rgba(201, 164, 92, 0.28);
+  background: rgba(11, 24, 18, 0.56);
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+
+.bp-link:hover {
+  border-color: var(--brass-bright);
+  background: rgba(30, 58, 45, 0.85);
+  transform: translateY(-2px);
+}
+
+.bp-link__no {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--brass);
+}
+
+.bp-link__label {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: #f4eee1;
+}
+
+.bp-link__meta {
+  font-size: 12px;
+  color: #bfb59e;
+}
+
+.docket-blueprint__recent {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(201, 164, 92, 0.3);
+}
+
+.docket-blueprint__sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--brass);
+  margin: 0 0 10px;
+}
+
+.bp-recent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+}
+
+.bp-recent-list a {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  color: #ede3cd;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(201, 164, 92, 0.14);
+}
+
+.bp-recent-list a:hover {
+  color: var(--brass-bright);
+}
+
+.bp-recent-list .bp-date {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--brass);
+  flex-shrink: 0;
+}
+
+.docket-blueprint__foot {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(201, 164, 92, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: #bfb59e;
+}
+
+.docket-blueprint__search-wrap {
+  margin-top: 14px;
+  position: relative;
+}
+
+.docket-blueprint__search {
+  width: 100%;
+  padding: 10px 14px 10px 38px;
+  background: rgba(11, 24, 18, 0.72);
+  border: 1px solid rgba(201, 164, 92, 0.36);
+  color: #f4eee1;
+  font-size: 15px;
+  border-radius: 2px;
+  outline: none;
+}
+
+.docket-blueprint__search:focus {
+  border-color: var(--brass-bright);
+}
+
+.docket-blueprint__search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--brass);
+  pointer-events: none;
+}
+
+.bp-search-results {
+  margin-top: 8px;
+  list-style: none;
+  padding: 0;
+  display: none;
+}
+
+.bp-search-results.has-results {
+  display: block;
+}
+
+.bp-search-results li a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(201, 164, 92, 0.16);
+  font-size: 14px;
+  color: #f4eee1;
+}
+
+.bp-search-results li a:hover {
+  background: rgba(201, 164, 92, 0.12);
+}
+
+/* ==========================================================================
+   INNER PAGES — UNIFIED GREEN BAIZE + CREAM BRIEF + CRIMSON RIBBON WORLD
+   (NO conventional navbar, NO footer, NO generic white cards)
+   ========================================================================== */
+body.docket-inner {
+  background:
+    radial-gradient(ellipse at 18% 8%, rgba(228, 203, 142, 0.12), transparent 48%),
+    radial-gradient(circle at 50% 40%, var(--baize-lit) 0%, var(--baize-base) 62%, var(--baize-deep) 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* Subtle gold-tooled desk border frame around viewport */
+.docket-desk-frame {
+  position: fixed;
+  inset: 10px;
+  border: 1px solid var(--brass-line);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Discreet corner-only chrome (NO navbar bar, NO visible shortcut badges) */
+.docket-corner-tl,
+.docket-corner-tr {
+  position: fixed;
+  top: 18px;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.docket-corner-tl {
+  left: 18px;
+}
+
+.docket-corner-tr {
+  right: 18px;
+}
+
+.docket-icon-btn {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--brass-line);
+  background: rgba(14, 30, 23, 0.82);
+  color: #f2ead8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+html[data-lamp="daylight"] .docket-icon-btn {
+  background: rgba(248, 243, 233, 0.88);
+  color: #1e1a15;
+  border-color: rgba(135, 104, 44, 0.48);
+}
+
+.docket-icon-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--brass-bright);
+}
+
+.docket-icon-btn--seal {
+  background: radial-gradient(circle at 35% 32%, #b12e2e 0%, #8f2121 62%, #5e1313 100%);
+  border-color: rgba(228, 203, 142, 0.6);
+  color: #f6efe0;
+}
+
+.docket-icon-btn svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Main brief wrapper sitting squarely on the green baize desk */
+.brief-stage {
+  position: relative;
+  z-index: 5;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 68px 24px 72px;
+}
+
+.brief-stage--narrow {
+  max-width: 820px;
+}
+
+.brief-stage--post {
+  max-width: 900px;
+  padding-left: 72px;
+}
+
+/* Cream cotton legal brief sheet */
+.brief-sheet {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--paper-edge);
+  border-radius: 2px;
+  box-shadow: var(--shadow-brief);
+  padding: 48px 54px 52px;
+  /* subtle cotton paper double vertical margin ruling */
+  background-image:
+    linear-gradient(90deg, transparent 0, transparent 42px, var(--ruling) 42px, var(--ruling) 43px, transparent 43px, transparent 46px, rgba(143, 33, 33, 0.08) 46px, rgba(143, 33, 33, 0.08) 47px, transparent 47px),
+    radial-gradient(rgba(120, 96, 56, 0.04) 0.7px, transparent 0.7px);
+  background-size: 100% 100%, 6px 6px;
+}
+
+/* Stacked folio underneath edge effect */
+.brief-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 6px -6px -7px 6px;
+  background: var(--paper-alt);
+  border: 1px solid var(--paper-edge);
+  z-index: -1;
+  border-radius: 2px;
+  box-shadow: 0 10px 28px rgba(4, 10, 7, 0.34);
+}
+
+/* Crimson cotton twill ribbon bound across upper-left corner */
+.brief-ribbon {
+  position: absolute;
+  top: 0;
+  left: 62px;
+  width: 14px;
+  height: 44px;
+  background: linear-gradient(90deg, #6e1515 0%, #9b2626 42%, #7d1a1a 100%);
+  box-shadow: 1px 2px 6px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+
+.brief-ribbon::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  border-left: 7px solid #8f2121;
+  border-right: 7px solid #8f2121;
+  border-bottom: 8px solid transparent;
+}
+
+/* Brass grommet fastener dot */
+.brief-brad {
+  position: absolute;
+  top: 18px;
+  left: 16px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #ebd7a3 0%, #c9a45c 52%, #785a22 100%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+/* Brief header caption */
+.brief-head {
+  padding-bottom: 22px;
+  margin-bottom: 28px;
+  border-bottom: 2px solid var(--ink);
+  position: relative;
+}
+
+.brief-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.brief-meta-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.docket-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--crimson);
+  border: 1.5px solid var(--crimson);
+  padding: 2px 9px;
+  border-radius: 2px;
+  text-transform: uppercase;
+  background: rgba(143, 33, 33, 0.04);
+}
+
+.docket-stamp--brass {
+  color: var(--brass-dark);
+  border-color: var(--brass-dark);
+  background: rgba(201, 164, 92, 0.09);
+}
+
+.brief-title {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(25px, 3.6vw, 34px);
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+.brief-subtitle {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-soft);
+  line-height: 1.68;
+}
+
+.brief-byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   VERTICAL PARAGRAPH / FOLIO NUMBERING SCROLL RULER (post.html)
+   ========================================================================== */
+.folio-ruler {
+  position: fixed;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 68vh;
+  overflow: hidden;
+  padding: 10px 6px;
+  border-left: 1px solid var(--brass-line);
+}
+
+.folio-ruler__tick {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--ink-on-baize-soft);
+  opacity: 0.52;
+  transition: opacity 0.16s ease, color 0.16s ease, transform 0.16s ease;
+  text-decoration: none;
+  padding: 1px 0;
+}
+
+.folio-ruler__tick::before {
+  content: "";
+  width: 6px;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.16s ease;
+}
+
+.folio-ruler__tick.is-active {
+  opacity: 1;
+  color: var(--brass-bright);
+  font-weight: 700;
+  transform: translateX(2px);
+}
+
+html[data-lamp="daylight"] .folio-ruler__tick.is-active {
+  color: var(--crimson);
+}
+
+.folio-ruler__tick.is-active::before {
+  width: 12px;
+  background: var(--crimson-bright);
+}
+
+/* Article prose */
+.brief-cover {
+  margin: 0 0 28px;
+  border: 1px solid var(--paper-edge);
+  padding: 6px;
+  background: #fbf8f1;
+}
+
+.brief-cover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.brief-prose {
+  font-family: var(--font-serif);
+  font-size: 16.5px;
+  line-height: 1.88;
+  color: var(--ink);
+}
+
+.brief-prose p {
+  position: relative;
+  margin: 0 0 1.25em;
+  scroll-margin-top: 90px;
+}
+
+.brief-prose p[data-folio]::before {
+  content: "¶" attr(data-folio);
+  position: absolute;
+  left: -34px;
+  top: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--crimson);
+  opacity: 0.55;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.brief-prose h2,
+.brief-prose h3,
+.brief-prose h4 {
+  font-family: var(--font-serif);
+  color: var(--ink);
+  margin: 1.7em 0 0.7em;
+  line-height: 1.38;
+  scroll-margin-top: 84px;
+}
+
+.brief-prose h2 {
+  font-size: 22px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+.brief-prose h3 {
+  font-size: 18.5px;
+}
+
+.brief-prose a {
+  color: var(--crimson);
+  border-bottom: 1px solid rgba(143, 33, 33, 0.35);
+}
+
+.brief-prose a:hover {
+  border-bottom-color: var(--crimson);
+}
+
+.brief-prose blockquote {
+  margin: 1.4em 0;
+  padding: 12px 18px;
+  border-left: 3px solid var(--crimson);
+  background: rgba(201, 164, 92, 0.11);
+  color: var(--ink-soft);
+  font-size: 15.5px;
+}
+
+.brief-prose pre {
+  margin: 1.4em 0;
+  padding: 14px 16px;
+  background: #17271f;
+  color: #f0e8d7;
+  border-left: 3px solid var(--brass);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.brief-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: rgba(30, 26, 21, 0.07);
+  padding: 1px 5px;
+  border-radius: 2px;
+}
+
+.brief-prose pre code {
+  background: none;
+  padding: 0;
+}
+
+.brief-prose ul,
+.brief-prose ol {
+  padding-left: 1.4em;
+  margin: 0 0 1.25em;
+}
+
+.brief-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.4em 0;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+}
+
+.brief-prose th,
+.brief-prose td {
+  border: 1px solid var(--hairline-strong);
+  padding: 8px 11px;
+  text-align: left;
+}
+
+.brief-prose th {
+  background: var(--paper-alt);
+  font-weight: 600;
+}
+
+/* Exhibit tag chips at foot of post */
+.brief-exhibits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--hairline-strong);
+}
+
+.exhibit-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 2px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--paper-alt);
+  color: var(--ink);
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.exhibit-chip::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--crimson);
+}
+
+.exhibit-chip:hover {
+  border-color: var(--crimson);
+  background: #fff9ec;
+}
+
+/* Prev / Next brief navigation */
+.brief-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.brief-pager__item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 1px solid var(--hairline);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.brief-pager__item:hover {
+  border-color: var(--crimson);
+}
+
+.brief-pager__item--next {
+  text-align: right;
+}
+
+.brief-pager__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--crimson);
+}
+
+.brief-pager__title {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   LEDGER LISTS (blog.html, archives.html, tag.html, category.html)
+   ========================================================================== */
+.docket-ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.docket-ledger__row {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.docket-ledger__link {
+  display: grid;
+  grid-template-columns: 88px 1fr auto;
+  align-items: baseline;
+  gap: 8px 16px;
+  padding: 14px 6px;
+  transition: background 0.14s ease, padding-left 0.14s ease;
+}
+
+.docket-ledger__link:hover {
+  background: rgba(201, 164, 92, 0.12);
+  padding-left: 12px;
+}
+
+.docket-ledger__no {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--crimson);
+  letter-spacing: 0.04em;
+}
+
+.docket-ledger__title {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.docket-ledger__excerpt {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.docket-ledger__date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+/* Archive year divider block */
+.archive-year-block {
+  margin-bottom: 30px;
+}
+
+.archive-year-block:last-child {
+  margin-bottom: 0;
+}
+
+.archive-year-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.archive-year-head__box {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 700;
+  color: #f4eee1;
+  background: #172f24;
+  border: 1px solid var(--brass);
+  padding: 2px 12px;
+  letter-spacing: 0.08em;
+}
+
+.archive-year-head__count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Pagination */
+.brief-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline-strong);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.brief-pagination a {
+  padding: 6px 14px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--paper-alt);
+  color: var(--ink);
+}
+
+.brief-pagination a:hover {
+  border-color: var(--crimson);
+  color: var(--crimson);
+}
+
+/* ==========================================================================
+   MEMOS.HTML — YELLOW LEGAL MARGIN-NOTE SLIPS
+   ========================================================================== */
+.memo-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.memo-slip {
+  position: relative;
+  background: var(--legal-yellow);
+  color: #211d14;
+  padding: 18px 18px 16px 26px;
+  border: 1px solid #cdb868;
+  box-shadow: 0 8px 18px rgba(30, 22, 8, 0.16);
+  background-image:
+    linear-gradient(90deg, transparent 18px, rgba(165, 52, 52, 0.3) 18px, rgba(165, 52, 52, 0.3) 19px, transparent 19px),
+    repeating-linear-gradient(transparent, transparent 27px, var(--legal-yellow-line) 27px, var(--legal-yellow-line) 28px);
+}
+
+.memo-slip:nth-child(even) {
+  transform: rotate(0.6deg);
+}
+
+.memo-slip:nth-child(odd) {
+  transform: rotate(-0.5deg);
+}
+
+.memo-slip__pin {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #d85252, #8f2121);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.memo-slip__time {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #6b5821;
+  margin-bottom: 6px;
+  letter-spacing: 0.04em;
+}
+
+.memo-slip__body {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #231f16;
+}
+
+.memo-slip__body p {
+  margin: 0 0 8px;
+}
+
+.memo-slip__tags {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.memo-slip__tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #7c1f1f;
+  background: rgba(143, 33, 33, 0.09);
+  padding: 1px 6px;
+}
+
+/* ==========================================================================
+   TAGS.HTML — COLORED WAX SEAL & EXHIBIT STICKERS
+   ========================================================================== */
+.seal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 16px;
+}
+
+.seal-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--paper-alt);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.seal-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--crimson);
+}
+
+.seal-card__dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f6efe0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  background: radial-gradient(circle at 32% 30%, #b43434, #7e1919);
+  box-shadow: inset 0 1px 1px rgba(255, 225, 210, 0.35), 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.seal-card:nth-child(4n+2) .seal-card__dot {
+  background: radial-gradient(circle at 32% 30%, #3d6b99, #1f3c59);
+}
+
+.seal-card:nth-child(4n+3) .seal-card__dot {
+  background: radial-gradient(circle at 32% 30%, #447a5e, #244735);
+}
+
+.seal-card:nth-child(4n+4) .seal-card__dot {
+  background: radial-gradient(circle at 32% 30%, #c08a30, #7a5415);
+}
+
+.seal-card__name {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.seal-card__count {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   CATEGORIES.HTML — MANILA TABBED FOLDER DIVIDERS
+   ========================================================================== */
+.folder-stack {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.manila-folder {
+  position: relative;
+  display: block;
+  background: var(--manila);
+  color: #261e12;
+  border: 1px solid var(--manila-dark);
+  padding: 20px 20px 18px;
+  margin-top: 22px;
+  box-shadow: 0 8px 18px rgba(30, 22, 8, 0.16);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.manila-folder:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(30, 22, 8, 0.24);
+}
+
+.manila-folder::before {
+  content: attr(data-tab);
+  position: absolute;
+  top: -22px;
+  left: -1px;
+  height: 22px;
+  padding: 0 14px;
+  background: var(--manila);
+  border: 1px solid var(--manila-dark);
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: 0.08em;
+  color: #5b1818;
+}
+
+.manila-folder__title {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.manila-folder__meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #5b4a2c;
+}
+
+/* ==========================================================================
+   LINKS.HTML — COUNSEL DIRECTORY REFERENCE CARDS
+   ========================================================================== */
+.counsel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.counsel-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #fbf7ed;
+  border: 1px solid var(--hairline-strong);
+  border-left: 3px solid var(--crimson);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.counsel-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brass-dark);
+  border-left-color: var(--brass-dark);
+}
+
+.counsel-card__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 3px;
+  object-fit: cover;
+  border: 1px solid var(--paper-edge);
+  flex-shrink: 0;
+  background: var(--paper-alt);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--crimson);
+}
+
+.counsel-card__name {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.counsel-card__desc {
+  margin-top: 3px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.counsel-card__url {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--crimson);
+  word-break: break-all;
+}
+
+/* ==========================================================================
+   ABOUT.HTML — ENGRAVED BRASS NAMEPLATE
+   ========================================================================== */
+.brass-plate {
+  position: relative;
+  margin-bottom: 28px;
+  padding: 26px 28px;
+  background: linear-gradient(135deg, #d8bc77 0%, #c19b4d 48%, #a67f34 100%);
+  border: 2px solid #72541d;
+  color: #1c150a;
+  box-shadow: 0 10px 26px rgba(10, 14, 10, 0.25), inset 0 1px 0 rgba(255, 245, 214, 0.65);
+  text-align: center;
+}
+
+.brass-plate__screw {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #f4e2b0, #6f521e);
+  border: 1px solid #4e3812;
+}
+
+.brass-plate__screw--tl { top: 10px; left: 10px; }
+.brass-plate__screw--tr { top: 10px; right: 10px; }
+.brass-plate__screw--bl { bottom: 10px; left: 10px; }
+.brass-plate__screw--br { bottom: 10px; right: 10px; }
+
+.brass-plate__name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.brass-plate__role {
+  margin: 6px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   404.HTML — STAMPED MISSING FILE SLIP
+   ========================================================================== */
+.missing-stamp {
+  display: inline-block;
+  padding: 10px 22px;
+  border: 3px double var(--crimson);
+  color: var(--crimson);
+  font-family: var(--font-mono);
+  font-size: clamp(20px, 4vw, 30px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  transform: rotate(-3deg);
+  margin: 12px 0 22px;
+}
+
+.missing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.docket-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  min-height: 44px;
+  border: 1px solid var(--crimson);
+  background: var(--crimson);
+  color: #f6efe0;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  border-radius: 2px;
+}
+
+.docket-btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--hairline-strong);
+}
+
+.docket-btn:hover {
+  opacity: 0.92;
+}
+
+/* ==========================================================================
+   COMMENTS — WALINE v3 / TWIKOO / GISCUS (Light & Dark Mode Native Styling)
+   ========================================================================== */
+.docket-comments {
+  margin-top: 34px;
+  padding-top: 26px;
+  border-top: 2px solid var(--ink);
+}
+
+.docket-comments__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.docket-comments__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.docket-comments__hint {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  padding: 12px 14px;
+  border: 1px dashed var(--hairline-strong);
+  background: rgba(201, 164, 92, 0.08);
+}
+
+/* Waline v3 overrides matching cream brief (daylight) & dark baize (lamp) */
+.docket-comments .wl-panel {
+  border: 1px solid var(--waline-border-color);
+  border-radius: 2px;
+  background: var(--waline-bgcolor);
+  box-shadow: none;
+}
+
+.docket-comments .wl-header {
+  border-bottom: 1px dashed var(--waline-border-color);
+}
+
+.docket-comments .wl-header label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--waline-info-color);
+}
+
+.docket-comments .wl-header input,
+.docket-comments .wl-editor {
+  color: var(--waline-color);
+  background: transparent;
+  font-family: var(--font-sans);
+}
+
+.docket-comments .wl-editor:focus {
+  background: rgba(201, 164, 92, 0.06);
+}
+
+.docket-comments .wl-btn.primary {
+  background: var(--crimson);
+  border-color: var(--crimson-dark);
+  color: #f6efe0;
+  border-radius: 2px;
+  font-family: var(--font-serif);
+}
+
+.docket-comments .wl-btn.primary:hover {
+  background: var(--crimson-bright);
+}
+
+.docket-comments .wl-btn {
+  border-radius: 2px;
+  border-color: var(--waline-border-color);
+  color: var(--waline-color);
+}
+
+.docket-comments .wl-card {
+  border-bottom: 1px solid var(--waline-border-color);
+  padding: 14px 0;
+}
+
+.docket-comments .wl-card .wl-nick {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--waline-color);
+}
+
+.docket-comments .wl-card .wl-time {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--waline-info-color);
+}
+
+.docket-comments .wl-card .wl-content {
+  color: var(--waline-color);
+  line-height: 1.72;
+}
+
+.docket-comments .wl-card .wl-quote {
+  border-left: 2px solid var(--brass);
+  padding-left: 14px;
+  margin-top: 10px;
+}
+
+.docket-comments .wl-avatar {
+  border-radius: 2px;
+  border: 1px solid var(--waline-border-color);
+}
+
+/* Dark desk variant inside comment container for lamp mode QA / visual contrast */
+html[data-lamp="lamp"] .docket-comments--dark {
+  background: #13271e;
+  border: 1px solid rgba(201, 164, 92, 0.34);
+  padding: 20px 22px;
+  color: #f2ead8;
+  --waline-bgcolor: #183026;
+  --waline-bgcolor-light: #203d30;
+  --waline-bgcolor-hover: #274a3a;
+  --waline-border-color: rgba(201, 164, 92, 0.34);
+  --waline-color: #f2ead8;
+  --waline-info-color: #c9c0ac;
+}
+
+html[data-lamp="lamp"] .docket-comments--dark .docket-comments__title {
+  color: #f4eee1;
+}
+
+html[data-lamp="lamp"] .docket-comments--dark .docket-stamp--brass {
+  color: var(--brass-bright);
+  border-color: var(--brass-bright);
+  background: rgba(201, 164, 92, 0.14);
+}
+
+/* Twikoo overrides */
+.docket-comments #twikoo,
+.docket-comments .tk-comments {
+  color: var(--waline-color);
+  font-family: var(--font-sans);
+}
+
+.docket-comments .tk-input .el-input__inner,
+.docket-comments .tk-input .el-textarea__inner {
+  background: var(--waline-bgcolor);
+  border-color: var(--waline-border-color);
+  color: var(--waline-color);
+  border-radius: 2px;
+}
+
+.docket-comments .tk-submit {
+  background: var(--crimson);
+  border-color: var(--crimson-dark);
+  color: #f6efe0;
+  border-radius: 2px;
+}
+
+/* Tiny discreet colophon under inner sheet */
+.brief-colophon {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-on-baize-soft);
+  opacity: 0.78;
+}
+
+.brief-colophon a:hover {
+  color: var(--brass-bright);
+}
+
+/* Empty state */
+.brief-empty {
+  padding: 28px 18px;
+  text-align: center;
+  font-family: var(--font-serif);
+  color: var(--ink-muted);
+  border: 1px dashed var(--hairline-strong);
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVENESS (@media max-width: 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .docket-desk-frame {
+    inset: 6px;
+  }
+
+  .docket-corner-tl {
+    top: 12px;
+    left: 12px;
+  }
+
+  .docket-corner-tr {
+    top: 12px;
+    right: 12px;
+    gap: 5px;
+  }
+
+  .docket-icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brief-stage,
+  .brief-stage--post,
+  .brief-stage--narrow {
+    padding: 62px 12px 48px;
+  }
+
+  .brief-sheet {
+    padding: 36px 20px 32px 26px;
+    background-image:
+      linear-gradient(90deg, transparent 0, transparent 14px, var(--ruling) 14px, var(--ruling) 15px, transparent 15px),
+      radial-gradient(rgba(120, 96, 56, 0.04) 0.7px, transparent 0.7px);
+    background-size: 100% 100%, 6px 6px;
+  }
+
+  .brief-sheet::before {
+    inset: 4px -4px -5px 4px;
+  }
+
+  .brief-ribbon {
+    left: 24px;
+    width: 11px;
+    height: 32px;
+  }
+
+  .brief-ribbon::after {
+    border-left-width: 5.5px;
+    border-right-width: 5.5px;
+    border-bottom-width: 6px;
+    bottom: -6px;
+  }
+
+  .brief-brad {
+    top: 12px;
+    left: 9px;
+    width: 11px;
+    height: 11px;
+  }
+
+  .brief-prose {
+    font-size: 15.5px;
+    line-height: 1.82;
+  }
+
+  .brief-prose p[data-folio]::before {
+    position: static;
+    display: inline-block;
+    margin-right: 6px;
+    font-size: 10px;
+    opacity: 0.7;
+  }
+
+  /* Compact top-side horizontal progress pill instead of overlapping left ruler */
+  .folio-ruler {
+    display: none;
+  }
+
+  .docket-ledger__link {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 13px 2px;
+  }
+
+  .docket-ledger__date {
+    font-size: 11.5px;
+  }
+
+  .memo-board,
+  .folder-stack,
+  .counsel-grid,
+  .brief-pager {
+    grid-template-columns: 1fr;
+  }
+
+  .brief-pager__item--next {
+    text-align: left;
+  }
+
+  .docket-blueprint {
+    padding: 12px;
+    align-items: flex-end;
+  }
+
+  .docket-blueprint__sheet {
+    padding: 20px 18px 22px;
+    max-height: 82vh;
+  }
+
+  .docket-blueprint__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .bp-recent-list {
+    grid-template-columns: 1fr;
+  }
+
+  .docket-comments .wl-header {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .docket-comments .wl-header-item {
+    border-bottom: 1px dashed var(--waline-border-color);
+  }
+}
+
+@media (max-width: 420px) {
+  .brief-title {
+    font-size: 22px;
+  }
+
+  .docket-blueprint__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bp-link {
+    padding: 10px 11px;
+    min-height: 60px;
+  }
+}

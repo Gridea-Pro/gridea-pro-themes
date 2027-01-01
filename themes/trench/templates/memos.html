@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ site.customConfig.defaultScheme|default:'light' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>田野手记 · {{ site.siteName|default:"探方" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+  <main class="trench-page">
+    <header class="page-header">
+      <div class="page-kicker">{{ site.customConfig.unitCode|default:"T104" }} · FIELD SLIPS</div>
+      <h1 class="page-title">田野手记</h1>
+      <p class="page-lead">以铅笔速记于探方边缘的零散观察、尺寸草稿与临时判断。</p>
+    </header>
+
+    <div class="scale-bar" aria-hidden="true">
+      <div class="scale-bar-track"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <span class="scale-bar-label">MEMO SLIPS</span>
+      <span class="scale-bar-rule"></span>
+    </div>
+
+    <section class="slip-grid" aria-label="田野手记便笺">
+      {% for memo in site.memos|default:memos %}
+        <article class="field-slip">
+          <div class="slip-date">{{ memo.dateFormat|default:memo.date }} · #{{ forloop.Counter|stringformat:"%02d" }}</div>
+          <div class="slip-body">{{ memo.content|safe }}</div>
+        </article>
+      {% empty %}
+        <div class="empty-stratum" style="grid-column: 1 / -1;">今日探方尚无新增铅笔便笺。</div>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/footer.html" %}
+  <script src="/js/site.js" defer></script>
+</body>
+</html>
