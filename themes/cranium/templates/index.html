@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="cr-wrap"><div class="cr-tbl">
+  <aside class="cr-rail">
+    <div class="cr-rbox"><h3>// index</h3><ul>
+      <li><a href="/{{ theme_config.postPath|default:"post" }}/">articles</a></li>
+      <li><a href="/archives">archives</a></li>
+      <li><a href="/tags">tags</a></li>
+      <li><a href="/links">links</a></li>
+      <li><a href="/about">about</a></li>
+    </ul></div>
+    <div class="cr-rbox"><h3>// categories</h3><ul>{% for cat in categories|slice:":5" %}<li><a href="{{ cat.link }}">{{ cat.name }}</a></li>{% endfor %}</ul></div>
+  </aside>
+  <main class="cr-main">
+    {% for post in posts|slice:":4" %}
+    <article class="cr-cpost">
+      <div class="cr-meta" style="margin:0 0 4px;">[{{ post.dateFormat }}] · {{ post.stats.text }}</div>
+      <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.65;">{{ post.abstract }}</p>
+    </article>
+    {% empty %}<p class="cr-meta">暂无文章。</p>{% endfor %}
+  </main>
+</div></div>
+  <footer class="cr-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Cranium Rail（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

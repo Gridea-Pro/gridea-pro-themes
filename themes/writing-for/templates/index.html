@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="wf-wrap">
+  <div class="wf-note">知予札记 · 清爽长文阅读模式</div>
+  {% for post in posts|slice:":3" %}
+  <article class="wf-post">
+    {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+    <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+    <div class="wf-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+    <p style="margin:0;font-size:14.5px;color:var(--muted);">{{ post.abstract }}</p>
+  </article>
+  {% empty %}<p class="wf-meta">暂无文章。</p>{% endfor %}
+</div>
+  <footer class="wf-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Writing Clean（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="mr-wrap">
+  <div class="mr-grid">
+    {% for post in posts|slice:":3" %}
+    <div class="mr-cell"><article class="mr-tile">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <div class="mr-tcap">
+        <div class="mr-meta" style="margin:0 0 4px;">{{ post.dateFormat }}</div>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p>{{ post.abstract|slice:":44" }}</p>
+      </div>
+    </article></div>
+    {% empty %}<p class="mr-meta">暂无作品。</p>{% endfor %}
+  </div>
+  <div class="mr-grid">
+    {% for post in posts|slice:"3:6" %}
+    <div class="mr-cell"><article class="mr-tile">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <div class="mr-tcap">
+        <div class="mr-meta" style="margin:0 0 4px;">{{ post.dateFormat }}</div>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p>{{ post.abstract|slice:":44" }}</p>
+      </div>
+    </article></div>
+    {% empty %}{% endfor %}
+  </div>
+</div>
+  <footer class="mr-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Miro Gallery（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

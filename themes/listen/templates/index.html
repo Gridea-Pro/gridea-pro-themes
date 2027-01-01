@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <section class="ln-hero">
+  <h1>知予札记 · 朋友圈</h1>
+  <p>陈知予 (Chloe) · 碎片化生活与随想记录</p>
+</section>
+<div class="ln-wrap">
+  {% for post in posts|slice:":4" %}
+  <article class="ln-mom">
+    <div class="ln-mav"><div class="ln-mav-box">知</div></div>
+    <div class="ln-mbody">
+      <strong style="font-size:14px;color:var(--accent);">陈知予 (Chloe)</strong>
+      <div style="font-size:15px;font-weight:600;margin:2px 0 4px;"><a href="{{ post.link }}" style="color:var(--ink);text-decoration:none;">{{ post.title }}</a></div>
+      <p style="margin:0;font-size:13.5px;color:var(--muted);">{{ post.abstract }}</p>
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <div class="ln-meta" style="margin:4px 0 0;">{{ post.dateFormat }}</div>
+    </div>
+  </article>
+  {% empty %}<p class="ln-meta">暂无动态。</p>{% endfor %}
+</div>
+  <footer class="ln-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Listen Moments（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

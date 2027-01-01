@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="tt-wrap">
+  {% for post in posts|slice:":1" %}
+  <article class="tt-lead">
+    {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+    <div class="tt-kicker">FEATURED ESSAY · {{ post.dateFormat }}</div>
+    <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+    <p style="margin:0;font-size:15px;color:var(--muted);line-height:1.85;">{{ post.abstract }}</p>
+  </article>
+  {% empty %}{% endfor %}
+  {% for post in posts|slice:"1:5" %}
+  <article class="tt-item"><div class="tt-row">
+    <div class="tt-rtxt">
+      <div class="tt-meta" style="margin:0 0 4px;">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+      <p>{{ post.abstract|slice:":78" }}</p>
+    </div>
+    {% if post.feature %}<div class="tt-rimg"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>{% endif %}
+  </div></article>
+  {% empty %}{% endfor %}
+</div>
+  <footer class="tt-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Editorial 2025（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

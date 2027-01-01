@@ -1,0 +1,21 @@
+<section class="weisaygrace-comments" aria-label="评论区">
+  {% if commentSetting and commentSetting.showComment %}
+    {% if commentSetting.commentPlatform|lower == "waline" %}
+      <div id="weisaygrace-waline"></div>
+      {% if commentSetting.serverURLs %}
+      <script type="module">
+        import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+        init({ el: "#weisaygrace-waline", serverURL: "{{ commentSetting.serverURLs|escapejs }}", dark: 'html[data-theme="dark"]' });
+      </script>
+      {% endif %}
+    {% elif commentSetting.commentPlatform|lower == "twikoo" %}
+      <div id="weisaygrace-twikoo"></div>
+    {% elif commentSetting.commentPlatform|lower == "giscus" %}
+      <div id="weisaygrace-giscus"></div>
+    {% else %}
+      <div class="weisaygrace-comment-hint">评论系统暂未配置。</div>
+    {% endif %}
+  {% else %}
+    <div class="weisaygrace-comment-hint">当前未开启评论。</div>
+  {% endif %}
+</section>

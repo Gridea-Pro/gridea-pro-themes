@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="lh-wrap">
+  <div style="background:var(--accent-soft);border:1px solid var(--border);border-radius:6px;padding:10px 16px;margin-bottom:16px;font-size:13px;color:var(--accent);">知予札记 · 温润茶绿双栏手账 · 慢慢读，认真写</div>
+  <div class="lh-tbl">
+  <main class="lh-cell-main">
+    {% for post in posts|slice:":3" %}
+    <article class="lh-lhpost">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <h2 style="margin:0 0 6px;font-size:19px;"><a href="{{ post.link }}" style="color:var(--ink);text-decoration:none;">{{ post.title }}</a></h2>
+      <div class="lh-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted);">{{ post.abstract }}</p>
+      <div style="border-top:1px dashed var(--border);padding-top:8px;font-size:12.5px;"><a href="{{ post.link }}" style="color:var(--accent);text-decoration:none;font-weight:600;">继续阅读 →</a></div>
+    </article>
+    {% empty %}<p class="lh-meta">暂无文章。</p>{% endfor %}
+  </main>
+  <aside class="lh-cell-side">
+    <div class="lh-lhside"><h3>知予札记</h3><p style="margin:0;font-size:13px;color:var(--muted);">陈知予 (Chloe) · 温润茶绿的双栏阅读手账。</p></div>
+    <div class="lh-lhside"><h3>分类目录</h3>{% for cat in categories|slice:":6" %}<a class="lh-chip" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</div>
+    <div class="lh-lhside"><h3>近期文章</h3><ul class="lh-ulist">{% for r in posts|slice:":4" %}<li><a href="{{ r.link }}">{{ r.title }}</a></li>{% endfor %}</ul></div>
+    <div class="lh-lhside"><h3>标签</h3>{% for tag in tags|slice:":8" %}<a class="lh-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+    <div class="lh-lhside"><h3>归档速览</h3><p style="margin:0;font-size:12.5px;color:var(--muted);">已发布 {{ posts|length }} 篇 · {{ categories|length }} 个分类</p><div style="margin-top:8px;"><a href="/archives" style="color:var(--accent);font-size:12.5px;text-decoration:none;">查看全部归档 →</a></div></div>
+  </aside>
+</div></div>
+  <footer class="lh-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Littlehands Tea（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

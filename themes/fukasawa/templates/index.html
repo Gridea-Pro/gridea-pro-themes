@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="fk-wrap"><div class="fk-tbl">
+  <aside class="fk-rail">
+    <div class="fk-railbox">
+      <h3>知予札记</h3>
+      <p style="margin:0 0 10px;font-size:13px;color:var(--muted);line-height:1.65;">陈知予 (Chloe) · 摄影、设计与日常灵感的三列画廊瀑布流。</p>
+      <ul class="fk-ulist">
+        <li><a href="/{{ theme_config.postPath|default:"post" }}/">全部文章</a></li>
+        <li><a href="/archives">时间归档</a></li>
+        <li><a href="/tags">标签索引</a></li>
+        <li><a href="/links">友情链接</a></li>
+        <li><a href="/about">关于我</a></li>
+      </ul>
+    </div>
+    <div class="fk-railbox">
+      <h3>标签</h3>
+      {% for tag in tags|slice:":8" %}<a class="fk-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}
+    </div>
+  </aside>
+  <main class="fk-stage">
+    <div class="fk-grid3">
+      {% for post in posts|slice:":3" %}
+      <div class="fk-gcell"><article class="fk-mcard">
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+        <div class="fk-mbody">
+          <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          <div class="fk-meta" style="margin:0 0 6px;">{{ post.dateFormat }}</div>
+          <p>{{ post.abstract|slice:":48" }}</p>
+        </div>
+      </article></div>
+      {% empty %}<p class="fk-meta">暂无文章。</p>{% endfor %}
+    </div>
+    <div class="fk-grid3">
+      {% for post in posts|slice:"3:6" %}
+      <div class="fk-gcell"><article class="fk-mcard">
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+        <div class="fk-mbody">
+          <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          <div class="fk-meta" style="margin:0 0 6px;">{{ post.dateFormat }}</div>
+          <p>{{ post.abstract|slice:":48" }}</p>
+        </div>
+      </article></div>
+      {% empty %}{% endfor %}
+    </div>
+  </main>
+</div></div>
+  <footer class="fk-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Fukasawa Masonry（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="pz-wrap">
+  {% for post in posts|slice:":1" %}
+  <article class="pz-hero">
+    {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+    <div style="font-size:11px;letter-spacing:2px;color:var(--accent);margin-bottom:6px;">LEAD STORY · {{ post.dateFormat }}</div>
+    <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+    <p style="margin:0;font-size:14.5px;color:var(--muted);line-height:1.8;">{{ post.abstract }}</p>
+  </article>
+  {% empty %}{% endfor %}
+  {% for post in posts|slice:"1:5" %}
+  <article class="pz-pitem">
+    <div class="pz-meta" style="margin:0 0 4px;">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+    <h3><a href="{{ post.link }}">{{ post.title }}</a></h3>
+    <p>{{ post.abstract|slice:":88" }}</p>
+  </article>
+  {% empty %}{% endfor %}
+</div>
+  <footer class="pz-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Pulitzer Writer（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="tp-wrap">
+  <div class="tp-pillbar">{% for cat in categories|slice:":5" %}<a class="tp-chip" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</div>
+  {% for post in posts|slice:":4" %}
+  <article class="tp-tcard">
+    {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+    <div class="tp-tbody">
+      <div class="tp-meta" style="margin:0 0 4px;">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      <p>{{ post.abstract }}</p>
+    </div>
+  </article>
+  {% empty %}<p class="tp-meta">暂无文章。</p>{% endfor %}
+</div>
+  <footer class="tp-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Teleport Mist（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="sp-wrap"><div class="sp-tbl2">
+  <aside class="sp-lrail">
+    <h3>知予札记</h3>
+    <p>简洁蓝色左侧栏 · 记录设计、阅读与生活笔记。</p>
+    <a href="/">首页</a><a href="/{{ theme_config.postPath|default:"post" }}/">全部文章</a><a href="/archives">归档</a><a href="/categories">分类</a><a href="/tags">标签</a><a href="/links">友链</a><a href="/about">关于</a>
+  </aside>
+  <main class="sp-main2">
+    {% for post in posts|slice:":3" %}
+    <article class="sp-flat">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <h2 style="margin:0 0 6px;font-size:19px;"><a href="{{ post.link }}" style="color:var(--accent);text-decoration:none;">{{ post.title }}</a></h2>
+      <div class="sp-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <p style="margin:0;font-size:14px;">{{ post.abstract }}</p>
+    </article>
+    {% empty %}<p class="sp-meta">暂无文章。</p>{% endfor %}
+  </main>
+</div></div>
+  <footer class="sp-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · SimpX Blue Rail（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <section class="mz-hero">
+  <div style="font-size:11px;letter-spacing:3px;color:var(--accent);margin-bottom:6px;text-transform:uppercase;">Visual Journal</div>
+  <h1 style="margin:0 0 6px;font-size:30px;letter-spacing:1px;">知予札记</h1>
+  <p style="margin:0;font-size:13.5px;color:#b0b0b0;">高对比度暗黑三列杂志 · 影像、排版与随笔档案</p>
+</section>
+<div class="mz-wrap">
+  <div class="mz-grid">
+    {% for post in posts|slice:":3" %}
+    <div class="mz-cell"><article class="mz-mcard">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <div class="mz-mbody">
+        <div class="mz-mcat">{{ post.dateFormat }}</div>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.55;">{{ post.abstract|slice:":44" }}</p>
+      </div>
+    </article></div>
+    {% empty %}<p class="mz-meta">暂无文章。</p>{% endfor %}
+  </div>
+  <div class="mz-grid">
+    {% for post in posts|slice:"3:6" %}
+    <div class="mz-cell"><article class="mz-mcard">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <div class="mz-mbody">
+        <div class="mz-mcat">{{ post.dateFormat }}</div>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.55;">{{ post.abstract|slice:":44" }}</p>
+      </div>
+    </article></div>
+    {% empty %}{% endfor %}
+  </div>
+</div>
+  <footer class="mz-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Miyazaki Magazine（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <section class="zm-hero"><div class="zm-hero-in">
+  <h1>知予札记 // MIDNIGHT</h1>
+  <p>陈知予 (Chloe) · 深夜写作、视觉美学与独立博客漫游</p>
+</div></section>
+<div class="zm-wrap">
+  <div class="zm-zrow">
+    {% for post in posts|slice:":2" %}
+    <div class="zm-zcell"><article class="zm-zcard">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <div class="zm-zbody">
+        <span class="zm-ztag">TRACK 0{{ forloop.Counter }}</span>
+        <h2 style="margin:0 0 6px;font-size:18px;"><a href="{{ post.link }}" style="color:var(--ink);text-decoration:none;">{{ post.title }}</a></h2>
+        <div class="zm-meta">{{ post.dateFormat }}</div>
+        <p style="margin:0;font-size:13px;color:var(--muted);">{{ post.abstract|slice:":56" }}</p>
+      </div>
+    </article></div>
+    {% empty %}{% endfor %}
+  </div>
+  <div class="zm-zrow">
+    {% for post in posts|slice:"2:4" %}
+    <div class="zm-zcell"><article class="zm-zcard">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <div class="zm-zbody">
+        <span class="zm-ztag">NOTE 0{{ forloop.Counter }}</span>
+        <h2 style="margin:0 0 6px;font-size:18px;"><a href="{{ post.link }}" style="color:var(--ink);text-decoration:none;">{{ post.title }}</a></h2>
+        <div class="zm-meta">{{ post.dateFormat }}</div>
+        <p style="margin:0;font-size:13px;color:var(--muted);">{{ post.abstract|slice:":56" }}</p>
+      </div>
+    </article></div>
+    {% empty %}{% endfor %}
+  </div>
+</div>
+  <footer class="zm-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Zutomayo Midnight（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

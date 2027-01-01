@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="sh-wrap"><div class="sh-tbl">
+  <main class="sh-cell-main">
+    {% for post in posts|slice:":3" %}
+    <article class="sh-shpost">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <h2 style="margin:0 0 6px;font-size:20px;"><a href="{{ post.link }}" style="color:var(--ink);text-decoration:none;">{{ post.title }}</a></h2>
+      <div class="sh-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <p style="margin:0;font-size:14px;color:var(--muted);">{{ post.abstract }}</p>
+    </article>
+    {% empty %}<p class="sh-meta">暂无文章。</p>{% endfor %}
+  </main>
+  <aside class="sh-cell-side">
+    <div class="sh-shside"><h3>山海之间</h3><p style="margin:0;font-size:13px;color:var(--muted);">重拾写作的乐趣 · 陈知予 (Chloe)</p></div>
+    <div class="sh-shside"><h3>分类目录</h3><ul class="sh-ulist">{% for cat in categories|slice:":6" %}<li><a href="{{ cat.link }}">{{ cat.name }}</a></li>{% endfor %}</ul></div>
+    <div class="sh-shside"><h3>标签</h3>{% for tag in tags|slice:":8" %}<a class="sh-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+    <div class="sh-shside"><h3>近期篇目</h3><ul class="sh-ulist">{% for r in posts|slice:":4" %}<li><a href="{{ r.link }}">{{ r.title }}</a></li>{% endfor %}</ul></div>
+  </aside>
+</div></div>
+  <footer class="sh-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Shanhai Ink（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

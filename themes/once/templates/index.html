@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <section class="oc-hero">
+  <h1>知予札记</h1>
+  <p>陈知予 (Chloe) · 写作、美学与技术漫游</p>
+</section>
+<div class="oc-wrap">
+  <div class="oc-grid2">
+    {% for post in posts|slice:":2" %}
+    <div class="oc-cell2"><article class="oc-ocard">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <div class="oc-obody">
+        <div class="oc-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+        <h2 style="margin:4px 0 6px;font-size:18px;"><a href="{{ post.link }}" style="color:var(--ink);text-decoration:none;">{{ post.title }}</a></h2>
+        <p style="margin:0;font-size:13px;color:var(--muted);">{{ post.abstract|slice:":56" }}</p>
+      </div>
+    </article></div>
+    {% empty %}{% endfor %}
+  </div>
+  <div class="oc-grid2">
+    {% for post in posts|slice:"2:4" %}
+    <div class="oc-cell2"><article class="oc-ocard">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <div class="oc-obody">
+        <div class="oc-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+        <h2 style="margin:4px 0 6px;font-size:18px;"><a href="{{ post.link }}" style="color:var(--ink);text-decoration:none;">{{ post.title }}</a></h2>
+        <p style="margin:0;font-size:13px;color:var(--muted);">{{ post.abstract|slice:":56" }}</p>
+      </div>
+    </article></div>
+    {% empty %}{% endfor %}
+  </div>
+</div>
+  <footer class="oc-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Once Editorial（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

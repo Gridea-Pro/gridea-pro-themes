@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="lv-wrap">
+  {% for post in posts|slice:":3" %}
+  <article class="lv-lcard">
+    {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+    <div class="lv-lcat">ESSAY · {{ post.dateFormat }}</div>
+    <h2 style="margin:0 0 8px;font-size:22px;"><a href="{{ post.link }}" style="color:var(--ink);text-decoration:none;">{{ post.title }}</a></h2>
+    <p style="margin:0 0 12px;font-size:14.5px;color:var(--muted);line-height:1.85;">{{ post.abstract }}</p>
+    <div style="border-top:1px solid var(--border);padding-top:10px;font-size:12.5px;letter-spacing:1px;"><a href="{{ post.link }}" style="color:var(--accent);text-decoration:none;font-weight:600;">继续阅读 →</a></div>
+  </article>
+  {% empty %}<p class="lv-meta">暂无文章。</p>{% endfor %}
+</div>
+  <footer class="lv-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Lumivra Editorial（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

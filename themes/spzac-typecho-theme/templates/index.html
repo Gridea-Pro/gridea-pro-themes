@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="sp-wrap">
+  <div class="sp-ann">站点动态：知予札记 · 独立博客与技术整理（SPZAC 洁净室风格）</div>
+  <div class="sp-tbl">
+    <main class="sp-cell-main">
+      {% for post in posts|slice:":4" %}
+      <article class="sp-cardp">
+        {% if post.feature %}<div class="sp-cp-img"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>{% endif %}
+        <div class="sp-cp-txt">
+          <h2 style="margin:0 0 6px;font-size:18px;"><a href="{{ post.link }}" style="color:var(--ink);text-decoration:none;">{{ post.title }}</a></h2>
+          <div class="sp-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+          <p style="margin:0;font-size:13px;color:var(--muted);">{{ post.abstract|slice:":56" }}</p>
+        </div>
+      </article>
+      {% empty %}<p class="sp-meta">暂无文章。</p>{% endfor %}
+    </main>
+    <aside class="sp-cell-side">
+      <div class="sp-sidec"><h3>作者名片</h3><p style="margin:0;font-size:13px;color:var(--muted);">陈知予 (Chloe) · 知予札记</p></div>
+      <div class="sp-sidec"><h3>分类目录</h3>{% for cat in categories|slice:":6" %}<a class="sp-chip" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</div>
+      <div class="sp-sidec"><h3>最新更新</h3><ul class="sp-ulist">{% for r in posts|slice:":4" %}<li><a href="{{ r.link }}">{{ r.title }}</a></li>{% endfor %}</ul></div>
+    </aside>
+  </div>
+</div>
+  <footer class="sp-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · SPZAC Portal（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

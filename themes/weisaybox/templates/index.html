@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="wb-wrap"><div class="wb-box"><div class="wb-tbl">
+  <main class="wb-main">
+    {% for post in posts|slice:":5" %}
+    <article class="wb-entry"><div class="wb-erow">
+      {% if post.feature %}<div class="wb-ethumb"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>{% endif %}
+      <div class="wb-ebody">
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <div class="wb-meta" style="margin:0 0 6px;">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+        <p>{{ post.abstract|slice:":78" }}</p>
+      </div>
+    </div></article>
+    {% empty %}<p class="wb-meta">暂无文章。</p>{% endfor %}
+  </main>
+  <aside class="wb-side">
+    <div class="wb-wbox"><h3>站点公告</h3><p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.6;">欢迎来到知予札记 · 经典的盒式排版与清晰的双栏阅读。</p></div>
+    <div class="wb-wbox"><h3>文章分类</h3><ul class="wb-ulist">{% for cat in categories|slice:":5" %}<li><a href="{{ cat.link }}">{{ cat.name }} ({{ cat.count }})</a></li>{% endfor %}</ul></div>
+    <div class="wb-wbox"><h3>最新文章</h3><ul class="wb-ulist">{% for r in posts|slice:":5" %}<li><a href="{{ r.link }}">{{ r.title }}</a></li>{% endfor %}</ul></div>
+  </aside>
+</div></div></div>
+  <footer class="wb-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Weisay Box（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

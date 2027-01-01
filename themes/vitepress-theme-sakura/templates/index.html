@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <section class="sk-hero">
+  <h1 style="margin:0 0 8px;font-size:28px;color:#52283a;">知予札记</h1>
+  <p style="margin:0;font-size:14px;color:#7d4e62;">微风与樱色 · 记录轻盈的阅读、灵感与日常碎片</p>
+</section>
+<div class="sk-wrap">
+  {% for post in posts|slice:":4" %}
+  <article class="sk-scard"><div class="sk-srow">
+    {% if post.feature %}<div class="sk-simg"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>{% endif %}
+    <div class="sk-sbody">
+      <span class="sk-stag">{{ post.dateFormat }}</span>
+      <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      <p>{{ post.abstract|slice:":72" }}</p>
+    </div>
+  </div></article>
+  {% empty %}<p class="sk-meta">暂无文章。</p>{% endfor %}
+</div>
+  <footer class="sk-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Sakura Breeze（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

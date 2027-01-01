@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="zy-wrap"><div class="zy-lay">
+  <aside class="zy-prof">
+    <div class="zy-pcard">
+      <div class="zy-avatar">知</div>
+      <h2 style="margin:0 0 4px;font-size:18px;">知予札记</h2>
+      <p style="margin:0 0 14px;font-size:12.5px;color:var(--muted);">陈知予 (Chloe) · 独立博客</p>
+      <nav class="zy-pnav">
+        <a href="/">首页</a><a href="/{{ theme_config.postPath|default:"post" }}/">全部文章</a><a href="/archives">归档</a><a href="/categories">分类</a><a href="/tags">标签</a><a href="/links">友链</a><a href="/about">关于</a>
+      </nav>
+    </div>
+    <div class="zy-pcard" style="text-align:left;"><strong style="font-size:13px;">标签</strong><div style="margin-top:8px;">{% for tag in tags|slice:":8" %}<a class="zy-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div></div>
+  </aside>
+  <main class="zy-feed">
+    {% for post in posts|slice:":3" %}
+    <article class="zy-zpost">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <h2 style="margin:0 0 6px;font-size:19px;"><a href="{{ post.link }}" style="color:var(--ink);text-decoration:none;">{{ post.title }}</a></h2>
+      <div class="zy-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <p style="margin:0;font-size:13.5px;color:var(--muted);">{{ post.abstract }}</p>
+    </article>
+    {% empty %}<p class="zy-meta">暂无文章。</p>{% endfor %}
+  </main>
+</div></div>
+  <footer class="zy-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · ZYYO Profile（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="fn-wrap">
+  <div class="fn-authorbar">知予札记 · 陈知予 (Chloe) · 独立博客与慢读笔记</div>
+  {% for post in posts|slice:":4" %}
+  <article class="fn-row">
+    <div class="fn-rtxt">
+      <div class="fn-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <h2 style="margin:2px 0 6px;font-size:19px;"><a href="{{ post.link }}" style="color:var(--ink);text-decoration:none;">{{ post.title }}</a></h2>
+      <p style="margin:0;font-size:13.5px;color:var(--muted);">{{ post.abstract }}</p>
+    </div>
+    {% if post.feature %}<div class="fn-rimg"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>{% endif %}
+  </article>
+  {% empty %}<p class="fn-meta">暂无文章。</p>{% endfor %}
+</div>
+  <footer class="fn-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Farallon Next（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

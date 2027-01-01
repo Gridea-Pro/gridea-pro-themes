@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="pp-wrap"><div class="pp-tbl">
+  <aside class="pp-rail">
+    <div class="pp-pbox">
+      <h3>知予札记</h3>
+      <p>陈知予 (Chloe) · 带有手工温度的紫罗兰左侧栏独立博客。</p>
+      <ul>
+        <li><a href="/{{ theme_config.postPath|default:"post" }}/">全部文章</a></li>
+        <li><a href="/archives">时间归档</a></li>
+        <li><a href="/tags">标签云</a></li>
+        <li><a href="/links">友情链接</a></li>
+        <li><a href="/guestbook">留言板</a></li>
+      </ul>
+    </div>
+    <div class="pp-pbox">
+      <h3>分类</h3>
+      <ul>{% for cat in categories|slice:":5" %}<li><a href="{{ cat.link }}">{{ cat.name }}</a></li>{% endfor %}</ul>
+    </div>
+  </aside>
+  <main class="pp-main">
+    {% for post in posts|slice:":4" %}
+    <article class="pp-hcard">
+      <div class="pp-meta" style="margin:0 0 4px;">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.7;">{{ post.abstract }}</p>
+    </article>
+    {% empty %}<p class="pp-meta">暂无文章。</p>{% endfor %}
+  </main>
+</div></div>
+  <footer class="pp-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Purple Handmade（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

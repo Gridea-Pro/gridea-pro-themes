@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="be-wrap"><div class="be-tbl">
+  <main class="be-cell-main">
+    {% for post in posts|slice:":3" %}
+    <article class="be-bpost">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      <div class="be-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <p style="margin:0;font-size:14px;color:var(--muted);">{{ post.abstract }}</p>
+    </article>
+    {% empty %}<p class="be-meta">暂无文章。</p>{% endfor %}
+  </main>
+  <aside class="be-cell-side">
+    <div class="be-bside"><h3>关于作者</h3><p style="margin:0;font-size:13px;color:var(--muted);">陈知予 (Chloe) · 知予札记</p></div>
+    <div class="be-bside"><h3>分类索引</h3><ul class="be-ulist">{% for cat in categories|slice:":6" %}<li><a href="{{ cat.link }}">{{ cat.name }}</a></li>{% endfor %}</ul></div>
+    <div class="be-bside"><h3>热门标签</h3>{% for tag in tags|slice:":8" %}<a class="be-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+  </aside>
+</div></div>
+  <footer class="be-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Blogecho Serif（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

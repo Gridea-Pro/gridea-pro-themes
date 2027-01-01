@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="vt-wrap"><div class="vt-tbl">
+  <main class="vt-main">
+    {% for post in posts|slice:":3" %}
+    <article class="vt-cardp">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <div class="vt-cpbody">
+        <div class="vt-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.7;">{{ post.abstract }}</p>
+        <a class="vt-btn" href="{{ post.link }}">阅读全文</a>
+      </div>
+    </article>
+    {% empty %}<p class="vt-meta">暂无文章。</p>{% endfor %}
+  </main>
+  <aside class="vt-side">
+    <div class="vt-sbox"><h3>知予札记</h3><p style="margin:0;font-size:13px;color:var(--muted);line-height:1.65;">陈知予 (Chloe) · 湛蓝清爽的栅格个人博客。</p></div>
+    <div class="vt-sbox"><h3>近期文章</h3><ul class="vt-ulist">{% for r in posts|slice:":5" %}<li><a href="{{ r.link }}">{{ r.title }}</a></li>{% endfor %}</ul></div>
+    <div class="vt-sbox"><h3>栏目分类</h3><ul class="vt-ulist">{% for cat in categories|slice:":5" %}<li><a href="{{ cat.link }}">{{ cat.name }}</a></li>{% endfor %}</ul></div>
+  </aside>
+</div></div>
+  <footer class="vt-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · VicTheme Blue（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>
