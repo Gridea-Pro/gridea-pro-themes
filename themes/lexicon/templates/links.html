@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>参引书目 — {{ site.siteName|default:"辞书" }}</title>
+  <link rel="stylesheet" href="/css/lexicon.css">
+</head>
+<body class="lex-inner-body">
+  {% include "partials/header.html" %}
+  <main class="lex-folio">
+    <span class="lex-folio-ribbon" aria-hidden="true"></span>
+    <header class="lex-folio-head">
+      <div class="lex-running-kicker">REFERENCES · LINKS</div>
+      <h1 class="lex-folio-title">参引辞书与译友</h1>
+      <p class="lex-folio-sub">案侧常备的参考书目、语料站点与同好译者。</p>
+    </header>
+
+    <section class="lex-links-grid">
+      {% for link in links %}
+        <a class="lex-ref-card" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
+          {% if link.avatar %}
+            <img class="lex-ref-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}">
+          {% else %}
+            <div class="lex-ref-avatar" aria-hidden="true">典</div>
+          {% endif %}
+          <div>
+            <div class="lex-ref-name">{{ link.siteName }}</div>
+            <p class="lex-ref-desc">{{ link.description|default:"案头参引书目与同好站点。" }}</p>
+          </div>
+        </a>
+      {% empty %}
+        <p class="lex-folio-sub">暂无参引友链。</p>
+      {% endfor %}
+    </section>
+  </main>
+  <footer class="lex-folio-foot">
+    <span>{{ site.siteName|default:"辞书" }}</span>
+    <a href="/">返回案头首页</a>
+  </footer>
+  <script src="/js/lexicon-app.js"></script>
+</body>
+</html>

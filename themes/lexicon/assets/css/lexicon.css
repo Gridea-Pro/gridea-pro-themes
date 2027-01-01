@@ -1,0 +1,905 @@
+/* =====================================================================
+   《辞书》 Lexicon — Industry Zero-Skeleton Flagship Theme (#25 of 30)
+   Material World: Burgundy Cloth · Bible Paper · Crimson Proof · Brass
+   Zero external CDN dependencies.
+   ===================================================================== */
+
+:root {
+  --lex-blotter: #2f1318;
+  --lex-blotter-deep: #1a090c;
+  --lex-paper: #faf6ec;
+  --lex-paper-warm: #f2ebda;
+  --lex-paper-slip: #fdfbf6;
+  --lex-ink: #221a16;
+  --lex-ink-soft: #4e4036;
+  --lex-ink-muted: #786657;
+  --lex-rule: rgba(105, 82, 58, 0.22);
+  --lex-rule-strong: rgba(105, 82, 58, 0.38);
+  --lex-proof: #a8242c;
+  --lex-proof-soft: rgba(168, 36, 44, 0.12);
+  --lex-indigo: #253d64;
+  --lex-indigo-soft: rgba(37, 61, 100, 0.10);
+  --lex-brass: #b89347;
+  --lex-brass-soft: rgba(184, 147, 71, 0.20);
+  --lex-ribbon: #7d1b25;
+  --lex-shadow: rgba(24, 10, 8, 0.18);
+  --lex-chrome-bg: rgba(250, 246, 236, 0.88);
+  --lex-serif: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --lex-sans: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --lex-mono: "Noto Sans Mono CJK SC", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --lex-blotter: #12090b;
+  --lex-blotter-deep: #0b0506;
+  --lex-paper: #1f1916;
+  --lex-paper-warm: #27201c;
+  --lex-paper-slip: #2b231f;
+  --lex-ink: #efe6d6;
+  --lex-ink-soft: #c9bba6;
+  --lex-ink-muted: #9c8c78;
+  --lex-rule: rgba(226, 204, 168, 0.16);
+  --lex-rule-strong: rgba(226, 204, 168, 0.30);
+  --lex-proof: #e35d63;
+  --lex-proof-soft: rgba(227, 93, 99, 0.16);
+  --lex-indigo: #7ea3db;
+  --lex-indigo-soft: rgba(126, 163, 219, 0.14);
+  --lex-brass: #d6b164;
+  --lex-brass-soft: rgba(214, 177, 100, 0.18);
+  --lex-ribbon: #9c2733;
+  --lex-shadow: rgba(0, 0, 0, 0.48);
+  --lex-chrome-bg: rgba(31, 25, 22, 0.90);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  font-family: var(--lex-serif);
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--lex-ink);
+  background: var(--lex-blotter);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.lex-lock { overflow: hidden; }
+
+a { color: var(--lex-indigo); text-decoration: none; border-bottom: 1px solid transparent; transition: color .18s ease, border-color .18s ease; }
+a:hover { color: var(--lex-proof); border-bottom-color: var(--lex-proof); }
+
+/* ================= ZERO-SKELETON INDEX DESK ================= */
+body.lex-desk-body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--lex-blotter-deep);
+}
+
+#lexicon-desk-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  touch-action: manipulation;
+}
+
+/* Tiny matte crimson bookmark dot at bottom corner */
+.lex-bookmark-dot {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+}
+.lex-bookmark-dot::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #9f1f29;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(244, 228, 194, 0.28);
+  transition: transform .22s ease, background .22s ease;
+}
+.lex-bookmark-dot:hover::before,
+.lex-bookmark-dot:focus-visible::before {
+  transform: scale(1.22);
+  background: #c42934;
+}
+
+/* Dynamic hover pill on desk canvas */
+.lex-hover-pill {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translate(-50%, 10px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 38;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background: rgba(250, 246, 236, 0.96);
+  color: #221a16;
+  border: 1px solid rgba(168, 36, 44, 0.42);
+  border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(10, 4, 6, 0.36);
+  font-size: 14px;
+  line-height: 1.3;
+  max-width: calc(100vw - 96px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.lex-hover-pill.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.lex-hover-title { font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+.lex-hover-meta {
+  font-family: var(--lex-mono);
+  font-size: 11px;
+  color: #a8242c;
+  letter-spacing: .04em;
+  flex-shrink: 0;
+}
+
+/* ================= BLUEPRINT OVERLAY ================= */
+.lex-blueprint {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(18, 9, 11, 0.78);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.lex-blueprint.is-open { display: flex; }
+
+.lex-blueprint-sheet {
+  width: min(760px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--lex-paper);
+  color: var(--lex-ink);
+  border: 1px solid var(--lex-rule-strong);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+  padding: 28px 30px;
+  position: relative;
+}
+.lex-blueprint-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--lex-rule);
+  pointer-events: none;
+}
+
+.lex-bp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  border-bottom: 1.5px solid var(--lex-proof);
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+.lex-bp-kicker {
+  font-family: var(--lex-mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: var(--lex-proof);
+  text-transform: uppercase;
+}
+.lex-bp-title {
+  margin: 4px 0 0;
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+.lex-icon-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--lex-rule);
+  background: var(--lex-paper-slip);
+  color: var(--lex-ink);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: border-color .18s ease, color .18s ease, background .18s ease;
+}
+.lex-icon-btn:hover {
+  border-color: var(--lex-proof);
+  color: var(--lex-proof);
+  background: var(--lex-proof-soft);
+}
+.lex-icon-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.lex-bp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lex-bp-grid a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 12px;
+  min-height: 44px;
+  border: 0;
+  border-bottom: 1px dashed var(--lex-rule-strong);
+  color: var(--lex-ink);
+  font-size: 15px;
+}
+.lex-bp-grid a:hover {
+  background: var(--lex-proof-soft);
+  color: var(--lex-proof);
+}
+.lex-bp-code {
+  font-family: var(--lex-mono);
+  font-size: 11px;
+  color: var(--lex-proof);
+  flex-shrink: 0;
+}
+.lex-bp-foot {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--lex-rule);
+  font-size: 13px;
+  color: var(--lex-ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* ================= SEARCH MODAL (NO VISIBLE KBD) ================= */
+.lex-search-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(18, 9, 11, 0.72);
+  backdrop-filter: blur(5px);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10vh 16px 20px;
+}
+.lex-search-modal.is-open { display: flex; }
+.lex-search-box {
+  width: min(560px, 100%);
+  background: var(--lex-paper);
+  border: 1px solid var(--lex-rule-strong);
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.48);
+  padding: 18px 20px;
+}
+.lex-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1.5px solid var(--lex-proof);
+  padding-bottom: 10px;
+}
+.lex-search-row input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--lex-ink);
+  font-family: var(--lex-serif);
+  font-size: 16px;
+  padding: 6px 4px;
+  outline: none;
+}
+.lex-search-results {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  max-height: 52vh;
+  overflow-y: auto;
+}
+.lex-search-results a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 8px;
+  border-bottom: 1px dashed var(--lex-rule);
+  color: var(--lex-ink);
+  font-size: 15px;
+}
+.lex-search-results a:hover { background: var(--lex-proof-soft); color: var(--lex-proof); }
+.lex-sr-meta { font-family: var(--lex-mono); font-size: 12px; color: var(--lex-ink-muted); flex-shrink: 0; }
+.lex-search-empty { padding: 18px 8px; color: var(--lex-ink-muted); font-size: 14px; }
+
+/* ================= INNER PAGES SHELL ================= */
+body.lex-inner-body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 22% 10%, rgba(255, 232, 188, 0.10), transparent 48%),
+    linear-gradient(180deg, var(--lex-blotter) 0%, var(--lex-blotter-deep) 100%);
+  color: var(--lex-ink);
+  padding: 20px 16px 48px;
+}
+
+.lex-corner-chrome {
+  max-width: 1040px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #f4ead6;
+}
+.lex-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: #f5ebd8;
+  border-bottom: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.lex-brand-link:hover { color: #e9c983; border-bottom: 0; }
+.lex-brand-seal {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: var(--lex-ribbon);
+  color: #f9ebd0;
+  font-size: 14px;
+  border: 1px solid rgba(233, 201, 131, 0.48);
+  border-radius: 3px;
+}
+
+.lex-chrome-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lex-chrome-actions .lex-icon-btn {
+  background: rgba(250, 246, 236, 0.10);
+  border-color: rgba(244, 228, 194, 0.24);
+  color: #f5ebd8;
+}
+.lex-chrome-actions .lex-icon-btn:hover {
+  background: rgba(168, 36, 44, 0.65);
+  border-color: rgba(244, 228, 194, 0.55);
+  color: #fff;
+}
+
+.lex-mobile-drawer {
+  display: none;
+  max-width: 1040px;
+  margin: 0 auto 14px;
+  padding: 12px 16px;
+  background: var(--lex-paper);
+  border: 1px solid var(--lex-rule-strong);
+}
+.lex-mobile-drawer.is-open { display: block; }
+.lex-mobile-drawer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 14px;
+}
+.lex-mobile-drawer a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--lex-ink);
+  border-bottom: 1px dashed var(--lex-rule);
+  font-size: 15px;
+}
+
+/* Main Bible-paper folio sheet */
+.lex-folio {
+  position: relative;
+  max-width: 1040px;
+  margin: 0 auto;
+  background: var(--lex-paper);
+  border: 1px solid var(--lex-rule-strong);
+  box-shadow: 0 24px 60px var(--lex-shadow);
+  padding: 36px 46px 42px;
+}
+.lex-folio::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 18px;
+  width: 2px;
+  background: rgba(168, 36, 44, 0.20);
+  pointer-events: none;
+}
+.lex-folio-ribbon {
+  position: absolute;
+  top: -10px;
+  right: 48px;
+  width: 20px;
+  height: 54px;
+  background: linear-gradient(90deg, #5a121a 0%, #9b2430 50%, #4d0e15 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.26);
+  pointer-events: none;
+}
+
+.lex-folio-head {
+  border-bottom: 2px solid var(--lex-proof);
+  padding-bottom: 16px;
+  margin-bottom: 26px;
+}
+.lex-running-kicker {
+  font-family: var(--lex-mono);
+  font-size: 12px;
+  letter-spacing: .12em;
+  color: var(--lex-proof);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.lex-folio-title {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.3;
+  font-weight: 700;
+}
+.lex-folio-sub {
+  margin: 8px 0 0;
+  color: var(--lex-ink-soft);
+  font-size: 15px;
+}
+
+/* Twin-column dictionary entry list */
+.lex-dict-cols {
+  column-count: 2;
+  column-gap: 40px;
+  column-rule: 1px solid var(--lex-rule);
+}
+.lex-entry-item {
+  break-inside: avoid;
+  padding: 12px 0 16px;
+  border-bottom: 1px dashed var(--lex-rule);
+}
+.lex-entry-headword {
+  margin: 0 0 4px;
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.lex-entry-headword a { color: var(--lex-ink); border-bottom: 0; }
+.lex-entry-headword a:hover { color: var(--lex-proof); }
+.lex-entry-meta {
+  font-family: var(--lex-mono);
+  font-size: 12px;
+  color: var(--lex-proof);
+  margin-bottom: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lex-entry-excerpt {
+  margin: 0;
+  font-size: 15px;
+  color: var(--lex-ink-soft);
+  line-height: 1.78;
+}
+
+/* Post single view + vertical alphabetical scroll ruler */
+.lex-post-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 46px;
+  gap: 28px;
+  align-items: start;
+}
+.lex-post-body {
+  font-size: 16.5px;
+  line-height: 1.92;
+  color: var(--lex-ink);
+  word-wrap: break-word;
+}
+.lex-post-body h2, .lex-post-body h3 {
+  margin: 1.6em 0 .6em;
+  line-height: 1.38;
+  border-bottom: 1px solid var(--lex-rule);
+  padding-bottom: 4px;
+}
+.lex-post-body p { margin: 0 0 1.15em; }
+.lex-post-body blockquote {
+  margin: 1.4em 0;
+  padding: 12px 18px;
+  background: var(--lex-paper-warm);
+  border-left: 3px solid var(--lex-proof);
+  color: var(--lex-ink-soft);
+}
+.lex-post-body img { max-width: 100%; height: auto; border: 1px solid var(--lex-rule); margin: 12px 0; }
+.lex-post-body pre {
+  background: var(--lex-paper-warm);
+  border: 1px solid var(--lex-rule);
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-family: var(--lex-mono);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.lex-post-body code { font-family: var(--lex-mono); font-size: 0.9em; background: var(--lex-proof-soft); padding: 1px 5px; border-radius: 2px; }
+.lex-post-body pre code { background: transparent; padding: 0; }
+
+.lex-entry-ruler {
+  position: sticky;
+  top: 28px;
+  width: 40px;
+  padding: 10px 4px;
+  border-left: 1px solid var(--lex-rule-strong);
+  border-right: 1px solid var(--lex-rule);
+  background: var(--lex-paper-warm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--lex-mono);
+  font-size: 11px;
+  color: var(--lex-ink-muted);
+}
+.lex-ruler-track {
+  position: relative;
+  width: 2px;
+  height: 220px;
+  background: var(--lex-rule);
+}
+.lex-ruler-marker {
+  position: absolute;
+  left: -6px;
+  top: 0;
+  width: 14px;
+  height: 4px;
+  background: var(--lex-proof);
+  border-radius: 2px;
+}
+.lex-ruler-pct { color: var(--lex-proof); font-weight: 700; }
+
+.lex-post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--lex-rule-strong);
+}
+.lex-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 12px;
+  background: var(--lex-paper-warm);
+  border: 1px solid var(--lex-rule-strong);
+  color: var(--lex-ink);
+  font-size: 13.5px;
+  border-radius: 2px;
+}
+.lex-pill-tag:hover { border-color: var(--lex-proof); color: var(--lex-proof); background: var(--lex-proof-soft); }
+
+.lex-post-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--lex-rule);
+}
+.lex-post-nav a {
+  display: block;
+  padding: 12px 14px;
+  background: var(--lex-paper-warm);
+  border: 1px solid var(--lex-rule);
+  color: var(--lex-ink);
+  font-size: 15px;
+}
+.lex-post-nav a:hover { border-color: var(--lex-proof); color: var(--lex-proof); }
+.lex-nav-label { display: block; font-family: var(--lex-mono); font-size: 11px; color: var(--lex-proof); margin-bottom: 4px; }
+
+/* Archives cloth-bound spines */
+.lex-year-volume {
+  margin-bottom: 26px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--lex-rule);
+}
+.lex-year-spine {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(90deg, #5d1b24, #7e2531);
+  color: #f6e7c5;
+  padding: 6px 16px;
+  font-size: 17px;
+  font-weight: 700;
+  border-radius: 3px;
+  border-left: 4px solid var(--lex-brass);
+  margin-bottom: 12px;
+}
+.lex-archive-list { list-style: none; margin: 0; padding: 0; }
+.lex-archive-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 8px 4px;
+  border-bottom: 1px dashed var(--lex-rule);
+  font-size: 15.5px;
+}
+.lex-archive-date { font-family: var(--lex-mono); font-size: 12.5px; color: var(--lex-ink-muted); flex-shrink: 0; }
+
+/* Memos margin gloss sticky slips */
+.lex-memo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.lex-memo-slip {
+  background: var(--lex-paper-slip);
+  border: 1px solid var(--lex-rule-strong);
+  border-top: 4px solid var(--lex-brass);
+  padding: 16px 18px;
+  box-shadow: 0 6px 18px var(--lex-shadow);
+  font-size: 15.5px;
+}
+.lex-memo-date {
+  font-family: var(--lex-mono);
+  font-size: 12px;
+  color: var(--lex-proof);
+  margin-bottom: 8px;
+}
+
+/* Tags & Categories index tabs */
+.lex-index-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.lex-index-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 14px;
+  background: var(--lex-paper-warm);
+  border: 1px solid var(--lex-rule-strong);
+  border-left: 4px solid var(--lex-indigo);
+  color: var(--lex-ink);
+  font-size: 15.5px;
+}
+.lex-index-card:hover { border-left-color: var(--lex-proof); color: var(--lex-proof); background: var(--lex-proof-soft); }
+.lex-index-count { font-family: var(--lex-mono); font-size: 12px; color: var(--lex-proof); }
+
+/* Links reference dictionary slips */
+.lex-links-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.lex-ref-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px;
+  background: var(--lex-paper-slip);
+  border: 1px solid var(--lex-rule-strong);
+  border-top: 3px solid var(--lex-indigo);
+  color: var(--lex-ink);
+}
+.lex-ref-card:hover { border-top-color: var(--lex-proof); background: var(--lex-paper-warm); }
+.lex-ref-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 3px;
+  object-fit: cover;
+  border: 1px solid var(--lex-rule);
+  flex-shrink: 0;
+  background: var(--lex-paper-warm);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: var(--lex-proof);
+}
+.lex-ref-name { font-weight: 700; font-size: 16px; margin-bottom: 4px; color: var(--lex-ink); }
+.lex-ref-desc { font-size: 14.5px; color: var(--lex-ink-soft); line-height: 1.6; margin: 0; }
+
+/* Brass colophon plate on about page */
+.lex-colophon-box {
+  margin-top: 24px;
+  padding: 18px 22px;
+  background: linear-gradient(135deg, rgba(214,177,100,0.22), rgba(184,147,71,0.08));
+  border: 1.5px solid var(--lex-brass);
+  font-size: 15px;
+  color: var(--lex-ink);
+}
+
+/* 404 Unlisted Entry */
+.lex-404-card {
+  text-align: center;
+  padding: 46px 20px;
+}
+.lex-404-code {
+  font-family: var(--lex-mono);
+  font-size: 14px;
+  letter-spacing: .16em;
+  color: var(--lex-proof);
+  border: 1px solid var(--lex-proof);
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 16px;
+}
+.lex-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 22px;
+  background: var(--lex-ribbon);
+  color: #faf2e2;
+  border: 1px solid rgba(214,177,100,0.45);
+  font-size: 15px;
+  margin-top: 16px;
+}
+.lex-btn:hover { background: var(--lex-proof); color: #fff; border-color: var(--lex-proof); }
+
+/* Pagination */
+.lex-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--lex-rule);
+  font-size: 15px;
+}
+
+.lex-folio-foot {
+  max-width: 1040px;
+  margin: 14px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(244, 232, 206, 0.72);
+}
+.lex-folio-foot a { color: rgba(244, 232, 206, 0.86); }
+
+/* ================= COMMENT WIDGETS (WALINE v3 / TWIKOO / GISCUS) ================= */
+.lex-comments {
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 2px solid var(--lex-proof);
+}
+.lex-comments-head {
+  font-family: var(--lex-mono);
+  font-size: 12px;
+  letter-spacing: .1em;
+  color: var(--lex-proof);
+  text-transform: uppercase;
+  margin: 0 0 14px;
+}
+.lex-comment-hint {
+  padding: 14px 16px;
+  background: var(--lex-paper-warm);
+  border: 1px dashed var(--lex-rule-strong);
+  color: var(--lex-ink-soft);
+  font-size: 14.5px;
+}
+
+/* Waline v3 Bible-paper overrides */
+:root {
+  --waline-theme-color: #a8242c;
+  --waline-active-color: #7d1b25;
+  --waline-bg-color: #fdfbf6;
+  --waline-bg-color-light: #f2ebda;
+  --waline-border-color: rgba(105, 82, 58, 0.30);
+  --waline-color: #221a16;
+  --waline-info-color: #786657;
+}
+[data-theme="dark"] {
+  --waline-theme-color: #e35d63;
+  --waline-active-color: #c7474e;
+  --waline-bg-color: #27201c;
+  --waline-bg-color-light: #1f1916;
+  --waline-border-color: rgba(226, 204, 168, 0.24);
+  --waline-color: #efe6d6;
+  --waline-info-color: #b8a790;
+}
+.wl-panel {
+  background: var(--lex-paper-slip) !important;
+  border: 1px solid var(--lex-rule-strong) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.wl-header { border-bottom: 1px dashed var(--lex-rule-strong) !important; }
+.wl-input, .wl-editor {
+  color: var(--lex-ink) !important;
+  background: transparent !important;
+  font-family: var(--lex-serif) !important;
+  font-size: 15px !important;
+}
+.wl-btn.primary {
+  background: var(--lex-ribbon) !important;
+  border-color: var(--lex-ribbon) !important;
+  color: #faf2e2 !important;
+  border-radius: 2px !important;
+  min-height: 38px;
+}
+.wl-btn.primary:hover { background: var(--lex-proof) !important; }
+.wl-card {
+  border-bottom: 1px dashed var(--lex-rule) !important;
+  padding: 14px 0 !important;
+}
+.wl-nick { color: var(--lex-ink) !important; font-weight: 700 !important; }
+.wl-time, .wl-meta { color: var(--lex-ink-muted) !important; font-size: 12.5px !important; }
+.wl-content { color: var(--lex-ink) !important; font-size: 15px !important; line-height: 1.75 !important; }
+.wl-quote {
+  border-left: 2px solid var(--lex-proof) !important;
+  padding-left: 12px !important;
+  margin-top: 10px !important;
+}
+
+/* Twikoo overrides */
+#twikoo { color: var(--lex-ink); font-family: var(--lex-serif); }
+#twikoo .tk-input, #twikoo textarea {
+  background: var(--lex-paper-slip);
+  border-color: var(--lex-rule-strong);
+  color: var(--lex-ink);
+  font-size: 15px;
+}
+#twikoo .tk-submit {
+  background: var(--lex-ribbon);
+  border-color: var(--lex-ribbon);
+  color: #faf2e2;
+}
+
+/* ================= MOBILE RESPONSIVENESS (390×844) ================= */
+@media (max-width: 768px) {
+  body.lex-inner-body { padding: 12px 10px 36px; }
+  .lex-folio { padding: 24px 18px 28px; }
+  .lex-folio::before { left: 8px; }
+  .lex-folio-ribbon { right: 18px; width: 16px; height: 42px; }
+  .lex-folio-title { font-size: 22px; }
+  .lex-dict-cols { column-count: 1; }
+  .lex-post-layout { grid-template-columns: 1fr; }
+  .lex-entry-ruler { display: none; }
+  .lex-memo-grid,
+  .lex-links-grid,
+  .lex-bp-grid,
+  .lex-post-nav { grid-template-columns: 1fr; }
+  .lex-index-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lex-archive-list li { flex-direction: column; gap: 2px; }
+  .lex-blueprint-sheet { padding: 20px 18px; }
+  .lex-hover-pill { bottom: 72px; max-width: calc(100vw - 24px); }
+  .lex-brand-link { min-width: 0; max-width: 170px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 14.5px; }
+  .lex-chrome-actions { flex-shrink: 0; gap: 4px; }
+  .lex-chrome-actions .lex-icon-btn { width: 42px; height: 42px; min-width: 42px; min-height: 42px; }
+  .lex-bookmark-dot { right: 12px; bottom: 12px; }
+}

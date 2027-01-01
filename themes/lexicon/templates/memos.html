@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>页边批注 — {{ site.siteName|default:"辞书" }}</title>
+  <link rel="stylesheet" href="/css/lexicon.css">
+</head>
+<body class="lex-inner-body">
+  {% include "partials/header.html" %}
+  <main class="lex-folio">
+    <span class="lex-folio-ribbon" aria-hidden="true"></span>
+    <header class="lex-folio-head">
+      <div class="lex-running-kicker">MARGIN GLOSS · MEMOS</div>
+      <h1 class="lex-folio-title">页边批注便签</h1>
+      <p class="lex-folio-sub">案头随记、零散词例与未成篇的译笔感触。</p>
+    </header>
+
+    <section class="lex-memo-grid">
+      {% for memo in memos %}
+        <article class="lex-memo-slip">
+          <div class="lex-memo-date">{{ memo.dateFormat|default:memo.createdAt }}</div>
+          <div>{{ memo.content|safe }}</div>
+        </article>
+      {% empty %}
+        <p class="lex-folio-sub">暂无页边批注。</p>
+      {% endfor %}
+    </section>
+  </main>
+  <footer class="lex-folio-foot">
+    <span>{{ site.siteName|default:"辞书" }}</span>
+    <a href="/">返回案头首页</a>
+  </footer>
+  <script src="/js/lexicon-app.js"></script>
+</body>
+</html>

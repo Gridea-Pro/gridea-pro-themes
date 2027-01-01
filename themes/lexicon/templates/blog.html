@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>词条汇编 — {{ site.siteName|default:"辞书" }}</title>
+  <link rel="stylesheet" href="/css/lexicon.css">
+</head>
+<body class="lex-inner-body">
+  {% include "partials/header.html" %}
+  <main class="lex-folio">
+    <span class="lex-folio-ribbon" aria-hidden="true"></span>
+    <header class="lex-folio-head">
+      <div class="lex-running-kicker">LEXICON · COMPLETE ENTRIES</div>
+      <h1 class="lex-folio-title">全部词条汇编</h1>
+      <p class="lex-folio-sub">双栏排印的辞源考辨、译笔对勘与校样札记。</p>
+    </header>
+
+    <section class="lex-dict-cols">
+      {% for post in posts %}
+        <article class="lex-entry-item">
+          <h2 class="lex-entry-headword"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          <div class="lex-entry-meta">
+            <span>{{ post.dateFormat }}</span>
+            {% if post.categories.0 %}<span>{{ post.categories.0.name }}</span>{% endif %}
+            {% if post.content %}<span>{{ post.content|reading_time }}</span>{% endif %}
+          </div>
+          <p class="lex-entry-excerpt">{{ post.content|strip_html|truncatechars:120 }}</p>
+        </article>
+      {% empty %}
+        <p class="lex-folio-sub">尚无已收录词条。</p>
+      {% endfor %}
+    </section>
+
+    {% if pagination %}
+      <nav class="lex-pagination" aria-label="分页">
+        {% if pagination.prev %}<a href="{{ pagination.prev }}">← 上一页</a>{% else %}<span></span>{% endif %}
+        {% if pagination.next %}<a href="{{ pagination.next }}">下一页 →</a>{% else %}<span></span>{% endif %}
+      </nav>
+    {% endif %}
+  </main>
+  <footer class="lex-folio-foot">
+    <span>{{ site.siteName|default:"辞书" }}</span>
+    {% if site.customConfig.icp %}<span>{{ site.customConfig.icp }}</span>{% endif %}
+    <a href="/">返回案头首页</a>
+  </footer>
+  <script src="/js/lexicon-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-theme="{{ theme_config.defaultColorMode|default:"light" }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>随记下料 · {{ config.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/joinery.css" />
+</head>
+<body class="is-inner">
+  {% include "partials/header.html" %}
+
+  <main class="workshop-shell is-wide">
+    <header class="shop-header">
+      <p class="shop-eyebrow">CUT-LIST SCRAPS · 随记下料</p>
+      <h1 class="shop-title">工坊短记与尺寸便签</h1>
+      <p class="shop-subtitle">随手钉在台边的铅笔小纸片，记下木料含水率、刀具手感与未完的念头。</p>
+    </header>
+
+    <div class="scraps-grid">
+      {% for memo in site.memos %}
+      <article class="scrap-note">
+        <div class="scrap-stamp">
+          <span>S-{{ forloop.Counter|stringformat:"%02d" }}</span>
+          <span>{{ memo.date|default:"" }}</span>
+        </div>
+        <div class="scrap-content">
+          {{ memo.content|safe }}
+        </div>
+      </article>
+      {% empty %}
+      <p style="color: var(--ink-muted);">台边暂时还没有钉上新的随记便签。</p>
+      {% endfor %}
+    </div>
+  </main>
+
+  {% include "partials/footer.html" %}
+  <script src="/js/joinery-ui.js"></script>
+</body>
+</html>

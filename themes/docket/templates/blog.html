@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lamp="{{ theme_config.defaultLampMode|default:'lamp' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>案卷总目 · {{ theme_config.chambersTitle|default:config.siteName|default:"知予卷宗室" }}</title>
+  <link rel="stylesheet" href="/css/docket.css">
+</head>
+<body class="docket-inner">
+  {% include "partials/header.html" %}
+
+  <main class="brief-stage">
+    <article class="brief-sheet">
+      <div class="brief-brad" aria-hidden="true"></div>
+      <div class="brief-ribbon" aria-hidden="true"></div>
+
+      <header class="brief-head">
+        <div class="brief-meta-top">
+          <span class="docket-stamp">{{ theme_config.chambersSubtitle|default:"DOCKET · ZY" }} · INDEX</span>
+          <span class="docket-stamp docket-stamp--brass">共 {{ posts|length }} 宗</span>
+        </div>
+        <h1 class="brief-title">案卷总目</h1>
+        <p class="brief-subtitle">全部入卷诉状、判例研读与程序笔记，按立卷日期倒序编目。</p>
+      </header>
+
+      <ul class="docket-ledger">
+        {% for post in posts %}
+        <li class="docket-ledger__row">
+          <a class="docket-ledger__link" href="{{ post.link }}">
+            <span class="docket-ledger__no">NO. {{ forloop.Counter|stringformat:"%02d" }}</span>
+            <span>
+              <span class="docket-ledger__title">{{ post.title }}</span>
+              {% if post.abstract %}
+              <span class="docket-ledger__excerpt">{{ post.abstract|strip_html|truncatechars:72 }}</span>
+              {% endif %}
+            </span>
+            <span class="docket-ledger__date">{{ post.dateFormat|default:"" }}</span>
+          </a>
+        </li>
+        {% empty %}
+        <li class="brief-empty">当前卷宗柜暂无入卷文档。</li>
+        {% endfor %}
+      </ul>
+
+      {% if pagination.prev or pagination.next %}
+      <nav class="brief-pagination" aria-label="卷宗翻页">
+        <div>{% if pagination.prev %}<a href="{{ pagination.prev }}">← 上一卷页</a>{% endif %}</div>
+        <div>{% if pagination.next %}<a href="{{ pagination.next }}">下一卷页 →</a>{% endif %}</div>
+      </nav>
+      {% endif %}
+    </article>
+
+    <div class="brief-colophon">
+      <span>{{ theme_config.chambersTitle|default:config.siteName|default:"知予卷宗室" }}</span>
+      <a href="/">返回绿绒桌面</a>
+    </div>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+  {% include "partials/data.html" %}
+  <script src="/js/docket-inner.js"></script>
+</body>
+</html>

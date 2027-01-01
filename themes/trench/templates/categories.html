@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ site.customConfig.defaultScheme|default:'light' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文化层位 · {{ site.siteName|default:"探方" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+  <main class="trench-page">
+    <header class="page-header">
+      <div class="page-kicker">{{ site.customConfig.unitCode|default:"T104" }} · CULTURAL LAYERS</div>
+      <h1 class="page-title">文化层位</h1>
+      <p class="page-lead">依表土、文化层、陶片与灰坑四大类目梳理探方内的学术积累。</p>
+    </header>
+
+    <div class="scale-bar" aria-hidden="true">
+      <div class="scale-bar-track"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <span class="scale-bar-label">LAYER INDEX</span>
+      <span class="scale-bar-rule"></span>
+    </div>
+
+    <section class="swatch-grid" aria-label="文化层位分类">
+      {% for category in site.categories|default:categories %}
+        <a class="swatch-card" href="{{ category.link|default:'#' }}">
+          <div class="swatch-chip" aria-hidden="true"></div>
+          <span class="swatch-name">{{ category.name }}</span>
+          <span class="swatch-count">{{ category.count|default:category.posts.length|default:0 }} 件报告</span>
+        </a>
+      {% empty %}
+        <div class="empty-stratum" style="grid-column: 1 / -1;">尚未划分文化层位。</div>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/footer.html" %}
+  <script src="/js/site.js" defer></script>
+</body>
+</html>

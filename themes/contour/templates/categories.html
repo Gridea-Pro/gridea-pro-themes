@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultTheme|default:"light" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>海拔带分类 · {{ site.siteName|default:"等高图" }}</title>
+  <link rel="stylesheet" href="/css/contour.css">
+</head>
+<body class="is-inner-page">
+  {% include "partials/header.html" %}
+
+  <main class="topo-main">
+    <header class="sheet-head">
+      <div class="sheet-kicker">ELEVATION BANDS · CATEGORIES</div>
+      <h1 class="sheet-title">海拔带分类</h1>
+      <p class="sheet-sub">按山谷、林线、垭口与高海拔脊线划分的栏目索引。</p>
+    </header>
+
+    <section class="band-grid" aria-label="分类图例">
+      {% for category in categories %}
+        <a class="band-key" href="{{ category.link }}">
+          <span class="band-name">{{ category.name }}</span>
+          <span class="band-count">{{ category.count|default:0 }} 篇</span>
+        </a>
+      {% empty %}
+        <div class="empty-datum">尚无分类记录。</div>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/footer.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/contour-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<button type="button" class="caliber-ruby-dot" data-caliber-blueprint-trigger aria-label="展开机芯蓝图导航" title="机芯蓝图"></button>
+
+<div id="caliber-blueprint-overlay" class="caliber-blueprint-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="机芯蓝图导航">
+  <div class="caliber-bp-frame">
+    <div class="caliber-bp-head">
+      <div>
+        <h2 class="caliber-bp-title">{{ theme_config.siteName|default:"知予札记" }} · 机芯蓝图</h2>
+        <p class="caliber-bp-sub">{{ theme_config.caliberCode|default:"CAL. 28800-A" }} · {{ theme_config.beatRate|default:"28,800 vph · 4 Hz" }} · {{ theme_config.jewelCount|default:"27 JEWELS" }}</p>
+      </div>
+      <button type="button" class="caliber-bp-close" data-caliber-blueprint-close aria-label="关闭蓝图">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="caliber-bp-search-wrap">
+      <svg class="caliber-bp-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+      </svg>
+      <input id="caliber-bp-search" class="caliber-bp-search" type="search" placeholder="检索夹板编号、文章标题或关键词…" autocomplete="off" />
+      <div id="caliber-bp-search-results" class="caliber-bp-search-results"></div>
+    </div>
+
+    <div class="caliber-bp-grid">
+      <a class="caliber-bp-node" href="/">
+        <span class="node-code">00 · BENCH</span>
+        <span class="node-name">工作台首页</span>
+        <span class="node-meta">俯视机芯与轮系运转</span>
+      </a>
+      <a class="caliber-bp-node" href="/{{ theme_config.postPath|default:"post" }}/">
+        <span class="node-code">01 · BRIDGES</span>
+        <span class="node-name">文章夹板</span>
+        <span class="node-meta">全部技术札记与检定</span>
+      </a>
+      <a class="caliber-bp-node" href="/archives/">
+        <span class="node-code">02 · TRAYS</span>
+        <span class="node-name">零件归档</span>
+        <span class="node-meta">按年份分格零件托盘</span>
+      </a>
+      <a class="caliber-bp-node" href="/memos/">
+        <span class="node-code">03 · SLIPS</span>
+        <span class="node-name">随记检定单</span>
+        <span class="node-meta">蜡纸短记与瞬时观察</span>
+      </a>
+      <a class="caliber-bp-node" href="/tags/">
+        <span class="node-code">04 · JEWELS</span>
+        <span class="node-name">宝石标签</span>
+        <span class="node-meta">红宝石 / 蓝钢 / 黄金 / 银丝</span>
+      </a>
+      <a class="caliber-bp-node" href="/categories/">
+        <span class="node-code">05 · CALIBER</span>
+        <span class="node-name">机芯分类</span>
+        <span class="node-meta">按模块结构归类</span>
+      </a>
+      <a class="caliber-bp-node" href="/links/">
+        <span class="node-code">06 · GUILD</span>
+        <span class="node-name">工坊友链</span>
+        <span class="node-meta">同行印记与独立站点</span>
+      </a>
+      <a class="caliber-bp-node" href="/about/">
+        <span class="node-code">07 · PLATE</span>
+        <span class="node-name">关于铭牌</span>
+        <span class="node-meta">制表师与机芯参数</span>
+      </a>
+      <a class="caliber-bp-node" href="/guestbook/">
+        <span class="node-code">08 · TIMING</span>
+        <span class="node-name">校表留言</span>
+        <span class="node-meta">走时误差与交流记录</span>
+      </a>
+    </div>
+
+    <div class="caliber-bp-foot">
+      <span>caliber · 《机芯》 · 陈知予 (Chloe)</span>
+      <button type="button" class="caliber-bp-tone-btn" data-caliber-theme-toggle>切换夜灯 / 日间图纸</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.CALIBER_DATA = {
+    caliberCode: "{{ theme_config.caliberCode|default:"CAL. 28800-A"|escapejs }}",
+    beatRate: "{{ theme_config.beatRate|default:"28,800 vph · 4 Hz"|escapejs }}",
+    jewelCount: "{{ theme_config.jewelCount|default:"27 JEWELS"|escapejs }}",
+    showMovementMotion: {% if theme_config.showMovementMotion == false %}false{% else %}true{% endif %},
+    routes: {
+      blog: "/{{ theme_config.postPath|default:"post" }}/",
+      archives: "/archives/",
+      memos: "/memos/",
+      tags: "/tags/",
+      categories: "/categories/",
+      links: "/links/",
+      about: "/about/",
+      guestbook: "/guestbook/"
+    },
+    posts: [
+      {% for post in site.posts %}
+      {
+        title: "{{ post.title|escapejs }}",
+        url: "{{ post.link|default:"/post/"|escapejs }}",
+        date: "{{ post.dateFormat|escapejs }}",
+        excerpt: "{{ post.abstract|strip_html|truncatechars:72|escapejs }}"
+      }{% if not forloop.Last %},{% endif %}
+      {% endfor %}
+    ],
+    archives: [
+      {% for arc in site.archives %}
+      { Year: "{{ arc.Year|escapejs }}", count: {{ arc.Posts|length }} }{% if not forloop.Last %},{% endif %}
+      {% endfor %}
+    ],
+    tags: [
+      {% for t in site.tags %}
+      { name: "{{ t.name|escapejs }}", count: {{ t.count|default:1 }} }{% if not forloop.Last %},{% endif %}
+      {% endfor %}
+    ],
+    memos: [
+      {% for m in site.memos %}
+      { date: "{{ m.dateFormat|escapejs }}" }{% if not forloop.Last %},{% endif %}
+      {% endfor %}
+    ],
+    links: [
+      {% for l in site.links %}
+      { siteName: "{{ l.siteName|escapejs }}" }{% if not forloop.Last %},{% endif %}
+      {% endfor %}
+    ]
+  };
+</script>
+<script src="/js/caliber-core.js"></script>

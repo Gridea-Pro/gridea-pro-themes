@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultScheme|default:"light" }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ tag.name|default:"线轴" }} · {{ config.siteName|default:"裁剪台" }}</title>
+  <link rel="stylesheet" href="/css/atelier.css" />
+</head>
+<body class="atelier-page">
+  {% include "partials/header.html" %}
+  <main class="atelier-stage">
+    <section class="vellum-sheet">
+      <span class="pin-corner pin-tl" aria-hidden="true"></span>
+      <span class="pin-corner pin-tr" aria-hidden="true"></span>
+      <span class="pin-corner pin-bl" aria-hidden="true"></span>
+      <span class="pin-corner pin-br" aria-hidden="true"></span>
+
+      <div class="sheet-kicker">THREAD SPOOL · 单色线轴</div>
+      <h1 class="sheet-title">{{ tag.name }}</h1>
+      <p class="sheet-sub">由这一卷真丝线缝合的版片索引，可返回 <a href="/tags/" style="color:var(--thread);">真丝线轴架</a>。</p>
+      <hr class="stitch-rule" />
+
+      <div class="pattern-list">
+        {% for post in posts %}
+        <a class="pattern-row" href="{{ post.link }}">
+          <span class="pattern-code">P-{{ forloop.Counter|stringformat:"%02d" }}</span>
+          <div>
+            <h2>{{ post.title }}</h2>
+            {% if post.description %}<p>{{ post.description|truncatechars:88 }}</p>{% endif %}
+          </div>
+          <time class="pattern-date">{{ post.dateFormat }}</time>
+        </a>
+        {% empty %}
+        <p class="sheet-sub">该线轴下暂无版片。</p>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+  <script src="/js/atelier.js" defer></script>
+</body>
+</html>

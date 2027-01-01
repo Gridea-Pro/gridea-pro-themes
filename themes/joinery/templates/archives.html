@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-theme="{{ theme_config.defaultColorMode|default:"light" }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>年轮归档 · {{ config.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/joinery.css" />
+</head>
+<body class="is-inner">
+  {% include "partials/header.html" %}
+
+  <main class="workshop-shell">
+    <header class="shop-header">
+      <p class="shop-eyebrow">ANNUAL RINGS · 年轮归档</p>
+      <h1 class="shop-title">按年份堆叠的木作记录</h1>
+      <p class="shop-subtitle">每一圈年轮刻下一年的锯路、刨花与落成器物。</p>
+    </header>
+
+    {% for archive in site.archives %}
+    <section class="ring-year-group">
+      <div class="ring-year-head">
+        <div class="ring-disc" aria-hidden="true">{{ archive.Year }}</div>
+        <div>
+          <h2 class="ring-year-label">{{ archive.Year }} 年</h2>
+          <div class="ring-year-count">共 {{ archive.Posts|length }} 篇</div>
+        </div>
+      </div>
+
+      <ul class="ring-list">
+        {% for post in archive.Posts %}
+        <li class="ring-item">
+          <a href="{{ post.link|default:"/post/" }}">{{ post.title|default:"未命名工单" }}</a>
+          <span class="ring-item-date">{{ post.dateFormat|default:"" }}</span>
+        </li>
+        {% empty %}
+        <li class="ring-item" style="color: var(--ink-muted);">该年份暂无记录。</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% empty %}
+    <p style="color: var(--ink-muted);">尚无年轮归档记录。</p>
+    {% endfor %}
+  </main>
+
+  {% include "partials/footer.html" %}
+  <script src="/js/joinery-ui.js"></script>
+</body>
+</html>

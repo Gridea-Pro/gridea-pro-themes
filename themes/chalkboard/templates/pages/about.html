@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-accent="{{ theme_config.accentChalk|default:"yellow" }}">
+<head>
+  {% with page_title="关于" %}
+    {% include "partials/head.html" %}
+  {% endwith %}
+</head>
+<body class="cb-inner">
+  <canvas id="chalkboard-canvas" data-slate-mode="ambient" data-formulas="false" data-dust="false" aria-hidden="true"></canvas>
+  {% include "partials/header.html" %}
+
+  <main class="cb-main">
+    <div class="cb-about-plaque">{{ theme_config.roomNumber|default:"ROOM 304" }}</div>
+    <header class="cb-page-header">
+      <div class="cb-page-kicker">ABOUT · 研究室铭牌</div>
+      <h1 class="cb-page-title">{% if page.title %}{{ page.title }}{% else %}{{ site.siteName|default:"黑板" }}{% endif %}</h1>
+    </header>
+
+    <div class="cb-article-body">
+      {% if page.content %}
+        {{ page.content|safe }}
+      {% else %}
+        <p>这里是 {{ site.siteName|default:"知予札记" }} 的教室黑板，用于记录数学推导、物理直觉、教学讲义与课间随想。</p>
+        <p>比起把知识排成整齐的卡片，我更喜欢留在石板绿黑板上的粉笔痕迹——有些结论会在擦拭后重新写下，每一次重写都比上一次更简明。</p>
+      {% endif %}
+    </div>
+  </main>
+
+  <div class="cb-oak-rail" aria-hidden="true"></div>
+  {% include "partials/blueprint.html" %}
+  <script src="/js/chalkboard-slate.js"></script>
+  <script src="/js/chalkboard-ui.js"></script>
+</body>
+</html>

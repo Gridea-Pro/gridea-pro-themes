@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{% if site.customConfig.defaultAppearance == 'dark' %}dark{% else %}light{% endif %}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>编年归档 · {% if theme_config.siteName %}{{ theme_config.siteName }}{% elif config.siteName %}{{ config.siteName }}{% else %}知予札记{% endif %}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="catalog-inner-page">
+  {% include "partials/header.html" %}
+  <main class="folio-shell">
+    <section class="folio-card">
+      <div class="folio-header">
+        <span class="folio-kicker">020 · DRAWER ARCHIVES</span>
+        <h1 class="folio-title">编年抽屉归档</h1>
+        <div class="folio-meta">
+          <span>按馆藏年份黄铜标签分屉检索</span>
+          <span class="stamp-seal">{{ site.customConfig.stampText|default:"阅讫存档" }}</span>
+        </div>
+      </div>
+
+      {% for archive in site.archives %}
+      <div class="archive-year-block">
+        <div class="brass-year-tab">
+          <span>{{ archive.Year }}</span>
+          <span style="font-size: 12px; opacity: 0.78;">({{ archive.Posts|length }})</span>
+        </div>
+        <ul class="archive-list">
+          {% for post in archive.Posts %}
+          <li>
+            <a href="{{ post.link }}">
+              <span class="archive-date">{{ post.dateFormat }}</span>
+              <span>{{ post.title }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% empty %}
+      <p class="folio-prose">暂无归档抽屉记录。</p>
+      {% endfor %}
+    </section>
+  </main>
+  {% include "partials/blueprint.html" %}
+  <script src="/js/catalog-ui.js" defer></script>
+</body>
+</html>

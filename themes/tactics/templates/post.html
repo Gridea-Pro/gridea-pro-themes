@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>{{ post.title|default:"棋谱详情" }} · {{ theme_config.siteName|default:site.theme_config.siteName|default:"知予札记" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-inner">
+  {% include "partials/header.html" %}
+
+  <aside class="move-ruler" aria-label="回合号滚动标尺">
+    <div class="move-ruler__track" id="move-ruler-track"></div>
+  </aside>
+
+  <main class="page-shell post-layout">
+    <article class="scoresheet">
+      <header class="page-head">
+        <p class="page-kicker">MATCH RECORD · 复盘记谱单</p>
+        <h1 class="page-title">{{ post.title|default:"未命名棋谱" }}</h1>
+        <div class="post-meta-bar">
+          <span class="move-badge">{{ post.dateFormat|default:post.date|default:"2026-12-31" }}</span>
+          {% if post.content %}
+          <span>{{ post.content|word_count }} 字</span>
+          <span>{{ post.content|reading_time }}</span>
+          {% endif %}
+          {% if post.categories %}
+            {% for c in post.categories|slice:":2" %}
+            <a href="{{ c.link }}">{{ c.name }}</a>
+            {% endfor %}
+          {% endif %}
+        </div>
+      </header>
+
+      {% if post.feature %}
+      <figure class="post-cover">
+        <img src="{{ post.feature }}" alt="{{ post.title }}">
+      </figure>
+      {% endif %}
+
+      <div class="prose" id="post-prose">
+        {{ post.content|safe }}
+      </div>
+
+      {% if post.tags %}
+      <div class="post-tags" aria-label="阶段与标签">
+        {% for t in post.tags %}
+        <a class="phase-token" href="{{ t.link }}">{{ t.name }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if post.prevPost or post.nextPost %}
+      <nav class="post-nav" aria-label="前后局导航">
+        <div>
+          {% if post.prevPost %}
+          <a href="{{ post.prevPost.link }}">
+            <span class="post-nav__label">← 上一手</span>
+            <span class="post-nav__title">{{ post.prevPost.title }}</span>
+          </a>
+          {% endif %}
+        </div>
+        <div>
+          {% if post.nextPost %}
+          <a href="{{ post.nextPost.link }}">
+            <span class="post-nav__label">下一手 →</span>
+            <span class="post-nav__title">{{ post.nextPost.title }}</span>
+          </a>
+          {% endif %}
+        </div>
+      </nav>
+      {% endif %}
+
+      {% include "partials/comment.html" %}
+    </article>
+  </main>
+  {% include "partials/footer.html" %}
+</body>
+</html>

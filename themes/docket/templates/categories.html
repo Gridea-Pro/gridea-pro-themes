@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lamp="{{ theme_config.defaultLampMode|default:'lamp' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>分类隔页 · {{ theme_config.chambersTitle|default:config.siteName|default:"知予卷宗室" }}</title>
+  <link rel="stylesheet" href="/css/docket.css">
+</head>
+<body class="docket-inner">
+  {% include "partials/header.html" %}
+
+  <main class="brief-stage">
+    <article class="brief-sheet">
+      <div class="brief-brad" aria-hidden="true"></div>
+      <div class="brief-ribbon" aria-hidden="true"></div>
+
+      <header class="brief-head">
+        <div class="brief-meta-top">
+          <span class="docket-stamp">{{ theme_config.chambersSubtitle|default:"DOCKET · ZY" }} · DIVIDERS</span>
+          <span class="docket-stamp docket-stamp--brass">MANILA FOLIOS</span>
+        </div>
+        <h1 class="brief-title">分类卷宗隔页</h1>
+        <p class="brief-subtitle">法理、判例、笔录、备忘等主题牛皮纸档案夹。</p>
+      </header>
+
+      <div class="folder-stack">
+        {% for cat in site.categories %}
+        <a class="manila-folder" href="{{ cat.link }}" data-tab="TAB {{ forloop.Counter|stringformat:'%02d' }}">
+          <h2 class="manila-folder__title">{{ cat.name }}</h2>
+          <div class="manila-folder__meta">收录 {{ cat.count|default:"—" }} 宗案卷 →</div>
+        </a>
+        {% empty %}
+        <div class="brief-empty" style="grid-column: 1 / -1;">当前尚无分类隔页。</div>
+        {% endfor %}
+      </div>
+    </article>
+
+    <div class="brief-colophon">
+      <span>{{ theme_config.chambersTitle|default:config.siteName|default:"知予卷宗室" }}</span>
+      <a href="/">返回绿绒桌面</a>
+    </div>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+  {% include "partials/data.html" %}
+  <script src="/js/docket-inner.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>釉面试片架 · {{ config.siteName|default:"泥塑台" }}</title>
+  <link rel="stylesheet" href="/css/foundry.css">
+</head>
+<body class="foundry-inner">
+  {% include "partials/header.html" %}
+
+  <main class="bench-shell">
+    <header class="specimen-head">
+      <div class="specimen-eyebrow">TEST TILE RACK · 釉面试片架</div>
+      <h1 class="specimen-title">全部烧成记录</h1>
+      <p class="specimen-lead">按釉色与坯体陈列的全部文章试片，共 {{ site.posts|length|default:0 }} 件。</p>
+    </header>
+
+    <section class="tile-rack">
+      {% for post in site.posts %}
+        <a class="glaze-tile" href="{{ post.link }}" data-glaze="{{ forloop.Counter0|add:0 }}">
+          <div class="glaze-tile-head">
+            <span class="glaze-tile-code">K-{{ forloop.Counter|stringformat:"%02d" }}</span>
+            <span>{{ post.dateFormat|default:"" }}</span>
+          </div>
+          {% if post.feature %}
+            <img class="glaze-tile-cover" src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy">
+          {% endif %}
+          <h2 class="glaze-tile-title">{{ post.title }}</h2>
+          <p class="glaze-tile-excerpt">{{ post.content|excerpt:86|default:"" }}</p>
+          <div class="glaze-tile-foot">
+            <span>
+              {% if post.categories %}{{ post.categories.0.name }}{% else %}素坯{% endif %}
+            </span>
+            <span>{{ post.content|reading_time }} 分钟读完</span>
+          </div>
+        </a>
+      {% empty %}
+        <div class="empty-state">窑炉尚待装坯，暂无试片记录。</div>
+      {% endfor %}
+    </section>
+
+    {% if pagination %}
+      <nav class="kiln-pager" aria-label="试片架翻页">
+        {% if pagination.prev %}
+          <a href="{{ pagination.prev }}">← 上一窑</a>
+        {% else %}
+          <span></span>
+        {% endif %}
+        {% if pagination.next %}
+          <a href="{{ pagination.next }}">下一窑 →</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+
+    <div class="bench-colophon">
+      <span>{{ config.siteName|default:"泥塑台" }} · {{ theme_config.studioSubtitle|default:"手作陶泥 · 窑变实验记录" }}</span>
+      <a href="/">返回拉坯台</a>
+    </div>
+  </main>
+
+  <button type="button" class="foundry-dot-trigger" data-blueprint-open="1" aria-label="打开泥塑台目录"></button>
+  {% include "partials/data-bridge.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/foundry-ui.js"></script>
+  <script>
+    document.querySelectorAll(".glaze-tile").forEach(function (el, idx) {
+      el.setAttribute("data-glaze", String(idx % 4));
+    });
+  </script>
+</body>
+</html>

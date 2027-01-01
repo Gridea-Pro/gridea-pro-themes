@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.colorScheme|default:"light" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ post.title|default:"稿件" }} · {{ config.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="is-inner">
+  {% include "partials/header.html" %}
+
+  <aside id="ms-ruler" class="ms-ruler" aria-hidden="true">
+    <div class="ms-ruler-track">
+      <div class="ms-ruler-fill"></div>
+    </div>
+    <span class="ms-ruler-readout">0%</span>
+  </aside>
+
+  <main class="manuscript-shell">
+    <article id="ms-article" class="manuscript-sheet" data-word-count="{{ post.content|word_count|default:0 }}">
+      <header class="sheet-header">
+        <p class="sheet-kicker">
+          {{ theme_config.deskEdition|default:"VOL. IV · NO. 28" }} · DISPATCH
+          {% if post.categories %} · {{ post.categories.0.name }}{% endif %}
+        </p>
+        <h1 class="sheet-title">{{ post.title }}</h1>
+        <div class="sheet-meta">
+          <span>{{ post.dateFormat|default:post.date }}</span>
+          <span>{{ post.content|word_count|default:0 }} 字</span>
+          <span>{{ post.content|reading_time|default:"3 min" }}</span>
+          {% for tag in post.tags %}
+          <a class="stamp-pill blue" href="{{ tag.link|default:"/tags/" }}">#{{ tag.name }}</a>
+          {% endfor %}
+        </div>
+      </header>
+
+      {% if post.feature %}
+      <figure class="post-cover">
+        <img src="{{ post.feature }}" alt="{{ post.title }}">
+      </figure>
+      {% endif %}
+
+      <div class="prose">
+        {{ post.content|safe }}
+      </div>
+
+      {% if post.prevPost or post.nextPost %}
+      <nav class="dispatch-nav" aria-label="上下篇稿件">
+        {% if post.prevPost %}
+        <a href="{{ post.prevPost.link|default:"#" }}">
+          <span class="nav-dir">← 上一份稿件</span>
+          <span>{{ post.prevPost.title }}</span>
+        </a>
+        {% else %}
+        <div></div>
+        {% endif %}
+        {% if post.nextPost %}
+        <a href="{{ post.nextPost.link|default:"#" }}">
+          <span class="nav-dir">下一份稿件 →</span>
+          <span>{{ post.nextPost.title }}</span>
+        </a>
+        {% endif %}
+      </nav>
+      {% endif %}
+
+      {% if theme_config.colophonNote %}
+      <p class="colophon-line">{{ theme_config.colophonNote }}</p>
+      {% endif %}
+
+      {% include "partials/comment.html" %}
+    </article>
+  </main>
+
+  {% include "partials/footer.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/newsroom.js"></script>
+</body>
+</html>

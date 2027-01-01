@@ -1,0 +1,33 @@
+<script id="foundry-data" type="application/json">
+{
+  "blogName": "{{ config.siteName|default:"泥塑台"|escapejs }}",
+  "stampText": "{{ theme_config.stampText|default:"泥塑"|escapejs }}",
+  "memosCount": {{ site.memos|length|default:0 }},
+  "posts": [
+    {% for p in site.posts|slice:":12" %}
+    {
+      "title": "{{ p.title|default:"釉面试片"|escapejs }}",
+      "link": "{{ p.link|default:"/post/"|escapejs }}",
+      "date": "{{ p.dateFormat|default:""|escapejs }}",
+      "excerpt": "{{ p.content|excerpt:48|default:""|escapejs }}"
+    }{% if not forloop.Last %},{% endif %}
+    {% endfor %}
+  ],
+  "archives": [
+    {% for arch in site.archives|slice:":6" %}
+    {
+      "year": "{{ arch.Year|default:""|escapejs }}",
+      "count": {{ arch.Posts|length|default:0 }}
+    }{% if not forloop.Last %},{% endif %}
+    {% endfor %}
+  ],
+  "links": [
+    {% for lk in site.links|slice:":8" %}
+    {
+      "siteName": "{{ lk.siteName|default:""|escapejs }}",
+      "siteLink": "{{ lk.siteLink|default:"#/"|escapejs }}"
+    }{% if not forloop.Last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>

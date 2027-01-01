@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ post.title }} · {{ site.siteName|default:"舞台" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="page-inner">
+  {% include "partials/header.html" %}
+
+  <main class="stage-shell wide">
+    <div class="post-layout">
+      <article class="script-article">
+        <div class="script-meta-top">
+          <span>PROMPT PAGE</span>
+          <span>{{ post.dateFormat|default:"" }}</span>
+          {% if post.categories %}
+          <span>{{ post.categories.0.name }}</span>
+          {% endif %}
+          <span>{{ post.content|word_count }} 字</span>
+        </div>
+
+        <h1 class="script-title">{{ post.title }}</h1>
+
+        {% if post.tags %}
+        <div class="script-tags">
+          {% for tag in post.tags %}
+          <a class="gel-chip" href="{{ tag.link }}">
+            <span class="gel-dot gel-amber" aria-hidden="true"></span>{{ tag.name }}
+          </a>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if post.feature %}
+        <figure class="script-cover">
+          <img src="{{ post.feature }}" alt="{{ post.title }}">
+        </figure>
+        {% endif %}
+
+        <div class="script-body" id="script-body">
+          {{ post.content|safe }}
+        </div>
+
+        <nav class="script-nav" aria-label="前后场次">
+          {% if post.prevPost %}
+          <a class="script-nav-card" href="{{ post.prevPost.link }}">
+            <span class="script-nav-label">PREV CUE · 上一场</span>
+            <span class="script-nav-title">{{ post.prevPost.title }}</span>
+          </a>
+          {% endif %}
+          {% if post.nextPost %}
+          <a class="script-nav-card" href="{{ post.nextPost.link }}">
+            <span class="script-nav-label">NEXT CUE · 下一场</span>
+            <span class="script-nav-title">{{ post.nextPost.title }}</span>
+          </a>
+          {% endif %}
+        </nav>
+
+        {% include "partials/comment.html" %}
+      </article>
+
+      <aside class="cue-ruler" id="cue-ruler" aria-label="幕次与灯光提示标尺">
+        <div class="cue-ruler-track"><div class="cue-ruler-progress"></div></div>
+        <p class="cue-ruler-heading">ACT / SCENE / CUE</p>
+        <ul class="cue-ruler-list"></ul>
+      </aside>
+    </div>
+  </main>
+
+  {% include "partials/footer.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/app.js"></script>
+</body>
+</html>

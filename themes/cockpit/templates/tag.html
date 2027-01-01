@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultTheme|default:"dark" }}">
+<head>
+  <title>{{ tag.name }} · 频率信标 · {{ site.siteName|default:"仪表盘" }}</title>
+  <meta name="description" content="标签 {{ tag.name }} 下的全部航路进程单">
+  {% include "partials/head.html" %}
+</head>
+<body class="inner-body">
+  {% include "partials/header.html" %}
+
+  <main class="inner-shell">
+    <header class="panel-heading">
+      <div>
+        <div class="panel-kicker">
+          <span class="corner-led" aria-hidden="true"></span>
+          <span>TUNED BEACON · TAG</span>
+        </div>
+        <h1 class="panel-title"># {{ tag.name }}</h1>
+        <p class="panel-subtitle">当前频率已锁定，显示匹配的航路进程单。</p>
+      </div>
+      <a class="panel-badge" href="/tags/">返回信标矩阵</a>
+    </header>
+
+    <section class="strip-rack" aria-label="标签航路列表">
+      {% for post in posts %}
+        <a class="atc-strip" href="{{ post.link }}">
+          <div class="atc-strip__bay-left">
+            <span class="atc-strip__callsign">TG-{{ forloop.Counter|add:100 }}</span>
+            <span class="atc-strip__squawk">LOCKED</span>
+          </div>
+          <div class="atc-strip__bay-mid">
+            <h2 class="atc-strip__title">{{ post.title }}</h2>
+            {% if post.abstract %}
+              <p class="atc-strip__excerpt">{{ post.abstract|strip_html|truncatechars:100 }}</p>
+            {% endif %}
+          </div>
+          <div class="atc-strip__bay-right">
+            <span class="atc-strip__date">{{ post.dateFormat }}</span>
+          </div>
+        </a>
+      {% empty %}
+        <div class="empty-panel">NO SIGNAL · 该信标频率下暂无航路</div>
+      {% endfor %}
+    </section>
+
+    <div class="tail-stamp">
+      <span>{{ theme_config.callsign|default:"B-2026" }} · #{{ tag.name }}</span>
+      <span><a href="/tags/">所有信标</a> · <a href="/">仪表盘</a></span>
+    </div>
+  </main>
+
+  {% include "partials/checklist.html" %}
+  <script src="/js/cockpit-inner.js"></script>
+</body>
+</html>

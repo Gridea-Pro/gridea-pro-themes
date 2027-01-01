@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ site.customConfig.defaultScheme|default:'light' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ post.title }} · {{ site.siteName|default:"探方" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+  {% if site.customConfig.showDepthRuler != false %}
+    <aside class="depth-ruler" id="depth-ruler" aria-label="发掘深度标尺">
+      <div class="depth-readout">
+        <span class="depth-value">0 cm</span>
+        <span class="depth-layer">① 耕土</span>
+      </div>
+      <div class="depth-ticks" aria-hidden="true">
+        <span>0</span>
+        <span>45</span>
+        <span>90</span>
+        <span>135</span>
+        <span>180</span>
+      </div>
+      <div class="depth-track" aria-hidden="true">
+        <div class="depth-fill"></div>
+        <div class="depth-marker"></div>
+      </div>
+    </aside>
+  {% endif %}
+
+  <main class="trench-page">
+    <article id="post-article">
+      <header class="post-header">
+        <div class="page-kicker">{{ site.customConfig.unitCode|default:"T104" }} · {% if post.categories %}{{ post.categories.0.name|default:"③ 文化层" }}{% else %}③ 文化层{% endif %}</div>
+        <h1 class="post-title">{{ post.title }}</h1>
+        <div class="post-spec-bar">
+          <span>{{ post.dateFormat|default:post.date }}</span>
+          {% if post.stats.text %}
+            <span>{{ post.stats.text }}</span>
+          {% else %}
+            <span>{{ post.content|reading_time }} 分钟阅读</span>
+          {% endif %}
+          <span>{{ post.content|word_count }} 字</span>
+        </div>
+      </header>
+
+      {% if post.feature %}
+        <figure class="post-cover">
+          <img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy">
+        </figure>
+      {% endif %}
+
+      <div class="post-content">
+        {{ post.content|safe }}
+      </div>
+
+      <div class="scale-bar" aria-hidden="true">
+        <div class="scale-bar-track"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <span class="scale-bar-label">EXCAVATION END</span>
+        <span class="scale-bar-rule"></span>
+      </div>
+
+      <div class="post-foot-actions">
+        <div class="find-meta">
+          {% for tag in post.tags %}
+            <a class="tyvek-tag" href="{{ tag.link|default:'/tags/' }}">{{ tag.name }}</a>
+          {% endfor %}
+        </div>
+        <button class="tyvek-tag" type="button" data-copy-link data-label="复制引文链接">复制引文链接</button>
+      </div>
+
+      {% if post.prevPost or post.nextPost %}
+        <nav class="post-nav" aria-label="相邻出土记录">
+          {% if post.prevPost %}
+            <a class="post-nav-link" href="{{ post.prevPost.link|default:'#' }}">
+              <span class="post-nav-label">← 上一层位</span>
+              <span class="post-nav-title">{{ post.prevPost.title }}</span>
+            </a>
+          {% else %}
+            <div></div>
+          {% endif %}
+          {% if post.nextPost %}
+            <a class="post-nav-link" href="{{ post.nextPost.link|default:'#' }}">
+              <span class="post-nav-label">下一层位 →</span>
+              <span class="post-nav-title">{{ post.nextPost.title }}</span>
+            </a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    </article>
+
+    {% include "partials/comment.html" %}
+  </main>
+
+  {% include "partials/footer.html" %}
+  <script src="/js/site.js" defer></script>
+</body>
+</html>

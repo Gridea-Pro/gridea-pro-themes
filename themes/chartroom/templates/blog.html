@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>航志目录 · {{ site.siteName|default:"知予札记" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-chart-inner">
+  {% include "partials/chrome.html" with is_home=false %}
+  <main class="chart-folio">
+    <header class="folio-header">
+      <div class="folio-kicker">
+        <span>FOLIO 01 · 航志目录</span>
+        <span>{{ theme_config.homeMeridian|default:"31°14′N · 121°28′E" }}</span>
+      </div>
+      <h1 class="folio-title">航志目录</h1>
+      <p class="folio-subtitle">{{ theme_config.subtitle|default:"所有测绘航点、田野笔记与海上长文按航期顺序登记于此。" }}</p>
+    </header>
+
+    <ul class="log-list">
+      {% for post in site.posts %}
+      <li class="log-row">
+        <span class="log-row__coord">WP-{{ forloop.Counter|stringformat:"%02d" }} · {{ post.stats.text|default:"航志" }}</span>
+        <div class="log-row__main">
+          <a class="log-row__title" href="{{ post.link }}">{{ post.title }}</a>
+          {% if post.abstract %}
+          <p class="log-row__excerpt">{{ post.abstract|strip_html|truncatechars:96 }}</p>
+          {% endif %}
+        </div>
+        <span class="log-row__date">{{ post.dateFormat|default:post.date }}</span>
+      </li>
+      {% empty %}
+      <li class="log-empty">航图上尚未标定航点文章。</li>
+      {% endfor %}
+    </ul>
+
+    {% if pagination %}
+    <nav class="folio-pagination" aria-label="航志翻页">
+      <span>{% if pagination.prev %}<a href="{{ pagination.prev }}">← 上一航页</a>{% endif %}</span>
+      <span>{% if pagination.next %}<a href="{{ pagination.next }}">下一航页 →</a>{% endif %}</span>
+    </nav>
+    {% endif %}
+
+    <div class="folio-colophon">
+      <span>{{ site.siteName|default:"知予札记" }} · {{ theme_config.chartTitle|default:"NO. 05 东海水深测绘总图" }}</span>
+      <span>{{ theme_config.homeMeridian|default:"31°14′N · 121°28′E" }}</span>
+    </div>
+  </main>
+</body>
+</html>

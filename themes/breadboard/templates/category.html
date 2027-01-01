@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultTheme|default:"dark" }}" data-default-theme="{{ theme_config.defaultTheme|default:"dark" }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ category.name|default:"分类" }} · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+  <main class="pcb-shell">
+    <div class="pcb-board">
+      <header class="sheet-header">
+        <div class="silk-kicker"><span class="dot" aria-hidden="true"></span><span>CHANNEL ACTIVE // SW</span></div>
+        <h1 class="sheet-title">{{ category.name }}</h1>
+        <p class="sheet-desc">当前拨码通道下共接入 {{ posts|length }} 篇文章。</p>
+      </header>
+
+      <div class="bus-list">
+        {% for post in posts %}
+        <article class="bus-row">
+          <div class="bus-pin">
+            <span class="led" aria-hidden="true"></span>
+            <span>CH{{ forloop.Counter }}</span>
+          </div>
+          <div class="bus-body">
+            <h2 class="bus-title"><a href="/post/{{ post.slug }}/">{{ post.title }}</a></h2>
+            {% if post.excerpt %}
+            <p class="bus-excerpt">{{ post.excerpt|strip_html|truncatechars:120 }}</p>
+            {% endif %}
+          </div>
+          <div class="bus-meta">
+            <time>{{ post.dateFormat|default:post.date|slice:":10" }}</time>
+          </div>
+        </article>
+        {% empty %}
+        <div class="empty-state">CHANNEL OPEN · 当前分类下暂无文章</div>
+        {% endfor %}
+      </div>
+
+      <div class="sheet-tail">
+        <a href="/categories/">← 返回拨码分类</a>
+        <a href="/">3D 电路台首页</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/site.js"></script>
+</body>
+</html>

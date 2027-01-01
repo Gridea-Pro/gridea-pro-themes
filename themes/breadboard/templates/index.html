@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultTheme|default:"dark" }}" data-default-theme="{{ theme_config.defaultTheme|default:"dark" }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ site.siteName|default:"知予札记" }}</title>
+  <meta name="description" content="{{ site.siteDescription|default:"电路台 · 面向程序员、硬件创客与电子工程师的 3D PCB 工作台博客" }}" />
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body class="workbench-home">
+  <!-- Zero-Skeleton Full-Viewport Three.js 3D PCB Workbench -->
+  <div id="pcb-stage" aria-label="3D PCB 电路台工作区"></div>
+
+  <!-- Hover Pill (invisible on first load, shown only when hovering a 3D component) -->
+  <div id="node-tooltip" role="tooltip" aria-hidden="true">
+    <span class="tip-ref"></span>
+    <span class="tip-label"></span>
+  </div>
+
+  <!-- Static High-Res Fallback (activated only when WebGL is unavailable) -->
+  <div class="webgl-fallback" id="webgl-fallback" aria-label="静态电路台后备视图">
+    <div class="fallback-board">
+      <svg class="trace-layer" viewBox="0 0 960 600" preserveAspectRatio="none">
+        <path d="M40 160 H920 M40 310 H920 M40 460 H920 M240 160 L300 220 V460 M520 160 L580 220 V460 M760 160 L820 220 V460" stroke="#d4a84f" stroke-width="2" fill="none" />
+      </svg>
+      <a class="fallback-chip" href="/about/"><span>ID1</span><strong>{{ theme_config.boardName|default:"ZHIYU-PCB v1.0" }}</strong></a>
+      <a class="fallback-chip" href="/{{ theme_config.postPath|default:"post" }}/"><span>U1-U10</span><strong>全部文章总线</strong></a>
+      <a class="fallback-chip" href="/archives/"><span>C1-C3</span><strong>修订归档</strong></a>
+      <a class="fallback-chip" href="/guestbook/"><span>UART0</span><strong>串口留言板</strong></a>
+      <a class="fallback-chip" href="/tags/"><span>R1-R6</span><strong>色环标签</strong></a>
+      <a class="fallback-chip" href="/categories/"><span>SW1</span><strong>拨码分类</strong></a>
+      <a class="fallback-chip" href="/memos/"><span>JP1-4</span><strong>跳线随记</strong></a>
+      <a class="fallback-chip" href="/links/"><span>J1</span><strong>金手指友链</strong></a>
+    </div>
+  </div>
+
+  <!-- Single Tiny Matte Amber LED Dot at bottom corner (opens Chinese schematic blueprint overlay) -->
+  <button type="button" class="led-trigger" data-open-schematic aria-label="打开原理图索引" title="打开原理图索引"></button>
+
+  <!-- Hidden Chinese Schematic Blueprint Overlay (revealed by LED dot / M / Space) -->
+  <div class="schematic-overlay" id="schematic-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="原理图蓝图索引">
+    <div class="schematic-sheet">
+      <div class="schematic-head">
+        <div class="schematic-title-wrap">
+          <h2 class="schematic-title">{{ site.siteName|default:"知予札记" }} · 原理图索引</h2>
+          <span class="schematic-sub">{{ theme_config.boardName|default:"ZHIYU-PCB v1.0" }}</span>
+        </div>
+        <button type="button" class="schematic-close" data-close-schematic aria-label="关闭原理图索引">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="schematic-grid">
+        <a class="schematic-node" href="/{{ theme_config.postPath|default:"post" }}/"><span class="ref">U1-U10</span><span class="name">全部文章</span><span class="desc">芯片封装与信号总线目录</span></a>
+        <a class="schematic-node" href="/archives/"><span class="ref">C1-C3</span><span class="name">修订归档</span><span class="desc">REV.2026 / 2025 / 2024 电容组</span></a>
+        <a class="schematic-node" href="/memos/"><span class="ref">JP1-JP4</span><span class="name">跳线随记</span><span class="desc">面包板排针短记录</span></a>
+        <a class="schematic-node" href="/tags/"><span class="ref">R1-R6</span><span class="name">色环标签</span><span class="desc">按色环编码检索主题</span></a>
+        <a class="schematic-node" href="/categories/"><span class="ref">SW1</span><span class="name">拨码分类</span><span class="desc">栏目总线切换矩阵</span></a>
+        <a class="schematic-node" href="/links/"><span class="ref">J1</span><span class="name">金手指友链</span><span class="desc">边缘扩展接口与邻居站点</span></a>
+        <a class="schematic-node" href="/about/"><span class="ref">ID1</span><span class="name">板卡铭牌</span><span class="desc">关于作者与硬件参数</span></a>
+        <a class="schematic-node" href="/guestbook/"><span class="ref">UART0</span><span class="name">串口留言板</span><span class="desc">TX/RX 终端访客留言</span></a>
+        <a class="schematic-node" href="/{{ theme_config.postPath|default:"post" }}/"><span class="ref">SYS</span><span class="name">信号索引</span><span class="desc">进入完整内页文档视图</span></a>
+      </div>
+
+      {% if site.posts %}
+      <div class="schematic-bus-list">
+        <p class="schematic-bus-label">DATA BUS A // 最新文章芯片节点</p>
+        <div class="schematic-posts">
+          {% for post in site.posts|slice:":8" %}
+          <a class="schematic-post-link" href="/post/{{ post.slug }}/">
+            <span class="pin">U{{ forloop.Counter }}</span>
+            <span class="t">{{ post.title }}</span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Local JSON payloads for 3D PCB node mapping (zero inline Go-Jinja bugs) -->
+  <script id="breadboard-posts-data" type="application/json">[{% for p in site.posts|slice:":10" %}{"title":"{{ p.title|escapejs }}","url":"/post/{{ p.slug }}/"}{% if not forloop.Last %},{% endif %}{% endfor %}]</script>
+  <script id="breadboard-config" type="application/json">{"boardName":"{{ theme_config.boardName|default:"ZHIYU-PCB v1.0"|escapejs }}","soldermaskTone":"{{ theme_config.soldermaskTone|default:"emerald"|escapejs }}","ledAccent":"{{ theme_config.ledAccent|default:"amber"|escapejs }}","enableParallax":{% if theme_config.enableParallax %}true{% else %}false{% endif %}}</script>
+
+  <!-- Local Three.js r158 UMD (loaded ONLY on index.html) -->
+  <script src="/js/vendor/three.min.js"></script>
+  <script src="/js/workbench.js"></script>
+  <script src="/js/site.js"></script>
+</body>
+</html>

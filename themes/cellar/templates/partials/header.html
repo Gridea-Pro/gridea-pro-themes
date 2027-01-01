@@ -1,0 +1,65 @@
+<header class="cellar-header" role="banner">
+  <a class="cellar-brand" href="/" aria-label="返回酒窖首页">
+    <span class="brand-wax" aria-hidden="true"></span>
+    <span>{{ config.siteName|default:"知予札记" }}</span>
+  </a>
+  <div class="cellar-header-actions">
+    <button type="button" class="icon-btn" data-search-open aria-label="搜索批次记录" title="搜索批次记录">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+      </svg>
+    </button>
+    <button type="button" class="icon-btn" data-theme-toggle aria-label="切换明暗光线" title="切换明暗光线">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <line x1="12" y1="2" x2="12" y2="5"></line>
+        <line x1="12" y1="19" x2="12" y2="22"></line>
+        <line x1="2" y1="12" x2="5" y2="12"></line>
+        <line x1="19" y1="12" x2="22" y2="12"></line>
+        <line x1="4.9" y1="4.9" x2="7.1" y2="7.1"></line>
+        <line x1="16.9" y1="16.9" x2="19.1" y2="19.1"></line>
+        <line x1="19.1" y1="4.9" x2="16.9" y2="7.1"></line>
+        <line x1="7.1" y1="16.9" x2="4.9" y2="19.1"></line>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"></path>
+      </svg>
+    </button>
+    <button type="button" class="icon-btn" data-blueprint-open aria-label="打开酒窖平面图" title="打开酒窖平面图">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div id="cellar-search" class="cellar-search" aria-hidden="true" role="dialog" aria-modal="true" aria-label="搜索酒窖手记">
+  <div class="search-panel">
+    <div class="search-head">
+      <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+      </svg>
+      <input id="cellar-search-input" type="search" placeholder="搜索批次、年份或标题…" autocomplete="off">
+      <button type="button" class="icon-btn" data-search-close aria-label="关闭搜索">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div id="cellar-search-results" class="search-results">
+      {% for p in site.posts %}
+      <a class="search-item" href="{{ p.link }}" data-search="{{ p.title }} {{ p.description }} {{ p.dateFormat }}">
+        <span>{{ p.title }}</span>
+        <time>{{ p.dateFormat }}</time>
+      </a>
+      {% empty %}
+      <div class="empty-state">暂无可检索的批次记录</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

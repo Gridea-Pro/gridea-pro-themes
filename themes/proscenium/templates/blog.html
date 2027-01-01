@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全部剧目 · {{ site.siteName|default:"舞台" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="page-inner">
+  {% include "partials/header.html" %}
+
+  <main class="stage-shell">
+    <header class="act-header">
+      <p class="act-kicker">MASTER CUE SHEET · 场次总表</p>
+      <h1 class="act-title">全部剧目</h1>
+      <p class="act-desc">每一篇手记都是一页已标定灯光与台位的提词纸，按时间顺序编号归入本季剧目总表。</p>
+    </header>
+
+    <section class="cue-sheet-list" aria-label="文章场次列表">
+      {% for post in site.posts %}
+      <a class="cue-sheet-row{% if forloop.Counter0 == 1 %} tint-cyan{% elif forloop.Counter0 == 2 %} tint-magenta{% elif forloop.Counter0 == 3 %} tint-lavender{% endif %}" href="{{ post.link }}">
+        <span class="cue-num">{{ theme_config.cuePrefix|default:"Q" }}{{ forloop.Counter|add:100 }}</span>
+        <div class="cue-row-main">
+          <h2 class="cue-row-title">{{ post.title }}</h2>
+          <p class="cue-row-excerpt">{{ post.abstract|default:post.content|strip_html|truncatechars:110 }}</p>
+          <div class="cue-row-meta">
+            {% if post.categories %}
+            <span><span class="gel-dot gel-amber" aria-hidden="true"></span>{{ post.categories.0.name }}</span>
+            {% endif %}
+            <span>{{ post.content|reading_time }} 分钟阅读</span>
+          </div>
+        </div>
+        <span class="cue-row-date">{{ post.dateFormat|default:"" }}</span>
+      </a>
+      {% empty %}
+      <div class="empty-state">本季尚无已定稿场次，请稍后回来查看。</div>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/footer.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/app.js"></script>
+</body>
+</html>

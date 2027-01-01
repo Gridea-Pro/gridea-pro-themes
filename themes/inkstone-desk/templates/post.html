@@ -1,0 +1,70 @@
+<!doctype html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>{{ post.title|default:"文章" }} · {{ site.siteName|default:"砚台" }}</title>
+  <meta name="description" content="{{ post.abstract|default:""|strip_html|truncatechars:140 }}">
+  {% include "partials/head.html" %}
+</head>
+<body>
+  <div id="ink-top-progress" aria-hidden="true"></div>
+  {% include "partials/header.html" %}
+
+  <aside class="ink-ruler" aria-label="墨韵进度标尺">
+    <div id="ink-ruler-marks"></div>
+    <div class="ink-ruler-track"><div id="ink-ruler-fill"></div></div>
+    <span id="ink-ruler-percent">0%</span>
+  </aside>
+
+  <main class="ink-main" id="main-content">
+    <article id="post-article-body">
+      <header class="ink-article-head">
+        <div class="ink-kicker">{% if post.categories %}{{ post.categories.0.name }}{% else %}墨稿{% endif %}</div>
+        <h1 class="ink-article-title">{{ post.title }}</h1>
+        <div class="ink-article-meta">
+          <time>{{ post.dateFormat|default:"" }}</time>
+          {% if post.readingTime %}<span>· 展读约 {{ post.readingTime }}</span>{% endif %}
+          {% if post.content %}<span>· {{ post.content|word_count }} 字</span>{% endif %}
+        </div>
+      </header>
+
+      {% if post.feature %}
+      <figure class="ink-article-cover">
+        <img src="{{ post.feature }}" alt="{{ post.title }}">
+      </figure>
+      {% endif %}
+
+      <div class="ink-prose">
+        {{ post.content|safe }}
+      </div>
+
+      {% if post.tags %}
+      <div class="ink-article-tags">
+        {% for t in post.tags %}
+        <a class="ink-seal-chip" href="{{ t.link|default:"/tags/" }}">{{ t.name }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if post.prevPost or post.nextPost %}
+      <nav class="ink-post-nav" aria-label="上下篇">
+        {% if post.prevPost %}
+        <a class="ink-post-nav-item" href="{{ post.prevPost.link }}">
+          <span class="ink-post-nav-label">← 前卷</span>
+          <span class="ink-post-nav-title">{{ post.prevPost.title }}</span>
+        </a>
+        {% else %}<span></span>{% endif %}
+        {% if post.nextPost %}
+        <a class="ink-post-nav-item" href="{{ post.nextPost.link }}">
+          <span class="ink-post-nav-label">后卷 →</span>
+          <span class="ink-post-nav-title">{{ post.nextPost.title }}</span>
+        </a>
+        {% endif %}
+      </nav>
+      {% endif %}
+    </article>
+
+    {% include "partials/comment.html" %}
+  </main>
+  {% include "partials/footer.html" %}
+</body>
+</html>

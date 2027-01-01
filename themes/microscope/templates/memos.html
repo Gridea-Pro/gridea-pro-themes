@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-dark="{% if site.customConfig.enableDarkField %}true{% else %}false{% endif %}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>实验台便签 · {{ site.siteName|default:"玻片台" }}</title>
+  <link rel="stylesheet" href="/css/microscope.css">
+</head>
+<body class="inner-body">
+  {% include "partials/chrome.html" %}
+
+  <main class="stage-shell">
+    <section class="specimen-sheet">
+      <header class="page-head">
+        <div class="page-eyebrow"><span class="page-eyebrow-dot dot-amber"></span>BENCH NOTES · 随记便签</div>
+        <h1 class="page-title">实验台便签</h1>
+        <p class="page-subtitle">贴在玻片台边缘的短小观察与即时想法</p>
+      </header>
+
+      <div class="memo-grid">
+        {% for m in memos %}
+          <article class="memo-slip">
+            <div class="memo-date">{{ m.dateFormat|default:m.date }}</div>
+            <div class="memo-content">{{ m.content|safe }}</div>
+            {% if m.tags %}
+              <div class="memo-tags">
+                {% for t in m.tags %}
+                  <span class="stain-chip"># {{ t }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </article>
+        {% empty %}
+          <div class="comment-hint">台面上暂无便签记录。</div>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+  {% include "partials/stage-map.html" %}
+  {% include "partials/search.html" %}
+  <script src="/js/microscope-ui.js"></script>
+</body>
+</html>

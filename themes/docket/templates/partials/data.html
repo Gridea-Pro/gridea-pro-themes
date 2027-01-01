@@ -1,0 +1,31 @@
+<script>
+window.DOCKET_DATA = {
+  title: "{{ theme_config.chambersTitle|default:config.siteName|default:'知予卷宗室'|escapejs }}",
+  subtitle: "{{ theme_config.chambersSubtitle|default:'DOCKET · ZY'|escapejs }}",
+  lampWarmth: "{{ theme_config.lampWarmth|default:'1.0'|escapejs }}",
+  posts: [
+    {% for post in posts|slice:":24" %}
+    {
+      title: "{{ post.title|escapejs }}",
+      slug: "{{ post.fileName|default:post.slug|escapejs }}",
+      link: "{{ post.link|escapejs }}",
+      date: "{{ post.dateFormat|default:''|escapejs }}",
+      category: "{% if post.categories %}{{ post.categories.0.name|escapejs }}{% else %}法理{% endif %}"
+    }{% if not forloop.Last %},{% endif %}
+    {% empty %}
+    {% endfor %}
+  ],
+  categories: [
+    {% for cat in site.categories|slice:":6" %}
+    { name: "{{ cat.name|escapejs }}", link: "{{ cat.link|escapejs }}" }{% if not forloop.Last %},{% endif %}
+    {% empty %}
+    {% endfor %}
+  ],
+  archives: [
+    {% for arch in archives|slice:":5" %}
+    { Year: "{{ arch.Year|escapejs }}" }{% if not forloop.Last %},{% endif %}
+    {% empty %}
+    {% endfor %}
+  ]
+};
+</script>

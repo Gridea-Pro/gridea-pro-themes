@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultScheme|default:"light" }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>针插随记 · {{ config.siteName|default:"裁剪台" }}</title>
+  <link rel="stylesheet" href="/css/atelier.css" />
+</head>
+<body class="atelier-page">
+  {% include "partials/header.html" %}
+  <main class="atelier-stage">
+    <section class="vellum-sheet">
+      <span class="pin-corner pin-tl" aria-hidden="true"></span>
+      <span class="pin-corner pin-tr" aria-hidden="true"></span>
+      <span class="pin-corner pin-bl" aria-hidden="true"></span>
+      <span class="pin-corner pin-br" aria-hidden="true"></span>
+
+      <div class="sheet-kicker">PIN-CUSHION TAGS · 针插随记</div>
+      <h1 class="sheet-title">工坊短札与吊牌</h1>
+      <p class="sheet-sub">用红头珠针别在布面上的零散灵感、试衣笔记与布料手感记录。</p>
+      <hr class="stitch-rule" />
+
+      <div class="memo-grid">
+        {% for memo in site.memos %}
+        <article class="memo-tag">
+          <div class="memo-time">{{ memo.dateFormat|default:memo.createdAt }}</div>
+          <div class="memo-body">{{ memo.content|safe }}</div>
+        </article>
+        {% empty %}
+        <div class="memo-tag">
+          <div class="memo-time">工坊空签</div>
+          <div class="memo-body">针插旁暂时没有新的吊牌随记。</div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+  <script src="/js/atelier.js" defer></script>
+</body>
+</html>

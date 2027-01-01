@@ -1,0 +1,60 @@
+<div class="cb-overlay" id="cb-blueprint" aria-hidden="true" role="dialog" aria-modal="true" aria-label="课程大纲蓝图索引">
+  <div class="cb-blueprint-card">
+    <div class="cb-blueprint-top">
+      <div>
+        <h2 class="cb-blueprint-title">{{ site.siteName|default:"黑板" }}</h2>
+        <div class="cb-blueprint-sub">{{ theme_config.roomNumber|default:"ROOM 304" }} · {{ theme_config.termLabel|default:"MATH · PHYS · NOTES" }}</div>
+      </div>
+      <button type="button" class="cb-icon-btn" data-action="close-blueprint" aria-label="关闭蓝图索引">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="cb-blueprint-grid" aria-label="全站导航">
+      <a class="cb-blueprint-link" href="/">首页黑板<span>00</span></a>
+      <a class="cb-blueprint-link" href="/{{ theme_config.postPath|default:"post" }}/">全部讲义<span>01</span></a>
+      <a class="cb-blueprint-link" href="/archives/">学期归档<span>02</span></a>
+      <a class="cb-blueprint-link" href="/memos/">页边随记<span>03</span></a>
+      <a class="cb-blueprint-link" href="/categories/">学科分类<span>04</span></a>
+      <a class="cb-blueprint-link" href="/tags/">粉笔标签<span>05</span></a>
+      <a class="cb-blueprint-link" href="/links/">同行研讨<span>06</span></a>
+      <a class="cb-blueprint-link" href="/about/">研究室铭牌<span>07</span></a>
+      <a class="cb-blueprint-link" href="/guestbook/">答疑留言<span>08</span></a>
+    </nav>
+
+    <div class="cb-blueprint-actions">
+      <button type="button" class="cb-pill-btn" data-action="open-search">
+        <span>检索讲义</span>
+      </button>
+      <button type="button" class="cb-pill-btn" data-action="toggle-theme">
+        <span>光照：<span data-role="theme-status">午后窗光</span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="cb-overlay" id="cb-search" aria-hidden="true" role="dialog" aria-modal="true" aria-label="检索黑板讲义">
+  <div class="cb-blueprint-card">
+    <div class="cb-blueprint-top">
+      <div>
+        <h2 class="cb-blueprint-title">检索讲义</h2>
+        <div class="cb-blueprint-sub">按标题、日期或关键词筛选</div>
+      </div>
+      <button type="button" class="cb-icon-btn" data-action="close-search" aria-label="关闭检索">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <input type="search" id="cb-search-input" class="cb-search-input" placeholder="输入关键词，例如：拓扑、拉格朗日、傅里叶……" autocomplete="off">
+    <div class="cb-search-results" id="cb-search-results"></div>
+  </div>
+</div>
+
+<script type="application/json" id="cb-search-data">[
+{% for p in site.posts %}{"title":"{{ p.title|escapejs }}","url":"/post/{{ p.fileName }}/","date":"{{ p.dateFormat|default:p.date }}","tag":"{% if p.tags %}{{ p.tags.0.name|escapejs }}{% endif %}"}{% if not forloop.Last %},{% endif %}{% endfor %}
+]</script>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultTheme|default:"light" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ tag.name|default:"标签" }} · {{ site.siteName|default:"等高图" }}</title>
+  <link rel="stylesheet" href="/css/contour.css">
+</head>
+<body class="is-inner-page">
+  {% include "partials/header.html" %}
+
+  <main class="topo-main">
+    <header class="sheet-head">
+      <div class="sheet-kicker">ELEVATION KEY · TAG</div>
+      <h1 class="sheet-title">{{ tag.name }}</h1>
+      <p class="sheet-sub">标记为「{{ tag.name }}」的所有航点记录。</p>
+    </header>
+
+    <section class="trail-list" aria-label="标签日志列表">
+      {% for post in posts %}
+        <a class="trail-entry" href="{{ post.link }}">
+          <span class="trail-elev">▲ {{ post.reading_time|default:"3 分钟" }}</span>
+          <div class="trail-body">
+            <h2 class="trail-title">{{ post.title }}</h2>
+            {% if post.abstract %}
+              <p class="trail-excerpt">{{ post.abstract|strip_html|truncatechars:105 }}</p>
+            {% endif %}
+          </div>
+          <span class="trail-date">{{ post.dateFormat }}</span>
+        </a>
+      {% empty %}
+        <div class="empty-datum">该标签下暂无航点记录。</div>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/footer.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/contour-ui.js"></script>
+</body>
+</html>

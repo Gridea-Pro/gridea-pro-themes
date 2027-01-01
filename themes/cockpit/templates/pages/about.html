@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultTheme|default:"dark" }}">
+<head>
+  <title>机尾铭牌 · 关于 · {{ site.siteName|default:"仪表盘" }}</title>
+  <meta name="description" content="{{ site.siteDescription|default:"机组档案与机尾铭牌" }}">
+  {% include "partials/head.html" %}
+</head>
+<body class="inner-body">
+  {% include "partials/header.html" %}
+
+  <main class="inner-shell inner-shell--narrow">
+    <section class="tail-plate" aria-label="机尾铭牌与关于信息">
+      <span class="plate-rivet plate-rivet--tl" aria-hidden="true"></span>
+      <span class="plate-rivet plate-rivet--tr" aria-hidden="true"></span>
+      <span class="plate-rivet plate-rivet--bl" aria-hidden="true"></span>
+      <span class="plate-rivet plate-rivet--br" aria-hidden="true"></span>
+
+      <div class="plate-top">
+        <div class="plate-badge-circle">
+          {% if site.avatar %}
+            <img src="{{ site.avatar }}" alt="{{ site.author|default:site.siteName }}">
+          {% else %}
+            <span>{{ theme_config.callsign|default:"B-2026" }}</span>
+          {% endif %}
+        </div>
+        <div>
+          <div class="panel-kicker" style="margin-bottom:4px;">
+            <span class="corner-led corner-led--amber" aria-hidden="true"></span>
+            <span>AIRCRAFT TAIL PLATE · ABOUT</span>
+          </div>
+          <h1 class="panel-title">{{ site.author|default:site.siteName|default:"飞行记录者" }}</h1>
+          <p class="panel-subtitle">{{ site.siteDescription|default:"在仪表盘与纸质航路进程单之间，记录飞行、观察与技术笔记。" }}</p>
+        </div>
+      </div>
+
+      <div class="plate-spec-grid">
+        <div class="plate-spec-cell">
+          <div class="plate-spec-cell__k">CALLSIGN</div>
+          <div class="plate-spec-cell__v">{{ theme_config.callsign|default:"B-2026" }}</div>
+        </div>
+        <div class="plate-spec-cell">
+          <div class="plate-spec-cell__k">HOME ICAO</div>
+          <div class="plate-spec-cell__v">{{ theme_config.homeIcao|default:"ZBAA" }}</div>
+        </div>
+        <div class="plate-spec-cell">
+          <div class="plate-spec-cell__k">FREQUENCY</div>
+          <div class="plate-spec-cell__v">{{ theme_config.stationFreq|default:"118.700 MHz" }}</div>
+        </div>
+      </div>
+
+      <div class="briefing-prose" style="padding:0;background:transparent;border:0;box-shadow:none;">
+        {% if page and page.content %}
+          {{ page.content|safe }}
+        {% else %}
+          <p>这是一块铆接在哑光阳极氧化铝面板上的机尾铭牌。本站使用 <strong>cockpit（《仪表盘》）</strong> 主题驱动，以人工地平仪、气压高度表、空速表、ADF 雷达扫描与纸质 ATC 航路进程单组织所有文字与随记。</p>
+          <p>如需联系机组或交流航路观察，请前往<a href="/guestbook/">复盘日志留言板</a>，或通过邻近塔台呼号频段建立通联。</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <div class="tail-stamp">
+      <span>{{ theme_config.callsign|default:"B-2026" }}{% if theme_config.icp %} · {{ theme_config.icp }}{% endif %}</span>
+      <span><a href="/">返回仪表盘</a> · <a href="/guestbook/">复盘留言</a></span>
+    </div>
+  </main>
+
+  {% include "partials/checklist.html" %}
+  <script src="/js/cockpit-inner.js"></script>
+</body>
+</html>

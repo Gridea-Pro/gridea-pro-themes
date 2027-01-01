@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ site.customConfig.defaultAppearance|default:"dark" }}" data-accent="{{ site.customConfig.accentMetal|default:"champagne" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>钻包总账 · {{ site.customConfig.atelierTitle|default:config.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/loupe.css">
+</head>
+<body class="loupe-inner-body">
+  {% include "partials/header.html" %}
+  <main class="loupe-main">
+    <div class="loupe-page-head">
+      <p class="loupe-kicker">PARCEL LEDGER · LOT INDEX</p>
+      <h1 class="loupe-page-title">钻包总账</h1>
+      <p class="loupe-page-desc">收录于暗绒分级盘的全部长文与工艺笔记，按入盘时间倒序排列。</p>
+    </div>
+
+    <div class="loupe-parcel-list">
+      {% for post in posts %}
+      <article class="loupe-parcel-row">
+        <div class="loupe-lot-stamp">
+          <div><span class="loupe-gem-dot gem-{% cycle "0" "1" "2" "3" %}"></span>№ {{ forloop.Counter|stringformat:"%02d" }}</div>
+          <div>{{ post.dateFormat }}</div>
+        </div>
+        <div>
+          <h2 class="loupe-parcel-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          {% if post.abstract %}
+          <p class="loupe-parcel-excerpt">{{ post.abstract|strip_html|truncatechars:120 }}</p>
+          {% elif post.content %}
+          <p class="loupe-parcel-excerpt">{{ post.content|excerpt:120 }}</p>
+          {% endif %}
+          <div class="loupe-parcel-meta">
+            <span>{{ post.content|reading_time }} 分钟阅读</span>
+            {% for tag in post.tags|slice:":3" %}
+            <a class="loupe-badge" href="{{ tag.link }}">{{ tag.name }}</a>
+            {% endfor %}
+          </div>
+        </div>
+      </article>
+      {% empty %}
+      <div class="loupe-empty-box">目前分级盘上还没有封存的文章钻包。</div>
+      {% endfor %}
+    </div>
+
+    {% if pagination %}
+    <nav class="loupe-pagination" aria-label="分页导航">
+      {% if pagination.prev %}
+      <a href="{{ pagination.prev }}">← 上一页钻包</a>
+      {% else %}
+      <span></span>
+      {% endif %}
+      {% if pagination.next %}
+      <a href="{{ pagination.next }}">下一页钻包 →</a>
+      {% endif %}
+    </nav>
+    {% endif %}
+  </main>
+  {% include "partials/footer.html" %}
+  <script src="/js/loupe-app.js" defer></script>
+</body>
+</html>

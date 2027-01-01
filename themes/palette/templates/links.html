@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.colorModeDefault|default:'light' }}">
+<head>
+  <title>展览票根 · 友链 · {{ site.siteName|default:"知予札记" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-inner-page">
+  {% include "partials/corner-chrome.html" %}
+
+  <main class="studio-shell">
+    <section class="canvas-sheet">
+      <header class="sheet-header">
+        <p class="sheet-eyebrow"><span class="sheet-eyebrow-dot"></span>EXHIBITION STUBS · 邻舍画廊</p>
+        <h1 class="sheet-title">展览票根与友链</h1>
+        <p class="sheet-subtitle">散落在画室右角的纸质展览存根——每一张都通往一间值得推门而入的独立工作室。</p>
+      </header>
+
+      {% if links %}
+      <div class="ticket-grid">
+        {% for link in links %}
+        <a class="ticket-stub" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
+          {% if link.avatar %}
+            <img class="ticket-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy" />
+          {% else %}
+            <div class="ticket-avatar" aria-hidden="true">{{ link.siteName|slice:":1" }}</div>
+          {% endif %}
+          <div class="ticket-info">
+            <h2 class="ticket-name">{{ link.siteName }}</h2>
+            <p class="ticket-desc">{{ link.description|default:link.siteLink }}</p>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">票夹暂空，欢迎在访客留痕本交换一张展览票根。</div>
+      {% endif %}
+    </section>
+  </main>
+
+  {% include "partials/colophon.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/palette-inner.js"></script>
+</body>
+</html>

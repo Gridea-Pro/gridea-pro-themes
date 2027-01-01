@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultTheme|default:"dark" }}">
+<head>
+  <title>空域扇区 · {{ site.siteName|default:"仪表盘" }}</title>
+  <meta name="description" content="全部文章分类与空域扇区开关">
+  {% include "partials/head.html" %}
+</head>
+<body class="inner-body">
+  {% include "partials/header.html" %}
+
+  <main class="inner-shell">
+    <header class="panel-heading">
+      <div>
+        <div class="panel-kicker">
+          <span class="corner-led corner-led--amber" aria-hidden="true"></span>
+          <span>AIRSPACE SECTORS · CATEGORIES</span>
+        </div>
+        <h1 class="panel-title">空域扇区 · 分类</h1>
+        <p class="panel-subtitle">按主题空域划分的管制扇区，拨动任意开关进入对应航段集合。</p>
+      </div>
+      <span class="panel-badge">{{ categories|length }} SECTORS</span>
+    </header>
+
+    <section class="switch-grid" aria-label="空域扇区开关">
+      {% for cat in categories %}
+        <a class="freq-switch" href="{{ cat.link }}">
+          <div class="freq-switch__left">
+            <span class="freq-switch__name">{{ cat.name }}</span>
+            <span class="freq-switch__freq">SEC-{{ forloop.Counter|stringformat:"%02d" }} · {{ theme_config.homeIcao|default:"ZBAA" }}</span>
+          </div>
+          <div class="freq-switch__indicator">
+            <span class="freq-switch__led" aria-hidden="true"></span>
+            <span class="freq-switch__count">{{ cat.count }}</span>
+          </div>
+        </a>
+      {% empty %}
+        <div class="empty-panel">STANDBY · 暂无已划定的空域扇区</div>
+      {% endfor %}
+    </section>
+
+    <div class="tail-stamp">
+      <span>{{ theme_config.callsign|default:"B-2026" }} · SECTORS</span>
+      <span><a href="/">返回仪表盘</a> · <a href="#" data-checklist-open>检查单</a></span>
+    </div>
+  </main>
+
+  {% include "partials/checklist.html" %}
+  <script src="/js/cockpit-inner.js"></script>
+</body>
+</html>

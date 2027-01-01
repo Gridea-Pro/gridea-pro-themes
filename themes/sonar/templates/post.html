@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="page-inner" data-default-theme="{{ site.customConfig.defaultAppearance|default:'dark' }}">
+  {% include "partials/header.html" %}
+
+  <aside class="depth-ruler" aria-hidden="true">
+    <span class="depth-tick">0m</span>
+    <span class="depth-tick">1000m</span>
+    <span class="depth-tick">2000m</span>
+    <span class="depth-tick">3000m</span>
+    <span class="depth-tick">{{ site.customConfig.maxDepthLabel|default:"4000" }}m</span>
+    <div class="depth-ruler-track">
+      <div class="depth-ruler-fill" id="depth-ruler-fill"></div>
+      <span class="depth-ruler-marker" id="depth-ruler-marker" data-max-depth="{{ site.customConfig.maxDepthLabel|default:'4000' }}">0m</span>
+    </div>
+  </aside>
+
+  <main class="sonar-main narrow post-layout">
+    <article>
+      <header class="telemetry-header">
+        <span class="telemetry-code">CONTACT LOCK · {{ post.dateFormat }}</span>
+        <h1 class="telemetry-title">{{ post.title }}</h1>
+        <div class="telemetry-stats">
+          {% if post.categories %}
+            <span>扇区 <strong>{{ post.categories.0.name }}</strong></span>
+          {% endif %}
+          <span>字数 <strong>{{ post.content|word_count }}</strong></span>
+          <span>预计阅读 <strong>{{ post.content|reading_time }} 分钟</strong></span>
+        </div>
+      </header>
+
+      {% if post.feature %}
+        <figure class="post-cover-frame">
+          <img src="{{ post.feature }}" alt="{{ post.title }}" loading="eager" />
+        </figure>
+      {% endif %}
+
+      <div class="sonar-prose">
+        {{ post.content|safe }}
+      </div>
+
+      {% if post.tags %}
+        <div class="post-tags-row" aria-label="文章标签">
+          {% for tag in post.tags %}
+            <a class="tag-badge" href="{{ tag.link }}"># {{ tag.name }}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <nav class="post-nav" aria-label="相邻文章">
+        {% if post.prevPost %}
+          <a class="post-nav-card" href="{{ post.prevPost.link }}">
+            <span class="post-nav-label">← 上一目标</span>
+            <span class="post-nav-title">{{ post.prevPost.title }}</span>
+          </a>
+        {% else %}
+          <div></div>
+        {% endif %}
+        {% if post.nextPost %}
+          <a class="post-nav-card" href="{{ post.nextPost.link }}">
+            <span class="post-nav-label">下一目标 →</span>
+            <span class="post-nav-title">{{ post.nextPost.title }}</span>
+          </a>
+        {% endif %}
+      </nav>
+    </article>
+
+    {% include "partials/comment.html" %}
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>

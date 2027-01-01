@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>航向标 · {{ site.siteName|default:"知予札记" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-chart-inner">
+  {% include "partials/chrome.html" with is_home=false %}
+  <main class="chart-folio">
+    <header class="folio-header">
+      <div class="folio-kicker">
+        <span>FOLIO 05 · 航向标</span>
+        <span>COMPASS BEARINGS</span>
+      </div>
+      <h1 class="folio-title">航向标</h1>
+      <p class="folio-subtitle">磁罗盘上镌刻的每一处方位与主题索引。</p>
+    </header>
+
+    <div class="bearing-grid">
+      {% for tag in site.tags %}
+      <a class="bearing-chip" href="{{ tag.link }}">
+        <span class="bearing-chip__deg">{{ forloop.Counter|stringformat:"%02d" }}°</span>
+        <span>{{ tag.name }}</span>
+        {% if tag.count %}<span class="bearing-chip__count">{{ tag.count }}</span>{% endif %}
+      </a>
+      {% empty %}
+      <div class="log-empty">磁罗盘上尚未刻录任何航向标签。</div>
+      {% endfor %}
+    </div>
+
+    <div class="folio-colophon">
+      <span>{{ site.siteName|default:"知予札记" }}</span>
+      <span><a href="/">返回海图桌面</a></span>
+    </div>
+  </main>
+</body>
+</html>

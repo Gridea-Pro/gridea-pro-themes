@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-theme="{{ theme_config.defaultTheme|default:"light" }}">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="ledger-page">
+  {% include "partials/chrome.html" %}
+
+  <div class="binder-tabs" role="tablist" aria-label="分册栏目">
+    <a class="binder-tab" href="/{{ theme_config.postPath|default:"post" }}/">总账</a>
+    <a class="binder-tab" href="/archives/">年卷</a>
+    <a class="binder-tab" href="/categories/">分类</a>
+    <a class="binder-tab" href="/tags/">色签</a>
+    <a class="binder-tab" href="/memos/">回执</a>
+    <a class="binder-tab is-active" href="/links/">往来</a>
+  </div>
+
+  <main class="ledger-shell">
+    <div class="ledger-carbon-under" aria-hidden="true"></div>
+    <div class="brass-clip" aria-hidden="true"></div>
+
+    <article class="ledger-sheet">
+      <header class="sheet-head">
+        <div class="sheet-meta-row">
+          <span class="sheet-folio-badge">CORRESPONDENT · 往来登记簿</span>
+          <span class="sheet-audit-stamp">VERIFIED</span>
+        </div>
+        <h1 class="sheet-title">往来银行与协作方</h1>
+        <p class="sheet-subtitle">长期往来、彼此校对视角的独立站与研究同行名录。</p>
+      </header>
+
+      {% if links %}
+      <div class="correspondent-grid">
+        {% for lk in links %}
+        <a class="correspondent-card" href="{{ lk.siteLink|default:"#" }}" target="_blank" rel="noopener noreferrer">
+          {% if lk.avatar %}
+          <img class="correspondent-avatar" src="{{ lk.avatar }}" alt="{{ lk.siteName|default:"往来站点" }}" loading="lazy">
+          {% else %}
+          <div class="correspondent-avatar-fallback">{{ lk.siteName|default:"友"|slice:":1" }}</div>
+          {% endif %}
+          <div>
+            <h2 class="correspondent-name">{{ lk.siteName|default:"往来同行" }}</h2>
+            {% if lk.description %}<p class="correspondent-desc">{{ lk.description }}</p>{% endif %}
+            {% if lk.siteLink %}<span class="correspondent-url">{{ lk.siteLink }}</span>{% endif %}
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-ledger-note">尚未登记往来站点记录。</div>
+      {% endif %}
+    </article>
+  </main>
+
+  <script src="/js/ledger-ui.js" defer></script>
+</body>
+</html>

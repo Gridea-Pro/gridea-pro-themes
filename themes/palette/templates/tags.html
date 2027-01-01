@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.colorModeDefault|default:'light' }}">
+<head>
+  <title>颜料标签 · {{ site.siteName|default:"知予札记" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-inner-page">
+  {% include "partials/corner-chrome.html" %}
+
+  <main class="studio-shell">
+    <section class="canvas-sheet">
+      <header class="sheet-header">
+        <p class="sheet-eyebrow"><span class="sheet-eyebrow-dot"></span>PIGMENT MOUNDS · 颜料标签</p>
+        <h1 class="sheet-title">颜料色堆索引</h1>
+        <p class="sheet-subtitle">群青、赭石、熟褐、翡翠与钛白——点击任一色盘查看对应主题的色稿。</p>
+      </header>
+
+      {% if tags %}
+      <div class="pigment-rack">
+        {% for tag in tags %}
+        <a class="pigment-pan" href="{{ tag.link }}">
+          <span class="pigment-dab {% if forloop.Counter == 1 or forloop.Counter == 6 %}dot-0{% elif forloop.Counter == 2 or forloop.Counter == 7 %}dot-1{% elif forloop.Counter == 3 or forloop.Counter == 8 %}dot-2{% elif forloop.Counter == 4 or forloop.Counter == 9 %}dot-3{% else %}dot-4{% endif %}" aria-hidden="true"></span>
+          <span class="pigment-pan-name">{{ tag.name }}</span>
+          <span class="pigment-pan-count">{{ tag.count|default:0 }} 篇色稿</span>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">调色盘上尚未挤出颜料标签。</div>
+      {% endif %}
+    </section>
+  </main>
+
+  {% include "partials/colophon.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/palette-inner.js"></script>
+</body>
+</html>

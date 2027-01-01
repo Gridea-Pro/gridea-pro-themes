@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ site.customConfig.defaultTheme|default:"light" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>磁带库归档 · {{ config.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/tuner.css">
+</head>
+<body class="is-inner">
+  <div class="studio-shell">
+    {% include "partials/header.html" %}
+    <div class="dial-banner">
+      <div class="dial-banner-code">CH 02 · MAGNETIC TAPE VAULT</div>
+      <h1>磁带库归档</h1>
+      <p>按年份封存的全部播音盘带与文字记录</p>
+    </div>
+    <main class="studio-main">
+      {% for archive in archives %}
+      <section class="archive-year-block">
+        <h2 class="archive-year-head"><span>{{ archive.Year }}</span><small>REEL · {{ archive.Posts|length }}</small></h2>
+        <ul class="archive-list">
+          {% for post in archive.Posts %}
+          <li class="archive-item">
+            <a href="{{ post.link }}">
+              <span class="archive-date">{{ post.dateFormat|default:post.date }}</span>
+              <span class="archive-title">{{ post.title }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% empty %}
+      <p class="comment-hint">磁带架尚未上架任何年度盘带。</p>
+      {% endfor %}
+    </main>
+    <footer class="studio-footer">
+      <span>{{ site.customConfig.callsign|default:"BI7ZYN" }} · {{ config.siteName|default:"知予札记" }}</span>
+      <span><a href="/">返回调谐台</a></span>
+    </footer>
+  </div>
+  {% include "partials/blueprint.html" %}
+  <script src="/js/tuner-ui.js"></script>
+</body>
+</html>

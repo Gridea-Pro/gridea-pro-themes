@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>{{ theme_config.siteName|default:site.theme_config.siteName|default:"知予札记" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-board-home">
+  <canvas id="tactics-canvas" aria-label="棋盘与战术板交互桌面"></canvas>
+
+  <div class="board-pill" id="board-pill" aria-hidden="true">
+    <span class="board-pill__code"></span>
+    <span class="board-pill__title"></span>
+  </div>
+
+  <button class="brass-clock-dot" id="brass-clock-dot" type="button" aria-label="打开战术索引蓝图" aria-expanded="false" title="战术索引蓝图">
+    <span class="brass-clock-dot__core" aria-hidden="true"></span>
+  </button>
+
+  {% include "partials/blueprint.html" %}
+
+  <script type="application/json" id="tactics-data">{
+    "title": "{{ site.customConfig.boardTitle|default:"棋盘与战术板"|escapejs }}",
+    "subtitle": "{{ site.customConfig.boardSubtitle|default:"落子无悔 · 复盘有迹"|escapejs }}",
+    "coachNote": "{{ site.customConfig.coachNote|default:"先算清对方的应对，再决定自己的先手。"|escapejs }}",
+    "clockEnabled": {% if site.customConfig.clockEnabled == false %}false{% else %}true{% endif %},
+    "posts": [
+      {% for p in posts|slice:":10" %}{"title":"{{ p.title|default:""|escapejs }}","link":"{{ p.link|default:""|escapejs }}","date":"{{ p.dateFormat|default:p.date|default:""|escapejs }}"}{% if not forloop.Last %},{% endif %}{% endfor %}
+    ]
+  }</script>
+  <script src="/js/tactics-board.js"></script>
+  <script src="/js/tactics-ui.js"></script>
+</body>
+</html>

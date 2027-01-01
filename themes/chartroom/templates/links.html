@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>灯塔与邻港 · {{ site.siteName|default:"知予札记" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-chart-inner">
+  {% include "partials/chrome.html" with is_home=false %}
+  <main class="chart-folio">
+    <header class="folio-header">
+      <div class="folio-kicker">
+        <span>FOLIO 06 · 灯塔与邻港</span>
+        <span>SISTER PORTS &amp; BEACONS</span>
+      </div>
+      <h1 class="folio-title">灯塔与邻港</h1>
+      <p class="folio-subtitle">同一片海域上彼此照应的独立航站、朋友与灯塔信标。</p>
+    </header>
+
+    <div class="ports-grid">
+      {% for link in site.links %}
+      <a class="port-beacon" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
+        {% if link.avatar %}
+        <img class="port-beacon__avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy" />
+        {% else %}
+        <span class="port-beacon__avatar port-beacon__avatar--fallback" aria-hidden="true">{{ link.siteName|slice:":1" }}</span>
+        {% endif %}
+        <div>
+          <div class="port-beacon__name">{{ link.siteName }}</div>
+          <div class="port-beacon__desc">{{ link.description|default:link.siteLink }}</div>
+        </div>
+      </a>
+      {% empty %}
+      <div class="log-empty">尚未登记邻港与灯塔信标。</div>
+      {% endfor %}
+    </div>
+
+    <div class="folio-colophon">
+      <span>{{ site.siteName|default:"知予札记" }}</span>
+      <span><a href="/guestbook/">申请登记邻港</a></span>
+    </div>
+  </main>
+</body>
+</html>

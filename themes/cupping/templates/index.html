@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>{{ config.siteName|default:"杯测桌" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-table-home">
+  <canvas id="cupping-canvas" aria-label="俯视白橡木杯测桌交互画布"></canvas>
+
+  <button type="button" class="espresso-dot-btn" data-open-blueprint aria-label="打开杯测单目录" title="目录"></button>
+
+  {% include "partials/blueprint.html" %}
+
+  <script type="application/json" id="cupping-table-data">{"roasteryName":"{{ site.customConfig.roasteryName|default:config.siteName|default:"知予札记"|escapejs }}","ambientSteam":{% if site.customConfig.ambientSteam == false %}false{% else %}true{% endif %},"sunbeamIntensity":"{{ site.customConfig.sunbeamIntensity|default:"warm"|escapejs }}","archiveCount":{{ site.posts|length|default:0 }},"memoCount":{{ site.memos|length|default:0 }},"posts":[{% for post in site.posts|slice:":5" %}{"title":"{{ post.title|escapejs }}","link":"{{ post.link|escapejs }}","date":"{{ post.dateFormat|default:post.date|slice:":10"|escapejs }}","tone":"{% if forloop.Counter0 == 0 %}amber{% elif forloop.Counter0 == 1 %}crema{% elif forloop.Counter0 == 2 %}dark{% elif forloop.Counter0 == 3 %}amber{% else %}crema{% endif %}"}{% if not forloop.Last %},{% endif %}{% endfor %}]}</script>
+  <script src="/js/cupping-ui.js"></script>
+  <script src="/js/cupping-table.js"></script>
+</body>
+</html>

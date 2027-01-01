@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  {% include "partials/header.html" %}
+  <title>片盒交换 · {{ site.siteName|default:"剪辑台" }}</title>
+</head>
+<body class="cr-inner-body">
+  <div class="cr-table-shell">
+    {% include "partials/rail.html" %}
+    <main class="cr-light-surface">
+      <header class="cr-sheet-header">
+        <div class="cr-sheet-kicker">
+          <span class="cr-wax-dot" aria-hidden="true"></span>
+          <span>FILM-EXCHANGE DISPATCH · {{ site.links|length|default:0 }} LABS</span>
+        </div>
+        <h1 class="cr-sheet-title">片盒交换邮签</h1>
+        <p class="cr-sheet-sub">贴在拷贝铝盒侧壁的同行放映站与交换标签，点击直达对方剪辑台。</p>
+      </header>
+
+      <section class="cr-dispatch-grid" aria-label="友链交换标签">
+        {% for link in site.links %}
+        <a class="cr-dispatch-label" href="{{ link.siteLink|default:"#" }}" target="_blank" rel="noopener noreferrer">
+          <div class="cr-dispatch-top">
+            <span class="cr-dispatch-code">LAB {{ forloop.Counter|stringformat:"%02d" }}</span>
+            <span class="cr-dispatch-stamp">EXCHANGE</span>
+          </div>
+          <div class="cr-dispatch-main">
+            {% if link.avatar %}
+            <img class="cr-dispatch-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy">
+            {% else %}
+            <span class="cr-dispatch-monogram" aria-hidden="true">{{ link.siteName|slice:":1"|default:"C" }}</span>
+            {% endif %}
+            <div class="cr-dispatch-meta">
+              <h2 class="cr-dispatch-name">{{ link.siteName }}</h2>
+              <p class="cr-dispatch-desc">{{ link.description|default:"胶片与影像交换站点" }}</p>
+            </div>
+          </div>
+          <div class="cr-dispatch-url">{{ link.siteLink }}</div>
+        </a>
+        {% empty %}
+        <div class="cr-empty-slate">
+          <p class="cr-empty-code">NO LABELS</p>
+          <p>片盒侧面暂未粘贴交换邮签。</p>
+        </div>
+        {% endfor %}
+      </section>
+    </main>
+  </div>
+
+  {% include "partials/blueprint.html" %}
+  <script src="/js/cutroom.js" defer></script>
+</body>
+</html>

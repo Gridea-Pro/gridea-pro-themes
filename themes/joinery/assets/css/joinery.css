@@ -1,0 +1,1594 @@
+/* ==========================================================================
+   木作台 · Joinery — Oiled Beech, Mortise Joint & Brass Gauge Design System
+   Author: 陈知予 (Chloe) — https://chloe-card.vercel.app/
+   Zero external CDN · Pure local CJK typography & tactile workshop styling
+   ========================================================================== */
+
+:root {
+  --font-serif: "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+  --font-sans: "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "Noto Sans Mono CJK SC", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  /* Light Mode: Sunlit Oiled-Beech Workshop (日光工坊) */
+  --bg-bench: #e6d5bc;
+  --bg-paper: #f6efe2;
+  --bg-paper-alt: #ede3d1;
+  --bg-card: #fbf6ec;
+  --bg-ink-surface: #281f18;
+  --ink: #291f17;
+  --ink-soft: #594a3d;
+  --ink-muted: #7b6b5c;
+  --rule: rgba(74, 52, 33, 0.16);
+  --rule-strong: rgba(74, 52, 33, 0.34);
+
+  /* Timber & Metal Accents */
+  --walnut: #583a24;
+  --cherry: #8f432b;
+  --maple: #d7b786;
+  --oak: #9d7647;
+  --brass: #a87f31;
+  --brass-bright: #c9a150;
+  --brass-soft: rgba(168, 127, 49, 0.14);
+  --graphite: #4e4944;
+  --blueprint-bg: #1e2d3b;
+  --blueprint-ink: #e8f1f5;
+  --blueprint-line: rgba(210, 232, 245, 0.28);
+
+  --shadow-soft: 0 6px 20px rgba(42, 28, 15, 0.08);
+  --shadow-lift: 0 14px 32px rgba(42, 28, 15, 0.16);
+  --radius-sm: 2px;
+  --radius-md: 4px;
+}
+
+[data-theme="dark"] {
+  /* Dark Mode: Twilight Walnut Workshop (暮色木坊) */
+  --bg-bench: #18130f;
+  --bg-paper: #201a15;
+  --bg-paper-alt: #28211a;
+  --bg-card: #241d17;
+  --bg-ink-surface: #f2e8d8;
+  --ink: #efe5d6;
+  --ink-soft: #cbbda9;
+  --ink-muted: #9e8f7c;
+  --rule: rgba(235, 215, 185, 0.13);
+  --rule-strong: rgba(235, 215, 185, 0.28);
+
+  --walnut: #9c7450;
+  --cherry: #c86d4d;
+  --maple: #d5b482;
+  --oak: #bf9562;
+  --brass: #cfa554;
+  --brass-bright: #e0ba6c;
+  --brass-soft: rgba(207, 165, 84, 0.15);
+  --graphite: #b7aba0;
+  --blueprint-bg: #141e27;
+  --blueprint-ink: #e8f1f5;
+  --blueprint-line: rgba(210, 232, 245, 0.22);
+
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.34);
+  --shadow-lift: 0 16px 38px rgba(0, 0, 0, 0.5);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.82;
+  color: var(--ink);
+  background-color: var(--bg-paper);
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+a {
+  color: var(--walnut);
+  text-decoration: none;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+a:hover {
+  color: var(--cherry);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   INDEX.HTML — Zero-Skeleton 100vw × 100vh Overhead Workbench
+   ========================================================================== */
+
+body.is-workbench {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg-bench);
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#joinery-bench-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  cursor: default;
+  touch-action: manipulation;
+}
+
+/* Single discreet matte brass dog-hole dot at bottom-right corner */
+.bench-brass-dot {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 40;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(130, 96, 36, 0.72);
+  background: radial-gradient(circle at 35% 32%, #e2c27a 0%, #b58d3e 55%, #7e5c22 100%);
+  box-shadow: 0 3px 10px rgba(32, 20, 10, 0.36), inset 0 1px 1px rgba(255, 248, 224, 0.65);
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bench-brass-dot::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(52, 34, 12, 0.62);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+.bench-brass-dot:hover {
+  transform: scale(1.1);
+  box-shadow: 0 5px 16px rgba(32, 20, 10, 0.45), inset 0 1px 2px rgba(255, 250, 232, 0.8);
+}
+
+.bench-brass-dot:focus-visible {
+  outline: 2px solid var(--blueprint-ink);
+  outline-offset: 3px;
+}
+
+/* Hover Tooltip Pill */
+.bench-tooltip {
+  position: fixed;
+  z-index: 35;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -115%) scale(0.96);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  background: rgba(36, 26, 18, 0.93);
+  color: #f6efe2;
+  border: 1px solid rgba(207, 165, 84, 0.65);
+  border-radius: 3px;
+  padding: 6px 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
+  max-width: min(320px, 86vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 10px 24px rgba(18, 12, 6, 0.34);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bench-tooltip.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -128%) scale(1);
+}
+
+.bench-tooltip-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #e4c273;
+  border-right: 1px solid rgba(228, 194, 115, 0.35);
+  padding-right: 8px;
+}
+
+.bench-tooltip-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   INNER PAGES — Unified Drafting Paper & Oiled-Beech Craft Surface
+   ========================================================================== */
+
+body.is-inner {
+  background-color: var(--bg-paper);
+  background-image:
+    linear-gradient(90deg, rgba(110, 82, 52, 0.03) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(110, 82, 52, 0.03) 1px, transparent 1px),
+    repeating-linear-gradient(
+      92deg,
+      rgba(130, 96, 56, 0.018) 0px,
+      rgba(130, 96, 56, 0.018) 2px,
+      transparent 2px,
+      transparent 9px
+    );
+  background-size: 28px 28px, 28px 28px, auto;
+  min-height: 100vh;
+}
+
+[data-theme="dark"] body.is-inner {
+  background-image:
+    linear-gradient(90deg, rgba(235, 210, 175, 0.025) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(235, 210, 175, 0.025) 1px, transparent 1px),
+    repeating-linear-gradient(
+      92deg,
+      rgba(235, 210, 175, 0.015) 0px,
+      rgba(235, 210, 175, 0.015) 2px,
+      transparent 2px,
+      transparent 10px
+    );
+}
+
+/* Discreet Corner Chrome Only */
+.corner-brand {
+  position: fixed;
+  top: 18px;
+  left: 20px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  box-shadow: var(--shadow-soft);
+}
+
+.corner-brand:hover {
+  border-color: var(--brass);
+  color: var(--brass);
+}
+
+.corner-brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+  background: var(--brass);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.corner-tools {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.corner-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-card);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: var(--shadow-soft);
+  transition: border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.corner-icon-btn:hover {
+  border-color: var(--brass);
+  color: var(--brass);
+  transform: translateY(-1px);
+}
+
+.corner-icon-btn svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.corner-icon-btn .icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .corner-icon-btn .icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .corner-icon-btn .icon-moon {
+  display: block;
+}
+
+/* Inner Page Shell */
+.workshop-shell {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 96px 28px 80px;
+  position: relative;
+}
+
+.workshop-shell.is-wide {
+  max-width: 980px;
+}
+
+/* Mortise-Joint Header Block */
+.shop-header {
+  border-bottom: 1px solid var(--rule-strong);
+  padding-bottom: 22px;
+  margin-bottom: 36px;
+  position: relative;
+}
+
+.shop-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 72px;
+  height: 3px;
+  background: var(--brass);
+}
+
+.shop-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin: 0 0 8px;
+}
+
+.shop-title {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  line-height: 1.28;
+  margin: 0 0 10px;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.shop-subtitle {
+  font-size: 15px;
+  color: var(--ink-soft);
+  margin: 0;
+  max-width: 620px;
+}
+
+/* ==========================================================================
+   POST.HTML — Vertical mm Tape-Measure Scroll Ruler + Editorial Prose
+   ========================================================================== */
+
+.tape-ruler {
+  position: fixed;
+  left: 18px;
+  top: 90px;
+  bottom: 48px;
+  width: 34px;
+  z-index: 30;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-left: 1.5px solid var(--rule-strong);
+  padding-left: 4px;
+  opacity: 0.72;
+}
+
+.tape-ruler-track {
+  position: absolute;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      var(--rule-strong) 0px,
+      var(--rule-strong) 1px,
+      transparent 1px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      var(--brass) 0px,
+      var(--brass) 1.5px,
+      transparent 1.5px,
+      transparent 50px
+    );
+  background-size: 8px 100%, 16px 100%;
+  background-repeat: no-repeat;
+}
+
+.tape-ruler-cursor {
+  position: absolute;
+  left: -5px;
+  top: 0%;
+  width: 34px;
+  height: 2px;
+  background: var(--cherry);
+  transition: top 0.06s linear;
+}
+
+.tape-ruler-readout {
+  position: absolute;
+  left: 38px;
+  top: -9px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--cherry);
+  background: var(--bg-paper);
+  padding: 1px 4px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+@media (max-width: 1080px) {
+  .tape-ruler {
+    display: none;
+  }
+}
+
+.post-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-top: 14px;
+}
+
+.post-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  background: var(--bg-paper-alt);
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.post-cover-frame {
+  margin: 28px 0 36px;
+  padding: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--rule-strong);
+  box-shadow: var(--shadow-soft);
+}
+
+.post-cover-frame img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+/* Prose Typography */
+.prose {
+  font-size: 16.5px;
+  line-height: 1.9;
+  color: var(--ink);
+}
+
+.prose h2, .prose h3, .prose h4 {
+  font-family: var(--font-serif);
+  color: var(--ink);
+  margin: 2.1em 0 0.7em;
+  line-height: 1.4;
+}
+
+.prose h2 {
+  font-size: 24px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 8px;
+}
+
+.prose h3 {
+  font-size: 20px;
+}
+
+.prose p {
+  margin: 0 0 1.25em;
+}
+
+.prose blockquote {
+  margin: 1.6em 0;
+  padding: 14px 20px;
+  background: var(--bg-paper-alt);
+  border-left: 3px solid var(--brass);
+  color: var(--ink-soft);
+  font-family: var(--font-serif);
+}
+
+.prose pre {
+  margin: 1.6em 0;
+  padding: 16px 18px;
+  background: #231c16;
+  color: #efe5d5;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule-strong);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--bg-paper-alt);
+  padding: 2px 5px;
+  border-radius: 2px;
+  color: var(--cherry);
+}
+
+.prose pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.prose ul, .prose ol {
+  padding-left: 1.5em;
+  margin: 0 0 1.3em;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.6em 0;
+  font-size: 15px;
+  display: block;
+  overflow-x: auto;
+}
+
+.prose th, .prose td {
+  border: 1px solid var(--rule-strong);
+  padding: 9px 12px;
+  text-align: left;
+}
+
+.prose th {
+  background: var(--bg-paper-alt);
+  font-family: var(--font-serif);
+}
+
+.post-tags-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 34px 0 28px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--rule-strong);
+}
+
+.swatch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink-soft);
+  font-size: 13.5px;
+}
+
+.swatch-chip:hover {
+  border-color: var(--brass);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.swatch-chip-grain {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--oak);
+  flex-shrink: 0;
+}
+
+.post-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 28px 0 42px;
+}
+
+.post-pager-link {
+  display: block;
+  padding: 16px 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-soft);
+}
+
+.post-pager-link:hover {
+  border-color: var(--brass);
+}
+
+.post-pager-link.is-next {
+  text-align: right;
+}
+
+.post-pager-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--brass);
+  margin-bottom: 5px;
+}
+
+.post-pager-title {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   BLOG.HTML — Shop Ticket Ledger Index
+   ========================================================================== */
+
+.ticket-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.ticket-item {
+  border-bottom: 1px solid var(--rule);
+  transition: background-color 0.16s ease;
+}
+
+.ticket-item:hover {
+  background: rgba(168, 127, 49, 0.06);
+}
+
+.ticket-link {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) 110px;
+  gap: 18px;
+  align-items: start;
+  padding: 22px 10px;
+  color: inherit;
+}
+
+.ticket-code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brass);
+  padding: 3px 0;
+  border-top: 2px solid var(--brass);
+  letter-spacing: 0.06em;
+}
+
+.ticket-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  color: var(--ink);
+  line-height: 1.38;
+}
+
+.ticket-excerpt {
+  font-size: 15px;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+  line-height: 1.68;
+}
+
+.ticket-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.ticket-date {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  text-align: right;
+  padding-top: 4px;
+  white-space: nowrap;
+}
+
+.pagination-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.pagination-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-card);
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+}
+
+.pagination-btn:hover {
+  border-color: var(--brass);
+  color: var(--brass);
+}
+
+/* ==========================================================================
+   ARCHIVES.HTML — Annual-Ring Timber Stack
+   ========================================================================== */
+
+.ring-year-group {
+  margin-bottom: 42px;
+}
+
+.ring-year-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.ring-disc {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 10px, rgba(96, 62, 34, 0.25) 11px, transparent 12px),
+    radial-gradient(circle, transparent 17px, rgba(96, 62, 34, 0.22) 18px, transparent 19px),
+    radial-gradient(circle, #e2c9a1 0%, #c6a16d 70%, #805936 100%);
+  border: 2px solid #5c3c22;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #362211;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-soft);
+}
+
+.ring-year-label {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.ring-year-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.ring-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 28px;
+  border-left: 1.5px solid var(--rule-strong);
+}
+
+.ring-item {
+  position: relative;
+  padding: 10px 0 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.ring-item::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 19px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--brass);
+  border: 2px solid var(--bg-paper);
+}
+
+.ring-item a {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.ring-item a:hover {
+  color: var(--cherry);
+}
+
+.ring-item-date {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   MEMOS.HTML — Pinned Pencil-Marked Cut-List Scraps
+   ========================================================================== */
+
+.scraps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.scrap-note {
+  background: var(--bg-card);
+  border: 1px solid var(--rule-strong);
+  padding: 22px 20px 18px;
+  position: relative;
+  box-shadow: var(--shadow-soft);
+  border-radius: 1px;
+}
+
+.scrap-note::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #e8cb84, #a0772a);
+  box-shadow: 0 2px 5px rgba(32, 20, 10, 0.35);
+}
+
+.scrap-stamp {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--brass);
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed var(--rule);
+  padding-bottom: 6px;
+}
+
+.scrap-content {
+  font-size: 15.5px;
+  line-height: 1.78;
+  color: var(--ink);
+}
+
+.scrap-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   TAGS / CATEGORIES — Wood-Stain Swatch Blocks
+   ========================================================================== */
+
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 18px;
+}
+
+.swatch-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 120px;
+  padding: 16px 16px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.swatch-block:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+  border-color: var(--brass);
+}
+
+.swatch-block::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: linear-gradient(90deg, #583a24, #70492e);
+}
+
+.swatch-block[data-wood="cherry"]::before {
+  background: linear-gradient(90deg, #8f432b, #aa563b);
+}
+
+.swatch-block[data-wood="maple"]::before {
+  background: linear-gradient(90deg, #d7b786, #e5cca3);
+}
+
+.swatch-block[data-wood="oak"]::before {
+  background: linear-gradient(90deg, #9d7647, #b78f5c);
+}
+
+.swatch-name {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 12px;
+}
+
+.swatch-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 10px;
+}
+
+/* ==========================================================================
+   LINKS.HTML — Neighboring Workshop Brand-Iron Stamp Tags
+   ========================================================================== */
+
+.brand-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.brand-tag {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px 16px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.brand-tag:hover {
+  transform: translateY(-2px);
+  border-color: var(--brass);
+}
+
+.brand-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--walnut);
+  background: var(--bg-paper-alt);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--walnut);
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+
+.brand-desc {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 0;
+  line-height: 1.58;
+}
+
+/* ==========================================================================
+   ABOUT & GUESTBOOK — Engraved Brass Plate & Oiled-Leather Log
+   ========================================================================== */
+
+.brass-plate {
+  padding: 32px 28px;
+  border: 2px solid var(--brass);
+  background: linear-gradient(145deg, rgba(206, 174, 106, 0.16), rgba(168, 127, 49, 0.08));
+  box-shadow: inset 0 0 0 4px var(--bg-paper), inset 0 0 0 5px var(--rule-strong), var(--shadow-soft);
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.brass-screw {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e6cb86, #8f6a24);
+  border: 1px solid #6b4e18;
+}
+
+.brass-screw.tl { top: 12px; left: 12px; }
+.brass-screw.tr { top: 12px; right: 12px; }
+.brass-screw.bl { bottom: 12px; left: 12px; }
+.brass-screw.br { bottom: 12px; right: 12px; }
+
+.leather-log-head {
+  padding: 24px 26px;
+  background: linear-gradient(135deg, #4f311f 0%, #3a2315 100%);
+  color: #f3e8d6;
+  border-radius: var(--radius-sm);
+  border: 1px solid #6e4931;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 30px;
+}
+
+.leather-log-head .shop-eyebrow {
+  color: #e4c175;
+}
+
+.leather-log-head .shop-title {
+  color: #f8f1e5;
+}
+
+.leather-log-head .shop-subtitle {
+  color: rgba(243, 232, 214, 0.8);
+}
+
+/* ==========================================================================
+   404.HTML — OFF-CUT · 404
+   ========================================================================== */
+
+.offcut-stage {
+  text-align: center;
+  padding: 64px 20px;
+  border: 1.5px dashed var(--rule-strong);
+  background: var(--bg-card);
+  margin-top: 24px;
+}
+
+.offcut-code {
+  font-family: var(--font-mono);
+  font-size: clamp(42px, 8vw, 72px);
+  font-weight: 700;
+  color: var(--brass);
+  letter-spacing: 0.08em;
+  margin: 0 0 12px;
+}
+
+.offcut-btn {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 11px 26px;
+  background: var(--walnut);
+  color: #f7efe2;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-serif);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+}
+
+.offcut-btn:hover {
+  background: var(--cherry);
+  color: #fff;
+}
+
+/* ==========================================================================
+   Discreet Minimal Footer (Inner Pages Only)
+   ========================================================================== */
+
+.shop-footer {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 28px 46px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.shop-footer a {
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   Blueprint Navigation Overlay (Index & Inner Pages)
+   ========================================================================== */
+
+.blueprint-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(18, 25, 32, 0.72);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.blueprint-overlay.is-open {
+  display: flex;
+}
+
+.blueprint-sheet {
+  width: min(680px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  background-color: var(--blueprint-bg);
+  background-image:
+    linear-gradient(to right, var(--blueprint-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--blueprint-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--blueprint-ink);
+  border: 1.5px solid rgba(226, 200, 132, 0.55);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  padding: 28px 28px 24px;
+  position: relative;
+}
+
+.blueprint-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  border-bottom: 1px solid rgba(210, 232, 245, 0.3);
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+
+.blueprint-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  margin: 0 0 4px;
+  color: #f4f8fa;
+}
+
+.blueprint-sub {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(216, 232, 244, 0.75);
+  margin: 0;
+}
+
+.blueprint-close {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(210, 232, 245, 0.45);
+  background: transparent;
+  color: #f4f8fa;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.blueprint-close:hover {
+  border-color: #e4c175;
+  color: #e4c175;
+}
+
+.blueprint-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.blueprint-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 58px;
+  padding: 12px 14px;
+  border: 1px solid rgba(210, 232, 245, 0.32);
+  background: rgba(16, 26, 36, 0.56);
+  color: #f2f7fa;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.blueprint-link:hover {
+  border-color: #e4c175;
+  background: rgba(228, 193, 117, 0.14);
+  color: #fff;
+}
+
+.blueprint-link-code {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #e4c175;
+  letter-spacing: 0.08em;
+  margin-bottom: 2px;
+}
+
+.blueprint-link-name {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+}
+
+.blueprint-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(210, 232, 245, 0.28);
+}
+
+.blueprint-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(228, 193, 117, 0.6);
+  background: rgba(228, 193, 117, 0.12);
+  color: #f4f8fa;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.blueprint-btn:hover {
+  background: rgba(228, 193, 117, 0.25);
+}
+
+/* Search Dialog */
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  background: rgba(24, 18, 13, 0.64);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 20px 20px;
+}
+
+.search-overlay.is-open {
+  display: flex;
+}
+
+.search-box {
+  width: min(560px, 100%);
+  background: var(--bg-card);
+  border: 1.5px solid var(--brass);
+  box-shadow: var(--shadow-lift);
+  overflow: hidden;
+}
+
+.search-input-row {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--rule);
+  gap: 10px;
+}
+
+.search-input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  outline: none;
+  min-height: 36px;
+}
+
+.search-results {
+  max-height: 320px;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+}
+
+.search-result-item a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+}
+
+.search-result-item a:hover {
+  background: var(--brass-soft);
+}
+
+.search-result-title {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  margin: 0 0 2px;
+}
+
+.search-result-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   NATIVE COMMENT WIDGETS — Waline v3 / Twikoo / Giscus (Light & Dark)
+   ========================================================================== */
+
+.comment-section {
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.comment-heading {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  margin: 0 0 18px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.comment-heading::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--brass);
+  transform: rotate(45deg);
+  display: inline-block;
+}
+
+.comment-empty-hint {
+  padding: 16px 18px;
+  background: var(--bg-paper-alt);
+  border: 1px dashed var(--rule-strong);
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+/* Waline v3 overrides */
+:root {
+  --waline-theme-color: #8f432b;
+  --waline-active-color: #a87f31;
+  --waline-bg-color: #fbf6ec;
+  --waline-bg-color-light: #f2e8d8;
+  --waline-border-color: rgba(74, 52, 33, 0.24);
+  --waline-color: #291f17;
+  --waline-info-color: #6b5b4c;
+  --waline-font-size: 15px;
+}
+
+[data-theme="dark"] {
+  --waline-theme-color: #cfa554;
+  --waline-active-color: #e0ba6c;
+  --waline-bg-color: #241d17;
+  --waline-bg-color-light: #2d241c;
+  --waline-border-color: rgba(235, 215, 185, 0.22);
+  --waline-color: #efe5d6;
+  --waline-info-color: #a89986;
+}
+
+.wl-panel {
+  background: var(--waline-bg-color) !important;
+  border: 1px solid var(--waline-border-color) !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: var(--shadow-soft) !important;
+}
+
+.wl-header {
+  border-bottom: 1px solid var(--waline-border-color) !important;
+}
+
+.wl-header input,
+.wl-editor {
+  color: var(--waline-color) !important;
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  font-size: 15px !important;
+}
+
+.wl-btn.primary {
+  background: var(--waline-theme-color) !important;
+  border-color: var(--waline-theme-color) !important;
+  color: #fff8ee !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+[data-theme="dark"] .wl-btn.primary {
+  color: #1f1710 !important;
+  font-weight: 600 !important;
+}
+
+.wl-card {
+  border-bottom: 1px dashed var(--waline-border-color) !important;
+  padding: 16px 0 !important;
+}
+
+.wl-nick {
+  font-family: var(--font-serif) !important;
+  color: var(--ink) !important;
+  font-weight: 600 !important;
+}
+
+.wl-content {
+  color: var(--ink) !important;
+  line-height: 1.75 !important;
+}
+
+.wl-time, .wl-meta {
+  color: var(--waline-info-color) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 12px !important;
+}
+
+/* Twikoo overrides */
+#twikoo {
+  color: var(--ink);
+  font-size: 15px;
+}
+
+#twikoo .tk-input,
+#twikoo .tk-comment {
+  border-color: var(--rule-strong) !important;
+  background: var(--bg-card) !important;
+  color: var(--ink) !important;
+}
+
+#twikoo .el-button--primary {
+  background: var(--walnut) !important;
+  border-color: var(--walnut) !important;
+  color: #f8f1e5 !important;
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVENESS (<= 768px & 390×844 QA)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  body {
+    font-size: 15.5px;
+  }
+
+  .bench-brass-dot {
+    width: 44px;
+    height: 44px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .corner-brand {
+    top: 12px;
+    left: 12px;
+    min-height: 42px;
+    padding: 6px 10px;
+  }
+
+  .corner-tools {
+    top: 12px;
+    right: 12px;
+    gap: 6px;
+  }
+
+  .corner-icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .workshop-shell {
+    padding: 78px 16px 56px;
+  }
+
+  .shop-title {
+    font-size: 26px;
+  }
+
+  .prose {
+    font-size: 15.5px;
+    line-height: 1.82;
+  }
+
+  .ticket-link {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 18px 4px;
+  }
+
+  .ticket-code {
+    display: inline-block;
+    width: fit-content;
+    border-top: 0;
+    border-bottom: 1.5px solid var(--brass);
+  }
+
+  .ticket-date {
+    text-align: left;
+  }
+
+  .post-pager {
+    grid-template-columns: 1fr;
+  }
+
+  .post-pager-link.is-next {
+    text-align: left;
+  }
+
+  .ring-list {
+    padding-left: 18px;
+  }
+
+  .ring-item {
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 14px;
+  }
+
+  .blueprint-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .blueprint-sheet {
+    padding: 20px 16px;
+  }
+
+  .shop-footer {
+    padding: 20px 16px 36px;
+  }
+}

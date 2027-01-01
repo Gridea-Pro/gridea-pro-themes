@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultScheme|default:"light" }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ config.siteName|default:"裁剪台 · Atelier" }}</title>
+  <meta name="description" content="{{ config.siteDescription|default:"俯视原色亚麻裁剪台" }}" />
+  <link rel="stylesheet" href="/css/atelier.css" />
+</head>
+<body class="atelier-table-body">
+  <canvas id="atelier-canvas" aria-label="俯视原色亚麻裁剪台交互画布"></canvas>
+  <div class="atelier-hover-pill" id="atelier-hover-pill" aria-hidden="true"></div>
+
+  <button type="button" class="atelier-pin-trigger" data-atelier-blueprint aria-label="展开中文打版蓝图" title="展开打版蓝图">
+    <span class="pin-dot" aria-hidden="true"></span>
+  </button>
+
+  <nav class="atelier-sr-map" aria-label="裁剪台物件索引">
+    <a href="/{{ theme_config.postPath|default:"post" }}/">版片总目</a>
+    <a href="/archives/">折布账本</a>
+    <a href="/memos/">针插随记</a>
+    <a href="/tags/">真丝线轴</a>
+    <a href="/categories/">版夹挂耳</a>
+    <a href="/links/">织唛友链</a>
+    <a href="/about/">黄铜铭牌</a>
+    <a href="/guestbook/">量体留言单</a>
+    {% for post in site.posts|slice:":5" %}
+      <a href="{{ post.link }}">{{ post.title }}</a>
+    {% endfor %}
+  </nav>
+
+  {% include "partials/blueprint.html" %}
+
+  <script id="atelier-data" type="application/json">
+  {
+    "studioCode": "{{ theme_config.studioCode|default:"ATELIER · 04"|escapejs }}",
+    "accent": "{{ theme_config.accentThread|default:"#b33a2e"|escapejs }}",
+    "archivesCount": {{ site.archives|length|default:0 }},
+    "memosCount": {{ site.memos|length|default:0 }},
+    "linksCount": {{ site.links|length|default:0 }},
+    "years": [{% for yr in site.archives|slice:":4" %}"{{ yr.Year|escapejs }}"{% if not forloop.Last %},{% endif %}{% endfor %}],
+    "tags": [{% for t in site.tags|slice:":8" %}"{{ t.name|escapejs }}"{% if not forloop.Last %},{% endif %}{% endfor %}],
+    "categories": [{% for c in site.categories|slice:":6" %}"{{ c.name|escapejs }}"{% if not forloop.Last %},{% endif %}{% endfor %}],
+    "posts": [{% for p in site.posts|slice:":5" %}{"title":"{{ p.title|escapejs }}","url":"{{ p.link|escapejs }}","date":"{{ p.dateFormat|escapejs }}"}{% if not forloop.Last %},{% endif %}{% endfor %}]
+  }
+  </script>
+  <script src="/js/atelier-table.js" defer></script>
+  <script src="/js/atelier.js" defer></script>
+</body>
+</html>

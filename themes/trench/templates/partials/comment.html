@@ -1,0 +1,90 @@
+<section class="trench-comments" aria-label="田野评注与留言">
+  <div class="comments-head">
+    <h2 class="comments-title">田野评注</h2>
+    <span class="comments-code">FIELD LOG · COMMENT</span>
+  </div>
+
+  {% if site.commentSetting.showComment %}
+    {% if site.commentSetting.commentPlatform|lower == "waline" %}
+      {% if site.commentSetting.serverURLs %}
+        <div id="waline"></div>
+        <script type="module">
+          import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+          const serverURL = '{{ site.commentSetting.serverURLs|escapejs }}';
+          const el = document.getElementById('waline');
+          const walineInstance = init({
+            el,
+            serverURL,
+            lang: '{{ site.commentSetting.walineSetting.lang|default:"zh-CN"|escapejs }}',
+            dark: 'html[data-theme="dark"]',
+            pageview: false
+          });
+          const observer = new MutationObserver(() => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (walineInstance && typeof walineInstance.update === 'function') {
+              walineInstance.update({ dark: isDark ? 'html[data-theme="dark"]' : false });
+            }
+          });
+          observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        </script>
+      {% else %}
+        <p class="comment-empty-hint">尚未配置 Waline 服务端地址（`serverURLs`）。请在站点后台评论设置中填写后启用。</p>
+      {% endif %}
+    {% elif site.commentSetting.commentPlatform|lower == "twikoo" %}
+      {% if site.commentSetting.envId %}
+        <div id="twikoo"></div>
+        <script src="https://cdn.staticfile.net/twikoo/1.6.39/twikoo.all.min.js" defer></script>
+        <script>
+          window.addEventListener('DOMContentLoaded', function () {
+            function mountTwikoo() {
+              if (!window.twikoo) { setTimeout(mountTwikoo, 120); return; }
+              window.twikoo.init({
+                envId: '{{ site.commentSetting.envId|escapejs }}',
+                el: '#twikoo',
+                lang: '{{ site.commentSetting.twikooSetting.lang|default:"zh-CN"|escapejs }}'
+              });
+            }
+            mountTwikoo();
+          });
+        </script>
+      {% else %}
+        <p class="comment-empty-hint">尚未配置 Twikoo 环境 ID（`envId`）。请在站点后台评论设置中填写后启用。</p>
+      {% endif %}
+    {% elif site.commentSetting.commentPlatform|lower == "giscus" %}
+      {% if site.commentSetting.repo %}
+        <div id="giscus-container"></div>
+        <script>
+          (function () {
+            const getTheme = () => document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+            const script = document.createElement('script');
+            script.src = 'https://giscus.app/client.js';
+            script.setAttribute('data-repo', '{{ site.commentSetting.repo|escapejs }}');
+            script.setAttribute('data-repo-id', '{{ site.commentSetting.repoId|default:""|escapejs }}');
+            script.setAttribute('data-category', '{{ site.commentSetting.category|default:"Announcements"|escapejs }}');
+            script.setAttribute('data-category-id', '{{ site.commentSetting.categoryId|default:""|escapejs }}');
+            script.setAttribute('data-mapping', 'pathname');
+            script.setAttribute('data-reactions-enabled', '1');
+            script.setAttribute('data-emit-metadata', '0');
+            script.setAttribute('data-theme', getTheme());
+            script.setAttribute('data-lang', 'zh-CN');
+            script.crossOrigin = 'anonymous';
+            script.async = true;
+            document.getElementById('giscus-container').appendChild(script);
+            new MutationObserver(() => {
+              const frame = document.querySelector('iframe.giscus-frame');
+              if (frame && frame.contentWindow) {
+                frame.contentWindow.postMessage({ giscus: { setConfig: { theme: getTheme() } } }, 'https://giscus.app');
+              }
+            }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+          })();
+        </script>
+      {% else %}
+        <p class="comment-empty-hint">尚未配置 Giscus 仓库信息。请在站点后台评论设置中填写后启用。</p>
+      {% endif %}
+    {% else %}
+      <p class="comment-empty-hint">请在后台选择 Waline、Twikoo 或 Giscus 作为评论系统。</p>
+    {% endif %}
+  {% else %}
+    <p class="comment-empty-hint">当前探方未开启田野评注。</p>
+  {% endif %}
+</section>

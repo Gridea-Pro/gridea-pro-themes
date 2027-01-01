@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-dark="{% if site.customConfig.enableDarkField %}true{% else %}false{% endif %}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>托盘分区 · {{ site.siteName|default:"玻片台" }}</title>
+  <link rel="stylesheet" href="/css/microscope.css">
+</head>
+<body class="inner-body">
+  {% include "partials/chrome.html" %}
+
+  <main class="stage-shell">
+    <section class="specimen-sheet">
+      <header class="page-head">
+        <div class="page-eyebrow"><span class="page-eyebrow-dot dot-emerald"></span>TRAY DIVIDERS · 分类分区</div>
+        <h1 class="page-title">托盘分区</h1>
+        <p class="page-subtitle">阳极氧化铝托盘隔片划分的观察目录</p>
+      </header>
+
+      <div class="tray-dividers">
+        {% for c in categories %}
+          <a class="tray-divider-card" href="{{ c.link }}">
+            <span class="tray-divider-tab">SEC-{{ forloop.Counter|stringformat:"%02d" }}</span>
+            <span class="tray-divider-name">{{ c.name }}</span>
+            <span class="tray-divider-count">{{ c.count|default:0 }} 枚玻片</span>
+          </a>
+        {% empty %}
+          <div class="comment-hint">暂无托盘分区。</div>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+  {% include "partials/stage-map.html" %}
+  {% include "partials/search.html" %}
+  <script src="/js/microscope-ui.js"></script>
+</body>
+</html>

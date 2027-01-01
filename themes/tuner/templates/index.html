@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ site.customConfig.defaultTheme|default:"light" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ config.siteName|default:"知予札记" }}</title>
+  <meta name="description" content="{{ config.siteDescription|default:"复古拉丝铝与胡桃木调谐控制台" }}">
+  <link rel="stylesheet" href="/css/tuner.css">
+</head>
+<body class="is-console">
+  <canvas id="tuner-canvas" aria-hidden="true"></canvas>
+  <main id="tuner-hotspots" aria-label="调谐台物件导航"></main>
+  <div id="tuner-readout" aria-live="polite"></div>
+  <button id="tuner-pilot-lamp" type="button" aria-label="打开台面跳线图" aria-expanded="false" aria-controls="tuner-blueprint"></button>
+
+  {% include "partials/blueprint.html" %}
+
+  <script id="tuner-data" type="application/json">{
+    "siteName": "{{ config.siteName|default:"知予札记"|escapejs }}",
+    "callsign": "{{ site.customConfig.callsign|default:"BI7ZYN"|escapejs }}",
+    "stationFreq": "{{ site.customConfig.stationFreq|default:"FM 98.6 · SW 7.050"|escapejs }}",
+    "memosCount": {{ site.memos|length }},
+    "linksCount": {{ site.links|length }},
+    "archives": [{% for a in site.archives|slice:":3" %}"{{ a.Year }}"{% if not forloop.Last %},{% endif %}{% endfor %}],
+    "posts": [{% for p in site.posts|slice:":5" %}{"title":"{{ p.title|escapejs }}","link":"{{ p.link }}","date":"{{ p.dateFormat|default:p.date }}"}{% if not forloop.Last %},{% endif %}{% endfor %}]
+  }</script>
+  <script src="/js/tuner-console.js"></script>
+  <script src="/js/tuner-ui.js"></script>
+</body>
+</html>

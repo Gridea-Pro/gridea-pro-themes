@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>编年卷帙 — {{ site.siteName|default:"辞书" }}</title>
+  <link rel="stylesheet" href="/css/lexicon.css">
+</head>
+<body class="lex-inner-body">
+  {% include "partials/header.html" %}
+  <main class="lex-folio">
+    <span class="lex-folio-ribbon" aria-hidden="true"></span>
+    <header class="lex-folio-head">
+      <div class="lex-running-kicker">EDITION SPINES · ARCHIVES</div>
+      <h1 class="lex-folio-title">编年布面卷帙</h1>
+      <p class="lex-folio-sub">按年份装订的历年校样与词条目录。</p>
+    </header>
+
+    {% for group in archives %}
+      <section class="lex-year-volume">
+        <div class="lex-year-spine">{{ group.Year }} 年卷</div>
+        <ul class="lex-archive-list">
+          {% for p in group.Posts %}
+            <li>
+              <a href="{{ p.link }}">{{ p.title }}</a>
+              <span class="lex-archive-date">{{ p.dateFormat }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% empty %}
+      <p class="lex-folio-sub">暂无归档卷帙。</p>
+    {% endfor %}
+  </main>
+  <footer class="lex-folio-foot">
+    <span>{{ site.siteName|default:"辞书" }}</span>
+    <a href="/">返回案头首页</a>
+  </footer>
+  <script src="/js/lexicon-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+  <title>{{ post.title }} · {{ theme_config.siteName|default:"知予札记" }}</title>
+</head>
+<body class="caliber-inner-body">
+  {% include "partials/header.html" %}
+
+  <!-- Vertical tick / beat-rate reading scroll ruler -->
+  <aside class="caliber-beat-ruler" aria-hidden="true">
+    <div class="ruler-track"></div>
+    <div class="ruler-ticks"></div>
+    <span id="caliber-ruler-readout" class="ruler-readout">0%</span>
+    <span id="caliber-ruler-needle" class="ruler-needle"></span>
+  </aside>
+
+  <main class="caliber-shell caliber-shell--narrow">
+    <header class="caliber-plate-header">
+      <div class="caliber-spec-kicker">
+        <span>INSPECTION SHEET</span>
+        <span>{{ post.dateFormat }}</span>
+        {% if post.stats.text %}
+          <span>{{ post.stats.text }}</span>
+        {% endif %}
+      </div>
+      <h1 class="caliber-plate-title">{{ post.title }}</h1>
+      {% if post.tags %}
+        <div class="caliber-screw-meta">
+          {% for tag in post.tags %}
+            <a class="caliber-gem-pill{% if forloop.Counter == 2 %} caliber-gem-pill--blue{% elif forloop.Counter == 3 %} caliber-gem-pill--brass{% endif %}" href="{{ tag.link }}">{{ tag.name }}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </header>
+
+    <article class="caliber-prose-sheet">
+      {% if post.feature %}
+        <img class="caliber-post-feature" src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy" />
+      {% endif %}
+      {{ post.content|safe }}
+    </article>
+
+    {% if post.prevPost or post.nextPost %}
+      <nav class="caliber-post-nav" aria-label="相邻夹板">
+        {% if post.prevPost %}
+          <a class="caliber-post-nav-card" href="{{ post.prevPost.link }}">
+            <div class="label">← 上一枚夹板</div>
+            <div class="title">{{ post.prevPost.title }}</div>
+          </a>
+        {% else %}
+          <div></div>
+        {% endif %}
+        {% if post.nextPost %}
+          <a class="caliber-post-nav-card" href="{{ post.nextPost.link }}">
+            <div class="label">下一枚夹板 →</div>
+            <div class="title">{{ post.nextPost.title }}</div>
+          </a>
+        {% endif %}
+      </nav>
+    {% endif %}
+
+    {% include "partials/comment.html" %}
+  </main>
+
+  {% include "partials/blueprint.html" %}
+</body>
+</html>

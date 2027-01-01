@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ site.customConfig.defaultTheme|default:"light" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>邻台 QSL 卡 · {{ config.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/tuner.css">
+</head>
+<body class="is-inner">
+  <div class="studio-shell">
+    {% include "partials/header.html" %}
+    <div class="dial-banner">
+      <div class="dial-banner-code">CH 06 · NEIGHBORING STATIONS</div>
+      <h1>邻台 QSL 通联卡</h1>
+      <p>经常在同一波段相遇的独立电台与友站</p>
+    </div>
+    <main class="studio-main">
+      <div class="qsl-grid">
+        {% for link in links %}
+        <a href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer" class="qsl-card">
+          {% if link.avatar %}
+          <img class="qsl-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy">
+          {% else %}
+          <span class="qsl-avatar" style="display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--amber);">{{ link.siteName|slice:":1" }}</span>
+          {% endif %}
+          <div>
+            <div class="qsl-name">{{ link.siteName }}</div>
+            {% if link.description %}
+            <div class="qsl-desc">{{ link.description }}</div>
+            {% endif %}
+          </div>
+        </a>
+        {% empty %}
+        <p class="comment-hint">尚未收到邻台寄来的 QSL 卡片。</p>
+        {% endfor %}
+      </div>
+    </main>
+    <footer class="studio-footer">
+      <span>{{ site.customConfig.callsign|default:"BI7ZYN" }} · {{ config.siteName|default:"知予札记" }}</span>
+      <span><a href="/">返回调谐台</a></span>
+    </footer>
+  </div>
+  {% include "partials/blueprint.html" %}
+  <script src="/js/tuner-ui.js"></script>
+</body>
+</html>

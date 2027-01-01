@@ -1,0 +1,1816 @@
+/* ==========================================================================
+   Microscope · 玻片台 — Gridea Pro Zero-Skeleton Theme CSS
+   Cool clinical brushed-aluminum, backlit condenser & frosted glass slide tray
+   Zero external CDN dependencies. Light (Brightfield) & Dark (Dark-field).
+   ========================================================================== */
+
+:root {
+  --bg-bench: #d8e1e8;
+  --bg-bench-deep: #c4d0d9;
+  --bg-condenser: #f4fbfe;
+  --bg-glass: rgba(250, 253, 255, 0.80);
+  --bg-glass-strong: rgba(252, 254, 255, 0.90);
+  --bg-glass-soft: rgba(242, 248, 252, 0.64);
+  --bg-label: #f4f1ea;
+  --bg-steel: linear-gradient(145deg, #e7edf2 0%, #ccd6de 48%, #dce4ea 100%);
+  --ink: #1a2632;
+  --ink-secondary: #435566;
+  --ink-muted: #687c8f;
+  --line: rgba(34, 58, 82, 0.14);
+  --line-strong: rgba(34, 58, 82, 0.28);
+  --line-glass: rgba(255, 255, 255, 0.82);
+  --brass: #a88446;
+  --brass-light: #d6b779;
+
+  /* Biological stain palette (H&E + botanical) */
+  --stain-indigo: #3f5296;
+  --stain-indigo-soft: rgba(63, 82, 150, 0.13);
+  --stain-emerald: #1f7d6a;
+  --stain-emerald-soft: rgba(31, 125, 106, 0.13);
+  --stain-amber: #b37422;
+  --stain-amber-soft: rgba(179, 116, 34, 0.14);
+  --stain-coral: #b9505e;
+  --stain-coral-soft: rgba(185, 80, 94, 0.13);
+
+  --accent: var(--stain-indigo);
+  --accent-soft: var(--stain-indigo-soft);
+  --glow-color: rgba(112, 186, 214, 0.34);
+  --shadow-glass: 0 18px 46px -20px rgba(20, 42, 62, 0.24), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  --shadow-chip: 0 8px 20px -10px rgba(18, 36, 54, 0.22);
+
+  --font-serif: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "PMingLiU", Georgia, serif;
+  --font-sans: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", "Cascadia Code", "Menlo", "Consolas", monospace;
+}
+
+[data-theme="dark"] {
+  --bg-bench: #0d151e;
+  --bg-bench-deep: #091017;
+  --bg-condenser: #122634;
+  --bg-glass: rgba(16, 27, 38, 0.80);
+  --bg-glass-strong: rgba(18, 31, 44, 0.92);
+  --bg-glass-soft: rgba(20, 35, 48, 0.62);
+  --bg-label: #1c2835;
+  --bg-steel: linear-gradient(145deg, #22303e 0%, #15202b 48%, #1d2a37 100%);
+  --ink: #e7f0f6;
+  --ink-secondary: #aec0cf;
+  --ink-muted: #7b93a6;
+  --line: rgba(140, 198, 224, 0.16);
+  --line-strong: rgba(140, 198, 224, 0.30);
+  --line-glass: rgba(168, 222, 245, 0.20);
+  --brass: #c7a15d;
+  --brass-light: #e2c588;
+
+  --stain-indigo: #8da2f2;
+  --stain-indigo-soft: rgba(141, 162, 242, 0.18);
+  --stain-emerald: #5fd1b8;
+  --stain-emerald-soft: rgba(95, 209, 184, 0.16);
+  --stain-amber: #ebb765;
+  --stain-amber-soft: rgba(235, 183, 101, 0.16);
+  --stain-coral: #ee8c98;
+  --stain-coral-soft: rgba(238, 140, 152, 0.16);
+
+  --accent: var(--stain-emerald);
+  --accent-soft: var(--stain-emerald-soft);
+  --glow-color: rgba(68, 188, 204, 0.28);
+  --shadow-glass: 0 22px 54px -20px rgba(0, 0, 0, 0.62), 0 1px 0 rgba(180, 232, 250, 0.12) inset;
+  --shadow-chip: 0 8px 22px -10px rgba(0, 0, 0, 0.55);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  background: var(--bg-bench);
+  line-height: 1.75;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   INDEX PAGE — Zero-Skeleton 100vw × 100vh Backlit Microscope Stage
+   ========================================================================== */
+body.stage-body {
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  user-select: none;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(246, 252, 255, 0.92) 0%, rgba(214, 227, 236, 0.85) 38%, rgba(190, 205, 217, 0.98) 100%);
+}
+
+[data-theme="dark"] body.stage-body {
+  background:
+    radial-gradient(circle at 50% 48%, #163042 0%, #0d1924 44%, #080f16 100%);
+}
+
+#stage-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  z-index: 1;
+}
+
+/* Interactive transparent hotspots overlaid precisely on Canvas objects */
+.stage-hit-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.stage-hit {
+  position: absolute;
+  pointer-events: auto;
+  display: block;
+  border-radius: 4px;
+  cursor: pointer;
+  outline: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stage-hit:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent), 0 0 18px var(--glow-color);
+}
+
+/* Floating subtle specimen pill on hover/focus (hidden until interaction) */
+.stage-pill {
+  position: fixed;
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -100%) translateY(-10px) scale(0.96);
+  transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 7px 13px 7px 10px;
+  border-radius: 999px;
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--line-strong);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-chip);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(320px, 84vw);
+  white-space: nowrap;
+}
+
+.stage-pill.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -100%) translateY(-14px) scale(1);
+}
+
+.stage-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--accent);
+}
+
+.stage-pill-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  flex: none;
+}
+
+.stage-pill-title {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tiny glowing condenser dot at bottom-right corner — reveals blueprint overlay */
+.condenser-dot-trigger {
+  position: fixed;
+  right: 22px;
+  bottom: 20px;
+  z-index: 15;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(250, 253, 255, 0.36);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+[data-theme="dark"] .condenser-dot-trigger {
+  background: rgba(16, 30, 42, 0.55);
+}
+
+.condenser-dot-trigger:hover {
+  transform: scale(1.08);
+  border-color: var(--accent);
+  box-shadow: 0 0 22px var(--glow-color);
+}
+
+.condenser-dot-core {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #89d6eb 48%, var(--accent) 100%);
+  box-shadow: 0 0 12px rgba(90, 190, 220, 0.85), 0 0 24px rgba(90, 190, 220, 0.45);
+  animation: condenserPulse 3.4s ease-in-out infinite;
+}
+
+@keyframes condenserPulse {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+
+/* Mobile slide-tray overlay (shown ONLY on narrow portrait viewports) */
+.mobile-stage-overlay {
+  display: none;
+}
+
+/* ==========================================================================
+   DISCREET CORNER CHROME (Inner pages only — zero conventional navbar/footer)
+   ========================================================================== */
+.corner-chrome {
+  position: fixed;
+  top: 18px;
+  left: 20px;
+  right: 20px;
+  z-index: 40;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.chrome-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.chrome-btn,
+.chrome-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  min-width: 38px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--ink-secondary);
+  box-shadow: var(--shadow-chip);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.chrome-btn {
+  padding: 0;
+  width: 38px;
+}
+
+.chrome-btn:hover,
+.chrome-back:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.chrome-back-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--glow-color);
+}
+
+.chrome-btn svg,
+.chrome-back svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Sun/moon visibility */
+.icon-moon { display: none; }
+[data-theme="dark"] .icon-sun { display: none; }
+[data-theme="dark"] .icon-moon { display: block; }
+
+/* ==========================================================================
+   BLUEPRINT OVERLAY (Stage Map) & SEARCH OVERLAY
+   ========================================================================== */
+.blueprint-overlay,
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(14, 24, 34, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.blueprint-overlay.is-open,
+.search-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.blueprint-card,
+.search-card {
+  width: min(760px, 100%);
+  max-height: min(86vh, 720px);
+  overflow-y: auto;
+  border-radius: 14px;
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-glass);
+  padding: 28px 30px;
+  position: relative;
+}
+
+.blueprint-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.35;
+}
+
+.blueprint-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.blueprint-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+
+.blueprint-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.blueprint-title {
+  margin: 4px 0 0;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.overlay-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--bg-glass-soft);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.overlay-close:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.blueprint-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.bp-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--bg-glass);
+  transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.bp-link:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  background: var(--bg-glass-strong);
+}
+
+.bp-code {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.bp-name {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.bp-meta {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.blueprint-foot {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.blueprint-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.bp-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-glass);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.bp-action-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+/* Search modal */
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-glass);
+}
+
+.search-input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  outline: none;
+}
+
+.search-results {
+  margin-top: 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg-glass-soft);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.search-result-item:hover {
+  border-color: var(--accent);
+  background: var(--bg-glass);
+}
+
+.search-result-title {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.search-result-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  flex: none;
+}
+
+.search-empty {
+  padding: 24px 0 8px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 13.5px;
+}
+
+/* ==========================================================================
+   INNER PAGES — Luminous Backlit Frosted Glass Stage World
+   ========================================================================== */
+body.inner-body {
+  background-color: var(--bg-bench);
+  background-image:
+    radial-gradient(circle at 50% 0%, var(--glow-color) 0%, transparent 52%),
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+  background-attachment: fixed;
+  color: var(--ink);
+}
+
+.stage-shell {
+  width: min(920px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 86px 0 72px;
+  position: relative;
+}
+
+.stage-shell--narrow {
+  width: min(780px, calc(100% - 40px));
+}
+
+.specimen-sheet {
+  position: relative;
+  border-radius: 14px;
+  background: var(--bg-glass);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 36px 40px;
+}
+
+.specimen-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  pointer-events: none;
+  border: 1px solid var(--line-glass);
+}
+
+.page-head {
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.page-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.page-title {
+  margin: 8px 0 6px;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 3.2vw, 34px);
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.page-subtitle {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+}
+
+/* Stain dot utilities */
+.dot-indigo { background: var(--stain-indigo) !important; }
+.dot-emerald { background: var(--stain-emerald) !important; }
+.dot-amber { background: var(--stain-amber) !important; }
+.dot-coral { background: var(--stain-coral) !important; }
+
+/* Specimen catalog rows (blog.html, tag.html, category.html) */
+.slide-ledger {
+  display: grid;
+  gap: 12px;
+}
+
+.slide-row {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg-glass-soft);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.slide-row:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+  background: var(--bg-glass-strong);
+  box-shadow: 0 10px 24px -16px rgba(24, 52, 74, 0.3);
+}
+
+.slide-accession {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 6px;
+  border-radius: 6px;
+  background: var(--bg-label);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+}
+
+.slide-accession .bp-dot {
+  width: 8px;
+  height: 8px;
+}
+
+.slide-row-body {
+  min-width: 0;
+}
+
+.slide-row-title {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 17.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.slide-row-excerpt {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.slide-row-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.stain-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-glass);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   POST.HTML — Monograph Sheet + Vertical Micrometer µm Scroll Ruler
+   ========================================================================== */
+.micrometer-ruler {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: min(62vh, 460px);
+  z-index: 25;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-chip);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  pointer-events: none;
+}
+
+.micrometer-label-top,
+.micrometer-label-val {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: var(--ink-muted);
+}
+
+.micrometer-label-val {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.micrometer-track {
+  position: relative;
+  width: 14px;
+  flex: 1;
+  margin: 8px 0;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      var(--line-strong) 0px,
+      var(--line-strong) 1px,
+      transparent 1px,
+      transparent 10px
+    );
+  background-size: 6px 100%;
+  background-repeat: no-repeat;
+  background-position: right top;
+}
+
+.micrometer-fill {
+  position: absolute;
+  top: 0;
+  left: 3px;
+  width: 2px;
+  height: 0%;
+  background: var(--accent);
+  border-radius: 2px;
+  box-shadow: 0 0 8px var(--glow-color);
+  transition: height 0.08s linear;
+}
+
+.micrometer-needle {
+  position: absolute;
+  top: 0%;
+  left: 0;
+  width: 14px;
+  height: 2px;
+  background: var(--brass);
+  transform: translateY(-1px);
+  transition: top 0.08s linear;
+}
+
+.post-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.post-cover {
+  margin: 0 0 26px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--bg-glass-soft);
+}
+
+.post-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 440px;
+  object-fit: cover;
+}
+
+.prose {
+  font-family: var(--font-serif);
+  font-size: 16.5px;
+  line-height: 1.9;
+  color: var(--ink);
+  word-wrap: break-word;
+}
+
+.prose h1, .prose h2, .prose h3, .prose h4 {
+  font-family: var(--font-serif);
+  line-height: 1.4;
+  margin: 1.7em 0 0.65em;
+  color: var(--ink);
+}
+
+.prose h2 {
+  font-size: 21px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.prose h3 {
+  font-size: 18px;
+}
+
+.prose p {
+  margin: 0 0 1.25em;
+}
+
+.prose a {
+  color: var(--accent);
+  border-bottom: 1px dashed var(--accent);
+}
+
+.prose blockquote {
+  margin: 1.4em 0;
+  padding: 12px 18px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+  color: var(--ink-secondary);
+}
+
+.prose pre {
+  margin: 1.4em 0;
+  padding: 16px 18px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: rgba(16, 26, 36, 0.94);
+  color: #e4edf5;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.prose pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+.prose ul, .prose ol {
+  padding-left: 1.5em;
+  margin: 0 0 1.25em;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.4em 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+.prose th, .prose td {
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.prose th {
+  background: var(--bg-glass-soft);
+  font-weight: 600;
+}
+
+.post-tags-bar {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.post-nav {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.post-nav-link {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 13px 16px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--bg-glass-soft);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.post-nav-link:hover {
+  border-color: var(--accent);
+  background: var(--bg-glass-strong);
+}
+
+.post-nav-dir {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.post-nav-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   ARCHIVES.HTML — Vertical Aluminum Slide-Storage Rack Ledger
+   ========================================================================== */
+.rack-group {
+  margin-bottom: 26px;
+}
+
+.rack-group:last-child {
+  margin-bottom: 0;
+}
+
+.rack-year-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--bg-steel);
+  border: 1px solid var(--line-strong);
+  margin-bottom: 10px;
+}
+
+.rack-year {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.rack-count {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+}
+
+.rack-slots {
+  display: grid;
+  gap: 6px;
+  padding-left: 12px;
+  border-left: 3px solid var(--line-strong);
+}
+
+.rack-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--bg-glass-soft);
+  transition: border-color 0.2s ease, transform 0.18s ease, background 0.2s ease;
+}
+
+.rack-slot:hover {
+  border-color: var(--accent);
+  background: var(--bg-glass-strong);
+  transform: translateX(3px);
+}
+
+.rack-slot-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rack-slot-title {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rack-slot-date {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  flex: none;
+}
+
+/* ==========================================================================
+   MEMOS.HTML — Ruled Lab Bench Sticky Observation Tags
+   ========================================================================== */
+.memo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.memo-slip {
+  padding: 18px 20px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background-color: var(--bg-label);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 27px,
+    rgba(63, 82, 150, 0.08) 27px,
+    rgba(63, 82, 150, 0.08) 28px
+  );
+  box-shadow: 0 10px 24px -18px rgba(18, 32, 46, 0.35);
+  position: relative;
+}
+
+.memo-slip::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 11px;
+  border-radius: 2px;
+  background: rgba(180, 198, 212, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.memo-date {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.memo-content {
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+.memo-content p {
+  margin: 0 0 8px;
+}
+
+.memo-content p:last-child {
+  margin-bottom: 0;
+}
+
+.memo-tags {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   TAGS.HTML & CATEGORIES.HTML — Stain Wells & Tray Dividers
+   ========================================================================== */
+.stain-wells {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 12px;
+}
+
+.stain-well {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-glass-soft);
+  transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.stain-well:hover {
+  border-color: var(--accent);
+  background: var(--bg-glass-strong);
+  transform: translateY(-2px);
+}
+
+.stain-well-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.stain-well-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.stain-well-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.stain-well-count {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.tray-dividers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tray-divider-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 22px;
+  border-radius: 10px;
+  background: var(--bg-steel);
+  border: 1px solid var(--line-strong);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.tray-divider-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.tray-divider-tab {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+.tray-divider-name {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.tray-divider-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   LINKS.HTML — Partner Lab Sample Labels
+   ========================================================================== */
+.lab-links-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.lab-label-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 17px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-label);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.lab-label-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.lab-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-glass);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent);
+  flex: none;
+}
+
+.lab-label-info {
+  min-width: 0;
+}
+
+.lab-label-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 2px;
+}
+
+.lab-label-desc {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   PAGES/ABOUT.HTML — Engraved Stainless-Steel Spec Plate
+   ========================================================================== */
+.spec-plate {
+  border-radius: 12px;
+  background: var(--bg-steel);
+  border: 1px solid var(--line-strong);
+  padding: 28px 30px;
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.spec-rivet {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #9aa8b4 55%, #556472 100%);
+  border: 1px solid rgba(0, 0, 0, 0.22);
+}
+
+.spec-rivet--tl { top: 12px; left: 12px; }
+.spec-rivet--tr { top: 12px; right: 12px; }
+.spec-rivet--bl { bottom: 12px; left: 12px; }
+.spec-rivet--br { bottom: 12px; right: 12px; }
+
+.spec-table {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  margin-top: 14px;
+}
+
+.spec-item {
+  border-bottom: 1px dashed var(--line-strong);
+  padding-bottom: 8px;
+}
+
+.spec-k {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.spec-v {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   404.HTML — Empty Dark-field Objective Reticle
+   ========================================================================== */
+.reticle-404 {
+  min-height: 76vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.reticle-ring {
+  width: min(290px, 76vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: radial-gradient(circle, var(--bg-condenser) 0%, transparent 72%);
+  box-shadow: 0 0 60px var(--glow-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.reticle-ring::before,
+.reticle-ring::after {
+  content: "";
+  position: absolute;
+  background: var(--line-strong);
+}
+
+.reticle-ring::before {
+  width: 78%;
+  height: 1px;
+}
+
+.reticle-ring::after {
+  height: 78%;
+  width: 1px;
+}
+
+.reticle-code {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  background: var(--bg-glass-strong);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+}
+
+.reticle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 14px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.reticle-btn:hover {
+  transform: translateY(-1px);
+  background: var(--bg-glass-strong);
+}
+
+/* ==========================================================================
+   COMMENTS — Waline v3, Twikoo & Giscus Light/Dark Native Theme Overrides
+   ========================================================================== */
+.comment-shell {
+  margin-top: 32px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.comment-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.comment-hint {
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px dashed var(--line-strong);
+  background: var(--bg-glass-soft);
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+}
+
+/* Waline v3 variables */
+#waline,
+.wl-comment {
+  --waline-font-size: 14.5px;
+  --waline-white: #ffffff;
+  --waline-light-grey: var(--ink-muted);
+  --waline-dark-grey: var(--ink-secondary);
+  --waline-color: var(--ink);
+  --waline-bgcolor: var(--bg-glass-soft);
+  --waline-bgcolor-light: var(--bg-glass-strong);
+  --waline-bgcolor-hover: var(--accent-soft);
+  --waline-border-color: var(--line-strong);
+  --waline-border: 1px solid var(--line-strong);
+  --waline-theme-color: var(--accent);
+  --waline-active-color: var(--accent);
+  --waline-badge-color: var(--accent);
+  --waline-badge-font-size: 11px;
+  --waline-info-bgcolor: var(--bg-label);
+  --waline-info-color: var(--ink-muted);
+  --waline-info-font-size: 12px;
+  --waline-box-shadow: none;
+  font-family: var(--font-sans);
+}
+
+#waline .wl-panel {
+  border-radius: 10px;
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--line-strong);
+  overflow: hidden;
+}
+
+#waline .wl-header {
+  border-bottom: 1px solid var(--line);
+}
+
+#waline .wl-header input,
+#waline .wl-editor {
+  color: var(--ink);
+  background: transparent;
+}
+
+#waline .wl-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  border-radius: 999px;
+}
+
+[data-theme="dark"] #waline .wl-btn.primary {
+  color: #09131c;
+  font-weight: 600;
+}
+
+#waline .wl-card {
+  border-bottom: 1px solid var(--line);
+}
+
+#waline .wl-card .wl-quote {
+  border-left: 2px solid var(--accent);
+  padding-left: 12px;
+}
+
+/* Twikoo overrides */
+#twikoo .tk-input,
+#twikoo .tk-textarea {
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  border-radius: 8px;
+}
+
+#twikoo .tk-submit {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] #twikoo .tk-submit {
+  color: #09131c !important;
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVENESS (<= 768px) — Clean Portrait Stage & Readable Inner
+   ========================================================================== */
+@media (max-width: 768px) {
+  body.stage-body {
+    overflow-y: auto;
+    overflow-x: hidden;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .stage-hit-layer {
+    display: none;
+  }
+
+  .stage-pill {
+    display: none;
+  }
+
+  .mobile-stage-overlay {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 6;
+    min-height: 100vh;
+    padding: 20px 16px 86px;
+    gap: 14px;
+  }
+
+  .m-tray-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 4px;
+  }
+
+  .m-spec-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--ink-secondary);
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-glass);
+    backdrop-filter: blur(10px);
+  }
+
+  .m-slide-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .m-slide-item {
+    display: grid;
+    grid-template-columns: 62px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    min-height: 58px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: var(--shadow-chip);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .m-slide-stub {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 4px;
+    border-radius: 5px;
+    background: var(--bg-label);
+    border: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+  }
+
+  .m-slide-title {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .m-slide-date {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .m-bench-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .m-bench-chip {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-glass);
+    backdrop-filter: blur(10px);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .condenser-dot-trigger {
+    right: 16px;
+    bottom: 16px;
+    width: 48px;
+    height: 48px;
+  }
+
+  /* Inner pages mobile */
+  .corner-chrome {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+  }
+
+  .chrome-btn,
+  .chrome-back {
+    height: 40px;
+    min-width: 40px;
+  }
+
+  .stage-shell,
+  .stage-shell--narrow {
+    width: calc(100% - 24px);
+    padding: 66px 0 48px;
+  }
+
+  .specimen-sheet {
+    padding: 22px 18px;
+    border-radius: 12px;
+  }
+
+  .page-title {
+    font-size: 22px;
+  }
+
+  .prose {
+    font-size: 15.5px;
+    line-height: 1.82;
+  }
+
+  /* Micrometer becomes sleek slim top progress bar on mobile so zero overlap */
+  .micrometer-ruler {
+    top: 0;
+    left: 0;
+    right: 0;
+    transform: none;
+    width: 100%;
+    height: 3px;
+    border-radius: 0;
+    border: 0;
+    padding: 0;
+    flex-direction: row;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .micrometer-label-top,
+  .micrometer-label-val,
+  .micrometer-needle {
+    display: none;
+  }
+
+  .micrometer-track {
+    margin: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--line);
+  }
+
+  .micrometer-fill {
+    left: 0;
+    top: 0;
+    height: 3px;
+    width: 0%;
+  }
+
+  .slide-row {
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 12px;
+    padding: 13px 12px;
+  }
+
+  .slide-row-meta {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 6px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .blueprint-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .memo-grid,
+  .tray-dividers,
+  .lab-links-grid,
+  .spec-table,
+  .post-nav {
+    grid-template-columns: 1fr;
+  }
+
+  /* Responsive Waline form fields */
+  #waline .wl-header {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  #waline .wl-header-item {
+    border-right: 0 !important;
+    border-bottom: 1px solid var(--line);
+  }
+
+  #waline .wl-footer {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}

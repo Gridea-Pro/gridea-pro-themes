@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{% if theme_config.benchMood == 'evening' %}dark{% else %}light{% endif %}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>苗圃友链 · {{ config.siteName|default:"温室札记" }}</title>
+  <link rel="stylesheet" href="/css/greenhouse.css" />
+</head>
+<body class="gh-inner">
+  {% include "partials/header.html" %}
+
+  <main class="gh-main">
+    <header class="gh-page-header">
+      <div class="gh-specimen-code">SEED EXCHANGE STAMPS</div>
+      <h1 class="gh-page-title">苗圃友链</h1>
+      <p class="gh-page-desc">来自邻近花园与独立温室的种子交换邮戳，点按即可互访。</p>
+    </header>
+
+    {% if site.links %}
+    <section class="gh-stamps-grid" aria-label="友情链接">
+      {% for link in site.links %}
+      <a class="gh-stamp-card" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
+        {% if link.avatar %}
+        <img class="gh-stamp-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy" />
+        {% else %}
+        <span class="gh-stamp-avatar" aria-hidden="true">{{ link.siteName|slice:":1" }}</span>
+        {% endif %}
+        <div class="gh-stamp-info">
+          <h2 class="gh-stamp-name">{{ link.siteName }}</h2>
+          {% if link.description %}
+          <p class="gh-stamp-desc">{{ link.description }}</p>
+          {% endif %}
+          <div class="gh-stamp-url">{{ link.siteLink }}</div>
+        </div>
+      </a>
+      {% endfor %}
+    </section>
+    {% else %}
+    <div class="gh-empty-state">尚未盖下任何邻近苗圃的交换邮戳。</div>
+    {% endif %}
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>

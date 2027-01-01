@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="page-inner" data-default-theme="{{ site.customConfig.defaultAppearance|default:'dark' }}">
+  {% include "partials/header.html" %}
+
+  <main class="sonar-main">
+    <header class="telemetry-header">
+      <span class="telemetry-code">SECTOR LOCK</span>
+      <h1 class="telemetry-title">{{ category.name }}</h1>
+      <p class="telemetry-subtitle">当前声学扇区内的全部回波记录。</p>
+      <div class="telemetry-stats">
+        <span>目标数量 <strong>{{ posts|length|default:0 }}</strong></span>
+        <a href="/categories/">← 返回全部分类</a>
+      </div>
+    </header>
+
+    <div class="contact-stream">
+      {% for post in posts %}
+        <a class="contact-row" href="{{ post.link }}">
+          <div class="contact-bearing">
+            <span>BRG {{ forloop.Counter|stringformat:"%03d" }}°</span>
+            <span class="depth-val">{{ forloop.Counter|add:"3" }}10m</span>
+          </div>
+          <div class="contact-body">
+            <h2 class="contact-title">{{ post.title }}</h2>
+            {% if post.abstract %}
+              <p class="contact-excerpt">{{ post.abstract|strip_html|truncatechars:110 }}</p>
+            {% endif %}
+          </div>
+          <time class="contact-date">{{ post.dateFormat }}</time>
+        </a>
+      {% empty %}
+        <div class="empty-echo">NO ECHO · 该分类下暂无记录</div>
+      {% endfor %}
+    </div>
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>

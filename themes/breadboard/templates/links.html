@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultTheme|default:"dark" }}" data-default-theme="{{ theme_config.defaultTheme|default:"dark" }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>金手指友链 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+  <main class="pcb-shell">
+    <div class="pcb-board">
+      <header class="sheet-header">
+        <div class="silk-kicker"><span class="dot" aria-hidden="true"></span><span>EDGE GOLD-FINGER // J1</span></div>
+        <h1 class="sheet-title">金手指友链</h1>
+        <p class="sheet-desc">通过边缘镀金连接器接入的独立博客与创客邻居。</p>
+      </header>
+
+      <div class="finger-grid">
+        {% for link in links|default:site.links %}
+        <a class="finger-card" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
+          <div class="finger-avatar">
+            {% if link.avatar %}
+            <img src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy" />
+            {% else %}
+            <span>J{{ forloop.Counter }}</span>
+            {% endif %}
+          </div>
+          <div class="finger-body">
+            <h2 class="finger-name">{{ link.siteName }}</h2>
+            <span class="finger-url">{{ link.siteLink }}</span>
+            {% if link.description %}
+            <p class="finger-desc">{{ link.description }}</p>
+            {% endif %}
+          </div>
+        </a>
+        {% empty %}
+        <div class="empty-state">NO EXTERNAL CONNECTOR · 暂无挂载友链</div>
+        {% endfor %}
+      </div>
+
+      <div class="sheet-tail">
+        <a href="/">← 返回 3D 电路台</a>
+        <a href="/guestbook/">申请插针互链 →</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/site.js"></script>
+</body>
+</html>

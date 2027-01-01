@@ -1,0 +1,1103 @@
+/* =========================================================
+   Cellar (酒窖) — Gridea Pro Zero-Skeleton Flagship Theme #26
+   Author: 陈知予 (Chloe) https://chloe-card.vercel.app/
+   Zero external CDN. Limestone · Charred Oak · Burgundy Wax
+   ========================================================= */
+
+:root,
+[data-theme="dark"] {
+  --bg: #151412;
+  --bg-elevated: #1e1b18;
+  --bg-stone: #23201c;
+  --bg-oak: #2a1d14;
+  --ink: #ece5d7;
+  --ink-muted: #b0a38e;
+  --ink-faint: #7d7261;
+  --line: rgba(226, 211, 184, 0.14);
+  --line-strong: rgba(226, 211, 184, 0.28);
+  --wax-burgundy: #8f2432;
+  --wax-amber: #bd7024;
+  --wax-straw: #bfa042;
+  --wax-cassis: #6a3355;
+  --brass: #cfa862;
+  --paper: #1b1815;
+  --paper-edge: rgba(212, 174, 102, 0.22);
+  --shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+  --bp-bg: rgba(16, 15, 13, 0.94);
+  --bp-grid: rgba(207, 168, 98, 0.08);
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Iowan Old Style", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Menlo", "Consolas", monospace;
+}
+
+[data-theme="light"] {
+  --bg: #eee8dc;
+  --bg-elevated: #f6f1e7;
+  --bg-stone: #e3dbcc;
+  --bg-oak: #d9cbb3;
+  --ink: #2a2118;
+  --ink-muted: #5d4f40;
+  --ink-faint: #847461;
+  --line: rgba(58, 44, 30, 0.14);
+  --line-strong: rgba(58, 44, 30, 0.30);
+  --wax-burgundy: #7c1f2c;
+  --wax-amber: #a85d19;
+  --wax-straw: #9e812c;
+  --wax-cassis: #4e253e;
+  --brass: #8b6729;
+  --paper: #f7f2e8;
+  --paper-edge: rgba(124, 31, 44, 0.18);
+  --shadow: 0 14px 36px rgba(42, 33, 24, 0.10);
+  --bp-bg: rgba(238, 232, 220, 0.96);
+  --bp-grid: rgba(124, 31, 44, 0.07);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* =========================================================
+   Zero-Skeleton Vault Home (index.html)
+   ========================================================= */
+body.is-vault-home {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #100f0d;
+}
+
+#cellar-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  z-index: 1;
+}
+
+#cellar-hit-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.cellar-hit {
+  position: absolute;
+  pointer-events: auto;
+  display: block;
+  border-radius: 8px;
+  cursor: pointer;
+  outline: none;
+  background: transparent;
+}
+
+.cellar-hit:focus-visible {
+  box-shadow: 0 0 0 2px rgba(207, 168, 98, 0.85);
+}
+
+/* Hover vintage/lot/title pill (hidden on first load) */
+#cellar-pill {
+  position: fixed;
+  z-index: 6;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  background: rgba(21, 19, 17, 0.92);
+  color: #f0e8da;
+  border: 1px solid rgba(207, 168, 98, 0.45);
+  border-radius: 4px;
+  padding: 6px 12px;
+  max-width: 260px;
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+#cellar-pill.is-visible {
+  opacity: 1;
+}
+
+#cellar-pill strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+#cellar-pill span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #c8b698;
+  margin-top: 2px;
+}
+
+/* Tiny matte burgundy wax dot trigger at bottom-right corner */
+.vault-wax-dot {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 10;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  padding: 0;
+  border: 1px solid rgba(240, 210, 190, 0.25);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #a83342 0%, #7d1e2b 58%, #470e16 100%);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 220, 210, 0.25);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Invisible enlarged tap target for mobile >=44px */
+.vault-wax-dot::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+}
+
+.vault-wax-dot:hover {
+  transform: scale(1.16);
+  box-shadow: 0 4px 14px rgba(143, 36, 50, 0.65);
+}
+
+/* =========================================================
+   Discreet Corner Chrome (Inner Pages Only)
+   ========================================================= */
+.cellar-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.cellar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  min-height: 44px;
+}
+
+.brand-wax {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #b84252, var(--wax-burgundy));
+  box-shadow: 0 0 0 2px var(--line);
+  flex-shrink: 0;
+}
+
+.cellar-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.icon-btn:hover {
+  color: var(--ink);
+  background: var(--bg-elevated);
+  border-color: var(--line);
+}
+
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-theme="dark"] .icon-sun { display: block; }
+[data-theme="dark"] .icon-moon { display: none; }
+[data-theme="light"] .icon-sun { display: none; }
+[data-theme="light"] .icon-moon { display: block; }
+
+/* =========================================================
+   Cellar Blueprint Overlay & Search Modal
+   ========================================================= */
+.cellar-blueprint {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--bp-bg);
+  background-image:
+    linear-gradient(var(--bp-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-grid) 1px, transparent 1px);
+  background-size: 36px 36px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
+}
+
+.cellar-blueprint.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.blueprint-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  padding: 32px 28px 28px;
+  box-shadow: var(--shadow);
+}
+
+.blueprint-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--line-strong);
+  margin-bottom: 22px;
+}
+
+.blueprint-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.blueprint-code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--brass);
+  letter-spacing: 0.14em;
+  margin-top: 2px;
+}
+
+.blueprint-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.blueprint-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+}
+
+.blueprint-link:hover {
+  border-color: var(--brass);
+  color: var(--brass);
+}
+
+.bp-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.bp-dot--burgundy { background: var(--wax-burgundy); }
+.bp-dot--amber { background: var(--wax-amber); }
+.bp-dot--straw { background: var(--wax-straw); }
+.bp-dot--cassis { background: var(--wax-cassis); }
+.bp-dot--brass { background: var(--brass); }
+
+.blueprint-link-label {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.blueprint-link-sub {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.blueprint-meta {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-faint);
+}
+
+/* Search Modal */
+.cellar-search {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10vh 20px 24px;
+  background: rgba(10, 9, 8, 0.72);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.cellar-search.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.search-panel {
+  width: 100%;
+  max-width: 580px;
+  max-height: 76vh;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.search-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.search-head input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15.5px;
+  font-family: var(--font-sans);
+  outline: none;
+  min-height: 36px;
+}
+
+.search-results {
+  padding: 8px;
+  overflow-y: auto;
+}
+
+.search-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 4px;
+  font-size: 15px;
+}
+
+.search-item:hover {
+  background: var(--bg-stone);
+  color: var(--brass);
+}
+
+.search-item time {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   Inner Page Shell & Common Typography
+   ========================================================= */
+.cellar-main {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+.cellar-main--wide {
+  max-width: 920px;
+}
+
+.page-kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--brass);
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+.page-title {
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 600;
+  line-height: 1.28;
+  margin: 0 0 12px;
+  letter-spacing: 0.02em;
+}
+
+.page-lead {
+  color: var(--ink-muted);
+  font-size: 15.5px;
+  margin: 0 0 36px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.empty-state {
+  padding: 40px 24px;
+  text-align: center;
+  border: 1px dashed var(--line-strong);
+  border-radius: 6px;
+  color: var(--ink-muted);
+  font-family: var(--font-serif);
+}
+
+/* =========================================================
+   Blog Register (blog.html)
+   ========================================================= */
+.lot-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lot-row {
+  border-bottom: 1px solid var(--line);
+}
+
+.lot-link {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 18px 8px;
+}
+
+.lot-link:hover .lot-title {
+  color: var(--brass);
+}
+
+.lot-num {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--brass);
+  white-space: nowrap;
+}
+
+.lot-title {
+  font-family: var(--font-serif);
+  font-size: 18.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  transition: color 0.18s ease;
+}
+
+.lot-desc {
+  margin: 6px 0 0;
+  font-size: 15px;
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+.lot-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+/* Wax Seal Chips */
+.wax-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 28px;
+}
+
+.wax-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 7px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.wax-chip:hover {
+  border-color: var(--brass);
+  color: var(--brass);
+}
+
+.wax-chip-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+/* =========================================================
+   Post Tasting Sheet & Vertical Aging Ruler (post.html)
+   ========================================================= */
+.aging-ruler {
+  position: fixed;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.aging-ruler-track {
+  position: relative;
+  width: 2px;
+  height: 180px;
+  background: var(--line-strong);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.aging-ruler-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, var(--wax-amber), var(--wax-burgundy));
+}
+
+.aging-ruler-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--brass);
+  letter-spacing: 0.06em;
+}
+
+.post-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin: 0 0 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed var(--line-strong);
+}
+
+.post-prose {
+  font-size: 16.5px;
+  line-height: 1.92;
+  color: var(--ink);
+}
+
+.post-prose h2,
+.post-prose h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 2em 0 0.7em;
+  color: var(--ink);
+}
+
+.post-prose h2 {
+  font-size: 22px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.post-prose p {
+  margin: 0 0 1.3em;
+}
+
+.post-prose blockquote {
+  margin: 1.6em 0;
+  padding: 14px 20px;
+  border-left: 3px solid var(--wax-burgundy);
+  background: var(--bg-elevated);
+  font-family: var(--font-serif);
+  color: var(--ink-muted);
+  border-radius: 0 4px 4px 0;
+}
+
+.post-prose pre,
+.post-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.post-prose pre {
+  padding: 16px;
+  overflow-x: auto;
+  border-radius: 4px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 38px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+/* =========================================================
+   Archives (Bin Stacks)
+   ========================================================= */
+.archive-year-block {
+  margin-bottom: 40px;
+}
+
+.archive-year-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--brass);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-strong);
+  margin: 0 0 14px;
+}
+
+.archive-year-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.archive-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.archive-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 6px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.archive-item a:hover {
+  color: var(--brass);
+}
+
+.archive-item time {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   Memos (Sampling Slips)
+   ========================================================= */
+.slip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.sampling-slip {
+  position: relative;
+  padding: 22px 20px 20px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+}
+
+.sampling-slip::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brass);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.sampling-slip time {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--brass);
+  margin: 6px 0 8px;
+}
+
+.sampling-slip p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* =========================================================
+   Links (Neighboring Cellar Marks)
+   ========================================================= */
+.cask-link-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cask-link-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+}
+
+.cask-link-card:hover {
+  border-color: var(--brass);
+}
+
+.cask-link-name {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.cask-link-desc {
+  font-size: 14.5px;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.cask-link-url {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--brass);
+  word-break: break-all;
+}
+
+/* =========================================================
+   About Plaque & 404
+   ========================================================= */
+.plaque-card {
+  padding: 28px;
+  border: 1px solid var(--paper-edge);
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  margin-bottom: 28px;
+}
+
+.spec-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.spec-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.spec-val {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--brass);
+  margin-top: 2px;
+}
+
+.empty-cask-wrap {
+  text-align: center;
+  padding: 72px 24px;
+}
+
+.empty-cask-code {
+  font-family: var(--font-mono);
+  font-size: clamp(32px, 6vw, 52px);
+  letter-spacing: 0.14em;
+  color: var(--brass);
+  margin: 0 0 12px;
+}
+
+.btn-wax {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 4px;
+  background: var(--wax-burgundy);
+  color: #f6efe5;
+  font-size: 15px;
+  font-weight: 500;
+  border: 1px solid rgba(255, 220, 200, 0.22);
+}
+
+.btn-wax:hover {
+  opacity: 0.92;
+  color: #ffffff;
+}
+
+/* =========================================================
+   Discreet Inner Footer
+   ========================================================= */
+.cellar-footer {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 20px 24px 44px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+/* =========================================================
+   Comment Section (Waline v3 / Twikoo / Giscus)
+   ========================================================= */
+.cellar-comments {
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.page-lead + .cellar-comments {
+  margin-top: 0;
+  padding-top: 6px;
+  border-top: 0;
+}
+
+.comment-heading {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 18px;
+}
+
+.comment-hint {
+  padding: 18px 20px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 4px;
+  color: var(--ink-muted);
+  font-size: 15px;
+  background: var(--bg-elevated);
+}
+
+/* Waline v3 theme overrides (dark & light automatic via tokens) */
+:root,
+[data-theme="dark"],
+[data-theme="light"] {
+  --waline-font-size: 15px;
+  --waline-theme-color: var(--wax-burgundy);
+  --waline-active-color: var(--brass);
+  --waline-color: var(--ink);
+  --waline-bg-color: var(--bg-elevated);
+  --waline-bg-color-light: var(--bg-stone);
+  --waline-bg-color-hover: var(--bg-stone);
+  --waline-border-color: var(--line-strong);
+  --waline-border: 1px solid var(--line-strong);
+  --waline-info-bg-color: var(--bg-stone);
+  --waline-info-color: var(--ink-muted);
+}
+
+.wl-panel,
+.wl-card {
+  background: var(--bg-elevated) !important;
+  border-color: var(--line-strong) !important;
+  color: var(--ink) !important;
+  border-radius: 6px !important;
+}
+
+.wl-header input,
+.wl-editor {
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+
+.wl-btn.primary {
+  background: var(--wax-burgundy) !important;
+  border-color: var(--wax-burgundy) !important;
+  color: #f6efe5 !important;
+}
+
+.wl-card .wl-nick {
+  color: var(--brass) !important;
+}
+
+.wl-card .wl-content {
+  color: var(--ink) !important;
+}
+
+.wl-card .wl-time {
+  color: var(--ink-faint) !important;
+}
+
+/* Twikoo overrides */
+#twikoo .tk-input,
+#twikoo .tk-comment {
+  background: var(--bg-elevated);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+}
+
+#twikoo .tk-submit {
+  background: var(--wax-burgundy);
+  border-color: var(--wax-burgundy);
+  color: #f6efe5;
+}
+
+/* =========================================================
+   Mobile Responsiveness (390×844 verified)
+   ========================================================= */
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+
+  .cellar-header {
+    padding: 10px 14px;
+  }
+
+  .cellar-main {
+    padding: 32px 16px 64px;
+  }
+
+  .lot-link {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 16px 4px;
+  }
+
+  .blueprint-grid,
+  .slip-grid,
+  .cask-link-grid,
+  .spec-row {
+    grid-template-columns: 1fr;
+  }
+
+  .blueprint-sheet {
+    padding: 24px 18px 20px;
+  }
+
+  .aging-ruler {
+    display: none;
+  }
+
+  .archive-item {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .vault-wax-dot {
+    right: 18px;
+    bottom: 18px;
+  }
+
+  #cellar-pill {
+    max-width: 220px;
+  }
+}

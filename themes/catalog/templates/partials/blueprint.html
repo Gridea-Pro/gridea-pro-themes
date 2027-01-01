@@ -1,0 +1,85 @@
+<div id="catalog-blueprint" class="blueprint-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="目录索引蓝图">
+  <div class="blueprint-sheet">
+    <div class="blueprint-head">
+      <div>
+        <h2 class="blueprint-title">目录索引蓝图</h2>
+        <p class="blueprint-sub">{% if theme_config.siteName %}{{ theme_config.siteName }}{% elif config.siteName %}{{ config.siteName }}{% else %}知予札记{% endif %} · CATALOG BLUEPRINT</p>
+      </div>
+      <div class="blueprint-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换阅览室日夜光线" title="切换光线">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" type="button" data-blueprint-close aria-label="关闭目录索引蓝图" title="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="blueprint-search">
+      <svg class="blueprint-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="M21 21l-4.3-4.3"></path>
+      </svg>
+      <input class="blueprint-search-input" type="search" placeholder="检索目录条目、标题或分类…" aria-label="检索目录条目">
+    </div>
+
+    <nav class="blueprint-grid" aria-label="卡片柜总目">
+      <a class="blueprint-link" href="/" data-filter-item>
+        <strong>卡片柜桌面</strong>
+        <span>000 · INDEX</span>
+      </a>
+      <a class="blueprint-link" href="/{{ theme_config.postPath|default:"post" }}/" data-filter-item>
+        <strong>全部文章</strong>
+        <span>010 · BLOG</span>
+      </a>
+      <a class="blueprint-link" href="/archives/" data-filter-item>
+        <strong>编年归档</strong>
+        <span>020 · ARCHIVES</span>
+      </a>
+      <a class="blueprint-link" href="/categories/" data-filter-item>
+        <strong>学科分类</strong>
+        <span>030 · CATEGORIES</span>
+      </a>
+      <a class="blueprint-link" href="/tags/" data-filter-item>
+        <strong>主题标签</strong>
+        <span>040 · TAGS</span>
+      </a>
+      <a class="blueprint-link" href="/memos/" data-filter-item>
+        <strong>调阅便签</strong>
+        <span>050 · MEMOS</span>
+      </a>
+      <a class="blueprint-link" href="/links/" data-filter-item>
+        <strong>馆际互借</strong>
+        <span>060 · LINKS</span>
+      </a>
+      <a class="blueprint-link" href="/about/" data-filter-item>
+        <strong>关于本馆</strong>
+        <span>070 · ABOUT</span>
+      </a>
+      <a class="blueprint-link" href="/guestbook/" data-filter-item>
+        <strong>读者登记簿</strong>
+        <span>080 · GUESTBOOK</span>
+      </a>
+    </nav>
+
+    {% if site.posts %}
+    <div class="blueprint-recent">
+      <div class="blueprint-recent-label">近期抽检索引卡</div>
+      {% for post in site.posts|slice:":5" %}
+      <a href="{{ post.link }}" data-filter-item>
+        <span>{{ post.title }}</span>
+        <span class="index-row-date">{{ post.dateFormat }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>

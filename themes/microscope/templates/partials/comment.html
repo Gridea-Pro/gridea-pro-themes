@@ -1,0 +1,100 @@
+<section class="comment-shell" aria-label="实验批注与评论">
+  <div class="comment-head">
+    <span class="bp-dot dot-indigo"></span>
+    <span>OBSERVATION LOG · 批注讨论</span>
+  </div>
+
+  {% if site.commentSetting.showComment %}
+    {% if site.commentSetting.commentPlatform|lower == "waline" %}
+      {% if site.commentSetting.serverURLs %}
+        <div id="waline"></div>
+        <script type="module">
+          const serverURL = "{{ site.commentSetting.serverURLs|escapejs }}";
+          const loadWaline = async () => {
+            try {
+              const mod = await import(serverURL.replace(/\/$/, "") + "/client.js");
+              const initFn = mod.init || (window.Waline && window.Waline.init);
+              if (initFn) {
+                initFn({
+                  el: "#waline",
+                  serverURL: serverURL,
+                  dark: 'html[data-theme="dark"]',
+                  lang: "zh-CN"
+                });
+              }
+            } catch (e) {
+              const el = document.getElementById("waline");
+              if (el) el.innerHTML = '<div class="comment-hint">评论模块暂未连接到 Waline 服务，请稍后再试。</div>';
+            }
+          };
+          loadWaline();
+        </script>
+      {% else %}
+        <div id="waline"></div>
+        <div class="comment-hint">尚未配置 Waline 的 <code>serverURLs</code>，请在后台评论设置中填写后启用。</div>
+      {% endif %}
+    {% elif site.commentSetting.commentPlatform|lower == "twikoo" %}
+      {% if site.commentSetting.envId %}
+        <div id="twikoo"></div>
+        <script>
+          (function () {
+            const envId = "{{ site.commentSetting.envId|escapejs }}";
+            const run = function () {
+              if (window.twikoo && window.twikoo.init) {
+                window.twikoo.init({ envId: envId, el: "#twikoo" });
+              }
+            };
+            if (window.twikoo) {
+              run();
+            } else {
+              const hint = document.getElementById("twikoo");
+              if (hint) hint.innerHTML = '<div class="comment-hint">请在页面中加载本地或自托管的 Twikoo 脚本以启用评论（envId: ' + envId + '）。</div>';
+            }
+          })();
+        </script>
+      {% else %}
+        <div class="comment-hint">尚未配置 Twikoo 的 <code>envId</code>，请在后台评论设置中填写后启用。</div>
+      {% endif %}
+    {% elif site.commentSetting.commentPlatform|lower == "giscus" %}
+      {% if site.commentSetting.repo %}
+        <div id="giscus-container"></div>
+        <script>
+          (function () {
+            const box = document.getElementById("giscus-container");
+            const syncTheme = function () {
+              const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+              const iframe = document.querySelector("iframe.giscus-frame");
+              if (iframe && iframe.contentWindow) {
+                iframe.contentWindow.postMessage(
+                  { giscus: { setConfig: { theme: isDark ? "dark" : "light" } } },
+                  "https://giscus.app"
+                );
+              }
+            };
+            if (box) {
+              const s = document.createElement("script");
+              s.src = "https://giscus.app/client.js";
+              s.setAttribute("data-repo", "{{ site.commentSetting.repo|escapejs }}");
+              s.setAttribute("data-repo-id", "{{ site.commentSetting.repoId|escapejs }}");
+              s.setAttribute("data-category", "{{ site.commentSetting.category|escapejs }}");
+              s.setAttribute("data-category-id", "{{ site.commentSetting.categoryId|escapejs }}");
+              s.setAttribute("data-mapping", "pathname");
+              s.setAttribute("data-theme", document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+              s.crossOrigin = "anonymous";
+              s.async = true;
+              box.appendChild(s);
+            }
+            const obs = new MutationObserver(syncTheme);
+            obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+          })();
+        </script>
+      {% else %}
+        <div class="comment-hint">尚未配置 Giscus 仓库信息，请在后台评论设置中填写后启用。</div>
+      {% endif %}
+    {% else %}
+      <div class="comment-hint">当前评论平台尚未受支持，请在后台切换为 Waline、Twikoo 或 Giscus。</div>
+    {% endif %}
+  {% else %}
+    <div class="comment-hint">评论系统当前处于关闭状态。启用 Waline v3 / Twikoo / Giscus 后将自动以玻片台风格渲染。</div>
+  {% endif %}
+</section>

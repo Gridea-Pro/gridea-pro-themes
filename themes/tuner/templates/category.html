@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ site.customConfig.defaultTheme|default:"light" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ category.name }} · {{ config.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/tuner.css">
+</head>
+<body class="is-inner">
+  <div class="studio-shell">
+    {% include "partials/header.html" %}
+    <div class="dial-banner">
+      <div class="dial-banner-code">CHANNEL</div>
+      <h1>{{ category.name }}</h1>
+      <p>该频道收录 {{ posts|length }} 期节目</p>
+    </div>
+    <main class="studio-main">
+      <div class="cue-list">
+        {% for post in posts %}
+        <a href="{{ post.link }}" class="cue-row">
+          <span class="cue-row-date">{{ post.dateFormat|default:post.date }}</span>
+          <div>
+            <div class="cue-row-title">{{ post.title }}</div>
+            {% if post.abstract %}
+            <div class="cue-row-desc">{{ post.abstract|strip_html|truncatechars:86 }}</div>
+            {% endif %}
+          </div>
+          <span class="cue-row-meta">{{ post.content|reading_time }} 分钟</span>
+        </a>
+        {% empty %}
+        <p class="comment-hint">当前频道暂无节目。</p>
+        {% endfor %}
+      </div>
+    </main>
+    <footer class="studio-footer">
+      <span><a href="/categories/">← 全部频道</a></span>
+      <span><a href="/">返回调谐台</a></span>
+    </footer>
+  </div>
+  {% include "partials/blueprint.html" %}
+  <script src="/js/tuner-ui.js"></script>
+</body>
+</html>

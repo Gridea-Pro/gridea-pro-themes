@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-theme="{{ theme_config.defaultTheme|default:"light" }}">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="ledger-page">
+  {% include "partials/chrome.html" %}
+
+  <div class="binder-tabs" role="tablist" aria-label="分册栏目">
+    <a class="binder-tab" href="/{{ theme_config.postPath|default:"post" }}/">总账</a>
+    <a class="binder-tab" href="/archives/">年卷</a>
+    <a class="binder-tab" href="/categories/">分类</a>
+    <a class="binder-tab" href="/tags/">色签</a>
+    <a class="binder-tab" href="/memos/">回执</a>
+    <a class="binder-tab" href="/links/">往来</a>
+  </div>
+
+  <main class="ledger-shell">
+    <div class="ledger-carbon-under" aria-hidden="true"></div>
+    <div class="brass-clip" aria-hidden="true"></div>
+
+    <article class="ledger-sheet">
+      <div class="brass-plate">
+        <h1 class="brass-plate-title">{{ config.siteName|default:"复写账" }}</h1>
+        <p class="brass-plate-sub">{{ theme_config.sealLine|default:"独立研究 · 复式记录 · 可核可溯" }}</p>
+      </div>
+
+      <div class="post-body">
+        {% if post and post.content %}
+          {{ post.content|safe }}
+        {% else %}
+          <p>{{ config.siteDescription|default:"一本以复式记账方式整理的个人研究账簿。每一条观察、判断与复盘都留有日期、来源与蓝纸复写回执，以便多年后回头核账。" }}</p>
+          <h2>记账原则</h2>
+          <ul>
+            <li>区分事实、假设与个人判断，拒绝事后改写原始底稿。</li>
+            <li>重要论点保留复写对照，标明彼时信息边界与证伪条件。</li>
+            <li>以年度布脊账册归档，克制更新频率，重视长期可溯性。</li>
+          </ul>
+        {% endif %}
+      </div>
+    </article>
+  </main>
+
+  <script src="/js/ledger-ui.js" defer></script>
+</body>
+</html>

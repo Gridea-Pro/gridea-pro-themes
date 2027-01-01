@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  {% include "partials/header.html" %}
+  <title>{{ category.name|default:"分卷" }} · {{ site.siteName|default:"剪辑台" }}</title>
+</head>
+<body class="cr-inner-body">
+  <div class="cr-table-shell">
+    {% include "partials/rail.html" %}
+    <main class="cr-light-surface">
+      <header class="cr-sheet-header">
+        <div class="cr-sheet-kicker">
+          <a href="/categories/" class="cr-kicker-link">← 全部分卷</a>
+          <span class="cr-kicker-sep">/</span>
+          <span>RACK REEL</span>
+        </div>
+        <h1 class="cr-sheet-title">{{ category.name }}</h1>
+        <p class="cr-sheet-sub">本卷共收纳 {{ posts|length|default:0 }} 格剪辑条目。</p>
+      </header>
+
+      <section class="cr-contact-sheet" aria-label="分卷胶片条">
+        {% for p in posts %}
+        <article class="cr-film-strip-item">
+          <div class="cr-sprocket-band cr-sprocket-top" aria-hidden="true">
+            <span class="cr-edge-code">{{ category.name }} · {{ forloop.Counter|stringformat:"%02d" }}A</span>
+          </div>
+          <a class="cr-strip-body" href="{{ p.link|default:"/post/" }}">
+            <div class="cr-strip-gate {% if p.feature %}has-feature{% endif %}" data-frame-seed="{{ forloop.Counter0 }}">
+              {% if p.feature %}
+              <img src="{{ p.feature }}" alt="{{ p.title }}" loading="lazy">
+              {% else %}
+              <span class="cr-gate-fallback">{{ forloop.Counter|stringformat:"%02d" }}</span>
+              {% endif %}
+            </div>
+            <div class="cr-strip-info">
+              <div class="cr-strip-meta">
+                <span class="cr-frame-num">FRAME {{ forloop.Counter|stringformat:"%02d" }}A</span>
+                <time>{{ p.dateFormat|default:p.date|slice:":10" }}</time>
+              </div>
+              <h2 class="cr-strip-title">{{ p.title }}</h2>
+              {% if p.excerpt %}
+              <p class="cr-strip-excerpt">{{ p.excerpt|strip_html|truncatechars:90 }}</p>
+              {% endif %}
+            </div>
+          </a>
+          <div class="cr-sprocket-band cr-sprocket-bottom" aria-hidden="true"></div>
+        </article>
+        {% empty %}
+        <div class="cr-empty-slate">
+          <p class="cr-empty-code">EMPTY REEL</p>
+          <p>该分卷内暂无胶片条目。</p>
+        </div>
+        {% endfor %}
+      </section>
+    </main>
+  </div>
+
+  {% include "partials/blueprint.html" %}
+  <script src="/js/cutroom.js" defer></script>
+</body>
+</html>

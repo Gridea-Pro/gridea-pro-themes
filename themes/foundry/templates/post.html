@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{{ post.title|default:"釉面试片" }} · {{ config.siteName|default:"泥塑台" }}</title>
+  <link rel="stylesheet" href="/css/foundry.css">
+</head>
+<body class="foundry-inner">
+  {% include "partials/header.html" %}
+
+  <aside class="kiln-ruler" aria-hidden="true">
+    <span class="kiln-ruler-cap">{{ theme_config.kilnTempMax|default:"1280" }}°C</span>
+    <div class="kiln-ruler-track">
+      <div id="kiln-ruler-fill" class="kiln-ruler-fill"></div>
+    </div>
+    <span id="kiln-ruler-readout" class="kiln-ruler-readout" data-max-temp="{{ theme_config.kilnTempMax|default:"1280" }}">800°C</span>
+    <span class="kiln-ruler-cap">800°C</span>
+  </aside>
+
+  <main class="bench-shell is-narrow">
+    <article>
+      <header class="specimen-head">
+        <div class="specimen-eyebrow">SPECIMEN SHEET · 窑变记录单</div>
+        <h1 class="specimen-title">{{ post.title }}</h1>
+        <div class="specimen-meta-row">
+          <span>{{ post.dateFormat|default:"" }}</span>
+          <span>{{ post.content|word_count }} 字</span>
+          <span>约 {{ post.content|reading_time }} 分钟</span>
+          {% if post.categories %}
+            <a class="glaze-badge is-celadon" href="{{ post.categories.0.link }}">{{ post.categories.0.name }}</a>
+          {% endif %}
+        </div>
+      </header>
+
+      {% if post.feature %}
+        <figure class="post-feature-wrap">
+          <img class="post-feature-img" src="{{ post.feature }}" alt="{{ post.title }}">
+        </figure>
+      {% endif %}
+
+      <div class="specimen-prose">
+        {{ post.content|safe }}
+      </div>
+
+      {% if post.tags %}
+        <div class="post-tags-bar">
+          {% for tag in post.tags %}
+            <a class="glaze-badge is-terracotta" href="{{ tag.link }}"># {{ tag.name }}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if post.prevPost or post.nextPost %}
+        <nav class="post-nav-strip" aria-label="相邻试片">
+          {% if post.prevPost %}
+            <a class="post-nav-card" href="{{ post.prevPost.link }}">
+              <div class="post-nav-label">← 上一件试片</div>
+              <div class="post-nav-title">{{ post.prevPost.title }}</div>
+            </a>
+          {% else %}
+            <div></div>
+          {% endif %}
+          {% if post.nextPost %}
+            <a class="post-nav-card is-next" href="{{ post.nextPost.link }}">
+              <div class="post-nav-label">下一件试片 →</div>
+              <div class="post-nav-title">{{ post.nextPost.title }}</div>
+            </a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    </article>
+
+    {% include "partials/comment.html" %}
+
+    <div class="bench-colophon">
+      <span>{{ config.siteName|default:"泥塑台" }} · 烧成温度上限 {{ theme_config.kilnTempMax|default:"1280" }}°C</span>
+      <a href="/{{ theme_config.postPath|default:"post" }}/">返回试片架</a>
+    </div>
+  </main>
+
+  <button type="button" class="foundry-dot-trigger" data-blueprint-open="1" aria-label="打开泥塑台目录"></button>
+  {% include "partials/data-bridge.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/foundry-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{{ post.title|default:"食谱详情" }} · {{ site.siteName|default:"备菜台" }}</title>
+  <link rel="stylesheet" href="/css/kitchen.css">
+</head>
+<body class="page-inner post-layout">
+  {% include "partials/header.html" %}
+
+  <aside class="cooking-timer-ruler" id="cooking-timer-ruler" data-prep-minutes="{{ theme_config.defaultPrepMinutes|default:"25" }}" aria-hidden="true">
+    <span class="timer-ruler-readout" id="timer-ruler-readout">00m</span>
+    <div class="timer-ruler-track">
+      <div class="timer-ruler-fill" id="timer-ruler-fill"></div>
+      <div class="timer-ruler-knob" id="timer-ruler-knob"></div>
+    </div>
+  </aside>
+
+  <main class="bench-shell">
+    <article class="recipe-slab" id="recipe-article-body">
+      <p class="recipe-slab-kicker">RECIPE CARD · 手写食谱卡</p>
+      <h1 class="recipe-slab-title">{{ post.title|default:"未命名食谱" }}</h1>
+
+      <div class="post-meta-bar">
+        <span>{{ post.dateFormat }}</span>
+        {% if post.stats.text %}
+        <span>· {{ post.stats.text }}</span>
+        {% endif %}
+        {% if post.categories %}
+        <span>· {% for c in post.categories %}<a href="{{ c.link }}">{{ c.name }}</a>{% if not forloop.Last %} / {% endif %}{% endfor %}</span>
+        {% endif %}
+      </div>
+
+      {% if post.feature %}
+      <figure class="post-cover">
+        <img src="{{ post.feature }}" alt="{{ post.title }}">
+      </figure>
+      {% endif %}
+
+      <div class="recipe-prose">
+        {{ post.content|safe }}
+      </div>
+
+      {% if post.tags %}
+      <div class="spice-rack" aria-label="风味标签">
+        {% for t in post.tags %}
+        <a class="spice-jar-pill" href="{{ t.link }}">
+          <span class="dot" aria-hidden="true"></span>
+          <span>{{ t.name }}</span>
+        </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if post.prevPost or post.nextPost %}
+      <nav class="post-nav-strip" aria-label="上下篇食谱">
+        <div>
+          {% if post.prevPost %}
+          <a class="post-nav-card" href="{{ post.prevPost.link }}">
+            <small>上一张食谱卡</small>
+            <strong>{{ post.prevPost.title }}</strong>
+          </a>
+          {% endif %}
+        </div>
+        <div>
+          {% if post.nextPost %}
+          <a class="post-nav-card" href="{{ post.nextPost.link }}">
+            <small>下一张食谱卡</small>
+            <strong>{{ post.nextPost.title }}</strong>
+          </a>
+          {% endif %}
+        </div>
+      </nav>
+      {% endif %}
+
+      {% include "partials/comment.html" %}
+    </article>
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>友邻剧团 · {{ site.siteName|default:"舞台" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="page-inner">
+  {% include "partials/header.html" %}
+
+  <main class="stage-shell">
+    <header class="act-header">
+      <p class="act-kicker">PLAYBILL STUBS · 友邻票根</p>
+      <h1 class="act-title">友邻剧团与同行</h1>
+      <p class="act-desc">别在左侧台口票夹里的演出票根，指向那些值得专程赴约的剧场与创作者。</p>
+    </header>
+
+    <section class="stub-grid" aria-label="友链列表">
+      {% for link in site.links %}
+      <a class="ticket-stub" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
+        {% if link.avatar %}
+        <img class="stub-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}">
+        {% else %}
+        <span class="stub-monogram" aria-hidden="true">{{ link.siteName|slice:":1" }}</span>
+        {% endif %}
+        <div class="stub-info">
+          <h2 class="stub-name">{{ link.siteName }}</h2>
+          <p class="stub-desc">{{ link.description|default:"同行剧场与独立创作空间" }}</p>
+        </div>
+      </a>
+      {% empty %}
+      <div class="empty-state">票夹此刻尚空，欢迎在后台友链设置中别入同行票根。</div>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/footer.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/app.js"></script>
+</body>
+</html>

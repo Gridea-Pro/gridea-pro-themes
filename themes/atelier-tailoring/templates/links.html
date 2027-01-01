@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultScheme|default:"light" }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>织唛友链 · {{ config.siteName|default:"裁剪台" }}</title>
+  <link rel="stylesheet" href="/css/atelier.css" />
+</head>
+<body class="atelier-page">
+  {% include "partials/header.html" %}
+  <main class="atelier-stage">
+    <section class="vellum-sheet">
+      <span class="pin-corner pin-tl" aria-hidden="true"></span>
+      <span class="pin-corner pin-tr" aria-hidden="true"></span>
+      <span class="pin-corner pin-bl" aria-hidden="true"></span>
+      <span class="pin-corner pin-br" aria-hidden="true"></span>
+
+      <div class="sheet-kicker">WOVEN CARE LABELS · 织唛集</div>
+      <h1 class="sheet-title">同行工坊与织唛友链</h1>
+      <p class="sheet-sub">缝在衣领内侧与水洗标旁的棉质人字纹织唛，记录常来往的独立创作者与朋友。</p>
+      <hr class="stitch-rule" />
+
+      <div class="label-grid">
+        {% for link in site.links %}
+        <a class="care-label" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
+          {% if link.avatar %}
+            <img src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy" />
+          {% else %}
+            <div class="care-label-avatar" aria-hidden="true">{{ link.siteName|slice:":1" }}</div>
+          {% endif %}
+          <div>
+            <strong>{{ link.siteName }}</strong>
+            {% if link.description %}<p>{{ link.description|truncatechars:64 }}</p>{% endif %}
+          </div>
+        </a>
+        {% empty %}
+        <p class="sheet-sub">暂无织唛友链记录。</p>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+  <script src="/js/atelier.js" defer></script>
+</body>
+</html>

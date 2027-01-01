@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-accent="{{ theme_config.accentChalk|default:"yellow" }}">
+<head>
+  {% with page_title="页边随记" %}
+    {% include "partials/head.html" %}
+  {% endwith %}
+</head>
+<body class="cb-inner">
+  <canvas id="chalkboard-canvas" data-slate-mode="ambient" data-formulas="false" data-dust="false" aria-hidden="true"></canvas>
+  {% include "partials/header.html" %}
+
+  <main class="cb-main">
+    <header class="cb-page-header">
+      <div class="cb-page-kicker">MARGIN NOTES · 页边粉笔便签</div>
+      <h1 class="cb-page-title">页边随记</h1>
+      <p class="cb-page-desc">课间擦黑板前留下的简短灵感、引理提醒与读后一得。</p>
+    </header>
+
+    {% if memos %}
+      <div class="cb-memos-stream">
+        {% for memo in memos %}
+          <article class="cb-memo-note">
+            <div class="cb-memo-time">{{ memo.dateFormat|default:memo.date }}</div>
+            <div class="cb-memo-body">{{ memo.content|safe }}</div>
+          </article>
+        {% endfor %}
+      </div>
+    {% elif site.memos %}
+      <div class="cb-memos-stream">
+        {% for memo in site.memos %}
+          <article class="cb-memo-note">
+            <div class="cb-memo-time">{{ memo.dateFormat|default:memo.date }}</div>
+            <div class="cb-memo-body">{{ memo.content|safe }}</div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="cb-empty">黑板页边暂未贴上随记便签。</div>
+    {% endif %}
+  </main>
+
+  <div class="cb-oak-rail" aria-hidden="true"></div>
+  {% include "partials/blueprint.html" %}
+  <script src="/js/chalkboard-slate.js"></script>
+  <script src="/js/chalkboard-ui.js"></script>
+</body>
+</html>

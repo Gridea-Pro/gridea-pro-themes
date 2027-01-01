@@ -1,0 +1,1689 @@
+/* caliber · 《机芯》 — Watchmaker's Bench Design System (Zero External CDN) */
+:root {
+  --font-serif: "Noto Serif CJK SC", "Songti SC", "STSong", "Georgia", "Times New Roman", serif;
+  --font-sans: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "Noto Sans Mono CJK SC", "SFMono-Regular", "JetBrains Mono", "Consolas", ui-monospace, monospace;
+
+  /* Dark Watchmaker Bench Mat (Default) */
+  --mat-bg: #1e2d29;
+  --mat-bg-deep: #15211e;
+  --mat-surface: #253632;
+  --mat-surface-2: #2c403b;
+  --mat-ring: rgba(212, 175, 99, 0.22);
+  --mat-grid: rgba(182, 204, 196, 0.08);
+  --mat-border: rgba(212, 175, 99, 0.28);
+
+  --brass: #d4af63;
+  --brass-bright: #ebd08c;
+  --brass-dark: #8e6c2b;
+  --brass-ink: #1b1710;
+  --steel: #cfd5d8;
+  --steel-muted: #93a1a3;
+  --blued: #4d90c8;
+  --blued-bright: #7cb6e6;
+  --blued-deep: #1f4c73;
+  --ruby: #c93255;
+  --ruby-bright: #ee5c7e;
+  --ruby-deep: #7a142d;
+  --paper: #efe8d8;
+  --paper-edge: #cfc3a7;
+  --paper-ink: #24221d;
+
+  --text-main: #efe9dc;
+  --text-body: #ddd6c6;
+  --text-muted: #9fb0a9;
+  --text-dim: #738880;
+  --surface-plate: linear-gradient(155deg, rgba(44, 62, 57, 0.94), rgba(26, 39, 36, 0.96));
+  --surface-brass-band: linear-gradient(90deg, rgba(212, 175, 99, 0.14), rgba(212, 175, 99, 0.04));
+  --shadow-bench: 0 18px 46px rgba(6, 12, 10, 0.55);
+  --shadow-tight: 0 4px 16px rgba(6, 12, 10, 0.35);
+
+  /* Blueprint overlay */
+  --bp-bg: rgba(18, 34, 46, 0.94);
+  --bp-grid: rgba(124, 182, 230, 0.13);
+  --bp-line: rgba(124, 182, 230, 0.45);
+  --bp-text: #e8f1f8;
+  --bp-muted: #98bddb;
+
+  /* Waline overrides */
+  --waline-theme-color: #d4af63;
+  --waline-active-color: #ebd08c;
+  --waline-bg-color: #1f2f2b;
+  --waline-bg-color-light: #263934;
+  --waline-bg-color-hover: #2d433d;
+  --waline-border-color: rgba(212, 175, 99, 0.32);
+  --waline-color: #efe9dc;
+  --waline-info-color: #9fb0a9;
+  --waline-info-bg-color: #1a2724;
+  --waline-disable-bg-color: #202e2a;
+}
+
+html[data-theme="light"] {
+  --mat-bg: #ebe7dc;
+  --mat-bg-deep: #ded8c8;
+  --mat-surface: #f5f2e8;
+  --mat-surface-2: #e6e0d0;
+  --mat-ring: rgba(142, 108, 43, 0.24);
+  --mat-grid: rgba(42, 58, 52, 0.08);
+  --mat-border: rgba(142, 108, 43, 0.34);
+
+  --brass: #9e762a;
+  --brass-bright: #7d5b1c;
+  --brass-dark: #c9a659;
+  --brass-ink: #faf6ec;
+  --steel: #4f5c60;
+  --steel-muted: #687570;
+  --blued: #1f5f94;
+  --blued-bright: #164873;
+  --blued-deep: #d5e5f2;
+  --ruby: #b02243;
+  --ruby-bright: #901734;
+  --ruby-deep: #f5dce2;
+  --paper: #fcfaf3;
+  --paper-edge: #d8ccb1;
+  --paper-ink: #22201b;
+
+  --text-main: #1d2623;
+  --text-body: #2d3834;
+  --text-muted: #52615b;
+  --text-dim: #73827c;
+  --surface-plate: linear-gradient(155deg, rgba(252, 249, 241, 0.96), rgba(235, 229, 214, 0.97));
+  --surface-brass-band: linear-gradient(90deg, rgba(158, 118, 42, 0.14), rgba(158, 118, 42, 0.03));
+  --shadow-bench: 0 14px 36px rgba(42, 36, 24, 0.14);
+  --shadow-tight: 0 4px 12px rgba(42, 36, 24, 0.10);
+
+  --bp-bg: rgba(24, 48, 66, 0.94);
+  --bp-grid: rgba(152, 198, 236, 0.16);
+  --bp-line: rgba(152, 198, 236, 0.5);
+  --bp-text: #eef5fb;
+  --bp-muted: #a6cbe8;
+
+  --waline-theme-color: #9e762a;
+  --waline-active-color: #7d5b1c;
+  --waline-bg-color: #fcfaf3;
+  --waline-bg-color-light: #f0ece0;
+  --waline-bg-color-hover: #e6e0d0;
+  --waline-border-color: rgba(142, 108, 43, 0.36);
+  --waline-color: #1d2623;
+  --waline-info-color: #52615b;
+  --waline-info-bg-color: #ece6d8;
+  --waline-disable-bg-color: #e4ded0;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--mat-bg);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =========================================================
+   INDEX.HTML — ZERO-SKELETON 100vw × 100vh WATCHMAKER BENCH
+   ========================================================= */
+body.caliber-bench-body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  user-select: none;
+  background: radial-gradient(circle at 50% 48%, var(--mat-bg) 0%, var(--mat-bg-deep) 100%);
+}
+
+#caliber-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  cursor: default;
+  touch-action: manipulation;
+}
+
+#caliber-canvas.is-hovering {
+  cursor: pointer;
+}
+
+/* Minimal floating caliber hover pill (ONLY appears on hover/tap-focus) */
+.caliber-hover-pill {
+  position: fixed;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -125%) scale(0.96);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  padding: 7px 14px 7px 12px;
+  background: rgba(20, 31, 28, 0.94);
+  border: 1px solid rgba(212, 175, 99, 0.55);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(320px, 84vw);
+  white-space: nowrap;
+}
+
+html[data-theme="light"] .caliber-hover-pill {
+  background: rgba(250, 247, 238, 0.96);
+  border-color: rgba(142, 108, 43, 0.55);
+  box-shadow: 0 10px 26px rgba(40, 34, 22, 0.18);
+}
+
+.caliber-hover-pill.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -132%) scale(1);
+}
+
+.caliber-hover-pill .pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ruby-bright);
+  flex: 0 0 7px;
+  box-shadow: 0 0 8px rgba(238, 92, 126, 0.65);
+}
+
+.caliber-hover-pill .pill-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--brass);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.caliber-hover-pill .pill-title {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  color: var(--text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tiny matte ruby jewel blueprint trigger at bottom corner */
+.caliber-ruby-dot {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 60;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(212, 175, 99, 0.72);
+  background: radial-gradient(circle at 36% 32%, #f17594 0%, #c1284d 45%, #6d1128 100%);
+  box-shadow: 0 0 0 3px rgba(24, 34, 31, 0.55), 0 4px 16px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.caliber-ruby-dot::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+}
+
+.caliber-ruby-dot:hover,
+.caliber-ruby-dot:focus-visible {
+  transform: scale(1.16);
+  box-shadow: 0 0 0 4px rgba(212, 175, 99, 0.3), 0 0 18px rgba(226, 74, 111, 0.6);
+  outline: none;
+}
+
+/* Inner-page discreet corner chrome ONLY (zero navbar / zero footer) */
+.caliber-corner-home {
+  position: fixed;
+  top: 20px;
+  left: 22px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 11px;
+  border: 1px solid var(--mat-border);
+  background: var(--mat-surface);
+  color: var(--brass);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  border-radius: 2px;
+  box-shadow: var(--shadow-tight);
+  opacity: 0.88;
+  transition: opacity 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.caliber-corner-home:hover {
+  opacity: 1;
+  border-color: var(--brass);
+  transform: translateY(-1px);
+}
+
+.caliber-corner-home svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.caliber-corner-tools {
+  position: fixed;
+  top: 20px;
+  right: 22px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.caliber-icon-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mat-surface);
+  border: 1px solid var(--mat-border);
+  color: var(--brass);
+  border-radius: 2px;
+  cursor: pointer;
+  box-shadow: var(--shadow-tight);
+  opacity: 0.88;
+  transition: opacity 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.caliber-icon-btn:hover,
+.caliber-icon-btn:focus-visible {
+  opacity: 1;
+  border-color: var(--brass);
+  color: var(--brass-bright);
+  outline: none;
+}
+
+.caliber-icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+html[data-theme="dark"] .caliber-icon-btn .icon-moon { display: none; }
+html[data-theme="dark"] .caliber-icon-btn .icon-sun { display: block; }
+html[data-theme="light"] .caliber-icon-btn .icon-sun { display: none; }
+html[data-theme="light"] .caliber-icon-btn .icon-moon { display: block; }
+
+/* =========================================================
+   CHINESE CALIBER-SCHEMATIC BLUEPRINT OVERLAY (M / Space / Ruby Dot)
+   ========================================================= */
+.caliber-blueprint-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background-color: var(--bp-bg);
+  background-image:
+    linear-gradient(to right, var(--bp-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bp-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+  backdrop-filter: blur(8px);
+}
+
+.caliber-blueprint-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.caliber-bp-frame {
+  width: 100%;
+  max-width: 920px;
+  max-height: calc(100vh - 56px);
+  overflow-y: auto;
+  border: 1.5px solid var(--bp-line);
+  background: rgba(12, 24, 34, 0.72);
+  padding: 32px 36px;
+  position: relative;
+  color: var(--bp-text);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+}
+
+.caliber-bp-frame::before,
+.caliber-bp-frame::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--brass-bright);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.caliber-bp-frame::before {
+  top: 8px;
+  left: 8px;
+  border-width: 2px 0 0 2px;
+}
+
+.caliber-bp-frame::after {
+  bottom: 8px;
+  right: 8px;
+  border-width: 0 2px 2px 0;
+}
+
+.caliber-bp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed var(--bp-line);
+  margin-bottom: 24px;
+}
+
+.caliber-bp-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #f3f7fb;
+}
+
+.caliber-bp-sub {
+  margin: 6px 0 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  color: var(--brass-bright);
+  text-transform: uppercase;
+}
+
+.caliber-bp-close {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--bp-line);
+  background: transparent;
+  color: var(--bp-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.caliber-bp-close:hover {
+  border-color: var(--brass-bright);
+  color: var(--brass-bright);
+}
+
+.caliber-bp-search-wrap {
+  margin-bottom: 22px;
+  position: relative;
+}
+
+.caliber-bp-search {
+  width: 100%;
+  padding: 11px 14px 11px 40px;
+  background: rgba(9, 19, 28, 0.72);
+  border: 1px solid var(--bp-line);
+  color: #f0f6fc;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  outline: none;
+  border-radius: 1px;
+}
+
+.caliber-bp-search::placeholder {
+  color: var(--bp-muted);
+}
+
+.caliber-bp-search:focus {
+  border-color: var(--brass-bright);
+}
+
+.caliber-bp-search-icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--bp-muted);
+  pointer-events: none;
+}
+
+.caliber-bp-search-results {
+  margin-top: 8px;
+  border: 1px solid var(--bp-line);
+  background: rgba(10, 20, 30, 0.96);
+  max-height: 220px;
+  overflow-y: auto;
+  display: none;
+}
+
+.caliber-bp-search-results.has-results {
+  display: block;
+}
+
+.caliber-bp-search-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(124, 182, 230, 0.14);
+  font-size: 14px;
+  color: #eef5fb;
+}
+
+.caliber-bp-search-item:hover {
+  background: rgba(124, 182, 230, 0.14);
+}
+
+.caliber-bp-search-item span.date {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--bp-muted);
+  flex-shrink: 0;
+}
+
+.caliber-bp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.caliber-bp-node {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid rgba(124, 182, 230, 0.34);
+  background: rgba(18, 36, 50, 0.52);
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+  min-height: 68px;
+  position: relative;
+}
+
+.caliber-bp-node:hover {
+  border-color: var(--brass-bright);
+  background: rgba(212, 175, 99, 0.14);
+  transform: translateY(-1px);
+}
+
+.caliber-bp-node .node-code {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--brass-bright);
+}
+
+.caliber-bp-node .node-name {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: #f4f8fc;
+}
+
+.caliber-bp-node .node-meta {
+  font-size: 12px;
+  color: var(--bp-muted);
+}
+
+.caliber-bp-foot {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--bp-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--bp-muted);
+  letter-spacing: 0.08em;
+}
+
+.caliber-bp-tone-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--bp-line);
+  background: transparent;
+  color: var(--bp-text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.caliber-bp-tone-btn:hover {
+  border-color: var(--brass-bright);
+  color: var(--brass-bright);
+}
+
+/* =========================================================
+   INNER PAGES — UNIFIED HOROLOGIST BENCH MAT WORLD
+   ========================================================= */
+body.caliber-inner-body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--mat-bg);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(212, 175, 99, 0.08) 0%, transparent 48%),
+    radial-gradient(circle at 50% 100%, var(--mat-bg-deep) 0%, transparent 55%),
+    linear-gradient(to right, var(--mat-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--mat-grid) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+.caliber-shell {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 88px 28px 92px;
+}
+
+.caliber-shell--narrow {
+  max-width: 780px;
+}
+
+.caliber-plate-header {
+  margin-bottom: 36px;
+  padding: 24px 28px 22px;
+  border: 1px solid var(--mat-border);
+  border-left: 4px solid var(--brass);
+  background: var(--surface-plate);
+  box-shadow: var(--shadow-bench);
+  position: relative;
+}
+
+.caliber-plate-header::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #f17594 0%, var(--ruby) 55%, var(--ruby-deep) 100%);
+  box-shadow: 0 0 0 2px rgba(212, 175, 99, 0.5);
+}
+
+.caliber-spec-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.caliber-plate-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3.6vw, 38px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  color: var(--text-main);
+}
+
+.caliber-plate-desc {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+.caliber-screw-meta {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--mat-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.caliber-screw-meta strong {
+  color: var(--brass);
+  font-weight: 500;
+}
+
+/* Engraved Brass Movement Bridge Strip (blog.html / tag.html / category.html) */
+.caliber-bridge-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.caliber-bridge-row {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  padding: 20px 22px;
+  border: 1px solid var(--mat-border);
+  background: var(--surface-plate);
+  box-shadow: var(--shadow-tight);
+  position: relative;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.caliber-bridge-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--brass-bright), var(--brass-dark));
+  opacity: 0.6;
+  transition: opacity 0.18s ease;
+}
+
+.caliber-bridge-row:hover {
+  border-color: var(--brass);
+  transform: translateX(3px);
+}
+
+.caliber-bridge-row:hover::before {
+  opacity: 1;
+}
+
+.caliber-bridge-serial {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--brass);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.caliber-bridge-serial .jewel-pip {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--ruby-bright), var(--ruby));
+  box-shadow: 0 0 0 1.5px rgba(212, 175, 99, 0.55);
+}
+
+.caliber-bridge-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-main);
+}
+
+.caliber-bridge-excerpt {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.caliber-bridge-tags {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.caliber-gem-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border: 1px solid var(--mat-border);
+  background: var(--surface-brass-band);
+  font-size: 11.5px;
+  font-family: var(--font-mono);
+  color: var(--text-body);
+  border-radius: 2px;
+}
+
+.caliber-gem-pill::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ruby);
+}
+
+.caliber-gem-pill--blue::before { background: var(--blued); }
+.caliber-gem-pill--brass::before { background: var(--brass); }
+.caliber-gem-pill--steel::before { background: var(--steel); }
+
+.caliber-bridge-date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Pagination */
+.caliber-pagination {
+  margin-top: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--mat-border);
+}
+
+.caliber-btn-brass {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border: 1px solid var(--mat-border);
+  background: var(--surface-plate);
+  color: var(--brass);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+
+.caliber-btn-brass:hover {
+  border-color: var(--brass);
+  color: var(--text-main);
+}
+
+/* =========================================================
+   POST.HTML — ARTICLE & VERTICAL TICK / BEAT-RATE RULER
+   ========================================================= */
+.caliber-beat-ruler {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 52vh;
+  z-index: 42;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.caliber-beat-ruler .ruler-track {
+  position: absolute;
+  right: 4px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--mat-border);
+}
+
+.caliber-beat-ruler .ruler-ticks {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      var(--brass) 0px,
+      var(--brass) 1px,
+      transparent 1px,
+      transparent 20%
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      var(--steel-muted) 0px,
+      var(--steel-muted) 1px,
+      transparent 1px,
+      transparent 4%
+    );
+  background-size: 14px 100%, 7px 100%;
+  background-position: right top, right top;
+  background-repeat: no-repeat;
+  opacity: 0.65;
+}
+
+.caliber-beat-ruler .ruler-needle {
+  position: absolute;
+  right: -1px;
+  top: 0%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle at 35% 35%, var(--ruby-bright), var(--ruby));
+  box-shadow: 0 0 0 2px rgba(212, 175, 99, 0.7), 0 0 10px rgba(201, 50, 85, 0.6);
+  transition: top 0.08s linear;
+}
+
+.caliber-beat-ruler .ruler-readout {
+  position: absolute;
+  right: 22px;
+  top: 0%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--brass);
+  white-space: nowrap;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+
+.caliber-prose-sheet {
+  padding: 36px 40px;
+  border: 1px solid var(--mat-border);
+  background: var(--surface-plate);
+  box-shadow: var(--shadow-bench);
+  font-family: var(--font-serif);
+  font-size: 16.5px;
+  line-height: 1.9;
+  color: var(--text-body);
+}
+
+.caliber-prose-sheet h2 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: var(--text-main);
+  margin: 2em 0 0.7em;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--mat-border);
+}
+
+.caliber-prose-sheet h3 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--brass-bright);
+  margin: 1.6em 0 0.6em;
+}
+
+.caliber-prose-sheet p {
+  margin: 0 0 1.25em;
+}
+
+.caliber-prose-sheet blockquote {
+  margin: 1.4em 0;
+  padding: 12px 18px;
+  border-left: 3px solid var(--blued);
+  background: rgba(77, 144, 200, 0.09);
+  color: var(--text-body);
+}
+
+.caliber-prose-sheet code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 2px 6px;
+  background: rgba(212, 175, 99, 0.12);
+  border: 1px solid rgba(212, 175, 99, 0.22);
+  border-radius: 2px;
+  color: var(--brass-bright);
+}
+
+.caliber-prose-sheet pre {
+  padding: 16px 18px;
+  overflow-x: auto;
+  background: rgba(14, 22, 20, 0.88);
+  border: 1px solid var(--mat-border);
+  border-radius: 2px;
+  color: #e4ebe8;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.caliber-prose-sheet pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+
+.caliber-prose-sheet img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.6em auto;
+  border: 1px solid var(--mat-border);
+}
+
+.caliber-prose-sheet ul, .caliber-prose-sheet ol {
+  padding-left: 1.4em;
+  margin: 0 0 1.2em;
+}
+
+.caliber-prose-sheet table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.4em 0;
+  font-size: 14.5px;
+}
+
+.caliber-prose-sheet th, .caliber-prose-sheet td {
+  padding: 9px 12px;
+  border: 1px solid var(--mat-border);
+  text-align: left;
+}
+
+.caliber-prose-sheet th {
+  background: var(--surface-brass-band);
+  color: var(--brass);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.caliber-post-feature {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border: 1px solid var(--mat-border);
+  margin-bottom: 24px;
+  display: block;
+}
+
+.caliber-post-nav {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.caliber-post-nav-card {
+  padding: 16px 18px;
+  border: 1px solid var(--mat-border);
+  background: var(--surface-plate);
+  transition: border-color 0.16s ease;
+}
+
+.caliber-post-nav-card:hover {
+  border-color: var(--brass);
+}
+
+.caliber-post-nav-card .label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--brass);
+  text-transform: uppercase;
+}
+
+.caliber-post-nav-card .title {
+  margin-top: 6px;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  color: var(--text-main);
+}
+
+/* =========================================================
+   ARCHIVES.HTML — NUMBERED COMPARTMENTALIZED PART TRAYS
+   ========================================================= */
+.caliber-tray-year {
+  margin-bottom: 28px;
+  border: 1.5px solid var(--mat-border);
+  background: var(--surface-plate);
+  box-shadow: var(--shadow-bench);
+}
+
+.caliber-tray-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  border-bottom: 1.5px solid var(--mat-border);
+  background: var(--surface-brass-band);
+}
+
+.caliber-tray-head h2 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  color: var(--brass-bright);
+}
+
+.caliber-tray-head span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.caliber-tray-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+
+.caliber-tray-cell {
+  padding: 16px 18px;
+  border-right: 1px solid var(--mat-border);
+  border-bottom: 1px solid var(--mat-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 108px;
+  transition: background 0.16s ease;
+}
+
+.caliber-tray-cell:hover {
+  background: var(--surface-brass-band);
+}
+
+.caliber-tray-cell .cell-num {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--brass);
+  display: flex;
+  justify-content: space-between;
+}
+
+.caliber-tray-cell .cell-title {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--text-main);
+}
+
+/* =========================================================
+   MEMOS.HTML — WAXED PAPER MOVEMENT SERVICE SLIPS
+   ========================================================= */
+.caliber-slips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.caliber-slip {
+  padding: 20px 20px 18px;
+  background: var(--paper);
+  color: var(--paper-ink);
+  border: 1px solid var(--paper-edge);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(92, 82, 62, 0.12) 27px,
+    rgba(92, 82, 62, 0.12) 28px
+  );
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+  position: relative;
+}
+
+.caliber-slip::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #f4dc9b, #9c742b);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.caliber-slip-date {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #6b6049;
+  letter-spacing: 0.08em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.caliber-slip-body {
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--paper-ink);
+}
+
+/* =========================================================
+   TAGS.HTML / CATEGORIES.HTML — GEMSTONE SORTING DISH
+   ========================================================= */
+.caliber-gem-dish {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 14px;
+}
+
+.caliber-gem-card {
+  padding: 20px 16px;
+  border: 1px solid var(--mat-border);
+  background: var(--surface-plate);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow-tight);
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.caliber-gem-card:hover {
+  border-color: var(--brass);
+  transform: translateY(-2px);
+}
+
+.caliber-gem-stone {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex: 0 0 28px;
+  border: 2px solid rgba(212, 175, 99, 0.72);
+  background: radial-gradient(circle at 35% 32%, #f17594 0%, #c1284d 45%, #6d1128 100%);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35), 0 4px 10px rgba(0, 0, 0, 0.32);
+}
+
+.caliber-gem-stone--1 {
+  background: radial-gradient(circle at 35% 32%, #8cc4f0 0%, #2f6fa3 48%, #163757 100%);
+}
+.caliber-gem-stone--2 {
+  background: radial-gradient(circle at 35% 32%, #f6df9d 0%, #c99d42 48%, #6d4f14 100%);
+}
+.caliber-gem-stone--3 {
+  background: radial-gradient(circle at 35% 32%, #f4f7f8 0%, #adb7bc 48%, #596369 100%);
+}
+
+.caliber-gem-info .name {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--text-main);
+}
+
+.caliber-gem-info .count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--brass);
+  margin-top: 2px;
+}
+
+/* =========================================================
+   LINKS.HTML — GUILD & MAKER HALLMARK SEALS
+   ========================================================= */
+.caliber-hallmark-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 18px;
+}
+
+.caliber-hallmark-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 18px;
+  border: 1px solid var(--mat-border);
+  background: var(--surface-plate);
+  box-shadow: var(--shadow-tight);
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.caliber-hallmark-card:hover {
+  border-color: var(--brass);
+  transform: translateY(-2px);
+}
+
+.caliber-hallmark-seal {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  flex: 0 0 48px;
+  border: 1.5px solid var(--brass);
+  background: var(--surface-brass-band);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  color: var(--brass);
+}
+
+.caliber-hallmark-seal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.caliber-hallmark-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--text-main);
+}
+
+.caliber-hallmark-desc {
+  margin: 5px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.caliber-hallmark-url {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--brass);
+  word-break: break-all;
+}
+
+/* =========================================================
+   PAGES/ABOUT.HTML — ENGRAVED BRASS SERIAL PLATE
+   ========================================================= */
+.caliber-serial-plate {
+  padding: 36px 38px;
+  border: 2px solid var(--brass);
+  background: var(--surface-plate);
+  box-shadow: var(--shadow-bench), inset 0 0 0 6px rgba(212, 175, 99, 0.1);
+  position: relative;
+}
+
+.caliber-specs-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+}
+
+.caliber-spec-box {
+  padding: 14px 16px;
+  border: 1px solid var(--mat-border);
+  background: var(--surface-brass-band);
+}
+
+.caliber-spec-box .k {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.caliber-spec-box .v {
+  margin-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--brass-bright);
+  font-weight: 600;
+}
+
+/* =========================================================
+   PAGES/GUESTBOOK.HTML — TIMING / REGULATION LOGSHEET
+   ========================================================= */
+.caliber-log-banner {
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  border: 1px solid var(--mat-border);
+  background: var(--surface-plate);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.caliber-log-trace {
+  flex: 1 1 200px;
+  height: 36px;
+  min-width: 160px;
+}
+
+.caliber-log-metrics {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.caliber-log-metrics strong {
+  color: var(--brass-bright);
+}
+
+/* =========================================================
+   404.HTML — MISSING JEWEL
+   ========================================================= */
+.caliber-404-wrap {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.caliber-empty-chaton {
+  width: 144px;
+  height: 144px;
+  border-radius: 50%;
+  border: 2px dashed var(--brass);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(201, 50, 85, 0.14) 0%, transparent 62%);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.35);
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.caliber-empty-chaton::before {
+  content: "";
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1.5px solid var(--brass-dark);
+}
+
+.caliber-empty-chaton span {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 32px;
+  letter-spacing: 0.12em;
+  color: var(--brass-bright);
+  font-weight: 600;
+}
+
+/* =========================================================
+   THEMED COMMENT WIDGETS (WALINE V3 / TWIKOO / GISCUS)
+   ========================================================= */
+.caliber-comments {
+  margin-top: 36px;
+  padding: 28px 30px;
+  border: 1px solid var(--mat-border);
+  background: var(--surface-plate);
+  box-shadow: var(--shadow-bench);
+}
+
+.caliber-comments-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px dashed var(--mat-border);
+}
+
+.caliber-comments-head h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--text-main);
+}
+
+.caliber-comments-head span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--brass);
+}
+
+.caliber-comment-empty {
+  padding: 18px 20px;
+  border: 1px dashed var(--mat-border);
+  background: var(--surface-brass-band);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* Waline v3 Deep Theme Overrides */
+.wl-panel {
+  background: var(--waline-bg-color) !important;
+  border: 1px solid var(--waline-border-color) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+.wl-header {
+  border-bottom: 1px dashed var(--waline-border-color) !important;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.wl-header-item {
+  border-bottom: none !important;
+}
+
+.wl-header label {
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  color: var(--brass) !important;
+}
+
+.wl-input,
+.wl-editor {
+  background: transparent !important;
+  color: var(--waline-color) !important;
+  font-family: var(--font-sans) !important;
+}
+
+.wl-btn {
+  border: 1px solid var(--waline-border-color) !important;
+  background: var(--waline-bg-color-light) !important;
+  color: var(--waline-color) !important;
+  border-radius: 2px !important;
+}
+
+.wl-btn.primary {
+  background: var(--brass) !important;
+  border-color: var(--brass) !important;
+  color: var(--brass-ink) !important;
+  font-weight: 600 !important;
+}
+
+.wl-btn.primary:hover {
+  background: var(--brass-bright) !important;
+}
+
+.wl-card-item {
+  border-top: 1px dashed var(--waline-border-color) !important;
+  padding-top: 16px !important;
+}
+
+.wl-card .wl-nick {
+  font-family: var(--font-serif) !important;
+  color: var(--brass-bright) !important;
+  font-weight: 600 !important;
+}
+
+.wl-card .wl-time {
+  font-family: var(--font-mono) !important;
+  color: var(--waline-info-color) !important;
+}
+
+.wl-card .wl-content {
+  color: var(--waline-color) !important;
+  font-family: var(--font-serif) !important;
+  font-size: 15px !important;
+  line-height: 1.75 !important;
+}
+
+.wl-quote {
+  border-left: 2px solid var(--brass) !important;
+  padding-left: 14px !important;
+  margin-top: 12px !important;
+}
+
+.wl-badge {
+  background: rgba(201, 50, 85, 0.18) !important;
+  border: 1px solid var(--ruby) !important;
+  color: var(--ruby-bright) !important;
+}
+
+/* Twikoo overrides */
+#twikoo .el-input__inner,
+#twikoo .el-textarea__inner {
+  background: var(--waline-bg-color) !important;
+  border: 1px solid var(--waline-border-color) !important;
+  color: var(--waline-color) !important;
+  border-radius: 2px !important;
+}
+
+#twikoo .tk-submit {
+  background: var(--brass) !important;
+  border-color: var(--brass) !important;
+  color: var(--brass-ink) !important;
+}
+
+#twikoo .tk-comment {
+  border-top: 1px dashed var(--waline-border-color) !important;
+}
+
+/* =========================================================
+   MOBILE RESPONSIVENESS (@media max-width: 768px)
+   ========================================================= */
+@media (max-width: 768px) {
+  .caliber-shell {
+    padding: 74px 16px 84px;
+  }
+
+  .caliber-corner-home {
+    top: 14px;
+    left: 14px;
+    padding: 8px 12px;
+    min-height: 44px;
+  }
+
+  .caliber-corner-tools {
+    top: 14px;
+    right: 14px;
+    gap: 6px;
+  }
+
+  .caliber-icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .caliber-ruby-dot {
+    right: 16px;
+    bottom: 16px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .caliber-plate-header {
+    padding: 18px 18px 16px;
+    margin-bottom: 24px;
+  }
+
+  .caliber-bridge-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 16px;
+  }
+
+  .caliber-bridge-serial {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .caliber-bridge-date {
+    text-align: left;
+    margin-top: 4px;
+  }
+
+  .caliber-prose-sheet {
+    padding: 22px 18px;
+    font-size: 15.5px;
+    line-height: 1.85;
+  }
+
+  .caliber-beat-ruler {
+    right: 5px;
+    height: 36vh;
+    width: 14px;
+    opacity: 0.72;
+  }
+
+  .caliber-beat-ruler .ruler-readout {
+    display: none;
+  }
+
+  .caliber-post-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .caliber-tray-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .caliber-tray-cell {
+    border-right: none;
+    min-height: 82px;
+  }
+
+  .caliber-slips-grid,
+  .caliber-gem-dish,
+  .caliber-hallmark-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .caliber-serial-plate,
+  .caliber-comments {
+    padding: 20px 16px;
+  }
+
+  .caliber-bp-frame {
+    padding: 20px 18px;
+    max-height: calc(100vh - 28px);
+  }
+
+  .caliber-bp-overlay,
+  .caliber-blueprint-overlay {
+    padding: 14px;
+  }
+
+  .caliber-bp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .caliber-bp-node {
+    padding: 12px;
+    min-height: 60px;
+  }
+
+  .wl-header {
+    flex-direction: column !important;
+  }
+
+  .wl-header-item {
+    width: 100% !important;
+  }
+
+  .caliber-btn-brass {
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+}

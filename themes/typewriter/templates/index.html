@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.colorScheme|default:"light" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ config.siteName|default:"知予札记" }}</title>
+  <meta name="description" content="{{ config.siteDescription|default:"独立编辑室与打字机书桌" }}">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="is-desk-index">
+  <canvas id="newsroom-desk" aria-label="俯视编辑部橡木书桌与机械打字机"></canvas>
+
+  <nav class="sr-only" aria-label="桌面物件语义导航">
+    <a href="/{{ theme_config.postPath|default:"post" }}/">稿件台账</a>
+    <a href="/archives/">剪报归档</a>
+    <a href="/memos/">电讯便条</a>
+    <a href="/categories/">栏目分栏</a>
+    <a href="/tags/">版面标签</a>
+    <a href="/links/">驻站名片</a>
+    <a href="/about/">社论铭牌</a>
+    <a href="/guestbook/">读者来函</a>
+  </nav>
+
+  <button class="ribbon-dot" type="button" data-blueprint-toggle aria-label="打开编辑部索引蓝图" title="编辑部索引"></button>
+
+  {% include "partials/blueprint.html" %}
+
+  <script>
+    window.__TYPEWRITER_DESK__ = {
+      siteTitle: "{{ config.siteName|default:"知予札记"|escapejs }}",
+      masthead: "{{ theme_config.mastheadLabel|default:"知予编辑室 · DESK NO. 28"|escapejs }}",
+      edition: "{{ theme_config.deskEdition|default:"VOL. IV · NO. 28"|escapejs }}",
+      showCoffeeRing: {% if theme_config.showCoffeeRing == "false" %}false{% else %}true{% endif %},
+      memosCount: {{ site.memos|length|default:0 }},
+      linksCount: {{ site.links|length|default:0 }},
+      years: [{% for g in site.archives %}"{{ g.Year|escapejs }}"{% if not forloop.Last %},{% endif %}{% endfor %}],
+      categories: [{% for c in site.categories %}"{{ c.name|escapejs }}"{% if not forloop.Last %},{% endif %}{% endfor %}],
+      posts: [
+        {% for post in site.posts|slice:":4" %}{
+          title: "{{ post.title|escapejs }}",
+          slug: "{{ post.fileName|default:post.slug|escapejs }}",
+          url: "{{ post.link|default:"/post/"|escapejs }}",
+          date: "{{ post.dateFormat|default:post.date|escapejs }}",
+          category: "{% if post.categories %}{{ post.categories.0.name|escapejs }}{% endif %}"
+        }{% if not forloop.Last %},{% endif %}{% endfor %}
+      ]
+    };
+  </script>
+  <script src="/js/newsroom.js"></script>
+  <script src="/js/typewriter-desk.js"></script>
+</body>
+</html>

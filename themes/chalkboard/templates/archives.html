@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-accent="{{ theme_config.accentChalk|default:"yellow" }}">
+<head>
+  {% with page_title="学期归档" %}
+    {% include "partials/head.html" %}
+  {% endwith %}
+</head>
+<body class="cb-inner">
+  <canvas id="chalkboard-canvas" data-slate-mode="ambient" data-formulas="false" data-dust="false" aria-hidden="true"></canvas>
+  {% include "partials/header.html" %}
+
+  <main class="cb-main">
+    <header class="cb-page-header">
+      <div class="cb-page-kicker">SEMESTER BINDERS · 学期装订册</div>
+      <h1 class="cb-page-title">学期归档</h1>
+      <p class="cb-page-desc">按年份装订的课程板书与研讨笔记索引。</p>
+    </header>
+
+    {% if archives %}
+      {% for arch in archives %}
+        <section class="cb-year-block">
+          <div class="cb-year-head">
+            <h2 class="cb-year-title">{{ arch.Year }}</h2>
+            <span class="cb-year-count">{{ arch.Posts|length }} 讲</span>
+          </div>
+          <ul class="cb-ledger">
+            {% for post in arch.Posts %}
+              <li>
+                <a class="cb-ledger-row" href="/post/{{ post.fileName }}/">
+                  <span class="cb-ledger-idx">§{{ forloop.Counter|stringformat:"%02d" }}</span>
+                  <span class="cb-ledger-date">{{ post.dateFormat|default:post.date }}</span>
+                  <span class="cb-ledger-title">{{ post.title }}</span>
+                  <span class="cb-ledger-meta">{% if post.tags %}{{ post.tags.0.name }}{% endif %}</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endfor %}
+    {% elif site.archives %}
+      {% for arch in site.archives %}
+        <section class="cb-year-block">
+          <div class="cb-year-head">
+            <h2 class="cb-year-title">{{ arch.Year }}</h2>
+            <span class="cb-year-count">{{ arch.Posts|length }} 讲</span>
+          </div>
+          <ul class="cb-ledger">
+            {% for post in arch.Posts %}
+              <li>
+                <a class="cb-ledger-row" href="/post/{{ post.fileName }}/">
+                  <span class="cb-ledger-idx">§{{ forloop.Counter|stringformat:"%02d" }}</span>
+                  <span class="cb-ledger-date">{{ post.dateFormat|default:post.date }}</span>
+                  <span class="cb-ledger-title">{{ post.title }}</span>
+                  <span class="cb-ledger-meta">{% if post.tags %}{{ post.tags.0.name }}{% endif %}</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endfor %}
+    {% else %}
+      <div class="cb-empty">暂无归档学期记录。</div>
+    {% endif %}
+  </main>
+
+  <div class="cb-oak-rail" aria-hidden="true"></div>
+  {% include "partials/blueprint.html" %}
+  <script src="/js/chalkboard-slate.js"></script>
+  <script src="/js/chalkboard-ui.js"></script>
+</body>
+</html>

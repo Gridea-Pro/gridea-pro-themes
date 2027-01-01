@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>年表归档 · {{ theme_config.siteName|default:site.theme_config.siteName|default:"知予札记" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-inner">
+  {% include "partials/header.html" %}
+  <main class="page-shell">
+    <div class="scoresheet">
+      <div class="page-head">
+        <p class="page-kicker">TOURNAMENT BINDERS · 年表记谱夹</p>
+        <h1 class="page-title">按年归档</h1>
+        <p class="page-desc">历年赛事记谱纸与复盘文档，按年度活页夹装订。</p>
+      </div>
+
+      {% for archive in archives %}
+      <section class="binder-year">
+        <div class="binder-year__head">
+          <span class="binder-year__num">{{ archive.Year }}</span>
+          <span class="binder-year__count">{{ archive.Posts|length }} 局</span>
+        </div>
+        <ul class="binder-list">
+          {% for p in archive.Posts %}
+          <li class="binder-item">
+            <a href="{{ p.link }}">
+              <span class="binder-date">{{ p.dateFormat|default:p.date }}</span>
+              <span>{{ p.title }}</span>
+            </a>
+          </li>
+          {% empty %}
+          <li class="binder-item" style="padding:14px;color:var(--muted);">该年度暂无记谱。</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% empty %}
+      <div class="empty-state">尚未生成年度记谱活页夹。</div>
+      {% endfor %}
+    </div>
+  </main>
+  {% include "partials/footer.html" %}
+</body>
+</html>

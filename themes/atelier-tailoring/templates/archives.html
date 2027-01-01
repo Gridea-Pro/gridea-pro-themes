@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultScheme|default:"light" }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>折布账本 · {{ config.siteName|default:"裁剪台" }}</title>
+  <link rel="stylesheet" href="/css/atelier.css" />
+</head>
+<body class="atelier-page">
+  {% include "partials/header.html" %}
+  <main class="atelier-stage">
+    <section class="vellum-sheet">
+      <span class="pin-corner pin-tl" aria-hidden="true"></span>
+      <span class="pin-corner pin-tr" aria-hidden="true"></span>
+      <span class="pin-corner pin-bl" aria-hidden="true"></span>
+      <span class="pin-corner pin-br" aria-hidden="true"></span>
+
+      <div class="sheet-kicker">FABRIC BOLT LEDGER · 折布账本</div>
+      <h1 class="sheet-title">按年份叠放的布匹归档</h1>
+      <p class="sheet-sub">每一年裁下的样布与纸样都按年份叠入工坊货架，共 {{ site.archives|length|default:0 }} 个年份布卷。</p>
+      <hr class="stitch-rule" />
+
+      {% for archive in site.archives %}
+      <section class="bolt-year">
+        <div class="bolt-year-head">
+          <span class="bolt-swatch">{{ archive.Year }}</span>
+          <span class="pattern-date">{{ archive.Posts|length }} 篇</span>
+        </div>
+        {% for post in archive.Posts %}
+        <a class="bolt-row" href="{{ post.link }}">
+          <span>{{ post.title }}</span>
+          <time>{{ post.dateFormat }}</time>
+        </a>
+        {% empty %}
+        <p class="sheet-sub">该年份暂无折布记录。</p>
+        {% endfor %}
+      </section>
+      {% empty %}
+      <p class="sheet-sub">暂无归档记录。</p>
+      {% endfor %}
+    </section>
+  </main>
+  <script src="/js/atelier.js" defer></script>
+</body>
+</html>

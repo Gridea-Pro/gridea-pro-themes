@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-accent="{{ theme_config.accentChalk|default:"yellow" }}">
+<head>
+  {% with page_title="答疑留言" %}
+    {% include "partials/head.html" %}
+  {% endwith %}
+</head>
+<body class="cb-inner">
+  <canvas id="chalkboard-canvas" data-slate-mode="ambient" data-formulas="false" data-dust="false" aria-hidden="true"></canvas>
+  {% include "partials/header.html" %}
+
+  <main class="cb-main">
+    <header class="cb-page-header">
+      <div class="cb-page-kicker">OFFICE HOURS · 开放答疑单</div>
+      <h1 class="cb-page-title">{% if page.title %}{{ page.title }}{% else %}答疑留言{% endif %}</h1>
+    </header>
+
+    <div class="cb-qa-banner">
+      答疑时间：{{ theme_config.officeHoursNote|default:"周三 / 周五 · 14:00 – 17:00" }}。欢迎在下方纸页留下问题、勘误或想一起讨论的书目。
+    </div>
+
+    {% if page.content %}
+      <div class="cb-article-body" style="margin-bottom: 24px;">
+        {{ page.content|safe }}
+      </div>
+    {% endif %}
+
+    {% include "partials/comment.html" %}
+  </main>
+
+  <div class="cb-oak-rail" aria-hidden="true"></div>
+  {% include "partials/blueprint.html" %}
+  <script src="/js/chalkboard-slate.js"></script>
+  <script src="/js/chalkboard-ui.js"></script>
+</body>
+</html>

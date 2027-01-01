@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  {% include "partials/header.html" %}
+  <title>{{ post.title|default:"胶片阅读" }} · {{ site.siteName|default:"剪辑台" }}</title>
+</head>
+<body class="cr-inner-body cr-post-body">
+  <div class="cr-table-shell">
+    {% include "partials/rail.html" %}
+
+    <!-- Fixed vertical timecode scroll progress ruler on the right margin -->
+    <aside class="cr-timecode-ruler" id="crTimecodeRuler" aria-label="阅读时码标尺">
+      <div class="cr-tc-readout" id="crTimecodeValue">00:00:00:00</div>
+      <div class="cr-tc-track">
+        <div class="cr-tc-fill" id="crTimecodeFill"></div>
+        <div class="cr-tc-head" id="crTimecodeHead"></div>
+      </div>
+      <div class="cr-tc-scale" aria-hidden="true">
+        <span>00</span><span>25</span><span>50</span><span>75</span><span>100</span>
+      </div>
+    </aside>
+
+    <main class="cr-light-surface cr-reel-surface">
+      <article class="cr-reading-reel">
+        <div class="cr-reel-perf-margin" aria-hidden="true"></div>
+
+        <header class="cr-reel-header">
+          <div class="cr-sheet-kicker">
+            <span class="cr-wax-dot" aria-hidden="true"></span>
+            <span>REEL ENTRY · {{ post.dateFormat|default:post.date|slice:":10" }}</span>
+            {% if post.categories %}
+            <span class="cr-kicker-sep">/</span>
+            <a href="{{ post.categories.0.link|default:"/categories/" }}" class="cr-kicker-link">{{ post.categories.0.name }}</a>
+            {% endif %}
+          </div>
+          <h1 class="cr-reel-title">{{ post.title }}</h1>
+          <div class="cr-reel-specs">
+            <span>{{ post.word_count|default:post.content|word_count }} 字</span>
+            <span>·</span>
+            <span>约 {{ post.reading_time|default:"3 分钟" }}</span>
+            {% if post.tags %}
+            <span>·</span>
+            <span class="cr-reel-tags">
+              {% for t in post.tags %}
+              <a class="cr-gel-chip" href="{{ t.link|default:"/tags/" }}">{{ t.name }}</a>
+              {% endfor %}
+            </span>
+            {% endif %}
+          </div>
+
+          {% if post.feature %}
+          <figure class="cr-feature-gate">
+            <div class="cr-sprocket-band cr-sprocket-top" aria-hidden="true">
+              <span class="cr-edge-code">KEY FRAME · {{ theme_config.filmStock|default:"KODAK 5219" }}</span>
+            </div>
+            <img src="{{ post.feature }}" alt="{{ post.title }}">
+            <div class="cr-sprocket-band cr-sprocket-bottom" aria-hidden="true"></div>
+          </figure>
+          {% endif %}
+        </header>
+
+        <div class="cr-prose" id="crPostContent">
+          {{ post.content|safe }}
+        </div>
+
+        <nav class="cr-splice-nav" aria-label="上下片条衔接">
+          {% if post.prevPost %}
+          <a class="cr-splice-link cr-splice-prev" href="{{ post.prevPost.link|default:"/post/" }}">
+            <span class="cr-splice-kicker">← 上一格 · PREV CUT</span>
+            <span class="cr-splice-title">{{ post.prevPost.title }}</span>
+          </a>
+          {% else %}
+          <a class="cr-splice-link cr-splice-prev" href="/{{ theme_config.postPath|default:"post" }}/">
+            <span class="cr-splice-kicker">← 返回接触印相</span>
+            <span class="cr-splice-title">浏览全部胶片条</span>
+          </a>
+          {% endif %}
+
+          {% if post.nextPost %}
+          <a class="cr-splice-link cr-splice-next" href="{{ post.nextPost.link|default:"/post/" }}">
+            <span class="cr-splice-kicker">下一格 · NEXT CUT →</span>
+            <span class="cr-splice-title">{{ post.nextPost.title }}</span>
+          </a>
+          {% else %}
+          <a class="cr-splice-link cr-splice-next" href="/archives/">
+            <span class="cr-splice-kicker">片尾 · END REEL →</span>
+            <span class="cr-splice-title">打开年份片盒归档</span>
+          </a>
+          {% endif %}
+        </nav>
+
+        {% include "partials/comment.html" %}
+      </article>
+    </main>
+  </div>
+
+  {% include "partials/blueprint.html" %}
+  <script src="/js/cutroom.js" defer></script>
+</body>
+</html>

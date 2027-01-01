@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-accent="{{ theme_config.accentChalk|default:"yellow" }}">
+<head>
+  {% with page_title=tag.name %}
+    {% include "partials/head.html" %}
+  {% endwith %}
+</head>
+<body class="cb-inner">
+  <canvas id="chalkboard-canvas" data-slate-mode="ambient" data-formulas="false" data-dust="false" aria-hidden="true"></canvas>
+  {% include "partials/header.html" %}
+
+  <main class="cb-main">
+    <header class="cb-page-header">
+      <div class="cb-page-kicker">TAG LEDGER · <a href="/tags/">返回标签</a></div>
+      <h1 class="cb-page-title"># {{ tag.name|default:"标签" }}</h1>
+    </header>
+
+    {% if posts %}
+      <ul class="cb-ledger">
+        {% for post in posts %}
+          <li>
+            <a class="cb-ledger-row" href="/post/{{ post.fileName }}/">
+              <span class="cb-ledger-idx">§{{ forloop.Counter|stringformat:"%02d" }}</span>
+              <span class="cb-ledger-date">{{ post.dateFormat|default:post.date }}</span>
+              <span class="cb-ledger-title">{{ post.title }}</span>
+              <span class="cb-ledger-meta">{% if post.stats.text %}{{ post.stats.text }}{% endif %}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="cb-empty">此标签下暂无讲义。</div>
+    {% endif %}
+  </main>
+
+  <div class="cb-oak-rail" aria-hidden="true"></div>
+  {% include "partials/blueprint.html" %}
+  <script src="/js/chalkboard-slate.js"></script>
+  <script src="/js/chalkboard-ui.js"></script>
+</body>
+</html>

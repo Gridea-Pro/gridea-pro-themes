@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  {% include "partials/header.html" %}
+  <title>片盒归档 · {{ site.siteName|default:"剪辑台" }}</title>
+</head>
+<body class="cr-inner-body">
+  <div class="cr-table-shell">
+    {% include "partials/rail.html" %}
+    <main class="cr-light-surface">
+      <header class="cr-sheet-header">
+        <div class="cr-sheet-kicker">
+          <span class="cr-wax-dot" aria-hidden="true"></span>
+          <span>CANISTER ARCHIVE · {{ site.archives|length|default:0 }} REELS</span>
+        </div>
+        <h1 class="cr-sheet-title">铝制片盒归档</h1>
+        <p class="cr-sheet-sub">按年份封存的 400ft 铝制胶片圆盒，逐卷登记片名与拍摄日期。</p>
+      </header>
+
+      <section class="cr-canister-stack" aria-label="按年份归档胶片盒">
+        {% for archive in site.archives %}
+        <article class="cr-canister-year">
+          <div class="cr-canister-disc" aria-hidden="true">
+            <span class="cr-canister-ring">
+              <span class="cr-canister-year-num">{{ archive.Year|to_int }}</span>
+              <span class="cr-canister-count">{{ archive.Posts|length }} 格</span>
+            </span>
+          </div>
+          <div class="cr-canister-log">
+            <div class="cr-canister-label">
+              <span>REEL CAN · {{ archive.Year|to_int }}</span>
+              <span>{{ archive.Posts|length }} FRAMES</span>
+            </div>
+            <ul class="cr-canister-list">
+              {% for p in archive.Posts %}
+              <li>
+                <a href="{{ p.link|default:"/post/" }}">
+                  <span class="cr-log-code">{{ forloop.Counter|stringformat:"%02d" }}A</span>
+                  <span class="cr-log-title">{{ p.title }}</span>
+                  <time>{{ p.dateFormat|default:p.date|slice:":10" }}</time>
+                </a>
+              </li>
+              {% empty %}
+              <li class="cr-log-empty">该年份片盒为空。</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </article>
+        {% empty %}
+        <div class="cr-empty-slate">
+          <p class="cr-empty-code">EMPTY VAULT</p>
+          <p>片库尚无封存的年份圆盒。</p>
+        </div>
+        {% endfor %}
+      </section>
+    </main>
+  </div>
+
+  {% include "partials/blueprint.html" %}
+  <script src="/js/cutroom.js" defer></script>
+</body>
+</html>

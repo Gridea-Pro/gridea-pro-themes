@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{% if theme_config.benchMood == 'evening' %}dark{% else %}light{% endif %}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>年份归档 · {{ config.siteName|default:"温室札记" }}</title>
+  <link rel="stylesheet" href="/css/greenhouse.css" />
+</head>
+<body class="gh-inner">
+  {% include "partials/header.html" %}
+
+  <main class="gh-main">
+    <header class="gh-page-header">
+      <div class="gh-specimen-code">TERRACOTTA POT ARCHIVES</div>
+      <h1 class="gh-page-title">年份归档</h1>
+      <p class="gh-page-desc">按年份叠放的红陶花盆沿，记录每一次播种、分株与收获。</p>
+    </header>
+
+    {% if archives %}
+      {% for archive in archives %}
+      <section class="gh-archive-year">
+        <div class="gh-archive-year-head">
+          <h2 class="gh-archive-year-num">{{ archive.Year }}</h2>
+          <span class="gh-archive-year-count">{{ archive.Posts|length }} 袋标本</span>
+        </div>
+        <ul class="gh-archive-list">
+          {% for post in archive.Posts %}
+          <li class="gh-archive-row">
+            <span class="gh-archive-date">{{ post.dateFormat|default:"" }}</span>
+            <a class="gh-archive-title" href="{{ post.link }}">{{ post.title }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+    {% else %}
+      <div class="gh-empty-state">暂无年份归档记录，等待第一个生长季。</div>
+    {% endif %}
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>

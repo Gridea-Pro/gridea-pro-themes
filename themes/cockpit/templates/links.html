@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultTheme|default:"dark" }}">
+<head>
+  <title>邻近塔台 · {{ site.siteName|default:"仪表盘" }}</title>
+  <meta name="description" content="邻近塔台呼号与友情链接中继频率">
+  {% include "partials/head.html" %}
+</head>
+<body class="inner-body">
+  {% include "partials/header.html" %}
+
+  <main class="inner-shell">
+    <header class="panel-heading">
+      <div>
+        <div class="panel-kicker">
+          <span class="corner-led" aria-hidden="true"></span>
+          <span>TOWER RELAY · LINKS</span>
+        </div>
+        <h1 class="panel-title">邻近塔台 · 友链</h1>
+        <p class="panel-subtitle">侧边呼号条记录的邻近管制台与友好站点中继频率。</p>
+      </div>
+      <span class="panel-badge">{{ site.links|length }} TOWERS</span>
+    </header>
+
+    <section class="tower-grid" aria-label="邻近塔台列表">
+      {% for link in site.links %}
+        <a class="tower-card" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
+          <div class="tower-card__avatar">
+            {% if link.avatar %}
+              <img src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy">
+            {% else %}
+              <span>{{ link.siteName|slice:":2" }}</span>
+            {% endif %}
+          </div>
+          <div class="tower-card__meta">
+            <span class="tower-card__name">{{ link.siteName }}</span>
+            <span class="tower-card__url">{{ link.siteLink }}</span>
+            {% if link.description %}
+              <p class="tower-card__desc">{{ link.description }}</p>
+            {% endif %}
+          </div>
+        </a>
+      {% empty %}
+        <div class="empty-panel">STANDBY · 暂未收录邻近塔台呼号</div>
+      {% endfor %}
+    </section>
+
+    <div class="tail-stamp">
+      <span>{{ theme_config.callsign|default:"B-2026" }} · TOWER RELAY</span>
+      <span><a href="/">返回仪表盘</a> · <a href="#" data-checklist-open>检查单</a></span>
+    </div>
+  </main>
+
+  {% include "partials/checklist.html" %}
+  <script src="/js/cockpit-inner.js"></script>
+</body>
+</html>

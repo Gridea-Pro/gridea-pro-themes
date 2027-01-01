@@ -1,0 +1,48 @@
+<a class="corner-brand" href="/" aria-label="返回裁剪台首页">
+  <span class="corner-brand-dot" aria-hidden="true"></span>
+  <span>{{ config.siteName|default:"裁剪台" }}</span>
+</a>
+
+<div class="corner-tools" aria-label="工坊快捷工具">
+  <button type="button" class="corner-btn" data-atelier-search aria-label="检索版片" title="检索版片">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="M20 20l-3.8-3.8"></path>
+    </svg>
+  </button>
+  <button type="button" class="corner-btn" data-atelier-theme aria-label="切换光线" title="切换晨光 / 夜灯">
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20 14.5A8 8 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5z"></path>
+    </svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+    </svg>
+  </button>
+  <button type="button" class="corner-btn" data-atelier-blueprint aria-label="展开打版蓝图" title="展开打版蓝图">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h16"></path>
+    </svg>
+  </button>
+</div>
+
+<div class="search-overlay" id="atelier-search" aria-hidden="true" role="dialog" aria-label="检索版片">
+  <div class="search-sheet">
+    <div class="search-bar">
+      <input id="atelier-search-input" type="search" placeholder="输入关键词查找版片、标签或笔记..." autocomplete="off" />
+      <button type="button" class="blueprint-close" data-atelier-search-close aria-label="关闭搜索">&times;</button>
+    </div>
+    <div class="search-results" id="atelier-search-results">
+      {% for post in site.posts %}
+      <a class="search-row" href="{{ post.link }}" data-search="{{ post.title|escape }} {{ post.description|escape }}">
+        <span>{{ post.title }}</span>
+        <small>{{ post.dateFormat }}</small>
+      </a>
+      {% empty %}
+      <div class="search-row"><span>暂无版片记录</span></div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% include "partials/blueprint.html" %}
