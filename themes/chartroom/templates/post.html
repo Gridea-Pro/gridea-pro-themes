@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>{{ post.title|default:"航志正文" }} · {{ site.siteName|default:"知予札记" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-chart-inner">
+  {% include "partials/chrome.html" with is_home=false %}
+
+  <aside class="lat-ruler" aria-hidden="true">
+    <span class="lat-ruler__label">32°N</span>
+    <span class="lat-ruler__label" id="lat-ruler-readout">0.0 NM</span>
+    <span class="lat-ruler__label">30°N</span>
+    <div class="lat-ruler__track">
+      <div class="lat-ruler__marker" id="lat-ruler-marker"></div>
+    </div>
+  </aside>
+
+  <article class="chart-folio">
+    <header class="folio-header">
+      <div class="folio-kicker">
+        <span>SOUNDING · 航点正文</span>
+        <span>{{ post.dateFormat|default:post.date }}</span>
+      </div>
+      <h1 class="folio-title">{{ post.title }}</h1>
+      <div class="folio-meta-row">
+        {% if post.reading_time %}<span>航程约 {{ post.reading_time }} 分钟</span>{% elif post.content %}<span>航程约 {{ post.content|reading_time }} 分钟</span>{% endif %}
+        {% if post.stats and post.stats.words %}<span>{{ post.stats.words }} 字</span>{% elif post.content %}<span>{{ post.content|word_count }} 字</span>{% endif %}
+        {% if post.tags %}
+          <span>航向：{% for t in post.tags %}<a href="{{ t.link }}">{{ t.name }}</a>{% if not forloop.Last %} / {% endif %}{% endfor %}</span>
+        {% endif %}
+      </div>
+    </header>
+
+    {% if post.feature %}
+    <figure class="post-feature-cover">
+      <img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy" />
+    </figure>
+    {% endif %}
+
+    <div class="post-prose">
+      {{ post.content|safe }}
+    </div>
+
+    {% if post.prevPost or post.nextPost %}
+    <nav class="post-course-nav" aria-label="相邻航点">
+      <div>
+        {% if post.prevPost %}
+        <a class="post-course-link" href="{{ post.prevPost.link }}">
+          <span class="post-course-dir">← 上一航点</span>
+          <span>{{ post.prevPost.title }}</span>
+        </a>
+        {% endif %}
+      </div>
+      <div>
+        {% if post.nextPost %}
+        <a class="post-course-link post-course-link--next" href="{{ post.nextPost.link }}">
+          <span class="post-course-dir">下一航点 →</span>
+          <span>{{ post.nextPost.title }}</span>
+        </a>
+        {% endif %}
+      </div>
+    </nav>
+    {% endif %}
+
+    {% include "partials/comment.html" %}
+
+    <div class="folio-colophon">
+      <span>{{ site.siteName|default:"知予札记" }} · {{ theme_config.chartTitle|default:"NO. 05 东海水深测绘总图" }}</span>
+      <span><a href="/">返回海图桌面</a></span>
+    </div>
+  </article>
+</body>
+</html>

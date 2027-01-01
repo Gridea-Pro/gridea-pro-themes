@@ -1,0 +1,95 @@
+{# Discreet corner chrome for inner pages only — zero visible shortcut badges #}
+<a class="corner-brand" href="/" aria-label="返回木作台首页">
+  <span class="corner-brand-dot" aria-hidden="true"></span>
+  <span>{{ theme_config.benchTitle|default:"知予木作" }}</span>
+</a>
+
+<div class="corner-tools" role="toolbar" aria-label="工坊工具">
+  <button class="corner-icon-btn" type="button" data-open-search aria-label="搜索工单与笔记" title="搜索">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"></circle>
+      <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+    </svg>
+  </button>
+  <button class="corner-icon-btn" type="button" data-toggle-theme aria-label="切换日光与暮色模式" title="切换明暗">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.2"></circle>
+      <line x1="12" y1="2.5" x2="12" y2="5"></line>
+      <line x1="12" y1="19" x2="12" y2="21.5"></line>
+      <line x1="2.5" y1="12" x2="5" y2="12"></line>
+      <line x1="19" y1="12" x2="21.5" y2="12"></line>
+      <line x1="5.3" y1="5.3" x2="7.1" y2="7.1"></line>
+      <line x1="16.9" y1="16.9" x2="18.7" y2="18.7"></line>
+      <line x1="18.7" y1="5.3" x2="16.9" y2="7.1"></line>
+      <line x1="7.1" y1="16.9" x2="5.3" y2="18.7"></line>
+    </svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.2 14.5A8.4 8.4 0 1 1 9.5 3.8a6.7 6.7 0 0 0 10.7 10.7z"></path>
+    </svg>
+  </button>
+  <button class="corner-icon-btn" type="button" data-toggle-blueprint aria-label="展开木作蓝图导航" title="蓝图导航">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <line x1="4" y1="7" x2="20" y2="7"></line>
+      <line x1="4" y1="12" x2="20" y2="12"></line>
+      <line x1="4" y1="17" x2="15" y2="17"></line>
+    </svg>
+  </button>
+</div>
+
+<div id="blueprint-overlay" class="blueprint-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="木作蓝图导航">
+  <div class="blueprint-sheet">
+    <div class="blueprint-head">
+      <div>
+        <h2 class="blueprint-title">{{ theme_config.benchTitle|default:"知予木作" }} · 蓝图总览</h2>
+        <p class="blueprint-sub">{{ theme_config.workshopNote|default:"以木为纸，以榫为墨" }}</p>
+      </div>
+      <button class="blueprint-close" type="button" data-close-blueprint aria-label="关闭蓝图">&times;</button>
+    </div>
+
+    <div class="blueprint-grid">
+      <a class="blueprint-link" href="/"><span class="blueprint-link-code">01 · BENCH</span><span class="blueprint-link-name">木作台首页</span></a>
+      <a class="blueprint-link" href="/{{ theme_config.postPath|default:"post" }}/"><span class="blueprint-link-code">02 · TICKETS</span><span class="blueprint-link-name">工单文章</span></a>
+      <a class="blueprint-link" href="/archives/"><span class="blueprint-link-code">03 · RINGS</span><span class="blueprint-link-name">年轮归档</span></a>
+      <a class="blueprint-link" href="/memos/"><span class="blueprint-link-code">04 · SCRAPS</span><span class="blueprint-link-name">随记下料</span></a>
+      <a class="blueprint-link" href="/categories/"><span class="blueprint-link-code">05 · WOODS</span><span class="blueprint-link-name">木种分类</span></a>
+      <a class="blueprint-link" href="/tags/"><span class="blueprint-link-code">06 · STAINS</span><span class="blueprint-link-name">色板标签</span></a>
+      <a class="blueprint-link" href="/links/"><span class="blueprint-link-code">07 · GUILD</span><span class="blueprint-link-name">邻坊友链</span></a>
+      <a class="blueprint-link" href="/about/"><span class="blueprint-link-code">08 · PLATE</span><span class="blueprint-link-name">关于工坊</span></a>
+      <a class="blueprint-link" href="/guestbook/"><span class="blueprint-link-code">09 · LOG</span><span class="blueprint-link-name">日志留言</span></a>
+    </div>
+
+    <div class="blueprint-actions">
+      <button class="blueprint-btn" type="button" data-open-search>搜索工单</button>
+      <button class="blueprint-btn" type="button" data-toggle-theme>日光 / 暮色切换</button>
+    </div>
+  </div>
+</div>
+
+<div id="search-overlay" class="search-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="搜索工单">
+  <div class="search-box">
+    <div class="search-input-row">
+      <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+      </svg>
+      <input id="search-input" class="search-input" type="search" placeholder="搜索榫卯笔记、标题或关键词…" autocomplete="off" />
+      <button class="blueprint-close" type="button" data-close-search aria-label="关闭搜索" style="color: var(--ink); border-color: var(--rule-strong); width: 34px; height: 34px;">&times;</button>
+    </div>
+    <ul id="search-results" class="search-results"></ul>
+  </div>
+</div>
+
+<script>
+window.JOINERY_SEARCH_DATA = [
+  {% if site.posts %}
+  {% for p in site.posts %}
+  {
+    "title": "{{ p.title|default:""|escapejs }}",
+    "link": "{{ p.link|default:"/post/"|escapejs }}",
+    "date": "{{ p.dateFormat|default:""|escapejs }}",
+    "excerpt": "{{ p.abstract|default:""|strip_html|truncatechars:80|escapejs }}"
+  }{% if not forloop.Last %},{% endif %}
+  {% endfor %}
+  {% endif %}
+];
+</script>

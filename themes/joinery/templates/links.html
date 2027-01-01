@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-theme="{{ theme_config.defaultColorMode|default:"light" }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>邻坊友链 · {{ config.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/joinery.css" />
+</head>
+<body class="is-inner">
+  {% include "partials/header.html" %}
+
+  <main class="workshop-shell is-wide">
+    <header class="shop-header">
+      <p class="shop-eyebrow">GUILD BRANDS · 邻坊烙印</p>
+      <h1 class="shop-title">友情链接</h1>
+      <p class="shop-subtitle">一枚枚烤印在雪松挂签上的邻坊印记，串起彼此的独立工坊与文字。</p>
+    </header>
+
+    <div class="brand-grid">
+      {% for link in site.links %}
+      <a class="brand-tag" href="{{ link.siteLink|default:"#" }}" target="_blank" rel="noopener noreferrer">
+        {% if link.avatar %}
+        <img class="brand-avatar" src="{{ link.avatar }}" alt="{{ link.siteName|default:"友链" }}" loading="lazy" />
+        {% else %}
+        <div class="brand-avatar" aria-hidden="true">{{ link.siteName|default:"坊"|slice:":1" }}</div>
+        {% endif %}
+        <div>
+          <h2 class="brand-name">{{ link.siteName|default:"未命名工坊" }}</h2>
+          {% if link.description %}
+          <p class="brand-desc">{{ link.description }}</p>
+          {% endif %}
+        </div>
+      </a>
+      {% empty %}
+      <p style="color: var(--ink-muted);">挂签架上暂时还没有邻坊烙印。</p>
+      {% endfor %}
+    </div>
+  </main>
+
+  {% include "partials/footer.html" %}
+  <script src="/js/joinery-ui.js"></script>
+</body>
+</html>

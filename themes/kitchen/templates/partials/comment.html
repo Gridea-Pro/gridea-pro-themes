@@ -1,0 +1,95 @@
+{% if site.commentSetting.showComment %}
+<section class="kitchen-comments" id="comments" aria-label="试味留言">
+  <h2 class="comments-heading">试味留言</h2>
+
+  {% if site.commentSetting.commentPlatform == "waline" or site.commentSetting.commentPlatform == "Waline" %}
+    {% if site.commentSetting.serverURLs %}
+    <div id="waline"></div>
+    <script>
+      (function () {
+        var serverURL = "{{ site.commentSetting.serverURLs|escapejs }}";
+        var el = document.getElementById("waline");
+        if (!el || !serverURL) return;
+        function isDark() {
+          return document.documentElement.getAttribute("data-theme") === "dark";
+        }
+        function mountWaline() {
+          if (typeof window.Waline === "undefined" || !window.Waline.init) return;
+          var inst = window.Waline.init({
+            el: "#waline",
+            serverURL: serverURL,
+            lang: "{{ site.commentSetting.walineSetting.lang|default:"zh-CN"|escapejs }}",
+            dark: isDark()
+          });
+          var obs = new MutationObserver(function () {
+            if (inst && inst.update) inst.update({ dark: isDark() });
+          });
+          obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+        }
+        mountWaline();
+      })();
+    </script>
+    {% else %}
+    <div class="comment-config-hint">请在后台评论设置中填写 Waline <code>serverURLs</code> 地址以启用试味留言簿。</div>
+    {% endif %}
+
+  {% elif site.commentSetting.commentPlatform == "twikoo" or site.commentSetting.commentPlatform == "Twikoo" %}
+    {% if site.commentSetting.envId %}
+    <div id="tcomment"></div>
+    <script>
+      (function () {
+        var envId = "{{ site.commentSetting.envId|escapejs }}";
+        if (!envId || typeof window.twikoo === "undefined") return;
+        window.twikoo.init({
+          envId: envId,
+          el: "#tcomment"
+        });
+      })();
+    </script>
+    {% else %}
+    <div class="comment-config-hint">请在后台评论设置中填写 Twikoo <code>envId</code> 以启用试味留言簿。</div>
+    {% endif %}
+
+  {% elif site.commentSetting.commentPlatform == "giscus" or site.commentSetting.commentPlatform == "Giscus" %}
+    {% if site.commentSetting.repo %}
+    <div id="giscus-container"></div>
+    <script>
+      (function () {
+        var wrap = document.getElementById("giscus-container");
+        if (!wrap) return;
+        var s = document.createElement("script");
+        s.src = "https://giscus.app/client.js";
+        s.setAttribute("data-repo", "{{ site.commentSetting.repo|escapejs }}");
+        s.setAttribute("data-repo-id", "{{ site.commentSetting.repoId|default:""|escapejs }}");
+        s.setAttribute("data-category", "{{ site.commentSetting.category|default:"Announcements"|escapejs }}");
+        s.setAttribute("data-category-id", "{{ site.commentSetting.categoryId|default:""|escapejs }}");
+        s.setAttribute("data-mapping", "pathname");
+        s.setAttribute("data-theme", document.documentElement.getAttribute("data-theme") === "dark" ? "dark_dimmed" : "light");
+        s.setAttribute("data-lang", "zh-CN");
+        s.crossOrigin = "anonymous";
+        s.async = true;
+        wrap.appendChild(s);
+
+        var obs = new MutationObserver(function () {
+          var iframe = document.querySelector("iframe.giscus-frame");
+          if (iframe && iframe.contentWindow) {
+            iframe.contentWindow.postMessage({
+              giscus: {
+                setConfig: {
+                  theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark_dimmed" : "light"
+                }
+              }
+            }, "https://giscus.app");
+          }
+        });
+        obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      })();
+    </script>
+    {% else %}
+    <div class="comment-config-hint">请在后台评论设置中填写 Giscus 仓库配置以启用试味留言簿。</div>
+    {% endif %}
+  {% else %}
+    <div class="comment-config-hint">当前暂未选择受支持的评论平台（Waline / Twikoo / Giscus）。</div>
+  {% endif %}
+</section>
+{% endif %}

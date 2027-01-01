@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-dark="{% if site.customConfig.enableDarkField %}true{% else %}false{% endif %}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ post.title|default:"标本观察" }} · {{ site.siteName|default:"玻片台" }}</title>
+  <link rel="stylesheet" href="/css/microscope.css">
+</head>
+<body class="inner-body">
+  {% include "partials/chrome.html" %}
+
+  <aside class="micrometer-ruler" id="micrometer-ruler" aria-label="阅读深度测微尺">
+    <span class="micrometer-label-top">µm</span>
+    <div class="micrometer-track">
+      <div class="micrometer-fill"></div>
+      <div class="micrometer-needle"></div>
+    </div>
+    <span class="micrometer-label-val">0 µm</span>
+  </aside>
+
+  <main class="stage-shell stage-shell--narrow">
+    <article class="specimen-sheet">
+      <header class="page-head">
+        <div class="page-eyebrow">
+          <span class="page-eyebrow-dot"></span>
+          <span>{{ site.customConfig.labCode|default:"LAB-08" }}</span>
+          {% if post.categories %}
+            <span>· {{ post.categories.0.name }}</span>
+          {% endif %}
+        </div>
+        <h1 class="page-title">{{ post.title }}</h1>
+        <div class="post-meta-bar">
+          <span>{{ post.dateFormat|default:post.date }}</span>
+          {% if post.stats.text %}
+            <span>· {{ post.stats.text }}</span>
+          {% endif %}
+          <span>· {{ site.customConfig.magnification|default:"40× / 0.65 NA" }}</span>
+        </div>
+      </header>
+
+      {% if post.feature %}
+        <figure class="post-cover">
+          <img src="{{ post.feature }}" alt="{{ post.title }}">
+        </figure>
+      {% endif %}
+
+      <div class="prose">
+        {{ post.content|safe }}
+      </div>
+
+      {% if post.tags %}
+        <div class="post-tags-bar">
+          {% for t in post.tags %}
+            <a class="stain-chip" href="{{ t.link|default:"/tags/" }}">
+              <span class="bp-dot dot-indigo"></span>
+              <span>{{ t.name }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if post.prevPost or post.nextPost %}
+        <nav class="post-nav" aria-label="相邻玻片">
+          {% if post.prevPost %}
+            <a class="post-nav-link" href="{{ post.prevPost.link }}">
+              <span class="post-nav-dir">← 上一枚标本</span>
+              <span class="post-nav-title">{{ post.prevPost.title }}</span>
+            </a>
+          {% else %}
+            <div></div>
+          {% endif %}
+          {% if post.nextPost %}
+            <a class="post-nav-link" href="{{ post.nextPost.link }}" style="text-align: right;">
+              <span class="post-nav-dir">下一枚标本 →</span>
+              <span class="post-nav-title">{{ post.nextPost.title }}</span>
+            </a>
+          {% endif %}
+        </nav>
+      {% endif %}
+
+      {% include "partials/comment.html" %}
+    </article>
+  </main>
+
+  {% include "partials/stage-map.html" %}
+  {% include "partials/search.html" %}
+  <script src="/js/microscope-ui.js"></script>
+</body>
+</html>

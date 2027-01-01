@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-dark="{% if site.customConfig.enableDarkField %}true{% else %}false{% endif %}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ site.siteName|default:"玻片台" }}</title>
+  <meta name="description" content="{{ site.siteDescription|default:"面向生物学与医学研究者的零骨架显微玻片台" }}">
+  <link rel="stylesheet" href="/css/microscope.css">
+</head>
+<body class="stage-body">
+  <canvas id="stage-canvas" aria-hidden="true"></canvas>
+
+  <div class="stage-hit-layer" id="stage-hit-layer" aria-label="显微玻片台交互区域"></div>
+
+  <div class="stage-pill" id="stage-pill" aria-hidden="true">
+    <span class="stage-pill-dot"></span>
+    <span class="stage-pill-code">SL-01</span>
+    <span class="stage-pill-title"></span>
+  </div>
+
+  <main class="mobile-stage-overlay" aria-label="移动版玻片托盘">
+    <div class="m-tray-top">
+      <span class="m-spec-badge">{{ site.customConfig.labCode|default:"LAB-08" }} · {{ site.siteName|default:"玻片台" }}</span>
+      <button class="chrome-btn" type="button" data-toggle-theme aria-label="切换明暗视野">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="m-slide-grid">
+      {% for p in posts|slice:":6" %}
+        <a class="m-slide-item" href="{% if p.link %}{{ p.link }}{% else %}/{{ theme_config.postPath|default:"post" }}/{% endif %}">
+          <div class="m-slide-stub">
+            <span class="bp-dot {% if forloop.Counter0 == 0 %}dot-indigo{% elif forloop.Counter0 == 1 %}dot-emerald{% elif forloop.Counter0 == 2 %}dot-amber{% elif forloop.Counter0 == 3 %}dot-coral{% elif forloop.Counter0 == 4 %}dot-indigo{% else %}dot-emerald{% endif %}"></span>
+            <span>SL-{{ forloop.Counter|stringformat:"%02d" }}</span>
+          </div>
+          <div>
+            <div class="m-slide-title">{{ p.title }}</div>
+            <div class="m-slide-date">{{ p.dateFormat|default:p.date }}</div>
+          </div>
+        </a>
+      {% empty %}
+        <a class="m-slide-item" href="/{{ theme_config.postPath|default:"post" }}/">
+          <div class="m-slide-stub"><span class="bp-dot dot-indigo"></span><span>SL-01</span></div>
+          <div>
+            <div class="m-slide-title">暂无载入标本</div>
+            <div class="m-slide-date">前往全部玻片</div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+
+    <div class="m-bench-strip">
+      <a class="m-bench-chip" href="/archives/">归档</a>
+      <a class="m-bench-chip" href="/memos/">随记</a>
+      <a class="m-bench-chip" href="/tags/">染色</a>
+      <a class="m-bench-chip" href="/categories/">分区</a>
+      <a class="m-bench-chip" href="/links/">友链</a>
+      <a class="m-bench-chip" href="/about/">铭牌</a>
+    </div>
+  </main>
+
+  <button class="condenser-dot-trigger" type="button" data-open-blueprint aria-label="打开实验台蓝图索引" title="实验台索引">
+    <span class="condenser-dot-core" aria-hidden="true"></span>
+  </button>
+
+  {% include "partials/stage-map.html" %}
+  {% include "partials/search.html" %}
+
+  <script>
+  window.__MICROSCOPE_STAGE__ = {
+    labCode: "{{ site.customConfig.labCode|default:"LAB-08"|escapejs }}",
+    stageTitleEn: "{{ site.customConfig.stageTitleEn|default:"MICROSCOPE STAGE"|escapejs }}",
+    magnification: "{{ site.customConfig.magnification|default:"40× / 0.65 NA"|escapejs }}",
+    siteName: "{{ site.siteName|default:"知予札记"|escapejs }}",
+    enableCondenserGlow: {% if site.customConfig.enableCondenserGlow == false %}false{% else %}true{% endif %},
+    years: [
+      {% for g in archives|slice:":3" %}
+      "{{ g.Year }}"{% if not forloop.Last %},{% endif %}
+      {% endfor %}
+    ],
+    posts: [
+      {% for p in posts|slice:":9" %}
+      {
+        title: "{{ p.title|escapejs }}",
+        date: "{{ p.dateFormat|default:p.date|escapejs }}",
+        link: "{{ p.link|escapejs }}",
+        category: "{% if p.categories %}{{ p.categories.0.name|escapejs }}{% endif %}",
+        tag: "{% if p.tags %}{{ p.tags.0.name|escapejs }}{% endif %}"
+      }{% if not forloop.Last %},{% endif %}
+      {% endfor %}
+    ]
+  };
+  </script>
+  <script src="/js/microscope-ui.js"></script>
+  <script src="/js/microscope-stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+  <title>工坊友链 · {{ theme_config.siteName|default:"知予札记" }}</title>
+</head>
+<body class="caliber-inner-body">
+  {% include "partials/header.html" %}
+
+  <main class="caliber-shell">
+    <header class="caliber-plate-header">
+      <div class="caliber-spec-kicker">
+        <span>06 · GUILD HALLMARK SEALS</span>
+        <span>FRIENDS</span>
+      </div>
+      <h1 class="caliber-plate-title">同行工坊印记</h1>
+      <p class="caliber-plate-desc">如制表行会里的印记铭戳，记录那些独立、克制且保持手作温度的邻邦博客。</p>
+    </header>
+
+    <section class="caliber-hallmark-grid" aria-label="友链列表">
+      {% for link in links %}
+        <a class="caliber-hallmark-card" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
+          <div class="caliber-hallmark-seal">
+            {% if link.avatar %}
+              <img src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy" />
+            {% else %}
+              <span>{{ link.siteName|slice:":1" }}</span>
+            {% endif %}
+          </div>
+          <div>
+            <h2 class="caliber-hallmark-name">{{ link.siteName }}</h2>
+            {% if link.description %}
+              <p class="caliber-hallmark-desc">{{ link.description }}</p>
+            {% endif %}
+            <div class="caliber-hallmark-url">{{ link.siteLink }}</div>
+          </div>
+        </a>
+      {% empty %}
+        <div class="caliber-comment-empty">暂未加盖同行工坊印记。</div>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+</body>
+</html>

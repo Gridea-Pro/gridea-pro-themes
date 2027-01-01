@@ -1,0 +1,91 @@
+<section class="loupe-comments" aria-label="评论与委托记录">
+  <h2 class="loupe-comments-title">台面批注</h2>
+
+  {% if commentSetting and commentSetting.showComment %}
+    {% if commentSetting.commentPlatform|lower == "waline" %}
+      {% if commentSetting.serverURLs %}
+        <div id="waline"></div>
+        <script type="module">
+          import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+          const serverURL = '{{ commentSetting.serverURLs|escapejs }}';
+          const inst = init({
+            el: '#waline',
+            serverURL: serverURL,
+            dark: 'html[data-theme="dark"]',
+            lang: 'zh-CN',
+            pageview: false
+          });
+          const mo = new MutationObserver(() => {
+            if (inst && typeof inst.update === 'function') {
+              inst.update({ dark: document.documentElement.getAttribute('data-theme') === 'dark' });
+            }
+          });
+          mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        </script>
+      {% else %}
+        <p class="loupe-comment-hint">尚未配置 Waline 服务端地址（serverURLs），请在后台评论设置中填写后启用。</p>
+      {% endif %}
+
+    {% elif commentSetting.commentPlatform|lower == "twikoo" %}
+      {% if commentSetting.envId %}
+        <div id="twikoo"></div>
+        <script src="https://unpkg.com/twikoo@1.6.39/dist/twikoo.all.min.js" defer></script>
+        <script>
+          window.addEventListener('DOMContentLoaded', () => {
+            if (window.twikoo) {
+              window.twikoo.init({
+                envId: '{{ commentSetting.envId|escapejs }}',
+                el: '#twikoo',
+                lang: 'zh-CN'
+              });
+            }
+          });
+        </script>
+      {% else %}
+        <p class="loupe-comment-hint">尚未配置 Twikoo 环境 ID（envId），请在后台评论设置中填写后启用。</p>
+      {% endif %}
+
+    {% elif commentSetting.commentPlatform|lower == "giscus" %}
+      {% if commentSetting.repo %}
+        <div id="giscus-box"></div>
+        <script>
+          (function () {
+            const box = document.getElementById('giscus-box');
+            if (!box) return;
+            function currentTheme() {
+              return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark_dimmed';
+            }
+            const s = document.createElement('script');
+            s.src = 'https://giscus.app/client.js';
+            s.async = true;
+            s.crossOrigin = 'anonymous';
+            s.setAttribute('data-repo', '{{ commentSetting.repo|escapejs }}');
+            s.setAttribute('data-repo-id', '{{ commentSetting.repoId|escapejs }}');
+            s.setAttribute('data-category', '{{ commentSetting.category|escapejs }}');
+            s.setAttribute('data-category-id', '{{ commentSetting.categoryId|escapejs }}');
+            s.setAttribute('data-mapping', 'pathname');
+            s.setAttribute('data-reactions-enabled', '1');
+            s.setAttribute('data-theme', currentTheme());
+            s.setAttribute('data-lang', 'zh-CN');
+            box.appendChild(s);
+
+            const mo = new MutationObserver(() => {
+              const frame = document.querySelector('iframe.giscus-frame');
+              if (frame && frame.contentWindow) {
+                frame.contentWindow.postMessage({ giscus: { setConfig: { theme: currentTheme() } } }, 'https://giscus.app');
+              }
+            });
+            mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+          })();
+        </script>
+      {% else %}
+        <p class="loupe-comment-hint">尚未配置 Giscus 仓库参数，请在后台评论设置中填写后启用。</p>
+      {% endif %}
+    {% else %}
+      <p class="loupe-comment-hint">暂未启用支持的评论平台。</p>
+    {% endif %}
+  {% else %}
+    <div id="waline"></div>
+    <p class="loupe-comment-hint">评论功能未开启。如需接受批注与委托留言，请在后台启用 Waline、Twikoo 或 Giscus。</p>
+  {% endif %}
+</section>

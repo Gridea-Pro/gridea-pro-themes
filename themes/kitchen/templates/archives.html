@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>年度食谱罐 · {{ site.siteName|default:"备菜台" }}</title>
+  <link rel="stylesheet" href="/css/kitchen.css">
+</head>
+<body class="page-inner">
+  {% include "partials/header.html" %}
+
+  <main class="bench-shell">
+    <section class="recipe-slab">
+      <p class="recipe-slab-kicker">RECIPE TINS · 陶釉年份归档</p>
+      <h1 class="recipe-slab-title">年度食谱罐</h1>
+      <p class="recipe-slab-sub">按年份封装收起的风味与火候记录。</p>
+
+      {% for archive in site.archives %}
+      <section class="tin-group">
+        <div class="tin-header">
+          <span class="tin-badge">{{ archive.Year }}</span>
+          <div>
+            <h2 style="margin:0; font-family: var(--font-serif); font-size: 20px;">{{ archive.Year }} 年罐</h2>
+            <small style="color: var(--ink-muted); font-family: var(--font-mono);">{{ archive.Posts|length }} 张食谱卡</small>
+          </div>
+        </div>
+        <ul class="tin-list">
+          {% for p in archive.Posts %}
+          <li>
+            <a href="{{ p.link }}">
+              <span>{{ p.title }}</span>
+              <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); flex-shrink: 0;">{{ p.dateFormat }}</span>
+            </a>
+          </li>
+          {% empty %}
+          <li>这一年的罐子里还没有封入食谱。</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% empty %}
+      <div class="empty-state">暂未封装任何年度食谱罐。</div>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>

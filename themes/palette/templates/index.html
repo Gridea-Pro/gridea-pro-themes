@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.colorModeDefault|default:'light' }}">
+<head>
+  <title>{{ site.siteName|default:"知予札记" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-studio-index">
+  <canvas id="palette-stage" aria-label="俯视画室工作台与上光胡桃木调色盘"></canvas>
+  <div id="studio-hit-layer" class="studio-hit-layer" aria-label="画室实物导航"></div>
+
+  <div id="studio-tooltip" class="studio-tooltip" role="status" aria-live="polite">
+    <span class="studio-tooltip-dot" aria-hidden="true"></span>
+    <span class="studio-tooltip-title"></span>
+    <span class="studio-tooltip-tag"></span>
+  </div>
+
+  <button type="button" class="studio-lamp-dot" data-toggle-theme aria-label="切换北窗昼光与夜灯画室" title="切换光线模式">
+    <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+    </svg>
+    <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"></path>
+    </svg>
+  </button>
+
+  <button type="button" class="studio-ochre-dot" data-open-blueprint aria-label="打开调色盘索引图" title="调色盘索引图"></button>
+
+  {% include "partials/blueprint.html" %}
+
+  <script id="palette-studio-data" type="application/json">{
+    "studioLabel": "{{ theme_config.studioLabel|default:'知予画室'|escapejs }}",
+    "posts": [
+      {% for post in posts|slice:":6" %}
+      {
+        "title": "{{ post.title|escapejs }}",
+        "url": "{{ post.link|default:'/post/'|escapejs }}",
+        "tag": "{% if post.tags %}{{ post.tags.0.name|escapejs }}{% elif post.categories %}{{ post.categories.0.name|escapejs }}{% else %}色稿{% endif %}"
+      }{% if not forloop.Last %},{% endif %}
+      {% endfor %}
+    ],
+    "years": [
+      {% for archive in archives|slice:":3" %}
+      "{{ archive.Year }}"{% if not forloop.Last %},{% endif %}
+      {% endfor %}
+    ]
+  }</script>
+  <script src="/js/palette-inner.js"></script>
+  <script src="/js/palette-studio.js"></script>
+</body>
+</html>

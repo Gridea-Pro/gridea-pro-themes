@@ -1,0 +1,113 @@
+<div id="newsroom-blueprint" class="bp-overlay" hidden role="dialog" aria-modal="true" aria-label="编辑部索引蓝图">
+  <div class="bp-sheet">
+    <div class="bp-head">
+      <div>
+        <p class="bp-kicker">{{ theme_config.deskEdition|default:"VOL. IV · NO. 28" }} · NEWSROOM BLUEPRINT</p>
+        <h2 class="bp-title">{{ config.siteName|default:"知予札记" }}</h2>
+      </div>
+      <div class="bp-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换明暗灯光" title="切换明暗灯光">
+          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+            <line x1="2" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="22" y2="12"></line>
+          </svg>
+          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" type="button" data-blueprint-close aria-label="关闭索引" title="关闭索引">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="bp-grid" aria-label="编辑部栏目导航">
+      <a class="bp-link" href="/">
+        <span class="bp-link-zh">编辑部书桌</span>
+        <span class="bp-link-code">DESK /</span>
+      </a>
+      <a class="bp-link" href="/{{ theme_config.postPath|default:"post" }}/">
+        <span class="bp-link-zh">稿件台账</span>
+        <span class="bp-link-code">COPY /blog/</span>
+      </a>
+      <a class="bp-link" href="/archives/">
+        <span class="bp-link-zh">剪报归档</span>
+        <span class="bp-link-code">FILES /archives/</span>
+      </a>
+      <a class="bp-link" href="/memos/">
+        <span class="bp-link-zh">电讯便条</span>
+        <span class="bp-link-code">WIRE /memos/</span>
+      </a>
+      <a class="bp-link" href="/categories/">
+        <span class="bp-link-zh">栏目分栏</span>
+        <span class="bp-link-code">SECTIONS /categories/</span>
+      </a>
+      <a class="bp-link" href="/tags/">
+        <span class="bp-link-zh">版面标签</span>
+        <span class="bp-link-code">STAMPS /tags/</span>
+      </a>
+      <a class="bp-link" href="/links/">
+        <span class="bp-link-zh">驻站名片</span>
+        <span class="bp-link-code">PRESS /links/</span>
+      </a>
+      <a class="bp-link" href="/about/">
+        <span class="bp-link-zh">社论铭牌</span>
+        <span class="bp-link-code">ABOUT /about/</span>
+      </a>
+      <a class="bp-link" href="/guestbook/">
+        <span class="bp-link-zh">读者来函</span>
+        <span class="bp-link-code">MAIL /guestbook/</span>
+      </a>
+    </nav>
+
+    {% if site.posts %}
+    <p class="bp-latest-head">最新发稿 · LATEST DISPATCHES</p>
+    <ul class="bp-latest-list">
+      {% for post in site.posts|slice:":6" %}
+      <li>
+        <a href="{{ post.link|default:"/post/" }}">
+          <span>{{ post.title }}</span>
+          <span class="bp-latest-date">{{ post.dateFormat|default:post.date }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</div>
+
+<div id="newsroom-search" class="search-overlay" hidden role="dialog" aria-modal="true" aria-label="检索稿件">
+  <div class="search-box">
+    <div class="search-head">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+      </svg>
+      <input type="search" placeholder="输入标题、栏目或日期检索稿件…" aria-label="检索关键词">
+      <button class="icon-btn" type="button" data-search-close aria-label="关闭检索">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="search-results" data-search-results></div>
+  </div>
+</div>
+
+<script>
+window.__NEWSROOM_SEARCH__ = [
+{% for post in site.posts %}{
+  title: "{{ post.title|escapejs }}",
+  url: "{{ post.link|default:""|escapejs }}",
+  date: "{{ post.dateFormat|default:post.date|escapejs }}",
+  category: "{% if post.categories %}{{ post.categories.0.name|escapejs }}{% endif %}"
+}{% if not forloop.Last %},{% endif %}{% endfor %}
+];
+</script>

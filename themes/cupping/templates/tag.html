@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>{{ tag.name }} · 风味标签 · {{ config.siteName|default:"杯测桌" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-inner-page">
+  {% include "partials/header.html" %}
+
+  <main class="desk-shell">
+    <header class="sheet-header">
+      <p class="sheet-eyebrow">TASTING NOTE · 单一风味</p>
+      <h1 class="sheet-title"># {{ tag.name }}</h1>
+      <p class="sheet-subtitle">带有「{{ tag.name }}」风味标记的 {{ posts|length|default:0 }} 份杯测记录。</p>
+    </header>
+
+    <div class="lot-ledger">
+      {% for post in posts %}
+        <article class="lot-row">
+          <div class="lot-index">
+            <span class="roast-dot" aria-hidden="true"></span>
+            <span>#{{ forloop.Counter|stringformat:"%02d" }}</span>
+          </div>
+          <div>
+            <h2 class="lot-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+            <p class="lot-excerpt">{{ post.abstract|default:post.content|strip_html|truncatechars:100 }}</p>
+          </div>
+          <div class="lot-meta">{{ post.dateFormat|default:post.date|slice:":10" }}</div>
+        </article>
+      {% empty %}
+        <p class="sheet-subtitle">此风味标签下暂无记录。</p>
+      {% endfor %}
+    </div>
+
+    <div class="sheet-colophon">
+      <a href="/tags/">&larr; 返回风味轮</a>
+      <a href="/">返回杯测桌</a>
+    </div>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+  <script src="/js/cupping-ui.js"></script>
+</body>
+</html>

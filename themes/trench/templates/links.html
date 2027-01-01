@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ site.customConfig.defaultScheme|default:'light' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>邻方馆藏 · {{ site.siteName|default:"探方" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+  <main class="trench-page trench-page--wide">
+    <header class="page-header">
+      <div class="page-kicker">{{ site.customConfig.unitCode|default:"T104" }} · NEIGHBORING UNITS</div>
+      <h1 class="page-title">邻方与馆藏名录</h1>
+      <p class="page-lead">隔壁发掘工地、博物馆藏品库与独立研究者的常年通讯签牌。</p>
+    </header>
+
+    <div class="scale-bar" aria-hidden="true">
+      <div class="scale-bar-track"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <span class="scale-bar-label">TEAM & MUSEUM</span>
+      <span class="scale-bar-rule"></span>
+    </div>
+
+    <section class="museum-links" aria-label="友情链接">
+      {% for link in site.links|default:links %}
+        <a class="museum-tag-card" href="{{ link.siteLink|default:'#' }}" target="_blank" rel="noopener noreferrer">
+          {% if link.avatar %}
+            <img class="museum-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy">
+          {% else %}
+            <div class="museum-avatar" aria-hidden="true">{{ link.siteName|slice:":1"|default:"方" }}</div>
+          {% endif %}
+          <div class="museum-info">
+            <h2 class="museum-name">{{ link.siteName }}</h2>
+            {% if link.description %}
+              <p class="museum-desc">{{ link.description }}</p>
+            {% endif %}
+          </div>
+        </a>
+      {% empty %}
+        <div class="empty-stratum" style="grid-column: 1 / -1;">尚未悬挂邻方签牌。</div>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/footer.html" %}
+  <script src="/js/site.js" defer></script>
+</body>
+</html>

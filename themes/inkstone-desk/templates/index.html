@@ -1,0 +1,26 @@
+<!doctype html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>{{ site.siteName|default:"砚台" }}</title>
+  <meta name="description" content="{{ site.siteDescription|default:"研磨听雨，落墨成章。" }}">
+  {% include "partials/head.html" %}
+</head>
+<body class="is-desk-home">
+  <canvas id="inkstone-desk"
+    data-shadow="{% if theme_config.showAmbientShadow %}true{% else %}false{% endif %}"
+    data-ripple="{% if theme_config.showInkRipple %}true{% else %}false{% endif %}"
+    aria-label="俯瞰文房书案：轻点案头宣纸、卷轴、印章与题跋册即可览阅"></canvas>
+  <div id="desk-hit-layer" aria-label="书案器物交互区"></div>
+  <div id="desk-hover-pill" aria-live="polite"></div>
+
+  <button type="button" class="desk-seal-trigger" data-action="toggle-blueprint" aria-label="展开文房目录蓝图" title="展开文房目录">
+    <span class="desk-seal-dot"></span>
+  </button>
+
+  {% include "partials/blueprint.html" %}
+
+  <script id="inkstone-desk-data" type="application/json">{"siteName":"{{ site.siteName|default:"砚台"|escapejs }}","memoCount":{{ site.memos|length }},"archiveYears":[{% for g in site.archives %}"{{ g.Year|escapejs }}"{% if not forloop.Last %},{% endif %}{% endfor %}],"posts":[{% for p in site.posts|slice:":6" %}{"title":"{{ p.title|escapejs }}","link":"{{ p.link|default:""|escapejs }}","date":"{{ p.dateFormat|default:""|escapejs }}","tag":"{% if p.tags %}{{ p.tags.0.name|slice:":1"|escapejs }}{% else %}墨{% endif %}","excerpt":"{{ p.abstract|default:""|strip_html|truncatechars:60|escapejs }}"}{% if not forloop.Last %},{% endif %}{% endfor %}]}</script>
+  <script src="/js/inkstone-app.js"></script>
+  <script src="/js/inkstone-desk.js"></script>
+</body>
+</html>

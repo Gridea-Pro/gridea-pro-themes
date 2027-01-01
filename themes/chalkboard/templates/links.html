@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-accent="{{ theme_config.accentChalk|default:"yellow" }}">
+<head>
+  {% with page_title="同行研讨" %}
+    {% include "partials/head.html" %}
+  {% endwith %}
+</head>
+<body class="cb-inner">
+  <canvas id="chalkboard-canvas" data-slate-mode="ambient" data-formulas="false" data-dust="false" aria-hidden="true"></canvas>
+  {% include "partials/header.html" %}
+
+  <main class="cb-main">
+    <header class="cb-page-header">
+      <div class="cb-page-kicker">SEMINAR SLIPS · 研讨小组与友链</div>
+      <h1 class="cb-page-title">同行研讨</h1>
+      <p class="cb-page-desc">夹在黑板侧框的邻室讨论班、独立博客与研究伙伴。</p>
+    </header>
+
+    {% if links %}
+      <div class="cb-links-grid">
+        {% for link in links %}
+          <a class="cb-link-slip" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
+            {% if link.avatar %}
+              <img class="cb-link-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}">
+            {% else %}
+              <span class="cb-link-avatar" aria-hidden="true">{{ link.siteName|slice:":1" }}</span>
+            {% endif %}
+            <div>
+              <div class="cb-link-name">{{ link.siteName }}</div>
+              <div class="cb-link-desc">{{ link.description|default:"相邻研究室与独立书写者" }}</div>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% elif site.links %}
+      <div class="cb-links-grid">
+        {% for link in site.links %}
+          <a class="cb-link-slip" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
+            {% if link.avatar %}
+              <img class="cb-link-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}">
+            {% else %}
+              <span class="cb-link-avatar" aria-hidden="true">{{ link.siteName|slice:":1" }}</span>
+            {% endif %}
+            <div>
+              <div class="cb-link-name">{{ link.siteName }}</div>
+              <div class="cb-link-desc">{{ link.description|default:"相邻研究室与独立书写者" }}</div>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="cb-empty">侧边橡木框暂未夹上研讨班纸条。</div>
+    {% endif %}
+  </main>
+
+  <div class="cb-oak-rail" aria-hidden="true"></div>
+  {% include "partials/blueprint.html" %}
+  <script src="/js/chalkboard-slate.js"></script>
+  <script src="/js/chalkboard-ui.js"></script>
+</body>
+</html>

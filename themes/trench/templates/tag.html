@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ site.customConfig.defaultScheme|default:'light' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ tag.name }} · 土质色卡 · {{ site.siteName|default:"探方" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+  <main class="trench-page">
+    <header class="page-header">
+      <div class="page-kicker">{{ site.customConfig.unitCode|default:"T104" }} · MUNSELL TAG</div>
+      <h1 class="page-title">{{ tag.name }}</h1>
+      <p class="page-lead"><a href="/tags/">← 返回全部土质色卡</a></p>
+    </header>
+
+    <div class="scale-bar" aria-hidden="true">
+      <div class="scale-bar-track"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <span class="scale-bar-label">FILTERED FINDS</span>
+      <span class="scale-bar-rule"></span>
+    </div>
+
+    <section class="find-list">
+      {% for post in posts %}
+        <a class="find-row" href="{{ post.link|default:post.url|default:'#' }}">
+          <span class="find-code">{{ site.customConfig.unitCode|default:"T104" }}③:{{ forloop.Counter|stringformat:"%02d" }}</span>
+          <div>
+            <h2 class="find-title">{{ post.title }}</h2>
+            {% if post.abstract or post.excerpt %}
+              <p class="find-excerpt">{{ post.abstract|default:post.excerpt|strip_html|truncatechars:90 }}</p>
+            {% endif %}
+          </div>
+          <span class="find-date">{{ post.dateFormat|default:post.date }}</span>
+        </a>
+      {% empty %}
+        <div class="empty-stratum">此色卡下暂无对应记录。</div>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/footer.html" %}
+  <script src="/js/site.js" defer></script>
+</body>
+</html>

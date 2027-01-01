@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>场边随记 · {{ theme_config.siteName|default:site.theme_config.siteName|default:"知予札记" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-inner">
+  {% include "partials/header.html" %}
+  <main class="page-shell page-shell--wide">
+    <div class="scoresheet">
+      <div class="page-head">
+        <p class="page-kicker">SIDELINE WHITEBOARD · 场边白板短签</p>
+        <h1 class="page-title">随记</h1>
+        <p class="page-desc">赛间灵感、局势瞬评与教练叮嘱，夹在战术板边缘。</p>
+      </div>
+
+      <div class="memo-board">
+        {% for m in memos %}
+        <article class="memo-slip">
+          <span class="memo-slip__clip" aria-hidden="true"></span>
+          <div class="memo-slip__body">{{ m.content|safe }}</div>
+          <div class="memo-slip__time">{{ m.dateFormat|default:m.date }}</div>
+        </article>
+        {% empty %}
+        <div class="empty-state" style="grid-column:1/-1;">场边白板暂时留白。</div>
+        {% endfor %}
+      </div>
+    </div>
+  </main>
+  {% include "partials/footer.html" %}
+</body>
+</html>

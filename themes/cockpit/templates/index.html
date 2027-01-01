@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultTheme|default:"dark" }}">
+<head>
+  <title>{{ site.siteName|default:"仪表盘" }} · {{ theme_config.callsign|default:"B-2026" }}</title>
+  <meta name="description" content="{{ site.siteDescription|default:"零骨架航空仪表盘博客" }}">
+  {% include "partials/head.html" %}
+</head>
+<body class="cockpit-home">
+  <!-- Zero website skeleton: NO navbar, NO footer, NO post cards, NO visible menu text -->
+  <main class="cockpit-stage" aria-label="航空仪表盘主界面">
+    <canvas id="cockpit-canvas" aria-hidden="true"></canvas>
+    <div id="cockpit-hit-layer"></div>
+  </main>
+
+  <!-- Callsign/Title hover pill (hidden until pointer/focus activates) -->
+  <div class="cockpit-pill" id="cockpit-pill" role="tooltip" aria-hidden="true">
+    <div class="cockpit-pill__code">
+      <span class="cockpit-pill__dot" aria-hidden="true"></span>
+      <span class="cockpit-pill__code-text">NAV</span>
+    </div>
+    <div class="cockpit-pill__title"></div>
+  </div>
+
+  <!-- Discreet bottom-left cockpit lamp toggle -->
+  <button type="button" class="home-lamp-btn" data-theme-toggle aria-label="切换夜航或白昼照明" title="照明切换">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+    </svg>
+  </button>
+
+  <!-- Tiny matte amber master-caution dot (opens Chinese cockpit checklist blueprint) -->
+  <button type="button" class="master-caution-btn" data-checklist-open aria-label="打开座舱检查单" title="检查单">
+    <span class="master-caution-dot" aria-hidden="true"></span>
+  </button>
+
+  {% include "partials/checklist.html" %}
+
+  <script>
+    window.COCKPIT_DATA = {
+      callsign: "{{ theme_config.callsign|default:"B-2026"|escapejs }}",
+      homeIcao: "{{ theme_config.homeIcao|default:"ZBAA"|escapejs }}",
+      stationFreq: "{{ theme_config.stationFreq|default:"118.700 MHz"|escapejs }}",
+      radarSweep: {% if theme_config.radarSweep == false %}false{% else %}true{% endif %},
+      urls: {
+        blog: "/{{ theme_config.postPath|default:"post" }}/",
+        archives: "/archives/",
+        memos: "/memos/",
+        tags: "/tags/",
+        categories: "/categories/",
+        links: "/links/",
+        about: "/about/",
+        guestbook: "/guestbook/"
+      },
+      posts: [
+        {% for post in site.posts|slice:":8" %}{
+          "title": "{{ post.title|escapejs }}",
+          "url": "{{ post.link|escapejs }}",
+          "code": "CA-{{ forloop.Counter|add:200 }}",
+          "dateShort": "{{ post.dateFormat|slice:":7"|escapejs }}",
+          "category": "{% if post.categories %}{{ post.categories.0.name|escapejs }}{% else %}ENROUTE{% endif %}"
+        }{% if not forloop.Last %},{% endif %}{% endfor %}
+      ],
+      archives: [
+        {% for arch in archives|slice:":5" %}{ "Year": "{{ arch.Year|escapejs }}" }{% if not forloop.Last %},{% endif %}{% endfor %}
+      ],
+      memos: [
+        {% for m in site.memos|slice:":2" %}{ "text": "{{ m.content|strip_html|truncatechars:42|escapejs }}" }{% if not forloop.Last %},{% endif %}{% endfor %}
+      ],
+      links: [
+        {% for lk in site.links|slice:":4" %}{ "name": "{{ lk.siteName|escapejs }}", "url": "{{ lk.siteLink|escapejs }}" }{% if not forloop.Last %},{% endif %}{% endfor %}
+      ]
+    };
+  </script>
+  <script src="/js/cockpit-panel.js"></script>
+  <script src="/js/cockpit-inner.js"></script>
+</body>
+</html>

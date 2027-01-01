@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lamp="{{ theme_config.defaultLampMode|default:'lamp' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>证物标签 · {{ theme_config.chambersTitle|default:config.siteName|default:"知予卷宗室" }}</title>
+  <link rel="stylesheet" href="/css/docket.css">
+</head>
+<body class="docket-inner">
+  {% include "partials/header.html" %}
+
+  <main class="brief-stage">
+    <article class="brief-sheet">
+      <div class="brief-brad" aria-hidden="true"></div>
+      <div class="brief-ribbon" aria-hidden="true"></div>
+
+      <header class="brief-head">
+        <div class="brief-meta-top">
+          <span class="docket-stamp">{{ theme_config.chambersSubtitle|default:"DOCKET · ZY" }} · EXHIBITS</span>
+          <span class="docket-stamp docket-stamp--brass">共 {{ site.tags|length }} 枚</span>
+        </div>
+        <h1 class="brief-title">证物与火漆标签</h1>
+        <p class="brief-subtitle">按主题封缄的火漆色标，点击检索对应案卷。</p>
+      </header>
+
+      <div class="seal-grid">
+        {% for tag in site.tags %}
+        <a class="seal-card" href="{{ tag.link }}">
+          <span class="seal-card__dot" aria-hidden="true">{{ forloop.Counter|stringformat:"%02d" }}</span>
+          <span>
+            <span class="seal-card__name">{{ tag.name }}</span>
+            <span class="seal-card__count">{{ tag.count|default:"—" }} 宗案卷</span>
+          </span>
+        </a>
+        {% empty %}
+        <div class="brief-empty" style="grid-column: 1 / -1;">当前尚无证物标签。</div>
+        {% endfor %}
+      </div>
+    </article>
+
+    <div class="brief-colophon">
+      <span>{{ theme_config.chambersTitle|default:config.siteName|default:"知予卷宗室" }}</span>
+      <a href="/">返回绿绒桌面</a>
+    </div>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+  {% include "partials/data.html" %}
+  <script src="/js/docket-inner.js"></script>
+</body>
+</html>

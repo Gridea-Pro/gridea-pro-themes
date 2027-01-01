@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>场记通告 · {{ site.siteName|default:"舞台" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="page-inner">
+  {% include "partials/header.html" %}
+
+  <main class="stage-shell">
+    <header class="act-header">
+      <p class="act-kicker">STAGE MANAGER MEMOS · 后台通告</p>
+      <h1 class="act-title">场记随记</h1>
+      <p class="act-desc">贴在舞台监督工作台边角的短小纸条，记下走位修正、色纸更换与排练一瞬。</p>
+    </header>
+
+    <section class="memo-wall" aria-label="随记列表">
+      {% for memo in site.memos %}
+      <article class="memo-slip">
+        <div class="memo-time">{{ memo.createdAt|default:"" }}</div>
+        <div class="memo-content">{{ memo.content|safe }}</div>
+      </article>
+      {% empty %}
+      <div class="empty-state">后台通告栏此刻安静无事，暂无随记纸条。</div>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/footer.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/app.js"></script>
+</body>
+</html>

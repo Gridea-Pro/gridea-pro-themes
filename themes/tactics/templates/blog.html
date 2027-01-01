@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>全部棋谱 · {{ theme_config.siteName|default:site.theme_config.siteName|default:"知予札记" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-inner">
+  {% include "partials/header.html" %}
+  <main class="page-shell">
+    <div class="scoresheet">
+      <div class="page-head">
+        <p class="page-kicker">TOURNAMENT LEDGER · 棋谱总录</p>
+        <h1 class="page-title">全部棋谱与复盘</h1>
+        <p class="page-desc">按落子时序收录的战术拆解、对局记录与教练札记。</p>
+      </div>
+
+      {% if categories %}
+      <div class="phase-filter-bar" aria-label="阶段筛选">
+        <a class="phase-token is-active" href="/{{ theme_config.postPath|default:"post" }}/">全部</a>
+        {% for c in categories|slice:":6" %}
+        <a class="phase-token" href="{{ c.link }}">{{ c.name }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <ul class="ledger-list">
+        {% for p in posts %}
+        <li class="ledger-row">
+          <span class="ledger-num">{{ forloop.Counter|stringformat:"%02d" }}.</span>
+          <div class="ledger-main">
+            <a class="ledger-title" href="{{ p.link }}">{{ p.title }}</a>
+            {% if p.abstract or p.content %}
+            <p class="ledger-excerpt">{{ p.abstract|default:p.content|strip_html|excerpt:95 }}</p>
+            {% endif %}
+          </div>
+          <span class="ledger-date">{{ p.dateFormat|default:p.date }}</span>
+        </li>
+        {% empty %}
+        <li class="empty-state">当前棋谱总录尚无记录。</li>
+        {% endfor %}
+      </ul>
+
+      {% if pagination.prev or pagination.next %}
+      <nav class="pagination" aria-label="分页导航">
+        <div>{% if pagination.prev %}<a href="{{ pagination.prev }}">上一页</a>{% endif %}</div>
+        <div>{% if pagination.next %}<a href="{{ pagination.next }}">下一页</a>{% endif %}</div>
+      </nav>
+      {% endif %}
+    </div>
+  </main>
+  {% include "partials/footer.html" %}
+</body>
+</html>

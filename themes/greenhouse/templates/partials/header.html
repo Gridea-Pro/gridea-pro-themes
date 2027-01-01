@@ -1,0 +1,51 @@
+<header class="gh-corner-bar" role="banner">
+  <div class="gh-corner-home">
+    <a class="gh-home-plate" href="/" aria-label="返回温室台面首页">
+      <span class="gh-home-dot" aria-hidden="true"></span>
+      <span>{% if config.siteName %}{{ config.siteName }}{% else %}温室札记{% endif %}</span>
+    </a>
+  </div>
+  <div class="gh-corner-tools">
+    <button type="button" class="gh-icon-btn" data-gh-action="open-search" aria-label="搜索种子袋与文章" title="搜索">
+      <svg viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="M20 20l-3.5-3.5"/>
+      </svg>
+    </button>
+    <button type="button" class="gh-icon-btn" data-gh-action="toggle-theme" aria-label="切换晨光与暮雾温室" title="切换明暗主题">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+      </svg>
+    </button>
+    <button type="button" class="gh-icon-btn" data-gh-action="toggle-blueprint" aria-label="打开温室平面图菜单" title="温室平面图">
+      <svg viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="gh-search-modal" id="gh-search-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="搜索温室记录">
+  <div class="gh-search-box">
+    <div class="gh-search-input-wrap">
+      <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="M20 20l-3.5-3.5"/>
+      </svg>
+      <input type="search" id="gh-search-input" class="gh-search-input" placeholder="检索植物笔记、种子袋或标签…" autocomplete="off" />
+      <button type="button" class="gh-icon-btn" data-gh-action="close-search" aria-label="关闭搜索">
+        <svg viewBox="0 0 24 24">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="gh-search-results" id="gh-search-results"></div>
+  </div>
+</div>
+
+<script type="application/json" id="gh-search-data">
+[{% for p in site.posts %}{% if not forloop.First %},{% endif %}{"title":"{{ p.title|escapejs }}","url":"{{ p.link|escapejs }}","date":"{{ p.dateFormat|default:""|escapejs }}","excerpt":"{{ p.abstract|default:""|strip_html|truncatechars:80|escapejs }}"}{% endfor %}]
+</script>
+
+{% include "partials/blueprint.html" %}

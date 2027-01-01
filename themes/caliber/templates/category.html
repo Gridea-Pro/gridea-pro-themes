@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+  <title>{{ category.name }} · 机芯分类 · {{ theme_config.siteName|default:"知予札记" }}</title>
+</head>
+<body class="caliber-inner-body">
+  {% include "partials/header.html" %}
+
+  <main class="caliber-shell">
+    <header class="caliber-plate-header">
+      <div class="caliber-spec-kicker">
+        <span>05 · MODULE FILTER</span>
+        <a href="/categories/">← 返回机芯分类</a>
+      </div>
+      <h1 class="caliber-plate-title">{{ category.name }}</h1>
+      <p class="caliber-plate-desc">共收纳 {{ posts|length }} 枚归属于「{{ category.name }}」模块的夹板。</p>
+    </header>
+
+    <section class="caliber-bridge-list">
+      {% for post in posts %}
+        <a class="caliber-bridge-row" href="{{ post.link }}">
+          <div class="caliber-bridge-serial">
+            <span class="jewel-pip"></span>
+            <span>MD-{{ forloop.Counter|stringformat:"%02d" }}</span>
+          </div>
+          <div>
+            <h2 class="caliber-bridge-title">{{ post.title }}</h2>
+            {% if post.abstract %}
+              <p class="caliber-bridge-excerpt">{{ post.abstract|strip_html|truncatechars:100 }}</p>
+            {% endif %}
+          </div>
+          <div class="caliber-bridge-date">{{ post.dateFormat }}</div>
+        </a>
+      {% empty %}
+        <div class="caliber-comment-empty">该分类模块下暂无夹板。</div>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+</body>
+</html>

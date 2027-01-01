@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ site.customConfig.defaultScheme|default:'light' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>地层年表 · {{ site.siteName|default:"探方" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+  <main class="trench-page">
+    <header class="page-header">
+      <div class="page-kicker">{{ site.customConfig.unitCode|default:"T104" }} · STRATIGRAPHY</div>
+      <h1 class="page-title">地层年表</h1>
+      <p class="page-lead">自晚近表土至早期生土，按年度剖面记录每一篇考证与田野观察。</p>
+    </header>
+
+    <div class="scale-bar" aria-hidden="true">
+      <div class="scale-bar-track"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <span class="scale-bar-label">PROFILE A–B</span>
+      <span class="scale-bar-rule"></span>
+    </div>
+
+    {% for yearGroup in site.archives|default:archives %}
+      <section class="strata-year">
+        <div class="strata-year-head">
+          <h2 class="strata-year-num">{{ yearGroup.Year }}</h2>
+          <span class="strata-year-count">{{ yearGroup.Posts|length }} 件</span>
+        </div>
+        <ul class="strata-list">
+          {% for post in yearGroup.Posts %}
+            <li class="strata-item">
+              <a href="{{ post.link|default:post.url|default:'#' }}">{{ post.title }}</a>
+              <span class="strata-date">{{ post.dateFormat|default:post.date }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% empty %}
+      <div class="empty-stratum">地层剖面尚无编年记录。</div>
+    {% endfor %}
+  </main>
+
+  {% include "partials/footer.html" %}
+  <script src="/js/site.js" defer></script>
+</body>
+</html>

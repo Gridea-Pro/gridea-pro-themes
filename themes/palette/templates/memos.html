@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.colorModeDefault|default:'light' }}">
+<head>
+  <title>调色便签 · {{ site.siteName|default:"知予札记" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-inner-page">
+  {% include "partials/corner-chrome.html" %}
+
+  <main class="studio-shell">
+    <section class="canvas-sheet">
+      <header class="sheet-header">
+        <p class="sheet-eyebrow"><span class="sheet-eyebrow-dot"></span>COLOR-MIX MEMOS · 调色便签</p>
+        <h1 class="sheet-title">随记与色彩配方</h1>
+        <p class="sheet-subtitle">用皱纹纸胶带贴在台面边缘的调色比例、光线观察与即时短札。</p>
+      </header>
+
+      {% if memos %}
+      <div class="memo-wall">
+        {% for memo in memos %}
+        <article class="memo-slip">
+          <span class="memo-tape" aria-hidden="true"></span>
+          <div class="memo-ratio-bar" aria-hidden="true">
+            <span class="memo-ratio-a"></span>
+            <span class="memo-ratio-b"></span>
+            <span class="memo-ratio-c"></span>
+          </div>
+          <div class="memo-body">{{ memo.content|safe }}</div>
+          <time class="memo-date">{{ memo.dateFormat|default:memo.date }}</time>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">台面尚无粘贴的调色便签。</div>
+      {% endif %}
+    </section>
+  </main>
+
+  {% include "partials/colophon.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/palette-inner.js"></script>
+</body>
+</html>

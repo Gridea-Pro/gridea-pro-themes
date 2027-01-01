@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultTheme|default:"dark" }}" data-default-theme="{{ theme_config.defaultTheme|default:"dark" }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>关于 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+  <main class="pcb-shell pcb-shell--narrow">
+    <div class="pcb-board">
+      <header class="sheet-header">
+        <div class="silk-kicker"><span class="dot" aria-hidden="true"></span><span>SILKSCREEN PLATE // ID1</span></div>
+        <h1 class="sheet-title">{{ theme_config.boardName|default:"ZHIYU-PCB v1.0" }}</h1>
+        <p class="sheet-desc">关于这座《电路台》以及作者 {{ site.author|default:"陈知予 (Chloe)" }} 的硬件铭牌。</p>
+      </header>
+
+      <table class="spec-table">
+        <tbody>
+          <tr><th>BOARD ID</th><td>{{ theme_config.boardName|default:"ZHIYU-PCB v1.0" }}</td></tr>
+          <tr><th>MAINTAINER</th><td>{{ site.author|default:"陈知予 (Chloe)" }}</td></tr>
+          <tr><th>SUBSTRATE</th><td>4-Layer FR-4 · 1.6mm Matte Soldermask</td></tr>
+          <tr><th>FINISH</th><td>ENIG Immersion Gold</td></tr>
+          <tr><th>ENGINE</th><td>Gridea Pro · Go Pongo2/v6 · Local Three.js r158</td></tr>
+          <tr><th>EXTERNAL CDN</th><td>None (Zero external runtime dependency)</td></tr>
+        </tbody>
+      </table>
+
+      {% if page and page.content %}
+      <div class="prose">
+        {{ page.content|safe }}
+      </div>
+      {% else %}
+      <div class="prose">
+        <p>这里是 <strong>{{ site.siteName|default:"知予札记" }}</strong> 的电路台工作区。每一篇文章都是一枚沿主铜总线排布的 IC 节点，随手记录的灵感插在面包板跳线上，而外部的同频站点通过边缘金手指接口接入。</p>
+        <p>本页支持读取 <code>/data/specs.json</code> 外置硬件规格文件，你也可以在 Gridea Pro 后台编辑「关于」页面正文以覆盖默认说明。</p>
+      </div>
+      {% endif %}
+
+      <div class="pinout-grid" id="specs-pinout">
+        <a class="pinout-cell" href="/{{ theme_config.postPath|default:"post" }}/"><code>BUS-A</code><span>全部文章 · 芯片节点目录</span></a>
+        <a class="pinout-cell" href="/archives/"><code>C1-C3</code><span>固件修订 · 年份归档</span></a>
+        <a class="pinout-cell" href="/memos/"><code>JP1-JP4</code><span>面包板跳线 · 随记</span></a>
+        <a class="pinout-cell" href="/guestbook/"><code>UART0</code><span>串口终端 · 访客留言</span></a>
+      </div>
+
+      <div class="sheet-tail">
+        <a href="/">← 返回 3D 电路台</a>
+        <span>{% if theme_config.icpNumber %}{{ theme_config.icpNumber }}{% else %}ENIG · REV.2026{% endif %}</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/site.js"></script>
+</body>
+</html>

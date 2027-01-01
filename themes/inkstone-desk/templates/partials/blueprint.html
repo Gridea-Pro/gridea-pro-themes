@@ -1,0 +1,51 @@
+<div id="ink-blueprint" class="ink-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="文房目录蓝图">
+  <div class="ink-blueprint-card">
+    <div class="ink-blueprint-head">
+      <div>
+        <h2 class="ink-blueprint-title">{{ site.siteName|default:"砚台" }} · 文房目录</h2>
+        <p class="ink-blueprint-sub">{{ theme_config.deskSubtitle|default:"研磨听雨 · 落墨成章" }}</p>
+      </div>
+      <button type="button" class="ink-icon-btn" data-action="close-blueprint" aria-label="关闭目录">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+      </button>
+    </div>
+    <nav class="ink-blueprint-grid" aria-label="全站导航">
+      <a class="ink-bp-link" href="/"><span>书案首页</span><span class="ink-bp-meta">砚池</span></a>
+      <a class="ink-bp-link" href="/{{ theme_config.postPath|default:"post" }}/"><span>全部文章</span><span class="ink-bp-meta">墨迹</span></a>
+      <a class="ink-bp-link" href="/archives/"><span>编年卷轴</span><span class="ink-bp-meta">归档</span></a>
+      <a class="ink-bp-link" href="/memos/"><span>折笺草稿</span><span class="ink-bp-meta">随记</span></a>
+      <a class="ink-bp-link" href="/tags/"><span>朱砂印文</span><span class="ink-bp-meta">标签</span></a>
+      <a class="ink-bp-link" href="/categories/"><span>石印门类</span><span class="ink-bp-meta">分类</span></a>
+      <a class="ink-bp-link" href="/links/"><span>翰墨之交</span><span class="ink-bp-meta">友链</span></a>
+      <a class="ink-bp-link" href="/about/"><span>砚铭自述</span><span class="ink-bp-meta">关于</span></a>
+      <a class="ink-bp-link" href="/guestbook/"><span>线装题跋</span><span class="ink-bp-meta">留言</span></a>
+    </nav>
+    <div class="ink-bp-footer">
+      <span>{{ site.posts|length }} 篇墨稿 · {{ site.tags|length }} 方印文</span>
+      <div class="ink-bp-actions">
+        <button type="button" class="ink-icon-btn" data-action="open-search" aria-label="搜索墨迹" title="搜索墨迹">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+        </button>
+        <button type="button" class="ink-icon-btn" data-action="toggle-theme" aria-label="切换明暗" title="切换明暗">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="ink-search-modal" class="ink-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="搜索墨迹">
+  <div class="ink-search-card">
+    <div class="ink-search-row">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+      <input id="ink-search-input" type="search" placeholder="检索标题、摘要或印文……" autocomplete="off" aria-label="检索关键词">
+      <button type="button" class="ink-icon-btn" data-action="close-search" aria-label="关闭搜索">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+      </button>
+    </div>
+    <div id="ink-search-results"></div>
+  </div>
+</div>
+
+<script id="inkstone-search-data" type="application/json">[{% for p in site.posts %}{"title":"{{ p.title|escapejs }}","link":"{{ p.link|default:""|escapejs }}","date":"{{ p.dateFormat|default:""|escapejs }}","excerpt":"{{ p.abstract|default:""|strip_html|truncatechars:80|escapejs }}","tags":"{% for t in p.tags %}{{ t.name|escapejs }} {% endfor %}"}{% if not forloop.Last %},{% endif %}{% endfor %}]</script>

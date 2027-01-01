@@ -1,0 +1,87 @@
+<section class="cellar-comments" aria-label="评论与品鉴留言">
+  <h2 class="comment-heading">品鉴留言</h2>
+  {% if site.commentSetting.showComment %}
+    {% if site.commentSetting.commentPlatform|lower == "waline" %}
+      {% if site.commentSetting.serverURLs %}
+        <div id="waline-mount"></div>
+        <script type="module">
+          (async function () {
+            try {
+              const mod = await import('{{ site.commentSetting.serverURLs|escapejs }}/waline.js');
+              if (mod && mod.init) {
+                const inst = mod.init({
+                  el: '#waline-mount',
+                  serverURL: '{{ site.commentSetting.serverURLs|escapejs }}',
+                  dark: 'html[data-theme="dark"]'
+                });
+                const obs = new MutationObserver(() => {
+                  if (inst && inst.update) inst.update({ dark: document.documentElement.getAttribute('data-theme') === 'dark' });
+                });
+                obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+              }
+            } catch (err) {
+              console.warn('Waline init skipped:', err);
+            }
+          })();
+        </script>
+      {% else %}
+        <div class="comment-hint">尚未配置 Waline 服务端地址（serverURLs），请在 Gridea Pro 评论设置中填写后启用。</div>
+      {% endif %}
+    {% elif site.commentSetting.commentPlatform|lower == "twikoo" %}
+      {% if site.commentSetting.envId %}
+        <div id="twikoo"></div>
+        <script>
+          window.addEventListener('DOMContentLoaded', function () {
+            if (window.twikoo && window.twikoo.init) {
+              window.twikoo.init({
+                envId: '{{ site.commentSetting.envId|escapejs }}',
+                el: '#twikoo'
+              });
+            }
+          });
+        </script>
+      {% else %}
+        <div class="comment-hint">尚未配置 Twikoo 环境 ID（envId），请在 Gridea Pro 评论设置中填写后启用。</div>
+      {% endif %}
+    {% elif site.commentSetting.commentPlatform|lower == "giscus" %}
+      {% if site.commentSetting.repo %}
+        <div id="giscus-mount"></div>
+        <script>
+          (function () {
+            function loadGiscus() {
+              var mount = document.getElementById('giscus-mount');
+              if (!mount) return;
+              mount.innerHTML = '';
+              var s = document.createElement('script');
+              s.src = 'https://giscus.app/client.js';
+              s.setAttribute('data-repo', '{{ site.commentSetting.repo|escapejs }}');
+              s.setAttribute('data-repo-id', '{{ site.commentSetting.repoId|escapejs }}');
+              s.setAttribute('data-category', '{{ site.commentSetting.category|escapejs }}');
+              s.setAttribute('data-category-id', '{{ site.commentSetting.categoryId|escapejs }}');
+              s.setAttribute('data-mapping', 'pathname');
+              s.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark_dimmed');
+              s.async = true;
+              mount.appendChild(s);
+            }
+            loadGiscus();
+            var obs = new MutationObserver(function () {
+              var iframe = document.querySelector('iframe.giscus-frame');
+              if (iframe && iframe.contentWindow) {
+                var th = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark_dimmed';
+                iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: th } } }, 'https://giscus.app');
+              }
+            });
+            obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+          })();
+        </script>
+      {% else %}
+        <div class="comment-hint">尚未配置 Giscus 仓库信息（repo），请在 Gridea Pro 评论设置中填写后启用。</div>
+      {% endif %}
+    {% else %}
+      <div class="comment-hint">当前评论平台尚未完成配置，可在后台选择 Waline、Twikoo 或 Giscus。</div>
+    {% endif %}
+  {% else %}
+    <div id="waline-mount"></div>
+    <div class="comment-hint">品鉴留言册已准备就绪，在 Gridea Pro 后台开启 Waline / Twikoo / Giscus 即可开放留言。</div>
+  {% endif %}
+</section>

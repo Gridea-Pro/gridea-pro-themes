@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-theme="{{ theme_config.defaultTheme|default:"light" }}">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="ledger-page">
+  {% include "partials/chrome.html" %}
+
+  <div class="binder-tabs" role="tablist" aria-label="分册栏目">
+    <a class="binder-tab" href="/{{ theme_config.postPath|default:"post" }}/">总账</a>
+    <a class="binder-tab is-active" href="/archives/">年卷</a>
+    <a class="binder-tab" href="/categories/">分类</a>
+    <a class="binder-tab" href="/tags/">色签</a>
+    <a class="binder-tab" href="/memos/">回执</a>
+    <a class="binder-tab" href="/links/">往来</a>
+  </div>
+
+  <main class="ledger-shell">
+    <div class="ledger-carbon-under" aria-hidden="true"></div>
+    <div class="brass-clip" aria-hidden="true"></div>
+
+    <article class="ledger-sheet">
+      <header class="sheet-head">
+        <div class="sheet-meta-row">
+          <span class="sheet-folio-badge">CLOTH-SPINE · 年度装订册</span>
+          <span class="sheet-audit-stamp">ARCHIVED</span>
+        </div>
+        <h1 class="sheet-title">年度布脊账册</h1>
+        <p class="sheet-subtitle">按年份装订成册的全部研究凭证与记录。</p>
+      </header>
+
+      {% for group in archives %}
+      <section class="volume-block">
+        <div class="volume-spine">
+          <h2>{{ group.Year }} 年卷</h2>
+          <span>{{ group.Posts|length }} 笔凭证</span>
+        </div>
+        <ul class="volume-list">
+          {% for p in group.Posts %}
+          <li>
+            <a href="{{ p.link|default:"#" }}">
+              <span class="vol-date">{{ p.dateFormat|default:""|slice:":10" }}</span>
+              <span>{{ p.title }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% empty %}
+      <div class="empty-ledger-note">尚未装订年度账册。</div>
+      {% endfor %}
+    </article>
+  </main>
+
+  <script src="/js/ledger-ui.js" defer></script>
+</body>
+</html>

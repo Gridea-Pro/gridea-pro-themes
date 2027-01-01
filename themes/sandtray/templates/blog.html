@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-theme="{{ theme_config.defaultMode|default:"light" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>器物志 · {{ config.siteName|default:"沙盘室" }}</title>
+  <link rel="stylesheet" href="/css/sandtray.css">
+</head>
+<body class="is-inner">
+  <div class="room-frame">
+    {% include "partials/header.html" with page_kind="inner" %}
+
+    <main class="linen-sheet linen-sheet--wide">
+      <div class="sheet-header">
+        <div class="sheet-kicker">器物志 · 全部记录</div>
+        <h1 class="sheet-title">留在沙面上的每一件器物</h1>
+        <p class="sheet-lead">{{ theme_config.subtitle|default:"轻触砂面，慢读一则念头" }}</p>
+      </div>
+
+      <ul class="entry-ledger">
+        {% for post in site.posts %}
+        <li class="entry-row">
+          <div class="entry-row-meta">
+            <span class="clay-dot"></span>
+            <span class="entry-row-date">{{ post.dateFormat }}</span>
+            {% if post.categories %}
+            <span>·</span>
+            <a href="{{ post.categories.0.link }}">{{ post.categories.0.name }}</a>
+            {% endif %}
+            {% if post.stats.text %}
+            <span>·</span>
+            <span>{{ post.stats.text }}</span>
+            {% endif %}
+          </div>
+          <h2 class="entry-row-title">
+            <a href="{{ post.link }}">{{ post.title }}</a>
+          </h2>
+          {% if post.abstract %}
+          <p class="entry-row-excerpt">{{ post.abstract|strip_html|truncatechars:120 }}</p>
+          {% elif post.content %}
+          <p class="entry-row-excerpt">{{ post.content|excerpt|truncatechars:120 }}</p>
+          {% endif %}
+          {% if post.tags %}
+          <div class="entry-row-tags">
+            {% for tag in post.tags|slice:":4" %}
+            <a class="glass-pebble glass-pebble--sm glass-pebble--{% cycle "0" "1" "2" "3" %}" href="{{ tag.link }}">{{ tag.name }}</a>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </li>
+        {% empty %}
+        <li class="tray-empty-msg">沙盘尚且空着，等待第一件器物落位。</li>
+        {% endfor %}
+      </ul>
+
+      {% if pagination.prev or pagination.next %}
+      <nav class="tray-pager" aria-label="翻页">
+        {% if pagination.prev %}
+        <a href="{{ pagination.prev }}">← 上一页</a>
+        {% else %}
+        <span></span>
+        {% endif %}
+        {% if pagination.next %}
+        <a href="{{ pagination.next }}">下一页 →</a>
+        {% else %}
+        <span></span>
+        {% endif %}
+      </nav>
+      {% endif %}
+    </main>
+  </div>
+  <script src="/js/sandtray-app.js"></script>
+</body>
+</html>

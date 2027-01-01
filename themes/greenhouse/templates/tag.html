@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{% if theme_config.benchMood == 'evening' %}dark{% else %}light{% endif %}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title># {{ tag.name }} · {{ config.siteName|default:"温室札记" }}</title>
+  <link rel="stylesheet" href="/css/greenhouse.css" />
+</head>
+<body class="gh-inner">
+  {% include "partials/header.html" %}
+
+  <main class="gh-main">
+    <header class="gh-page-header">
+      <div class="gh-specimen-code">SPECIMEN TAG</div>
+      <h1 class="gh-page-title"># {{ tag.name }}</h1>
+      <p class="gh-page-desc">共收录 {{ posts|length }} 袋相关植物手记。</p>
+    </header>
+
+    {% if posts %}
+    <section class="gh-packet-list" aria-label="标签文章列表">
+      {% for post in posts %}
+      <article class="gh-packet">
+        <div class="gh-packet-body">
+          <div class="gh-packet-meta">
+            <span>{{ post.dateFormat|default:"" }}</span>
+          </div>
+          <h2 class="gh-packet-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          {% if post.abstract %}
+          <p class="gh-packet-excerpt">{{ post.abstract|strip_html|truncatechars:90 }}</p>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+    {% else %}
+    <div class="gh-empty-state">该标签下暂时没有种子袋记录。</div>
+    {% endif %}
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>

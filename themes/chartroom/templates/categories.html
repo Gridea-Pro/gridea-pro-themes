@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>水深分区 · {{ site.siteName|default:"知予札记" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-chart-inner">
+  {% include "partials/chrome.html" with is_home=false %}
+  <main class="chart-folio">
+    <header class="folio-header">
+      <div class="folio-kicker">
+        <span>FOLIO 04 · 水深分区</span>
+        <span>浅滩 · 陆架 · 深槽 · 海渊</span>
+      </div>
+      <h1 class="folio-title">水深分区</h1>
+      <p class="folio-subtitle">依水深图例划分的内容层级：从浅滩短记到海渊长卷。</p>
+    </header>
+
+    <div class="depth-zones">
+      {% for cat in site.categories %}
+      <a class="depth-zone-bar" href="{{ cat.link }}">
+        <span class="depth-swatch depth-swatch--{% if forloop.Counter == 1 %}1{% elif forloop.Counter == 2 %}2{% elif forloop.Counter == 3 %}3{% else %}4{% endif %}" aria-hidden="true"></span>
+        <div>
+          <div class="depth-zone-name">{{ cat.name }}</div>
+          <div class="depth-zone-meta">{{ cat.description|default:"水深等值分区" }}</div>
+        </div>
+        <span class="depth-zone-count">{% if cat.count %}{{ cat.count }} 篇{% else %}进入{% endif %}</span>
+      </a>
+      {% empty %}
+      <div class="log-empty">尚未划定水深分区。</div>
+      {% endfor %}
+    </div>
+
+    <div class="folio-colophon">
+      <span>{{ site.siteName|default:"知予札记" }}</span>
+      <span><a href="/">返回海图桌面</a></span>
+    </div>
+  </main>
+</body>
+</html>

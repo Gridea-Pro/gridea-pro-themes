@@ -1,0 +1,98 @@
+<section class="ap-comments-section" aria-label="留言与批注">
+  <div class="ap-comments-head">
+    <h2>批注与留香</h2>
+    <span>Olfactory Notes</span>
+  </div>
+
+  {% if site.commentSetting.showComment %}
+    {% if site.commentSetting.commentPlatform|default:""|lower == "waline" %}
+      {% if site.commentSetting.serverURLs %}
+      <div id="waline"></div>
+      <link rel="stylesheet" href="{{ site.commentSetting.serverURLs }}/client/waline.css">
+      <script type="module">
+        import { init } from "{{ site.commentSetting.serverURLs|escapejs }}/client/waline.mjs";
+        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        var wl = init({
+          el: "#waline",
+          serverURL: "{{ site.commentSetting.serverURLs|escapejs }}",
+          lang: "{{ site.commentSetting.walineSetting.lang|default:"zh-CN"|escapejs }}",
+          dark: isDark,
+          locale: {
+            placeholder: "写下你嗅到的前调、中调或后调……"
+          }
+        });
+        new MutationObserver(function () {
+          var nextDark = document.documentElement.getAttribute("data-theme") === "dark";
+          if (wl && wl.update) wl.update({ dark: nextDark });
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      </script>
+      {% else %}
+      <div class="ap-comment-hint">请在 Gridea Pro 后台填写 Waline 服务地址（<code>serverURLs</code>）后启用批注功能。</div>
+      {% endif %}
+
+    {% elif site.commentSetting.commentPlatform|default:""|lower == "twikoo" %}
+      {% if site.commentSetting.envId %}
+      <div id="twikoo"></div>
+      <script src="{{ site.commentSetting.twikooSetting.jsUrl|default:"/js/vendor/twikoo.all.min.js" }}"></script>
+      <script>
+        if (window.twikoo) {
+          window.twikoo.init({
+            envId: "{{ site.commentSetting.envId|escapejs }}",
+            el: "#twikoo",
+            lang: "{{ site.commentSetting.twikooSetting.lang|default:"zh-CN"|escapejs }}"
+          });
+        }
+      </script>
+      {% else %}
+      <div class="ap-comment-hint">请在 Gridea Pro 后台填写 Twikoo <code>envId</code> 后启用批注功能。</div>
+      {% endif %}
+
+    {% elif site.commentSetting.commentPlatform|default:""|lower == "giscus" %}
+      {% if site.commentSetting.repo %}
+      <div id="ap-giscus-wrap"></div>
+      <script>
+        (function () {
+          var wrap = document.getElementById("ap-giscus-wrap");
+          if (!wrap) return;
+          function currentGiscusTheme() {
+            return document.documentElement.getAttribute("data-theme") === "dark" ? "dark_tritanopia" : "light";
+          }
+          var s = document.createElement("script");
+          s.src = "https://giscus.app/client.js";
+          s.async = true;
+          s.crossOrigin = "anonymous";
+          s.setAttribute("data-repo", "{{ site.commentSetting.repo|escapejs }}");
+          s.setAttribute("data-repo-id", "{{ site.commentSetting.repoId|escapejs }}");
+          s.setAttribute("data-category", "{{ site.commentSetting.category|default:"Announcements"|escapejs }}");
+          s.setAttribute("data-category-id", "{{ site.commentSetting.categoryId|escapejs }}");
+          s.setAttribute("data-mapping", "pathname");
+          s.setAttribute("data-strict", "0");
+          s.setAttribute("data-reactions-enabled", "1");
+          s.setAttribute("data-emit-metadata", "0");
+          s.setAttribute("data-input-position", "top");
+          s.setAttribute("data-theme", currentGiscusTheme());
+          s.setAttribute("data-lang", "zh-CN");
+          wrap.appendChild(s);
+
+          new MutationObserver(function () {
+            var iframe = document.querySelector("iframe.giscus-frame");
+            if (iframe && iframe.contentWindow) {
+              iframe.contentWindow.postMessage(
+                { giscus: { setConfig: { theme: currentGiscusTheme() } } },
+                "https://giscus.app"
+              );
+            }
+          }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+        })();
+      </script>
+      {% else %}
+      <div class="ap-comment-hint">请在 Gridea Pro 后台填写 Giscus 仓库信息（<code>repo</code> / <code>repoId</code>）后启用批注功能。</div>
+      {% endif %}
+
+    {% else %}
+      <div class="ap-comment-hint">当前评论平台尚未完成配置，可在后台切换 Waline v3、Twikoo 或 Giscus。</div>
+    {% endif %}
+  {% else %}
+    <div class="ap-comment-hint">此页批注簿已轻阖。若需开启访客留言，请在站点设置中启用评论功能。</div>
+  {% endif %}
+</section>

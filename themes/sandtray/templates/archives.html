@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-theme="{{ theme_config.defaultMode|default:"light" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>年轮叠石 · {{ config.siteName|default:"沙盘室" }}</title>
+  <link rel="stylesheet" href="/css/sandtray.css">
+</head>
+<body class="is-inner">
+  <div class="room-frame">
+    {% include "partials/header.html" with page_kind="inner" %}
+
+    <main class="linen-sheet">
+      <div class="sheet-header">
+        <div class="sheet-kicker">年轮叠石 · 归档</div>
+        <h1 class="sheet-title">按年份叠起的河石</h1>
+        <p class="sheet-lead">每一枚石头底下，都压着那一年写完的几行话。</p>
+      </div>
+
+      {% for archive in archives %}
+      <section class="cairn-group">
+        <div class="cairn-year-head">
+          <span class="cairn-stone">{{ archive.Year }}</span>
+          <span class="cairn-count">{{ archive.Posts|length }} 篇</span>
+        </div>
+        <ul class="cairn-list">
+          {% for post in archive.Posts %}
+          <li class="cairn-item">
+            <a href="{{ post.link }}">{{ post.title }}</a>
+            <span class="cairn-date">{{ post.dateFormat }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% empty %}
+      <p class="tray-empty-msg">尚未叠起年份石堆。</p>
+      {% endfor %}
+    </main>
+  </div>
+  <script src="/js/sandtray-app.js"></script>
+</body>
+</html>

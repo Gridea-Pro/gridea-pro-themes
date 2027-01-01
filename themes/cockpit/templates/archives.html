@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultTheme|default:"dark" }}">
+<head>
+  <title>飞行记录本 · {{ site.siteName|default:"仪表盘" }}</title>
+  <meta name="description" content="按年份归档的飞行记录本">
+  {% include "partials/head.html" %}
+</head>
+<body class="inner-body">
+  {% include "partials/header.html" %}
+
+  <main class="inner-shell">
+    <header class="panel-heading">
+      <div>
+        <div class="panel-kicker">
+          <span class="corner-led" aria-hidden="true"></span>
+          <span>FLIGHT LOGBOOK · BY YEAR</span>
+        </div>
+        <h1 class="panel-title">飞行记录本 · 归档</h1>
+        <p class="panel-subtitle">按年份索引选项卡排布的历史航段记录。</p>
+      </div>
+      <span class="panel-badge">{{ theme_config.callsign|default:"B-2026" }}</span>
+    </header>
+
+    {% for archive in archives %}
+      <section class="binder-year" aria-label="{{ archive.Year }} 年记录">
+        <div class="binder-year__tab">
+          <span>LOG {{ archive.Year }}</span>
+          <span class="binder-year__count">{{ archive.Posts|length }}</span>
+        </div>
+        <div class="binder-sheet">
+          {% for post in archive.Posts %}
+            <a class="log-row" href="{{ post.link }}">
+              <span class="log-row__date">{{ post.dateFormat }}</span>
+              <span class="log-row__title">{{ post.title }}</span>
+              {% if post.categories %}
+                <span class="log-row__tag">{{ post.categories.0.name }}</span>
+              {% endif %}
+            </a>
+          {% empty %}
+            <div class="empty-panel">该年份暂无航段记录</div>
+          {% endfor %}
+        </div>
+      </section>
+    {% empty %}
+      <div class="empty-panel">STANDBY · 飞行记录本暂为空白</div>
+    {% endfor %}
+
+    <div class="tail-stamp">
+      <span>{{ theme_config.callsign|default:"B-2026" }} · LOGBOOK</span>
+      <span><a href="/">返回仪表盘</a> · <a href="#" data-checklist-open>检查单</a></span>
+    </div>
+  </main>
+
+  {% include "partials/checklist.html" %}
+  <script src="/js/cockpit-inner.js"></script>
+</body>
+</html>

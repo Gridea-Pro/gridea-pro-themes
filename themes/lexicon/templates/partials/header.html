@@ -1,0 +1,81 @@
+<header class="lex-corner-chrome" role="banner">
+  <a class="lex-brand-link" href="/" aria-label="返回案头首页">
+    <span class="lex-brand-seal" aria-hidden="true">辞</span>
+    <span>{{ site.siteName|default:"辞书" }}</span>
+  </a>
+  <div class="lex-chrome-actions" role="navigation" aria-label="页角工具">
+    <button class="lex-icon-btn" type="button" data-lexicon-search-toggle aria-label="检索词条" title="检索词条">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path></svg>
+    </button>
+    <button class="lex-icon-btn" type="button" data-lexicon-theme-toggle aria-label="切换明暗阅读模式" title="切换明暗" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+    </button>
+    <button class="lex-icon-btn" type="button" data-lexicon-blueprint-toggle aria-label="打开辞书索引总图" title="索引总图">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"></rect></svg>
+    </button>
+    <button class="lex-icon-btn" type="button" data-lexicon-menu-toggle aria-label="展开移动端目录" aria-expanded="false" title="目录">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"></path></svg>
+    </button>
+  </div>
+</header>
+
+<nav id="lexicon-mobile-drawer" class="lex-mobile-drawer" aria-hidden="true" aria-label="移动目录">
+  <ul>
+    <li><a href="/">案头首页</a></li>
+    <li><a href="/{{ theme_config.postPath|default:"post" }}/">全部词条</a></li>
+    <li><a href="/archives/">编年卷帙</a></li>
+    <li><a href="/memos/">页边批注</a></li>
+    <li><a href="/categories/">门类分部</a></li>
+    <li><a href="/tags/">标签谱系</a></li>
+    <li><a href="/links/">参引书目</a></li>
+    <li><a href="/about/">版权铭牌</a></li>
+    <li><a href="/guestbook/">勘误留言</a></li>
+  </ul>
+</nav>
+
+<div id="lexicon-blueprint" class="lex-blueprint" aria-hidden="true" role="dialog" aria-modal="true" aria-label="辞书索引蓝图">
+  <div class="lex-blueprint-sheet">
+    <div class="lex-bp-head">
+      <div>
+        <div class="lex-bp-kicker">LEXICON · INDEX BLUEPRINT</div>
+        <h2 class="lex-bp-title">{{ site.siteName|default:"辞书" }} · 索引总图</h2>
+      </div>
+      <button class="lex-icon-btn" type="button" data-lexicon-blueprint-close aria-label="关闭索引蓝图">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      </button>
+    </div>
+    <ul class="lex-bp-grid">
+      <li><a href="/"><span>案头校样台</span><span class="lex-bp-code">DESK /</span></a></li>
+      <li><a href="/{{ theme_config.postPath|default:"post" }}/"><span>全部词条汇编</span><span class="lex-bp-code">ENTRIES</span></a></li>
+      <li><a href="/archives/"><span>编年布面卷帙</span><span class="lex-bp-code">ARCHIVES</span></a></li>
+      <li><a href="/memos/"><span>页边批注随记</span><span class="lex-bp-code">MEMOS</span></a></li>
+      <li><a href="/categories/"><span>词源与译笔门类</span><span class="lex-bp-code">CATEGORIES</span></a></li>
+      <li><a href="/tags/"><span>丝带标签谱系</span><span class="lex-bp-code">TAGS</span></a></li>
+      <li><a href="/links/"><span>参引辞书与译友</span><span class="lex-bp-code">LINKS</span></a></li>
+      <li><a href="/about/"><span>黄铜版权铭牌</span><span class="lex-bp-code">ABOUT</span></a></li>
+      <li><a href="/guestbook/"><span>勘误与读者札记</span><span class="lex-bp-code">GUESTBOOK</span></a></li>
+    </ul>
+    <div class="lex-bp-foot">
+      <span>{{ site.customConfig.colophonNote|default:"字句有源，译笔无尽。" }}</span>
+      <span>按 Esc 关闭</span>
+    </div>
+  </div>
+</div>
+
+<div id="lexicon-search-modal" class="lex-search-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="检索辞书词条">
+  <div class="lex-search-box">
+    <div class="lex-search-row">
+      <input id="lexicon-search-input" type="search" placeholder="输入词条标题、摘录或门类…" autocomplete="off">
+      <button class="lex-icon-btn" type="button" data-lexicon-search-close aria-label="关闭检索">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      </button>
+    </div>
+    <ul id="lexicon-search-results" class="lex-search-results"></ul>
+  </div>
+</div>
+
+<script>
+window.__LEXICON_SEARCH__ = [
+  {% for p in site.posts %}{% if forloop.Counter <= 40 %}{"title":"{{ p.title|escapejs }}","url":"{{ p.link|escapejs }}","date":"{{ p.dateFormat|escapejs }}","excerpt":"{{ p.content|strip_html|truncatechars:80|escapejs }}","category":"{% if p.categories.0 %}{{ p.categories.0.name|escapejs }}{% endif %}"}{% if not forloop.Last %},{% endif %}{% endif %}{% endfor %}
+];
+</script>

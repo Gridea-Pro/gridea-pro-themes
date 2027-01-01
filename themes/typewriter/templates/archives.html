@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.colorScheme|default:"light" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>剪报归档 · {{ config.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="is-inner">
+  {% include "partials/header.html" %}
+  <main class="manuscript-shell">
+    <article class="manuscript-sheet">
+      <header class="sheet-header">
+        <p class="sheet-kicker">{{ theme_config.deskEdition|default:"VOL. IV · NO. 28" }} · BOUND CLIPPINGS</p>
+        <h1 class="sheet-title">剪报归档</h1>
+        <p class="sheet-subtitle">按年份装订的过刊剪报与历史发稿索引。</p>
+      </header>
+
+      {% for group in site.archives %}
+      <section class="archive-year-block">
+        <h2 class="archive-year-heading">
+          <span>{{ group.Year }}</span>
+          <span class="archive-year-count">{{ group.Posts|length|default:0 }} 篇</span>
+        </h2>
+        <ul class="dispatch-list">
+          {% for post in group.Posts %}
+          <li class="dispatch-row">
+            <a class="dispatch-link" href="{{ post.link|default:"#" }}">
+              <span class="dispatch-date">{{ post.dateFormat|default:post.date }}</span>
+              <span class="dispatch-title">{{ post.title }}</span>
+              {% if post.categories %}
+              <span class="stamp-pill">{{ post.categories.0.name }}</span>
+              {% endif %}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% empty %}
+      <p class="comment-hint">尚未装订任何年度剪报。</p>
+      {% endfor %}
+    </article>
+  </main>
+  {% include "partials/footer.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/newsroom.js"></script>
+</body>
+</html>

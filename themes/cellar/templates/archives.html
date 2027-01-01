@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultScheme|default:"dark" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>年份酒垛 · {{ config.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/cellar.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="cellar-main">
+    <p class="page-kicker">{{ theme_config.vaultCode|default:"VAULT · 26" }} · VINTAGE BINS</p>
+    <h1 class="page-title">年份酒垛</h1>
+    <p class="page-lead">按年份叠放的酒垛卡片，保存每一次采收、发酵与装瓶的日期印记。</p>
+
+    {% for yr in site.archives %}
+    <section class="archive-year-block">
+      <h2 class="archive-year-head">
+        <span>{{ yr.Year }}</span>
+        <span class="archive-year-count">{{ yr.Posts|length }} 批</span>
+      </h2>
+      <ul class="archive-list">
+        {% for p in yr.Posts %}
+        <li class="archive-item">
+          <a href="{{ p.link }}">{{ p.title }}</a>
+          <time>{{ p.dateFormat }}</time>
+        </li>
+        {% empty %}
+        <li class="empty-state">该年份暂无批次</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% empty %}
+    <div class="empty-state">酒垛尚空，等待第一个年份入窖。</div>
+    {% endfor %}
+  </main>
+  <footer class="cellar-footer">
+    <span>{{ config.siteName|default:"知予札记" }}</span>
+    <span><a href="/">返回品鉴台</a></span>
+  </footer>
+  {% include "partials/blueprint.html" %}
+  <script src="/js/cellar-ui.js"></script>
+</body>
+</html>

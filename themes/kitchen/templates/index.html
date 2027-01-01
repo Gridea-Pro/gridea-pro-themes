@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{{ site.siteName|default:"备菜台" }}</title>
+  <meta name="description" content="{{ site.siteDescription|default:"俯视胡桃木与大理石备菜台 · 食谱与厨房手记" }}">
+  <link rel="stylesheet" href="/css/kitchen.css">
+</head>
+<body class="page-index">
+  <canvas id="kitchen-canvas" aria-label="俯视备菜台互动桌面"></canvas>
+
+  <div class="bench-hover-pill" id="bench-hover-pill" aria-hidden="true">
+    <span class="bench-pill-kicker" id="bench-pill-kicker"></span>
+    <span class="bench-pill-title" id="bench-pill-title"></span>
+    <span class="bench-pill-meta" id="bench-pill-meta"></span>
+  </div>
+
+  <button type="button" class="brass-timer-dot" data-bp-toggle aria-label="打开食谱索引蓝图" title="食谱索引"></button>
+
+  <div class="kitchen-blueprint" id="kitchen-blueprint" role="dialog" aria-modal="true" aria-hidden="true" aria-label="食谱索引蓝图">
+    <div class="bp-sheet">
+      <div class="bp-header">
+        <div>
+          <p class="bp-eyebrow">KITCHEN BLUEPRINT · 备菜索引</p>
+          <h2 class="bp-title">{{ site.siteName|default:"备菜台" }}</h2>
+        </div>
+        <button type="button" class="bp-close-btn" data-bp-close aria-label="关闭索引蓝图">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="bp-search-wrap">
+        <svg class="bp-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input id="bp-search-input" class="bp-search-input" type="search" placeholder="筛选食谱、分类或标签…" autocomplete="off">
+      </div>
+
+      <div class="bp-grid">
+        <a class="bp-route" href="/{{ theme_config.postPath|default:"post" }}/" data-bp-item="全部食谱 文章 索引 blog recipes">
+          <span class="bp-route-label">全部食谱卡</span>
+          <span class="bp-route-path">/blog/</span>
+        </a>
+        <a class="bp-route" href="/categories/" data-bp-item="分类 食谱盒 前菜 主菜 烘焙 酱料 categories">
+          <span class="bp-route-label">食谱分类盒</span>
+          <span class="bp-route-path">/categories/</span>
+        </a>
+        <a class="bp-route" href="/tags/" data-bp-item="标签 香料碗 风味 tags">
+          <span class="bp-route-label">风味香料碗</span>
+          <span class="bp-route-path">/tags/</span>
+        </a>
+        <a class="bp-route" href="/archives/" data-bp-item="归档 年度食谱罐 archives">
+          <span class="bp-route-label">年度食谱罐</span>
+          <span class="bp-route-path">/archives/</span>
+        </a>
+        <a class="bp-route" href="/memos/" data-bp-item="随记 备菜便签夹 memos">
+          <span class="bp-route-label">备菜便签夹</span>
+          <span class="bp-route-path">/memos/</span>
+        </a>
+        <a class="bp-route" href="/links/" data-bp-item="友链 储藏罐 同好 links">
+          <span class="bp-route-label">储藏罐友链</span>
+          <span class="bp-route-path">/links/</span>
+        </a>
+        <a class="bp-route" href="/about/" data-bp-item="关于 黄铜铭牌 about">
+          <span class="bp-route-label">黄铜厨房铭牌</span>
+          <span class="bp-route-path">/about/</span>
+        </a>
+        <a class="bp-route" href="/guestbook/" data-bp-item="留言 试味手记 guestbook">
+          <span class="bp-route-label">家庭试味手记</span>
+          <span class="bp-route-path">/guestbook/</span>
+        </a>
+      </div>
+
+      {% if site.posts %}
+      <p class="bp-section-label">亚麻布上的食谱卡</p>
+      <ul class="bp-post-list">
+        {% for p in site.posts|slice:":10" %}
+        <li data-bp-item="{{ p.title }} {{ p.slug }}">
+          <a href="{{ p.link }}">
+            <span>{{ p.title }}</span>
+            <span class="bp-post-date">{{ p.dateFormat }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+
+  <script>
+    window.__KITCHEN_DATA__ = {
+      siteName: "{{ site.siteName|default:"备菜台"|escapejs }}",
+      benchSubtitle: "{{ theme_config.benchSubtitle|default:"TEST KITCHEN"|escapejs }}",
+      flourIntensity: "{{ theme_config.flourIntensity|default:"medium"|escapejs }}",
+      showWindowShadow: {% if theme_config.showWindowShadow == false %}false{% else %}true{% endif %},
+      defaultPrep: "{{ theme_config.defaultPrepMinutes|default:"25"|escapejs }}",
+      posts: [
+        {% for p in site.posts|slice:":6" %}
+        {
+          title: "{{ p.title|escapejs }}",
+          slug: "{{ p.slug|escapejs }}",
+          link: "{{ p.link|escapejs }}",
+          dateFormat: "{{ p.dateFormat|escapejs }}",
+          readingTime: "{{ p.stats.text|default:""|escapejs }}"
+        }{% if not forloop.Last %},{% endif %}
+        {% endfor %}
+      ],
+      categories: [
+        {% for c in site.categories|slice:":8" %}
+        { name: "{{ c.name|escapejs }}", slug: "{{ c.slug|escapejs }}" }{% if not forloop.Last %},{% endif %}
+        {% endfor %}
+      ],
+      tags: [
+        {% for t in site.tags|slice:":12" %}
+        { name: "{{ t.name|escapejs }}", slug: "{{ t.slug|escapejs }}" }{% if not forloop.Last %},{% endif %}
+        {% endfor %}
+      ],
+      archives: [
+        {% for a in site.archives|slice:":3" %}
+        { Year: "{{ a.Year|escapejs }}" }{% if not forloop.Last %},{% endif %}
+        {% endfor %}
+      ],
+      links: [
+        {% for l in site.links|slice:":8" %}
+        { siteName: "{{ l.siteName|escapejs }}", siteLink: "{{ l.siteLink|escapejs }}" }{% if not forloop.Last %},{% endif %}
+        {% endfor %}
+      ],
+      memosCount: {{ site.memos|length|default:0 }}
+    };
+  </script>
+  <script src="/js/kitchen-bench.js"></script>
+  <script src="/js/kitchen-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultTheme|default:"dark" }}">
+<head>
+  <title>航行通告 · {{ site.siteName|default:"仪表盘" }}</title>
+  <meta name="description" content="NOTAM 与应答机短随记板">
+  {% include "partials/head.html" %}
+</head>
+<body class="inner-body">
+  {% include "partials/header.html" %}
+
+  <main class="inner-shell">
+    <header class="panel-heading">
+      <div>
+        <div class="panel-kicker">
+          <span class="corner-led corner-led--amber" aria-hidden="true"></span>
+          <span>NOTAM · SQUAWK BOARD</span>
+        </div>
+        <h1 class="panel-title">航行通告 · 随记</h1>
+        <p class="panel-subtitle">夹在仪表板侧边的黄色 NOTAM / 应答机便签，记录临时气象、短念与塔台碎片。</p>
+      </div>
+      <span class="panel-badge">SQK 7000</span>
+    </header>
+
+    <section class="notam-grid" aria-label="航行通告便签列表">
+      {% for memo in memos %}
+        <article class="notam-card">
+          <span class="notam-clip" aria-hidden="true"></span>
+          <div class="notam-head">
+            <span>NOTAM #{{ forloop.Counter|stringformat:"%03d" }}</span>
+            <span>{{ memo.dateFormat }}</span>
+          </div>
+          <div class="notam-body">
+            {{ memo.content|safe }}
+          </div>
+        </article>
+      {% empty %}
+        <div class="empty-panel">CLEAR · 当前无生效航行通告</div>
+      {% endfor %}
+    </section>
+
+    <div class="tail-stamp">
+      <span>{{ theme_config.callsign|default:"B-2026" }} · NOTAM</span>
+      <span><a href="/">返回仪表盘</a> · <a href="#" data-checklist-open>检查单</a></span>
+    </div>
+  </main>
+
+  {% include "partials/checklist.html" %}
+  <script src="/js/cockpit-inner.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="dark" data-accent="{{ site.customConfig.accentMetal|default:"champagne" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ site.customConfig.atelierTitle|default:config.siteName|default:"知予札记" }} · {{ site.customConfig.atelierSubtitle|default:"戒台" }}</title>
+  <meta name="description" content="{{ config.siteDescription|default:"面向珠宝师、宝石鉴定师与金工匠人的暗绒分级盘" }}">
+  <link rel="stylesheet" href="/css/loupe.css">
+</head>
+<body class="loupe-home-body">
+  <canvas id="loupe-canvas" aria-label="暗绒宝石分级盘交互桌面"></canvas>
+
+  <div id="loupe-tooltip" class="loupe-tooltip" role="tooltip" aria-hidden="true">
+    <span id="loupe-tooltip-title" class="loupe-tooltip-title"></span>
+    <span id="loupe-tooltip-meta" class="loupe-tooltip-meta"></span>
+  </div>
+
+  <button type="button" class="loupe-bezel-dot" data-blueprint-toggle aria-label="展开宝石鉴定单索引"></button>
+
+  <div id="loupe-blueprint" class="loupe-blueprint" aria-hidden="true" role="dialog" aria-label="宝石鉴定单导航索引">
+    <div class="loupe-blueprint-sheet">
+      <div class="loupe-blueprint-head">
+        <div>
+          <h1 class="loupe-blueprint-title">{{ site.customConfig.atelierTitle|default:config.siteName|default:"知予札记" }}</h1>
+          <p class="loupe-blueprint-sub">{{ site.customConfig.atelierSubtitle|default:"戒台 · 宝石分级与金工笔记" }} · {{ site.customConfig.hallmarkCode|default:"Au750 · ZY" }}</p>
+        </div>
+        <button type="button" class="loupe-blueprint-close" data-blueprint-close aria-label="关闭鉴定单">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="loupe-blueprint-grid">
+        <a class="loupe-blueprint-link" href="/{{ theme_config.postPath|default:"post" }}/">
+          <span>钻包总账 · 全部文章</span>
+          <span class="loupe-blueprint-code">LOT</span>
+        </a>
+        <a class="loupe-blueprint-link" href="/archives/">
+          <span>编号暗绒抽屉 · 归档</span>
+          <span class="loupe-blueprint-code">YR</span>
+        </a>
+        <a class="loupe-blueprint-link" href="/memos/">
+          <span>台面随记便笺 · 随记</span>
+          <span class="loupe-blueprint-code">MEMO</span>
+        </a>
+        <a class="loupe-blueprint-link" href="/tags/">
+          <span>切工与矿物色标 · 标签</span>
+          <span class="loupe-blueprint-code">CUT</span>
+        </a>
+        <a class="loupe-blueprint-link" href="/categories/">
+          <span>宝石分盘目录 · 分类</span>
+          <span class="loupe-blueprint-code">TRAY</span>
+        </a>
+        <a class="loupe-blueprint-link" href="/links/">
+          <span>合作工坊字印 · 友链</span>
+          <span class="loupe-blueprint-code">Au750</span>
+        </a>
+        <a class="loupe-blueprint-link" href="/about/">
+          <span>雾金雕刻台铭牌 · 关于</span>
+          <span class="loupe-blueprint-code">ABOUT</span>
+        </a>
+        <a class="loupe-blueprint-link" href="/guestbook/">
+          <span>定制委托手绘本 · 留言</span>
+          <span class="loupe-blueprint-code">BOOK</span>
+        </a>
+      </div>
+
+      <div class="loupe-blueprint-meta">
+        <span>共 {{ posts|length }} 件当前钻包</span>
+        <span>蓝宝 · 祖母绿 · 摩根 · 黄晶</span>
+        <span>5500K D55 Daylight</span>
+      </div>
+    </div>
+  </div>
+
+  <script id="loupe-tray-data" type="application/json">
+  {
+    "siteTitle": "{{ site.customConfig.atelierTitle|default:config.siteName|default:"知予札记"|escapejs }}",
+    "hallmark": "{{ site.customConfig.hallmarkCode|default:"Au750 · ZY"|escapejs }}",
+    "sparkleIntensity": "{{ site.customConfig.sparkleIntensity|default:"normal"|escapejs }}",
+    "totalPosts": {{ posts|length }},
+    "memosCount": {{ memos|length }},
+    "tagsCount": {{ tags|length }},
+    "categoriesCount": {{ categories|length }},
+    "linksCount": {{ links|length }},
+    "archiveYears": [
+      {% for arch in archives %}"{{ arch.Year|escapejs }}"{% if not forloop.Last %},{% endif %}{% endfor %}
+    ],
+    "posts": [
+      {% for post in posts|slice:":6" %}{
+        "title": "{{ post.title|escapejs }}",
+        "url": "{{ post.link|escapejs }}",
+        "date": "{{ post.dateFormat|escapejs }}",
+        "lot": "№ {{ forloop.Counter|stringformat:"%02d" }}",
+        "carat": "{{ forloop.Counter|add:1 }}.{{ forloop.Counter0|add:2 }}4 ct",
+        "tag": "{% if post.tags %}{{ post.tags.0.name|escapejs }}{% endif %}"
+      }{% if not forloop.Last %},{% endif %}{% endfor %}
+    ]
+  }
+  </script>
+  <script src="/js/loupe-tray.js" defer></script>
+  <script src="/js/loupe-app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{% if theme_config.benchMood == 'evening' %}dark{% else %}light{% endif %}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>{{ config.siteName|default:"温室札记" }}</title>
+  {% if config.siteDescription %}<meta name="description" content="{{ config.siteDescription|strip_html|truncatechars:140 }}" />{% endif %}
+  <link rel="stylesheet" href="/css/greenhouse.css" />
+</head>
+<body class="gh-index">
+  <canvas id="gh-bench-canvas" aria-label="温室雪松栽种台交互画布"></canvas>
+
+  <div class="gh-hover-pill" id="gh-hover-pill" aria-hidden="true">
+    <span class="gh-hover-pill-kind"></span>
+    <span class="gh-hover-pill-title"></span>
+  </div>
+
+  <button type="button" class="gh-dot-trigger" data-gh-action="toggle-blueprint" aria-label="打开温室平面导览" title="温室平面导览"></button>
+
+  {% include "partials/blueprint.html" %}
+
+  <script type="application/json" id="gh-bench-data">
+  {
+    "conservatoryNumber": "{% if theme_config.conservatoryNumber %}{{ theme_config.conservatoryNumber|escapejs }}{% else %}NO. 17{% endif %}",
+    "zones": ["蕨类", "多肉", "草本", "木本"],
+    "enableDappledLight": {% if theme_config.enableDappledLight == false %}false{% else %}true{% endif %},
+    "posts": [
+      {% for p in site.posts|slice:":6" %}{% if not forloop.First %},{% endif %}{"title":"{{ p.title|escapejs }}","slug":"{{ p.fileName|default:""|escapejs }}","link":"{{ p.link|escapejs }}"}{% endfor %}
+    ],
+    "archivesCount": {{ site.posts|length }},
+    "memosCount": {% if site.memos %}{{ site.memos|length }}{% else %}0{% endif %},
+    "linksCount": {% if site.links %}{{ site.links|length }}{% else %}0{% endif %}
+  }
+  </script>
+  <script src="/js/greenhouse-ui.js"></script>
+  <script src="/js/greenhouse-bench.js"></script>
+</body>
+</html>

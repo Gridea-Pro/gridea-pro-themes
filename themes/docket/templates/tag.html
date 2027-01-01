@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lamp="{{ theme_config.defaultLampMode|default:'lamp' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>证物：{{ tag.name }} · {{ theme_config.chambersTitle|default:config.siteName|default:"知予卷宗室" }}</title>
+  <link rel="stylesheet" href="/css/docket.css">
+</head>
+<body class="docket-inner">
+  {% include "partials/header.html" %}
+
+  <main class="brief-stage">
+    <article class="brief-sheet">
+      <div class="brief-brad" aria-hidden="true"></div>
+      <div class="brief-ribbon" aria-hidden="true"></div>
+
+      <header class="brief-head">
+        <div class="brief-meta-top">
+          <span class="docket-stamp">EXHIBIT · {{ tag.name }}</span>
+          <a href="/tags/" class="docket-stamp docket-stamp--brass">← 全部证物</a>
+        </div>
+        <h1 class="brief-title">{{ tag.name }}</h1>
+        <p class="brief-subtitle">关联此枚火漆印章的案卷清单，共 {{ posts|length }} 宗。</p>
+      </header>
+
+      <ul class="docket-ledger">
+        {% for post in posts %}
+        <li class="docket-ledger__row">
+          <a class="docket-ledger__link" href="{{ post.link }}">
+            <span class="docket-ledger__no">EX-{{ forloop.Counter|stringformat:"%02d" }}</span>
+            <span class="docket-ledger__title">{{ post.title }}</span>
+            <span class="docket-ledger__date">{{ post.dateFormat|default:"" }}</span>
+          </a>
+        </li>
+        {% empty %}
+        <li class="brief-empty">此标签下暂无入卷文档。</li>
+        {% endfor %}
+      </ul>
+    </article>
+
+    <div class="brief-colophon">
+      <span>{{ theme_config.chambersTitle|default:config.siteName|default:"知予卷宗室" }}</span>
+      <a href="/tags/">返回证物索引</a>
+    </div>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+  {% include "partials/data.html" %}
+  <script src="/js/docket-inner.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+  <title>机芯分类 · {{ theme_config.siteName|default:"知予札记" }}</title>
+</head>
+<body class="caliber-inner-body">
+  {% include "partials/header.html" %}
+
+  <main class="caliber-shell">
+    <header class="caliber-plate-header">
+      <div class="caliber-spec-kicker">
+        <span>05 · CALIBER MODULES</span>
+        <span>CATEGORIES</span>
+      </div>
+      <h1 class="caliber-plate-title">机芯结构分类</h1>
+      <p class="caliber-plate-desc">依传动轮系、擒纵机构、表壳打磨与校表记录四大模块收纳整理。</p>
+    </header>
+
+    <section class="caliber-gem-dish" aria-label="分类列表">
+      {% for cat in categories %}
+        <a class="caliber-gem-card" href="{{ cat.link }}">
+          <span class="caliber-gem-stone {% if forloop.Counter|divisibleby:4 %}caliber-gem-stone--3{% elif forloop.Counter|divisibleby:3 %}caliber-gem-stone--2{% elif forloop.Counter|divisibleby:2 %}caliber-gem-stone--1{% endif %}"></span>
+          <div class="caliber-gem-info">
+            <div class="name">{{ cat.name }}</div>
+            <div class="count">{{ cat.count|default:0 }} 枚夹板</div>
+          </div>
+        </a>
+      {% empty %}
+        <div class="caliber-comment-empty">分类托盘暂为空。</div>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+</body>
+</html>

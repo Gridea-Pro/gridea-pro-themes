@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultScheme|default:"dark" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>火漆标签 · {{ config.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/cellar.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="cellar-main">
+    <p class="page-kicker">{{ theme_config.vaultCode|default:"VAULT · 26" }} · WAX SEALS</p>
+    <h1 class="page-title">火漆标签</h1>
+    <p class="page-lead">以勃艮第、琥珀、稻黄与黑醋栗四色火漆封口，归拢相近风味与工艺主题的批次。</p>
+
+    <div class="wax-row">
+      {% for t in site.tags %}
+      <a class="wax-chip" href="{{ t.link }}">
+        <span class="bp-dot {% if forloop.Counter == 1 or forloop.Counter == 5 %}bp-dot--burgundy{% elif forloop.Counter == 2 or forloop.Counter == 6 %}bp-dot--amber{% elif forloop.Counter == 3 %}bp-dot--straw{% else %}bp-dot--cassis{% endif %}" aria-hidden="true"></span>
+        <span>{{ t.name }}</span>
+        <span class="wax-chip-count">{{ t.count|default:0 }}</span>
+      </a>
+      {% empty %}
+      <div class="empty-state">尚未加盖任何火漆标签</div>
+      {% endfor %}
+    </div>
+  </main>
+  <footer class="cellar-footer">
+    <span>{{ config.siteName|default:"知予札记" }}</span>
+    <span><a href="/">返回品鉴台</a></span>
+  </footer>
+  {% include "partials/blueprint.html" %}
+  <script src="/js/cellar-ui.js"></script>
+</body>
+</html>

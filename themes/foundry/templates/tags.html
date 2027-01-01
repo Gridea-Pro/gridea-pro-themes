@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>氧化物釉标 · {{ config.siteName|default:"泥塑台" }}</title>
+  <link rel="stylesheet" href="/css/foundry.css">
+</head>
+<body class="foundry-inner">
+  {% include "partials/header.html" %}
+
+  <main class="bench-shell">
+    <header class="specimen-head">
+      <div class="specimen-eyebrow">OXIDE SWATCHES · 氧化物釉标</div>
+      <h1 class="specimen-title">釉色与标签</h1>
+      <p class="specimen-lead">青釉、铁红、草木灰与素坯之间的呈色索引。</p>
+    </header>
+
+    <section class="oxide-grid">
+      {% for tag in site.tags %}
+        <a class="oxide-swatch-card" href="{{ tag.link }}" data-hue="0">
+          <span class="oxide-cabochon" aria-hidden="true"></span>
+          <span class="oxide-info">
+            <span class="oxide-name">{{ tag.name }}</span>
+            <span class="oxide-count">{{ tag.count|default:tag.posts|length|default:0 }} 件试片</span>
+          </span>
+        </a>
+      {% empty %}
+        <div class="empty-state">暂未登记釉色标签。</div>
+      {% endfor %}
+    </section>
+
+    <div class="bench-colophon">
+      <span>{{ config.siteName|default:"泥塑台" }} · 氧化物釉标</span>
+      <a href="/">返回拉坯台</a>
+    </div>
+  </main>
+
+  <button type="button" class="foundry-dot-trigger" data-blueprint-open="1" aria-label="打开泥塑台目录"></button>
+  {% include "partials/data-bridge.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/foundry-ui.js"></script>
+  <script>
+    document.querySelectorAll(".oxide-swatch-card").forEach(function (el, idx) {
+      el.setAttribute("data-hue", String(idx % 4));
+    });
+  </script>
+</body>
+</html>

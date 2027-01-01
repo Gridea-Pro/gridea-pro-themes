@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>年度剧单 · {{ site.siteName|default:"舞台" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="page-inner">
+  {% include "partials/header.html" %}
+
+  <main class="stage-shell">
+    <header class="act-header">
+      <p class="act-kicker">SEASON PLAYBILLS · 年度剧单</p>
+      <h1 class="act-title">演出季归档</h1>
+      <p class="act-desc">按演出年份装订的线装剧单，留存每一次落幕与启幕的时间坐标。</p>
+    </header>
+
+    {% for group in site.archives %}
+    <section class="season-block" aria-label="{{ group.Year }} 演出季">
+      <h2 class="season-year">
+        <span>{{ group.Year }}</span>
+        <span class="season-count">{{ group.Posts|length }} 场</span>
+      </h2>
+      <ul class="playbill-list">
+        {% for post in group.Posts %}
+        <li class="playbill-item">
+          <a href="{{ post.link }}">
+            <span class="playbill-title">{{ post.title }}</span>
+            <span class="playbill-date">{{ post.dateFormat|default:"" }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% empty %}
+    <div class="empty-state">暂无年度归档剧单。</div>
+    {% endfor %}
+  </main>
+
+  {% include "partials/footer.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/app.js"></script>
+</body>
+</html>

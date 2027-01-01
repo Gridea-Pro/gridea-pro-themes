@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ post.title }} — {{ site.siteName|default:"辞书" }}</title>
+  <link rel="stylesheet" href="/css/lexicon.css">
+</head>
+<body class="lex-inner-body">
+  {% include "partials/header.html" %}
+  <main class="lex-folio">
+    <span class="lex-folio-ribbon" aria-hidden="true"></span>
+    <header class="lex-folio-head">
+      <div class="lex-running-kicker">
+        ENTRY · {{ post.dateFormat }}{% if post.categories.0 %} · {{ post.categories.0.name }}{% endif %}
+      </div>
+      <h1 class="lex-folio-title">{{ post.title }}</h1>
+      <p class="lex-folio-sub">{{ post.content|word_count }} 字 · 约 {{ post.content|reading_time }}</p>
+    </header>
+
+    <div class="lex-post-layout">
+      <article id="lexicon-article-body" class="lex-post-body">
+        {{ post.content|safe }}
+
+        {% if post.tags %}
+          <div class="lex-post-tags" aria-label="词条标签">
+            {% for tag in post.tags %}
+              <a class="lex-pill-tag" href="{{ tag.link }}"># {{ tag.name }}</a>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% if post.prevPost or post.nextPost %}
+          <nav class="lex-post-nav" aria-label="前后词条">
+            <div>
+              {% if post.prevPost %}
+                <a href="{{ post.prevPost.link }}"><span class="lex-nav-label">← 上一条</span>{{ post.prevPost.title }}</a>
+              {% endif %}
+            </div>
+            <div>
+              {% if post.nextPost %}
+                <a href="{{ post.nextPost.link }}"><span class="lex-nav-label">下一条 →</span>{{ post.nextPost.title }}</a>
+              {% endif %}
+            </div>
+          </nav>
+        {% endif %}
+
+        {% include "partials/comment.html" %}
+      </article>
+
+      <aside id="lexicon-entry-ruler" class="lex-entry-ruler" aria-label="词条阅读进度标尺">
+        <span>A</span>
+        <div class="lex-ruler-track">
+          <div id="lexicon-ruler-marker" class="lex-ruler-marker"></div>
+        </div>
+        <span>Z</span>
+        <span id="lexicon-ruler-pct" class="lex-ruler-pct">0%</span>
+      </aside>
+    </div>
+  </main>
+  <footer class="lex-folio-foot">
+    <span>{{ site.siteName|default:"辞书" }}</span>
+    <a href="/{{ theme_config.postPath|default:"post" }}/">返回词条汇编</a>
+  </footer>
+  <script src="/js/lexicon-app.js"></script>
+</body>
+</html>

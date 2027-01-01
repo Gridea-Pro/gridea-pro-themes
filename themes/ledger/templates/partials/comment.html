@@ -1,0 +1,87 @@
+<section class="ledger-comment-wrap" id="comments" aria-label="对账签收与评论">
+  <h3 class="comment-head-label">AUDIT LOG · 签收与批注</h3>
+  {% if commentSetting and commentSetting.showComment %}
+    {% if commentSetting.commentPlatform|lower == "waline" %}
+      {% if commentSetting.serverURLs %}
+        <div id="waline"></div>
+        <script type="module">
+          import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+          const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+          const walineInstance = init({
+            el: '#waline',
+            serverURL: '{{ commentSetting.serverURLs|escapejs }}',
+            lang: 'zh-CN',
+            dark: isDark() ? 'html[data-theme="dark"]' : false,
+            meta: ['nick', 'mail', 'link'],
+            requiredMeta: ['nick'],
+            pageview: false
+          });
+          const mo = new MutationObserver(() => {
+            if (walineInstance && typeof walineInstance.update === 'function') {
+              walineInstance.update({ dark: isDark() ? 'html[data-theme="dark"]' : false });
+            }
+          });
+          mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        </script>
+      {% else %}
+        <div class="comment-config-hint">尚未配置 Waline 服务端地址（<code>walineSetting.serverURLs</code>），请在 Gridea Pro 后台评论设置中填写后重新生成。</div>
+      {% endif %}
+    {% elif commentSetting.commentPlatform|lower == "twikoo" %}
+      {% if commentSetting.envId %}
+        <div id="twikoo"></div>
+        <script src="https://cdn.staticfile.net/twikoo/1.6.39/twikoo.all.min.js" defer></script>
+        <script>
+          window.addEventListener('DOMContentLoaded', function () {
+            if (window.twikoo && typeof window.twikoo.init === 'function') {
+              window.twikoo.init({
+                envId: '{{ commentSetting.envId|escapejs }}',
+                el: '#twikoo',
+                lang: 'zh-CN'
+              });
+            }
+          });
+        </script>
+      {% else %}
+        <div class="comment-config-hint">尚未配置 Twikoo 环境 ID（<code>twikooSetting.envId</code>），请在后台填写后重新发布。</div>
+      {% endif %}
+    {% elif commentSetting.commentPlatform|lower == "giscus" %}
+      {% if commentSetting.repo %}
+        <div id="giscus-container"></div>
+        <script>
+          (function () {
+            var s = document.createElement('script');
+            s.src = 'https://giscus.app/client.js';
+            s.async = true;
+            s.crossOrigin = 'anonymous';
+            s.setAttribute('data-repo', '{{ commentSetting.repo|escapejs }}');
+            s.setAttribute('data-repo-id', '{{ commentSetting.repoId|default:""|escapejs }}');
+            s.setAttribute('data-category', '{{ commentSetting.category|default:"Announcements"|escapejs }}');
+            s.setAttribute('data-category-id', '{{ commentSetting.categoryId|default:""|escapejs }}');
+            s.setAttribute('data-mapping', 'pathname');
+            s.setAttribute('data-strict', '0');
+            s.setAttribute('data-reactions-enabled', '1');
+            s.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark_dimmed' : 'light');
+            s.setAttribute('data-lang', 'zh-CN');
+            var host = document.getElementById('giscus-container');
+            if (host) host.appendChild(s);
+
+            var mo = new MutationObserver(function () {
+              var iframe = document.querySelector('iframe.giscus-frame');
+              if (iframe && iframe.contentWindow) {
+                var theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark_dimmed' : 'light';
+                iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, 'https://giscus.app');
+              }
+            });
+            mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+          })();
+        </script>
+      {% else %}
+        <div class="comment-config-hint">尚未配置 Giscus 仓库参数（<code>giscusSetting.repo</code>），请在后台填写后重新发布。</div>
+      {% endif %}
+    {% else %}
+      <div class="comment-config-hint">当前已开启评论，但未识别的平台类型：{{ commentSetting.commentPlatform|default:"未选择" }}。</div>
+    {% endif %}
+  {% else %}
+    <div class="comment-config-hint">本页暂未开启评论签收功能。</div>
+  {% endif %}
+</section>

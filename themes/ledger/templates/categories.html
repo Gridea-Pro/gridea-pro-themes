@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-theme="{{ theme_config.defaultTheme|default:"light" }}">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="ledger-page">
+  {% include "partials/chrome.html" %}
+
+  <div class="binder-tabs" role="tablist" aria-label="分册栏目">
+    <a class="binder-tab" href="/{{ theme_config.postPath|default:"post" }}/">总账</a>
+    <a class="binder-tab" href="/archives/">年卷</a>
+    <a class="binder-tab is-active" href="/categories/">分类</a>
+    <a class="binder-tab" href="/tags/">色签</a>
+    <a class="binder-tab" href="/memos/">回执</a>
+    <a class="binder-tab" href="/links/">往来</a>
+  </div>
+
+  <main class="ledger-shell">
+    <div class="ledger-carbon-under" aria-hidden="true"></div>
+    <div class="brass-clip" aria-hidden="true"></div>
+
+    <article class="ledger-sheet">
+      <header class="sheet-head">
+        <div class="sheet-meta-row">
+          <span class="sheet-folio-badge">BINDER TABS · 分册栏标</span>
+          <span class="sheet-audit-stamp">纪要 / 研报 / 札记 / 复盘</span>
+        </div>
+        <h1 class="sheet-title">栏式分册分类</h1>
+        <p class="sheet-subtitle">依体裁与研究阶段划分的活页账簿分册耳标。</p>
+      </header>
+
+      {% if categories %}
+      <div class="category-grid">
+        {% for c in categories %}
+        <a class="category-tab-card" href="{{ c.link|default:"#" }}">
+          <span class="category-tab-name">{{ c.name }}</span>
+          <span class="category-tab-count">{{ c.count|default:0 }} 笔</span>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-ledger-note">暂未设立任何分册分类。</div>
+      {% endif %}
+    </article>
+  </main>
+
+  <script src="/js/ledger-ui.js" defer></script>
+</body>
+</html>

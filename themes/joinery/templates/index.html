@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-theme="{{ theme_config.defaultColorMode|default:"light" }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ config.siteName|default:"知予札记" }} · {{ theme_config.benchTitle|default:"木作台" }}</title>
+  <meta name="description" content="{{ config.siteDescription|default:"以木为纸，以榫为墨" }}" />
+  <link rel="stylesheet" href="/css/joinery.css" />
+</head>
+<body class="is-workbench">
+  <canvas id="joinery-bench-canvas" aria-label="俯视油蜡榉木木作工作台，点击桌面木样、年轮盘、色板、铭牌或皮面日志可进入对应栏目"></canvas>
+
+  <div id="bench-tooltip" class="bench-tooltip" role="tooltip" aria-hidden="true">
+    <span class="bench-tooltip-code"></span>
+    <span class="bench-tooltip-title"></span>
+  </div>
+
+  <button class="bench-brass-dot" type="button" data-toggle-blueprint aria-label="打开木作蓝图导航" title="木作蓝图"></button>
+
+  <div id="blueprint-overlay" class="blueprint-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="木作蓝图导航">
+    <div class="blueprint-sheet">
+      <div class="blueprint-head">
+        <div>
+          <h2 class="blueprint-title">{{ theme_config.benchTitle|default:"知予木作" }} · 蓝图总览</h2>
+          <p class="blueprint-sub">{{ theme_config.workshopNote|default:"以木为纸，以榫为墨" }}</p>
+        </div>
+        <button class="blueprint-close" type="button" data-close-blueprint aria-label="关闭蓝图">&times;</button>
+      </div>
+
+      <div class="blueprint-grid">
+        <a class="blueprint-link" href="/"><span class="blueprint-link-code">01 · BENCH</span><span class="blueprint-link-name">木作台首页</span></a>
+        <a class="blueprint-link" href="/{{ theme_config.postPath|default:"post" }}/"><span class="blueprint-link-code">02 · TICKETS</span><span class="blueprint-link-name">工单文章</span></a>
+        <a class="blueprint-link" href="/archives/"><span class="blueprint-link-code">03 · RINGS</span><span class="blueprint-link-name">年轮归档</span></a>
+        <a class="blueprint-link" href="/memos/"><span class="blueprint-link-code">04 · SCRAPS</span><span class="blueprint-link-name">随记下料</span></a>
+        <a class="blueprint-link" href="/categories/"><span class="blueprint-link-code">05 · WOODS</span><span class="blueprint-link-name">木种分类</span></a>
+        <a class="blueprint-link" href="/tags/"><span class="blueprint-link-code">06 · STAINS</span><span class="blueprint-link-name">色板标签</span></a>
+        <a class="blueprint-link" href="/links/"><span class="blueprint-link-code">07 · GUILD</span><span class="blueprint-link-name">邻坊友链</span></a>
+        <a class="blueprint-link" href="/about/"><span class="blueprint-link-code">08 · PLATE</span><span class="blueprint-link-name">关于工坊</span></a>
+        <a class="blueprint-link" href="/guestbook/"><span class="blueprint-link-code">09 · LOG</span><span class="blueprint-link-name">日志留言</span></a>
+      </div>
+
+      <div class="blueprint-actions">
+        <button class="blueprint-btn" type="button" data-open-search>搜索工单</button>
+        <button class="blueprint-btn" type="button" data-toggle-theme>日光 / 暮色切换</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="search-overlay" class="search-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="搜索工单">
+    <div class="search-box">
+      <div class="search-input-row">
+        <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input id="search-input" class="search-input" type="search" placeholder="搜索榫卯笔记、标题或关键词…" autocomplete="off" />
+        <button class="blueprint-close" type="button" data-close-search aria-label="关闭搜索" style="color: var(--ink); border-color: var(--rule-strong); width: 34px; height: 34px;">&times;</button>
+      </div>
+      <ul id="search-results" class="search-results"></ul>
+    </div>
+  </div>
+
+  <script>
+  window.JOINERY_BENCH_DATA = {
+    "benchTitle": "{{ theme_config.benchTitle|default:"知予木作"|escapejs }}",
+    "primaryWood": "{{ theme_config.primaryWood|default:"beech"|escapejs }}",
+    "showShavings": {% if theme_config.showShavings == false %}false{% else %}true{% endif %},
+    "archiveYears": [
+      {% if site.archives %}
+      {% for arc in site.archives %}
+      "{{ arc.Year|default:"2026"|escapejs }}"{% if not forloop.Last %},{% endif %}
+      {% endfor %}
+      {% endif %}
+    ],
+    "posts": [
+      {% if site.posts %}
+      {% for p in site.posts|slice:":6" %}
+      {
+        "title": "{{ p.title|default:""|escapejs }}",
+        "link": "{{ p.link|default:"/post/"|escapejs }}",
+        "date": "{{ p.dateFormat|default:""|escapejs }}"
+      }{% if not forloop.Last %},{% endif %}
+      {% endfor %}
+      {% endif %}
+    ]
+  };
+  window.JOINERY_SEARCH_DATA = [
+    {% if site.posts %}
+    {% for p in site.posts %}
+    {
+      "title": "{{ p.title|default:""|escapejs }}",
+      "link": "{{ p.link|default:"/post/"|escapejs }}",
+      "date": "{{ p.dateFormat|default:""|escapejs }}",
+      "excerpt": "{{ p.abstract|default:""|strip_html|truncatechars:80|escapejs }}"
+    }{% if not forloop.Last %},{% endif %}
+    {% endfor %}
+    {% endif %}
+  ];
+  </script>
+  <script src="/js/joinery-ui.js"></script>
+  <script src="/js/joinery-bench.js"></script>
+</body>
+</html>

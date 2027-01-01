@@ -1,0 +1,43 @@
+<aside id="ap-blueprint" aria-hidden="true" role="dialog" aria-modal="true" aria-label="配方蓝图索引">
+  <div class="ap-blueprint-sheet">
+    <div class="ap-blueprint-head">
+      <div>
+        <p class="ap-blueprint-eyebrow">Formula Blueprint · 配方蓝图</p>
+        <h2 class="ap-blueprint-title">{{ site.siteName|default:"闻香柜" }}</h2>
+      </div>
+      <button type="button" class="ap-blueprint-close" data-ap-close-blueprint aria-label="关闭索引">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+
+    <input id="ap-bp-search" class="ap-bp-search" type="search" placeholder="检索瓶签、标题或关键词……" autocomplete="off">
+
+    <nav class="ap-blueprint-grid" aria-label="全站索引">
+      <a class="ap-bp-link" href="/"><span><span class="ap-bp-idx">00</span> 闻香柜首页</span><span class="ap-bp-en">Cabinet</span></a>
+      <a class="ap-bp-link" href="/{{ theme_config.postPath|default:"post" }}/"><span><span class="ap-bp-idx">01</span> 配方手札</span><span class="ap-bp-en">Journal</span></a>
+      <a class="ap-bp-link" href="/archives/"><span><span class="ap-bp-idx">02</span> 历年账册</span><span class="ap-bp-en">Archives</span></a>
+      <a class="ap-bp-link" href="/memos/"><span><span class="ap-bp-idx">03</span> 试香随记</span><span class="ap-bp-en">Memos</span></a>
+      <a class="ap-bp-link" href="/tags/"><span><span class="ap-bp-idx">04</span> 香调金字塔</span><span class="ap-bp-en">Tags</span></a>
+      <a class="ap-bp-link" href="/categories/"><span><span class="ap-bp-idx">05</span> 柜格分类</span><span class="ap-bp-en">Categories</span></a>
+      <a class="ap-bp-link" href="/links/"><span><span class="ap-bp-idx">06</span> 邻柜友链</span><span class="ap-bp-en">Links</span></a>
+      <a class="ap-bp-link" href="/about/"><span><span class="ap-bp-idx">07</span> 闻香人铭牌</span><span class="ap-bp-en">About</span></a>
+      <a class="ap-bp-link" href="/guestbook/"><span><span class="ap-bp-idx">08</span> 留言笔记</span><span class="ap-bp-en">Guestbook</span></a>
+    </nav>
+
+    <p class="ap-bp-recent-title">Shelf Index · 瓶架近期收录</p>
+    <ul class="ap-bp-posts">
+      {% for post in site.posts|slice:":10" %}
+      <li data-ap-bp-post="{{ post.title }} {{ post.description }}">
+        <a href="{{ post.link }}">
+          <span>{{ post.title }}</span>
+          <time>{{ post.dateFormat|default:post.date }}</time>
+        </a>
+      </li>
+      {% empty %}
+      <li><a href="/{{ theme_config.postPath|default:"post" }}/"><span>尚未上架瓶签，前往配方手札查看。</span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</aside>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-theme="{{ theme_config.defaultTheme|default:"light" }}">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="desk-body">
+  <canvas id="ledger-canvas" aria-label="俯视复式账簿桌面"></canvas>
+
+  <div id="desk-hover-pill" class="desk-hover-pill" aria-hidden="true"></div>
+
+  <button type="button" class="desk-dot-trigger" data-blueprint-open="true" aria-label="展开账册索引蓝图" title="账册索引"></button>
+
+  <div id="ledger-blueprint" class="ledger-blueprint" aria-hidden="true" role="dialog" aria-label="账册索引蓝图">
+    <div class="blueprint-sheet">
+      <div class="blueprint-head">
+        <div>
+          <h2 class="blueprint-title">{{ config.siteName|default:"复写账" }} · 索引蓝图</h2>
+          <span class="blueprint-code">{{ theme_config.ledgerCode|default:"LEDGER-NO.10" }} · {{ theme_config.subtitle|default:"复式研究笔记" }}</span>
+        </div>
+        <button type="button" class="blueprint-close" data-blueprint-close="true" aria-label="关闭索引蓝图">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="blueprint-grid">
+        <div>
+          <h3 class="blueprint-section-title">主账册 · DIRECTORY</h3>
+          <ul class="blueprint-links">
+            <li><a href="/{{ theme_config.postPath|default:"post" }}/"><span>全部凭证账目</span><span class="bp-folio">BLOG</span></a></li>
+            <li><a href="/archives/"><span>布脊年度账册</span><span class="bp-folio">ARCHIVES</span></a></li>
+            <li><a href="/memos/"><span>打孔复写随记</span><span class="bp-folio">MEMOS</span></a></li>
+            <li><a href="/categories/"><span>分册栏式分类</span><span class="bp-folio">CATEGORIES</span></a></li>
+            <li><a href="/tags/"><span>索引色签标签</span><span class="bp-folio">TAGS</span></a></li>
+            <li><a href="/links/"><span>往来协作登记</span><span class="bp-folio">LINKS</span></a></li>
+            <li><a href="/about/"><span>铜牌关于页</span><span class="bp-folio">ABOUT</span></a></li>
+            <li><a href="/guestbook/"><span>对账签收留言</span><span class="bp-folio">GUESTBOOK</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="blueprint-section-title">近期凭证 · RECENT FOLIOS</h3>
+          <ul class="blueprint-links">
+            {% for p in site.posts|slice:":7" %}
+            <li>
+              <a href="{{ p.link|default:"/post/" }}">
+                <span>{{ p.title|truncatechars:22 }}</span>
+                <span class="bp-folio">NO.{{ forloop.Counter|stringformat:"%03d" }}</span>
+              </a>
+            </li>
+            {% empty %}
+            <li><a href="/{{ theme_config.postPath|default:"post" }}/"><span>前往凭证总账</span><span class="bp-folio">INDEX</span></a></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="blueprint-foot">
+        <span>{{ config.siteName|default:"复写账" }} · 独立研究与复式记录</span>
+        <button type="button" class="blueprint-theme-btn" data-theme-toggle="true">切换日光 / 台灯</button>
+      </div>
+    </div>
+  </div>
+
+  <script id="ledger-desk-data" type="application/json">{"siteName":"{{ config.siteName|default:"复写账"|escapejs }}","subtitle":"{{ theme_config.subtitle|default:"复式研究笔记 · 第拾卷"|escapejs }}","ledgerCode":"{{ theme_config.ledgerCode|default:"LEDGER-NO.10"|escapejs }}","linksCount":{{ site.links|length }},"memosCount":{{ site.memos|length }},"posts":[{% for p in site.posts|slice:":6" %}{% if not forloop.First %},{% endif %}{"title":"{{ p.title|default:""|escapejs }}","date":"{{ p.dateFormat|default:""|escapejs }}","link":"{{ p.link|default:"/post/"|escapejs }}"}{% endfor %}],"years":[{% for g in site.archives|slice:":3" %}{% if not forloop.First %},{% endif %}{"Year":"{{ g.Year|default:""|escapejs }}","count":{{ g.Posts|length }}}{% endfor %}]}</script>
+  <script src="/js/ledger-desk.js" defer></script>
+  <script src="/js/ledger-ui.js" defer></script>
+</body>
+</html>

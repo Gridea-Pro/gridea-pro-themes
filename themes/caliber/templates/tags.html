@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+  <title>宝石标签 · {{ theme_config.siteName|default:"知予札记" }}</title>
+</head>
+<body class="caliber-inner-body">
+  {% include "partials/header.html" %}
+
+  <main class="caliber-shell">
+    <header class="caliber-plate-header">
+      <div class="caliber-spec-kicker">
+        <span>04 · SYNTHETIC GEMSTONE DISH</span>
+        <span>红宝石 / 蓝钢 / 黄金 / 银丝</span>
+      </div>
+      <h1 class="caliber-plate-title">宝石标签分类盘</h1>
+      <p class="caliber-plate-desc">合成红宝石、热处理蓝钢、拉丝黄金与铑镀银丝标记着每一类精密工艺主题。</p>
+    </header>
+
+    <section class="caliber-gem-dish" aria-label="标签列表">
+      {% for tag in tags %}
+        <a class="caliber-gem-card" href="{{ tag.link }}">
+          <span class="caliber-gem-stone {% if forloop.Counter|divisibleby:4 %}caliber-gem-stone--3{% elif forloop.Counter|divisibleby:3 %}caliber-gem-stone--2{% elif forloop.Counter|divisibleby:2 %}caliber-gem-stone--1{% endif %}"></span>
+          <div class="caliber-gem-info">
+            <div class="name">{{ tag.name }}</div>
+            <div class="count">{{ tag.count|default:0 }} 枚夹板</div>
+          </div>
+        </a>
+      {% empty %}
+        <div class="caliber-comment-empty">宝石盘内暂未放置标签标记。</div>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>泥胎分类 · {{ config.siteName|default:"泥塑台" }}</title>
+  <link rel="stylesheet" href="/css/foundry.css">
+</head>
+<body class="foundry-inner">
+  {% include "partials/header.html" %}
+
+  <main class="bench-shell">
+    <header class="specimen-head">
+      <div class="specimen-eyebrow">CLAY BODIES · 泥胎分类</div>
+      <h1 class="specimen-title">器型与分类</h1>
+      <p class="specimen-lead">按泥料、成型方式与烧成主题区分的架位目录。</p>
+    </header>
+
+    <section class="oxide-grid">
+      {% for cat in site.categories %}
+        <a class="oxide-swatch-card" href="{{ cat.link }}" data-hue="2">
+          <span class="oxide-cabochon" aria-hidden="true"></span>
+          <span class="oxide-info">
+            <span class="oxide-name">{{ cat.name }}</span>
+            <span class="oxide-count">{{ cat.count|default:cat.posts|length|default:0 }} 件记录</span>
+          </span>
+        </a>
+      {% empty %}
+        <div class="empty-state">暂未设立泥胎分类。</div>
+      {% endfor %}
+    </section>
+
+    <div class="bench-colophon">
+      <span>{{ config.siteName|default:"泥塑台" }} · 泥胎分类</span>
+      <a href="/">返回拉坯台</a>
+    </div>
+  </main>
+
+  <button type="button" class="foundry-dot-trigger" data-blueprint-open="1" aria-label="打开泥塑台目录"></button>
+  {% include "partials/data-bridge.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/foundry-ui.js"></script>
+  <script>
+    document.querySelectorAll(".oxide-swatch-card").forEach(function (el, idx) {
+      el.setAttribute("data-hue", String((idx + 2) % 4));
+    });
+  </script>
+</body>
+</html>

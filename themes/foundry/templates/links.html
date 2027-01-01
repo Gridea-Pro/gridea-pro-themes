@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>邻舍陶坊 · {{ config.siteName|default:"泥塑台" }}</title>
+  <link rel="stylesheet" href="/css/foundry.css">
+</head>
+<body class="foundry-inner">
+  {% include "partials/header.html" %}
+
+  <main class="bench-shell">
+    <header class="specimen-head">
+      <div class="specimen-eyebrow">STUDIO MEDALLIONS · 邻舍陶坊</div>
+      <h1 class="specimen-title">友链印章</h1>
+      <p class="specimen-lead">常相往来的邻舍工作室与独立写作者印鉴。</p>
+    </header>
+
+    <section class="medallion-grid">
+      {% for link in site.links %}
+        <a class="medallion-card" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
+          <div class="medallion-seal">
+            {% if link.avatar %}
+              <img src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy">
+            {% else %}
+              <span class="medallion-monogram">{{ link.siteName|slice:":1"|default:"坊" }}</span>
+            {% endif %}
+          </div>
+          <div class="medallion-body">
+            <div class="medallion-name">{{ link.siteName }}</div>
+            <div class="medallion-desc">{{ link.description|default:link.siteLink }}</div>
+          </div>
+        </a>
+      {% empty %}
+        <div class="empty-state">尚未印下邻舍陶坊徽章。</div>
+      {% endfor %}
+    </section>
+
+    <div class="bench-colophon">
+      <span>{{ config.siteName|default:"泥塑台" }} · 邻舍陶坊</span>
+      <a href="/">返回拉坯台</a>
+    </div>
+  </main>
+
+  <button type="button" class="foundry-dot-trigger" data-blueprint-open="1" aria-label="打开泥塑台目录"></button>
+  {% include "partials/data-bridge.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/foundry-ui.js"></script>
+</body>
+</html>

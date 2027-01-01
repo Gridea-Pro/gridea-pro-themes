@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultTheme|default:"dark" }}" data-default-theme="{{ theme_config.defaultTheme|default:"dark" }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>拨码分类 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+  <main class="pcb-shell">
+    <div class="pcb-board">
+      <header class="sheet-header">
+        <div class="silk-kicker"><span class="dot" aria-hidden="true"></span><span>DIP SWITCH BANK // SW1</span></div>
+        <h1 class="sheet-title">拨码分类</h1>
+        <p class="sheet-desc">切换不同的信号总线与栏目分区。</p>
+      </header>
+
+      <div class="dip-grid">
+        {% for cat in categories|default:site.categories %}
+        <a class="dip-card" href="/category/{{ cat.slug }}/">
+          <span class="dip-toggle" aria-hidden="true"></span>
+          <div class="dip-info">
+            <h2 class="dip-title">{{ cat.name }}</h2>
+            <span class="dip-desc">SW{{ forloop.Counter }} · {% if cat.count %}{{ cat.count }}{% else %}{{ cat.posts|length }}{% endif %} 篇</span>
+          </div>
+        </a>
+        {% empty %}
+        <div class="empty-state">NO SWITCH CHANNELS · 暂无分类总线</div>
+        {% endfor %}
+      </div>
+
+      <div class="sheet-tail">
+        <a href="/">← 返回 3D 电路台</a>
+        <a href="/tags/">查看色环标签 →</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/site.js"></script>
+</body>
+</html>

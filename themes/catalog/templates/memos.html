@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{% if site.customConfig.defaultAppearance == 'dark' %}dark{% else %}light{% endif %}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>调阅便签 · {% if theme_config.siteName %}{{ theme_config.siteName }}{% elif config.siteName %}{{ config.siteName }}{% else %}知予札记{% endif %}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="catalog-inner-page">
+  {% include "partials/header.html" %}
+  <main class="folio-shell">
+    <section class="folio-card folio-card--plain">
+      <div class="folio-header">
+        <span class="folio-kicker">050 · CALL SLIPS</span>
+        <h1 class="folio-title">调阅便签 · 随记</h1>
+        <div class="folio-meta">
+          <span>夹在书架抽屉边的黄色短笺</span>
+          <span>共 {{ memos|length }} 张</span>
+        </div>
+      </div>
+
+      <div class="memo-grid">
+        {% for memo in memos %}
+        <article class="memo-slip-card">
+          <div class="memo-slip-content">{{ memo.content|safe }}</div>
+          <div class="memo-slip-time">{{ memo.createdAt|default:memo.dateFormat }}</div>
+        </article>
+        {% empty %}
+        <p class="folio-prose">尚未夹入新的调阅便签。</p>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+  {% include "partials/blueprint.html" %}
+  <script src="/js/catalog-ui.js" defer></script>
+</body>
+</html>

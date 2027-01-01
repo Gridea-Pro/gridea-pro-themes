@@ -1,0 +1,87 @@
+<section class="caliber-comments" aria-label="校表与评论记录">
+  <div class="caliber-comments-head">
+    <h3>校表评论记录</h3>
+    <span>TIMING LOG · {{ site.commentSetting.commentPlatform|default:"WALINE"|upper }}</span>
+  </div>
+
+  {% if site.commentSetting.showComment %}
+    {% if site.commentSetting.commentPlatform|lower == "waline" %}
+      {% if site.commentSetting.serverURLs %}
+        <div id="waline"></div>
+        <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css" />
+        <script type="module">
+          import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+          const serverURL = "{{ site.commentSetting.serverURLs|escapejs }}";
+          function isDark() {
+            return document.documentElement.getAttribute("data-theme") !== "light";
+          }
+          const walineInstance = init({
+            el: "#waline",
+            serverURL: serverURL,
+            lang: "zh-CN",
+            dark: "html[data-theme='dark']",
+            placeholder: "在此登记走时误差、调试心得或留言…"
+          });
+          const observer = new MutationObserver(function () {
+            if (walineInstance && typeof walineInstance.update === "function") {
+              walineInstance.update({ dark: isDark() ? "html[data-theme='dark']" : false });
+            }
+          });
+          observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+        </script>
+      {% else %}
+        <div class="caliber-comment-empty">尚未配置 Waline 服务端地址（<code>serverURLs</code>），请在 Gridea Pro 后台评论设置中填入后启用。</div>
+      {% endif %}
+    {% elif site.commentSetting.commentPlatform|lower == "twikoo" %}
+      {% if site.commentSetting.envId %}
+        <div id="twikoo"></div>
+        <script src="https://cdn.staticfile.org/twikoo/1.6.39/twikoo.all.min.js"></script>
+        <script>
+          twikoo.init({
+            envId: "{{ site.commentSetting.envId|escapejs }}",
+            el: "#twikoo",
+            lang: "zh-CN"
+          });
+        </script>
+      {% else %}
+        <div class="caliber-comment-empty">尚未配置 Twikoo 环境 ID（<code>envId</code>），请在 Gridea Pro 后台评论设置中填入后启用。</div>
+      {% endif %}
+    {% elif site.commentSetting.commentPlatform|lower == "giscus" %}
+      {% if site.commentSetting.repo %}
+        <div id="caliber-giscus"></div>
+        <script>
+          (function () {
+            var container = document.getElementById("caliber-giscus");
+            var script = document.createElement("script");
+            script.src = "https://giscus.app/client.js";
+            script.async = true;
+            script.crossOrigin = "anonymous";
+            script.setAttribute("data-repo", "{{ site.commentSetting.repo|escapejs }}");
+            script.setAttribute("data-repo-id", "{{ site.commentSetting.repoId|escapejs }}");
+            script.setAttribute("data-category", "{{ site.commentSetting.category|escapejs }}");
+            script.setAttribute("data-category-id", "{{ site.commentSetting.categoryId|escapejs }}");
+            script.setAttribute("data-mapping", "pathname");
+            script.setAttribute("data-lang", "zh-CN");
+            script.setAttribute("data-theme", document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark_dimmed");
+            container.appendChild(script);
+            var obs = new MutationObserver(function () {
+              var iframe = document.querySelector("iframe.giscus-frame");
+              if (iframe && iframe.contentWindow) {
+                var t = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark_dimmed";
+                iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: t } } }, "https://giscus.app");
+              }
+            });
+            obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+          })();
+        </script>
+      {% else %}
+        <div class="caliber-comment-empty">尚未配置 Giscus 仓库参数（<code>repo</code>），请在 Gridea Pro 后台评论设置中填入后启用。</div>
+      {% endif %}
+    {% else %}
+      <div class="caliber-comment-empty">当前评论平台未启用。支持 Waline v3、Twikoo 与 Giscus。</div>
+    {% endif %}
+  {% else %}
+    <div id="waline" class="caliber-comment-mount"></div>
+    <div class="caliber-comment-empty">评论模块已就绪，请在 Gridea Pro 后台开启并配置 Waline v3、Twikoo 或 Giscus。</div>
+  {% endif %}
+</section>

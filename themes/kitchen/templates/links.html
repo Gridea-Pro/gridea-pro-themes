@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>储藏罐友链 · {{ site.siteName|default:"备菜台" }}</title>
+  <link rel="stylesheet" href="/css/kitchen.css">
+</head>
+<body class="page-inner">
+  {% include "partials/header.html" %}
+
+  <main class="bench-shell">
+    <section class="recipe-slab">
+      <p class="recipe-slab-kicker">PANTRY JARS · 旁侧调味架</p>
+      <h1 class="recipe-slab-title">储藏罐友链</h1>
+      <p class="recipe-slab-sub">摆在备菜台旁侧玻璃罐里的好朋友与同好厨房。</p>
+
+      {% if site.links %}
+      <div class="pantry-grid">
+        {% for link in site.links %}
+        <a class="pantry-label" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
+          {% if link.avatar %}
+          <img class="pantry-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy">
+          {% else %}
+          <span class="pantry-avatar" aria-hidden="true">{{ link.siteName|slice:":1"|default:"友" }}</span>
+          {% endif %}
+          <div style="min-width: 0;">
+            <strong style="display: block; font-family: var(--font-serif); font-size: 16.5px;">{{ link.siteName }}</strong>
+            {% if link.description %}
+            <span style="display: block; font-size: 13.5px; color: var(--ink-muted);">{{ link.description }}</span>
+            {% endif %}
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">储藏罐标签架还空着，欢迎常来串门。</div>
+      {% endif %}
+    </section>
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>

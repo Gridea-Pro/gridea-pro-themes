@@ -1,0 +1,94 @@
+<section class="sonar-comments" id="comments" aria-label="评论观测区">
+  <div class="comments-head">
+    <h2 class="comments-title">水下观测回响</h2>
+    <span class="comments-code">ACOUSTIC LOG</span>
+  </div>
+
+  {% if site.commentSetting.showComment %}
+    {% if site.commentSetting.commentPlatform|lower == "waline" %}
+      {% if site.commentSetting.serverURLs %}
+        <div id="waline"></div>
+        <script type="module">
+          import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+          const walineEl = document.getElementById('waline');
+          const serverURL = '{{ site.commentSetting.serverURLs|escapejs }}';
+          const getDark = () => document.documentElement.getAttribute('data-theme') !== 'light';
+          let instance = null;
+          if (walineEl && serverURL) {
+            instance = init({
+              el: '#waline',
+              serverURL,
+              dark: getDark(),
+              lang: 'zh-CN',
+              pageSize: 10
+            });
+            const obs = new MutationObserver(() => {
+              if (instance && typeof instance.update === 'function') {
+                instance.update({ dark: getDark() });
+              }
+            });
+            obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+          }
+        </script>
+      {% else %}
+        <div class="comment-hint">请在 Gridea Pro 后台填写 Waline 服务端地址（<code>serverURLs</code>）后启用水下观测回响。</div>
+      {% endif %}
+    {% elif site.commentSetting.commentPlatform|lower == "twikoo" %}
+      {% if site.commentSetting.envId %}
+        <div id="twikoo"></div>
+        <script>
+          (function () {
+            const envId = '{{ site.commentSetting.envId|escapejs }}';
+            const s = document.createElement('script');
+            s.src = 'https://cdn.staticfile.org/twikoo/1.6.39/twikoo.all.min.js';
+            s.onload = function () {
+              if (window.twikoo) {
+                window.twikoo.init({ envId: envId, el: '#twikoo', lang: 'zh-CN' });
+              }
+            };
+            document.body.appendChild(s);
+          })();
+        </script>
+      {% else %}
+        <div class="comment-hint">请在 Gridea Pro 后台填写 Twikoo <code>envId</code> 后启用评论功能。</div>
+      {% endif %}
+    {% elif site.commentSetting.commentPlatform|lower == "giscus" %}
+      {% if site.commentSetting.repo %}
+        <div id="giscus-container"></div>
+        <script>
+          (function () {
+            const box = document.getElementById('giscus-container');
+            if (!box) return;
+            const getTheme = () => document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark_dimmed';
+            const sc = document.createElement('script');
+            sc.src = 'https://giscus.app/client.js';
+            sc.setAttribute('data-repo', '{{ site.commentSetting.repo|escapejs }}');
+            sc.setAttribute('data-repo-id', '{{ site.commentSetting.repoId|default:""|escapejs }}');
+            sc.setAttribute('data-category', '{{ site.commentSetting.category|default:"Announcements"|escapejs }}');
+            sc.setAttribute('data-category-id', '{{ site.commentSetting.categoryId|default:""|escapejs }}');
+            sc.setAttribute('data-mapping', 'pathname');
+            sc.setAttribute('data-reactions-enabled', '1');
+            sc.setAttribute('data-theme', getTheme());
+            sc.setAttribute('data-lang', 'zh-CN');
+            sc.crossOrigin = 'anonymous';
+            sc.async = true;
+            box.appendChild(sc);
+            const obs = new MutationObserver(() => {
+              const frame = box.querySelector('iframe.giscus-frame');
+              if (frame && frame.contentWindow) {
+                frame.contentWindow.postMessage({ giscus: { setConfig: { theme: getTheme() } } }, 'https://giscus.app');
+              }
+            });
+            obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+          })();
+        </script>
+      {% else %}
+        <div class="comment-hint">请在 Gridea Pro 后台配置 Giscus 仓库参数后启用评论功能。</div>
+      {% endif %}
+    {% else %}
+      <div class="comment-hint">尚未选择受支持的评论平台（支持 Waline v3 / Twikoo / Giscus）。</div>
+    {% endif %}
+  {% else %}
+    <div class="comment-hint">当前站点已静默接收模式，评论通道暂未开启。</div>
+  {% endif %}
+</section>

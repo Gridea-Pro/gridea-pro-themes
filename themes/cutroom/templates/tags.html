@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  {% include "partials/header.html" %}
+  <title>色片色卡 · {{ site.siteName|default:"剪辑台" }}</title>
+</head>
+<body class="cr-inner-body">
+  <div class="cr-table-shell">
+    {% include "partials/rail.html" %}
+    <main class="cr-light-surface">
+      <header class="cr-sheet-header">
+        <div class="cr-sheet-kicker">
+          <span class="cr-wax-dot" aria-hidden="true"></span>
+          <span>COLOR GEL SWATCHES · {{ site.tags|length|default:0 }} GELS</span>
+        </div>
+        <h1 class="cr-sheet-title">透光色片色卡</h1>
+        <p class="cr-sheet-sub">压在背光亚克力上的色彩校正片与齿孔打孔标记，点击查看对应胶片条。</p>
+      </header>
+
+      <section class="cr-gel-grid" aria-label="色片标签列表">
+        {% for tag in site.tags %}
+        <a class="cr-gel-swatch cr-gel-tone-{{ forloop.Counter0|divisibleby:4|yesno:"a,b" }}" href="{{ tag.link|default:"/tags/" }}" data-gel-index="{{ forloop.Counter0 }}">
+          <span class="cr-gel-punch" aria-hidden="true"></span>
+          <span class="cr-gel-code">GEL {{ forloop.Counter|stringformat:"%02d" }}</span>
+          <span class="cr-gel-name">{{ tag.name }}</span>
+          <span class="cr-gel-count">{% if tag.count %}{{ tag.count|to_int }} 格{% else %}{% if tag.posts %}{{ tag.posts|length }} 格{% else %}—{% endif %}{% endif %}</span>
+        </a>
+        {% empty %}
+        <div class="cr-empty-slate">
+          <p class="cr-empty-code">NO GELS</p>
+          <p>色卡架上暂未挂入色片标签。</p>
+        </div>
+        {% endfor %}
+      </section>
+    </main>
+  </div>
+
+  {% include "partials/blueprint.html" %}
+  <script src="/js/cutroom.js" defer></script>
+</body>
+</html>

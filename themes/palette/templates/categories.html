@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.colorModeDefault|default:'light' }}">
+<head>
+  <title>色系分类 · {{ site.siteName|default:"知予札记" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-inner-page">
+  {% include "partials/corner-chrome.html" %}
+
+  <main class="studio-shell">
+    <section class="canvas-sheet">
+      <header class="sheet-header">
+        <p class="sheet-eyebrow"><span class="sheet-eyebrow-dot"></span>COLOR FAMILIES · 色系画架</p>
+        <h1 class="sheet-title">创作媒介与分类</h1>
+        <p class="sheet-subtitle">按绘画主题、媒介与修复手记整理的画架分类。</p>
+      </header>
+
+      {% if categories %}
+      <div class="pigment-rack">
+        {% for cat in categories %}
+        <a class="pigment-pan" href="{{ cat.link }}">
+          <span class="pigment-dab {% if forloop.Counter == 1 or forloop.Counter == 5 %}dot-3{% elif forloop.Counter == 2 or forloop.Counter == 6 %}dot-0{% elif forloop.Counter == 3 %}dot-1{% else %}dot-2{% endif %}" aria-hidden="true"></span>
+          <span class="pigment-pan-name">{{ cat.name }}</span>
+          <span class="pigment-pan-count">{{ cat.count|default:0 }} 篇色稿</span>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">画架上尚未建立分类隔层。</div>
+      {% endif %}
+    </section>
+  </main>
+
+  {% include "partials/colophon.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/palette-inner.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<div class="cue-blueprint" id="cue-blueprint" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="舞台提词本蓝图导航">
+  <div class="blueprint-sheet">
+    <div class="blueprint-head">
+      <div>
+        <p class="blueprint-kicker">PROMPT BOOK · {{ theme_config.showYear|default:"2026 SEASON" }}</p>
+        <h2 class="blueprint-title">{{ site.siteName|default:"舞台" }}</h2>
+      </div>
+      <button type="button" class="blueprint-close" data-blueprint-close aria-label="关闭蓝图面板">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <nav class="blueprint-grid" aria-label="全站导航">
+      <a class="blueprint-link" href="/">
+        <span class="blueprint-link-code">STG</span>
+        <span class="blueprint-link-label">微缩舞台</span>
+        <span class="blueprint-link-note">首页绘制台</span>
+      </a>
+      <a class="blueprint-link" href="/{{ theme_config.postPath|default:"post" }}/">
+        <span class="blueprint-link-code">CUE</span>
+        <span class="blueprint-link-label">全部剧目</span>
+        <span class="blueprint-link-note">场次索引</span>
+      </a>
+      <a class="blueprint-link" href="/archives/">
+        <span class="blueprint-link-code">ARC</span>
+        <span class="blueprint-link-label">年度剧单</span>
+        <span class="blueprint-link-note">季刊归档</span>
+      </a>
+      <a class="blueprint-link" href="/memos/">
+        <span class="blueprint-link-code">MEM</span>
+        <span class="blueprint-link-label">场记通告</span>
+        <span class="blueprint-link-note">排练随记</span>
+      </a>
+      <a class="blueprint-link" href="/tags/">
+        <span class="blueprint-link-code">GEL</span>
+        <span class="blueprint-link-label">色纸标签</span>
+        <span class="blueprint-link-note">暖琥/暮蓝/绯红/冷月</span>
+      </a>
+      <a class="blueprint-link" href="/categories/">
+        <span class="blueprint-link-code">CAT</span>
+        <span class="blueprint-link-label">演出门类</span>
+        <span class="blueprint-link-note">部门分类</span>
+      </a>
+      <a class="blueprint-link" href="/links/">
+        <span class="blueprint-link-code">LNK</span>
+        <span class="blueprint-link-label">友邻剧团</span>
+        <span class="blueprint-link-note">票根友链</span>
+      </a>
+      <a class="blueprint-link" href="/about/">
+        <span class="blueprint-link-code">ABT</span>
+        <span class="blueprint-link-label">舞台铭牌</span>
+        <span class="blueprint-link-note">关于主创</span>
+      </a>
+      <a class="blueprint-link" href="/guestbook/">
+        <span class="blueprint-link-code">GBK</span>
+        <span class="blueprint-link-label">后台签名簿</span>
+        <span class="blueprint-link-note">观众留言</span>
+      </a>
+    </nav>
+
+    {% if site.posts %}
+    <div class="blueprint-cues">
+      <p class="blueprint-sub">RECENT CUES · 近期排演</p>
+      <ul class="blueprint-cue-list">
+        {% for post in site.posts|slice:":5" %}
+        <li>
+          <a href="{{ post.link }}">
+            <span>{{ post.title }}</span>
+            <span>{{ post.dateFormat|default:"" }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="stage-search" id="stage-search" hidden role="dialog" aria-modal="true" aria-label="检索场次">
+  <div class="search-panel">
+    <div class="search-bar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+      <input type="search" id="stage-search-input" placeholder="输入场次标题、分类或关键词…" autocomplete="off" aria-label="输入关键词检索文章">
+      <button type="button" class="icon-btn" data-search-close aria-label="关闭检索">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="search-results" id="stage-search-results"></div>
+  </div>
+</div>
+
+<script>
+window.__PROSCENIUM_DATA__ = {
+  siteTitle: "{{ site.siteName|default:"舞台"|escapejs }}",
+  showYear: "{{ theme_config.showYear|default:"2026 SEASON"|escapejs }}",
+  cuePrefix: "{{ theme_config.cuePrefix|default:"Q"|escapejs }}",
+  defaultAccent: "{{ theme_config.defaultAccent|default:"amber"|escapejs }}",
+  posts: [
+    {% for post in site.posts|slice:":20" %}
+    {
+      title: "{{ post.title|escapejs }}",
+      slug: "{{ post.fileName|default:""|escapejs }}",
+      url: "{{ post.link|escapejs }}",
+      date: "{{ post.dateFormat|default:""|escapejs }}",
+      category: "{% if post.categories %}{{ post.categories.0.name|escapejs }}{% else %}剧目手记{% endif %}",
+      summary: "{{ post.abstract|default:post.content|strip_html|truncatechars:72|escapejs }}"
+    }{% if not forloop.Last %},{% endif %}
+    {% endfor %}
+  ]
+};
+</script>

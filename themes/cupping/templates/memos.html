@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>样品袋随记 · {{ config.siteName|default:"杯测桌" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-inner-page">
+  {% include "partials/header.html" %}
+
+  <main class="desk-shell">
+    <header class="sheet-header">
+      <p class="sheet-eyebrow">SAMPLE SLIPS · 牛皮纸便笺</p>
+      <h1 class="sheet-title">样品袋随记</h1>
+      <p class="sheet-subtitle">记在牛皮纸样品袋背面的零散灵感、气温、湿度与一闪而过的念头。</p>
+    </header>
+
+    <section class="memos-grid">
+      {% for memo in memos %}
+        <article class="tally-slip">
+          <div class="tally-slip-date">{{ memo.dateFormat|default:memo.createdAt|default:memo.date|slice:":16" }}</div>
+          <div class="tally-slip-body">
+            {{ memo.content|safe }}
+          </div>
+        </article>
+      {% empty %}
+        {% for memo in site.memos %}
+          <article class="tally-slip">
+            <div class="tally-slip-date">{{ memo.dateFormat|default:memo.createdAt|default:memo.date|slice:":16" }}</div>
+            <div class="tally-slip-body">
+              {{ memo.content|safe }}
+            </div>
+          </article>
+        {% empty %}
+          <p class="sheet-subtitle">样品袋上暂未写下新的随记便笺。</p>
+        {% endfor %}
+      {% endfor %}
+    </section>
+
+    <div class="sheet-colophon">
+      <a href="/">&larr; 返回杯测桌</a>
+      <a href="/{{ theme_config.postPath|default:"post" }}/">杯测批次总表</a>
+    </div>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+  <script src="/js/cupping-ui.js"></script>
+</body>
+</html>

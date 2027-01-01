@@ -1,0 +1,117 @@
+{% if not is_home %}
+<a class="corner-return" href="/" aria-label="返回海图桌面" title="返回海图桌面">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M19 12H5"></path>
+    <path d="M12 19l-7-7 7-7"></path>
+  </svg>
+</a>
+{% endif %}
+
+<div class="corner-dot-wrap">
+  {% if not is_home %}
+  <button type="button" class="corner-icon-btn corner-icon-btn--subtle" data-search-open aria-label="检索航志" title="检索航志">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="M21 21l-4.35-4.35"></path>
+    </svg>
+  </button>
+  <button type="button" class="corner-icon-btn corner-icon-btn--subtle" data-watch-toggle aria-label="切换台灯与夜航光线" title="切换台灯与夜航光线">
+    <span class="sun-icon" aria-hidden="true">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+      </svg>
+    </span>
+    <span class="moon-icon" aria-hidden="true">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+      </svg>
+    </span>
+  </button>
+  {% endif %}
+  <button type="button" class="corner-icon-btn corner-icon-btn--compass" data-blueprint-open aria-label="打开海图索引蓝图" title="打开海图索引蓝图">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"></circle>
+      <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+    </svg>
+  </button>
+</div>
+
+<div class="blueprint-overlay" id="blueprint-overlay" role="dialog" aria-modal="true" aria-label="海图索引蓝图">
+  <div class="blueprint-sheet">
+    <div class="blueprint-head">
+      <div>
+        <div class="blueprint-folio">{{ theme_config.chartTitle|default:"NO. 05 · 东海水深测绘总图" }}</div>
+        <h2 class="blueprint-title">{{ site.siteName|default:"知予札记" }}</h2>
+        <p class="blueprint-sub">{{ theme_config.subtitle|default:"北纬三十一度 · 独立航志与地理笔记" }}</p>
+      </div>
+      <button type="button" class="blueprint-close" data-blueprint-close aria-label="关闭蓝图">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="blueprint-search-wrap">
+      <span class="blueprint-search-icon" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M21 21l-4.35-4.35"></path>
+        </svg>
+      </span>
+      <input type="search" id="blueprint-search" class="blueprint-search" placeholder="检索航志标题或测绘摘要…" aria-label="检索航志" />
+    </div>
+
+    <nav class="blueprint-grid" aria-label="海图室分区索引">
+      <a class="blueprint-link" href="/">
+        <span class="blueprint-link__code">00 · CHART</span>
+        <span class="blueprint-link__name">海图台</span>
+        <span class="blueprint-link__desc">俯视水深海图桌面</span>
+      </a>
+      <a class="blueprint-link" href="/{{ theme_config.postPath|default:"post" }}/">
+        <span class="blueprint-link__code">01 · FOLIO</span>
+        <span class="blueprint-link__name">航志目录</span>
+        <span class="blueprint-link__desc">全部航点与测绘文章</span>
+      </a>
+      <a class="blueprint-link" href="/archives/">
+        <span class="blueprint-link__code">02 · TUBES</span>
+        <span class="blueprint-link__name">归档卷筒</span>
+        <span class="blueprint-link__desc">按年份编年航志</span>
+      </a>
+      <a class="blueprint-link" href="/memos/">
+        <span class="blueprint-link__code">03 · DECK</span>
+        <span class="blueprint-link__name">甲板随记</span>
+        <span class="blueprint-link__desc">黄铜镇纸压住的短笺</span>
+      </a>
+      <a class="blueprint-link" href="/categories/">
+        <span class="blueprint-link__code">04 · DEPTH</span>
+        <span class="blueprint-link__name">水深分区</span>
+        <span class="blueprint-link__desc">浅滩 · 陆架 · 深槽 · 海渊</span>
+      </a>
+      <a class="blueprint-link" href="/tags/">
+        <span class="blueprint-link__code">05 · BEARING</span>
+        <span class="blueprint-link__name">航向标</span>
+        <span class="blueprint-link__desc">磁罗盘方位与标签</span>
+      </a>
+      <a class="blueprint-link" href="/links/">
+        <span class="blueprint-link__code">06 · PORTS</span>
+        <span class="blueprint-link__name">灯塔与邻港</span>
+        <span class="blueprint-link__desc">友好站与航线信标</span>
+      </a>
+      <a class="blueprint-link" href="/about/">
+        <span class="blueprint-link__code">07 · PLAQUE</span>
+        <span class="blueprint-link__name">关于航者</span>
+        <span class="blueprint-link__desc">黄铜经纬铭牌与简介</span>
+      </a>
+      <a class="blueprint-link" href="/guestbook/">
+        <span class="blueprint-link__code">08 · HARBOR</span>
+        <span class="blueprint-link__name">港簿留言</span>
+        <span class="blueprint-link__desc">船长停泊登记簿</span>
+      </a>
+    </nav>
+
+    <div class="blueprint-results" id="blueprint-results"></div>
+  </div>
+</div>
+
+<script src="/js/chartroom-ui.js"></script>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ site.customConfig.defaultTheme|default:"light" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>通联随记 · {{ config.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/tuner.css">
+</head>
+<body class="is-inner">
+  <div class="studio-shell">
+    {% include "partials/header.html" %}
+    <div class="dial-banner">
+      <div class="dial-banner-code">CH 03 · TALKBACK MEMOS</div>
+      <h1>通联随记</h1>
+      <p>贴在导播台边角的即时便签与声音片段</p>
+    </div>
+    <main class="studio-main">
+      <div class="memo-grid">
+        {% for memo in memos %}
+        <article class="memo-card">
+          <div class="memo-card-time">{{ memo.dateFormat|default:memo.date }}</div>
+          <div class="memo-card-body">{{ memo.content|safe }}</div>
+        </article>
+        {% empty %}
+        <p class="comment-hint">导播台暂未张贴通联便签。</p>
+        {% endfor %}
+      </div>
+    </main>
+    <footer class="studio-footer">
+      <span>{{ site.customConfig.callsign|default:"BI7ZYN" }} · {{ config.siteName|default:"知予札记" }}</span>
+      <span><a href="/">返回调谐台</a></span>
+    </footer>
+  </div>
+  {% include "partials/blueprint.html" %}
+  <script src="/js/tuner-ui.js"></script>
+</body>
+</html>

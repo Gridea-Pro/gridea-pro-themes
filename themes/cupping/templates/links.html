@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>邻舍烘焙所 · {{ config.siteName|default:"杯测桌" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-inner-page">
+  {% include "partials/header.html" %}
+
+  <main class="desk-shell">
+    <header class="sheet-header">
+      <p class="sheet-eyebrow">ROASTERY STICKERS · 邻舍烘焙所</p>
+      <h1 class="sheet-title">友情链接</h1>
+      <p class="sheet-subtitle">贴在吧台侧边的烘焙所与独立写作者贴纸，彼此交换豆样与文字。</p>
+    </header>
+
+    <section class="stickers-grid">
+      {% for link in site.links %}
+        <a class="roastery-sticker" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
+          {% if link.avatar %}
+            <img class="sticker-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy" />
+          {% else %}
+            <div class="sticker-avatar" aria-hidden="true">{{ link.siteName|slice:":1"|default:"☕" }}</div>
+          {% endif %}
+          <div class="sticker-info">
+            <h2 class="sticker-name">{{ link.siteName }}</h2>
+            <p class="sticker-desc">{{ link.description|default:link.siteLink }}</p>
+          </div>
+        </a>
+      {% empty %}
+        <p class="sheet-subtitle">暂时还没有贴上邻舍烘焙所的贴纸。</p>
+      {% endfor %}
+    </section>
+
+    <div class="sheet-colophon">
+      <a href="/">&larr; 返回杯测桌</a>
+      <a href="/guestbook/">前往评分卡交换友链</a>
+    </div>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+  <script src="/js/cupping-ui.js"></script>
+</body>
+</html>

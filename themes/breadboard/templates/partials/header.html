@@ -1,0 +1,69 @@
+<a class="corner-brand" href="/" aria-label="返回电路台首页">
+  <span class="pcb-dot" aria-hidden="true"></span>
+  <span>{{ theme_config.boardName|default:"ZHIYU-PCB v1.0" }}</span>
+</a>
+
+<div class="corner-tools" role="navigation" aria-label="快捷工具">
+  <button type="button" class="icon-btn" data-open-search aria-label="搜索节点" title="搜索节点">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+  </button>
+  <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换深浅模式" title="切换深浅模式">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4.5"></line><line x1="12" y1="19.5" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line><line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="4.5" y2="12"></line><line x1="19.5" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line><line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg>
+  </button>
+  <button type="button" class="icon-btn" data-open-schematic aria-label="打开原理图索引" title="打开原理图索引">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+  </button>
+</div>
+
+<div class="schematic-overlay" id="schematic-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="原理图蓝图索引">
+  <div class="schematic-sheet">
+    <div class="schematic-head">
+      <div class="schematic-title-wrap">
+        <h2 class="schematic-title">{{ site.siteName|default:"知予札记" }} · 原理图索引</h2>
+        <span class="schematic-sub">{{ theme_config.boardName|default:"ZHIYU-PCB v1.0" }}</span>
+      </div>
+      <button type="button" class="schematic-close" data-close-schematic aria-label="关闭原理图索引">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <div class="schematic-grid">
+      <a class="schematic-node" href="/"><span class="ref">PCB</span><span class="name">电路台首页</span><span class="desc">3D 阻焊板面与探针视图</span></a>
+      <a class="schematic-node" href="/{{ theme_config.postPath|default:"post" }}/"><span class="ref">U1-U10</span><span class="name">全部文章</span><span class="desc">芯片封装与信号总线目录</span></a>
+      <a class="schematic-node" href="/archives/"><span class="ref">C1-C3</span><span class="name">修订归档</span><span class="desc">按年份排列的固件履历</span></a>
+      <a class="schematic-node" href="/memos/"><span class="ref">JP1-JP4</span><span class="name">跳线随记</span><span class="desc">面包板排针短记录</span></a>
+      <a class="schematic-node" href="/tags/"><span class="ref">R1-R6</span><span class="name">色环标签</span><span class="desc">按色环编码检索主题</span></a>
+      <a class="schematic-node" href="/categories/"><span class="ref">SW1</span><span class="name">拨码分类</span><span class="desc">栏目总线切换矩阵</span></a>
+      <a class="schematic-node" href="/links/"><span class="ref">J1</span><span class="name">金手指友链</span><span class="desc">边缘扩展接口与邻居站点</span></a>
+      <a class="schematic-node" href="/about/"><span class="ref">ID1</span><span class="name">板卡铭牌</span><span class="desc">关于作者与硬件参数</span></a>
+      <a class="schematic-node" href="/guestbook/"><span class="ref">UART0</span><span class="name">串口留言板</span><span class="desc">TX/RX 终端访客留言</span></a>
+    </div>
+
+    {% if site.posts %}
+    <div class="schematic-bus-list">
+      <p class="schematic-bus-label">DATA BUS A // 最新文章节点</p>
+      <div class="schematic-posts">
+        {% for post in site.posts|slice:":6" %}
+        <a class="schematic-post-link" href="/post/{{ post.slug }}/">
+          <span class="pin">U{{ forloop.Counter }}</span>
+          <span class="t">{{ post.title }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="search-overlay" id="search-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="站内检索">
+  <div class="search-panel">
+    <div class="search-input-row">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+      <input type="text" id="search-input" placeholder="输入关键词检索文章节点…" autocomplete="off" />
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+
+<script id="breadboard-search-data" type="application/json">[{% for p in site.posts %}{"title":"{{ p.title|escapejs }}","excerpt":"{{ p.excerpt|strip_html|truncatechars:80|escapejs }}","date":"{{ p.dateFormat|default:p.date|slice:":10"|escapejs }}","url":"/post/{{ p.slug }}/"}{% if not forloop.Last %},{% endif %}{% endfor %}]</script>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-default-theme="{{ theme_config.defaultColorMode|default:"light" }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>标签：{{ tag.name|default:"" }} · {{ config.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/joinery.css" />
+</head>
+<body class="is-inner">
+  {% include "partials/header.html" %}
+
+  <main class="workshop-shell">
+    <header class="shop-header">
+      <p class="shop-eyebrow">STAIN SWATCH · 标签筛选</p>
+      <h1 class="shop-title">{{ tag.name|default:"标签" }}</h1>
+      <p class="shop-subtitle">归于此色板标签下的所有工单笔记。</p>
+    </header>
+
+    <ul class="ticket-list">
+      {% for post in tag.posts %}
+      <li class="ticket-item">
+        <a class="ticket-link" href="{{ post.link|default:"/post/" }}">
+          <span class="ticket-code">T-{{ forloop.Counter|stringformat:"%02d" }}</span>
+          <div>
+            <h2 class="ticket-title">{{ post.title|default:"未命名工单" }}</h2>
+            {% if post.abstract %}
+            <p class="ticket-excerpt">{{ post.abstract|strip_html|truncatechars:100 }}</p>
+            {% endif %}
+          </div>
+          <span class="ticket-date">{{ post.dateFormat|default:"" }}</span>
+        </a>
+      </li>
+      {% empty %}
+      <li class="ticket-item" style="padding: 32px 8px; color: var(--ink-muted);">此标签下暂无工单。</li>
+      {% endfor %}
+    </ul>
+  </main>
+
+  {% include "partials/footer.html" %}
+  <script src="/js/joinery-ui.js"></script>
+</body>
+</html>

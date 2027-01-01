@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>风味轮标签 · {{ config.siteName|default:"杯测桌" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-inner-page">
+  {% include "partials/header.html" %}
+
+  <main class="desk-shell">
+    <header class="sheet-header">
+      <p class="sheet-eyebrow">FLAVOR WHEEL · 风味轮雷达</p>
+      <h1 class="sheet-title">风味标签索引</h1>
+      <p class="sheet-subtitle">从花香、果酸到坚果与焦糖，按香气词检索每一杯记忆。</p>
+    </header>
+
+    <section class="wheel-hero" aria-label="风味轮四象限">
+      <svg class="wheel-svg" viewBox="0 0 160 160" aria-hidden="true">
+        <circle cx="80" cy="80" r="74" fill="none" stroke="var(--border-strong)" stroke-width="1.2" />
+        <path d="M80 80 L10 80 A70 70 0 0 1 80 10 Z" fill="#c99562" fill-opacity="0.72" />
+        <path d="M80 80 L80 10 A70 70 0 0 1 150 80 Z" fill="#b85d38" fill-opacity="0.72" />
+        <path d="M80 80 L150 80 A70 70 0 0 1 80 150 Z" fill="#8f6239" fill-opacity="0.72" />
+        <path d="M80 80 L80 150 A70 70 0 0 1 10 80 Z" fill="#6e4220" fill-opacity="0.72" />
+        <circle cx="80" cy="80" r="14" fill="var(--brass)" stroke="var(--espresso)" stroke-width="1" />
+        <text x="48" y="54" fill="#fff" font-size="11" text-anchor="middle" font-weight="600">花香</text>
+        <text x="112" y="54" fill="#fff" font-size="11" text-anchor="middle" font-weight="600">果酸</text>
+        <text x="112" y="114" fill="#fff" font-size="11" text-anchor="middle" font-weight="600">坚果</text>
+        <text x="48" y="114" fill="#fff" font-size="11" text-anchor="middle" font-weight="600">焦糖</text>
+      </svg>
+      <div class="wheel-legend">
+        <div class="wheel-legend-item"><span class="wheel-swatch" style="background:#c99562"></span><span>花香 Floral · 白花与柑橘</span></div>
+        <div class="wheel-legend-item"><span class="wheel-swatch" style="background:#b85d38"></span><span>果酸 Fruity · 浆果与核果</span></div>
+        <div class="wheel-legend-item"><span class="wheel-swatch" style="background:#8f6239"></span><span>坚果 Nutty · 烤榛子与杏仁</span></div>
+        <div class="wheel-legend-item"><span class="wheel-swatch" style="background:#6e4220"></span><span>焦糖 Caramel · 红糖与可可</span></div>
+      </div>
+    </section>
+
+    <div class="notes-cloud">
+      {% for tag in tags %}
+        <a class="flavor-pill" href="{{ tag.link }}">
+          <span>{{ tag.name }}</span>
+          <span class="flavor-pill-count">{{ tag.count|default:0 }}</span>
+        </a>
+      {% empty %}
+        {% for tag in site.tags %}
+          <a class="flavor-pill" href="{{ tag.link }}">
+            <span>{{ tag.name }}</span>
+            <span class="flavor-pill-count">{{ tag.count|default:0 }}</span>
+          </a>
+        {% empty %}
+          <p class="sheet-subtitle">风味轮上暂时还没有标签。</p>
+        {% endfor %}
+      {% endfor %}
+    </div>
+
+    <div class="sheet-colophon">
+      <a href="/">&larr; 返回杯测桌</a>
+      <a href="/categories/">查看处理法分类</a>
+    </div>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+  <script src="/js/cupping-ui.js"></script>
+</body>
+</html>

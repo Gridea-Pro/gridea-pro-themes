@@ -1,0 +1,41 @@
+<!doctype html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>翰墨之交 · {{ site.siteName|default:"砚台" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main class="ink-main ink-main--wide" id="main-content">
+    <div class="ink-page-head">
+      <div>
+        <div class="ink-kicker">印痕 · 友链</div>
+        <h1 class="ink-page-title">翰墨之交</h1>
+        <p class="ink-page-desc">案侧交换的一方方印痕，记下同道书斋。</p>
+      </div>
+      <span class="ink-count-pill">共 {{ links|length }} 位</span>
+    </div>
+
+    <section class="ink-links-grid">
+      {% for link in links %}
+      <a class="ink-link-card" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
+        {% if link.avatar %}
+        <img class="ink-link-avatar" src="{{ link.avatar }}" alt="{{ link.siteName }}">
+        {% else %}
+        <span class="ink-link-avatar ink-link-avatar--seal">{{ link.siteName|default:"友"|slice:":1" }}</span>
+        {% endif %}
+        <div>
+          <h2 class="ink-link-name">{{ link.siteName }}</h2>
+          {% if link.description %}
+          <p class="ink-link-desc">{{ link.description }}</p>
+          {% endif %}
+        </div>
+      </a>
+      {% empty %}
+      <div class="ink-empty">印谱尚待添入同道斋号。</div>
+      {% endfor %}
+    </section>
+  </main>
+  {% include "partials/footer.html" %}
+</body>
+</html>

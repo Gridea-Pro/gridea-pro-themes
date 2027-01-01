@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ site.customConfig.defaultScheme|default:'light' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ site.siteName|default:"探方" }}{% if site.siteDescription %} · {{ site.siteDescription }}{% endif %}</title>
+  <meta name="description" content="{{ site.siteDescription|default:'面向考古学者、历史研究者与博物馆策展人的零骨架探方博客。' }}">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="is-trench-index">
+  <main class="trench-stage" aria-label="{{ site.customConfig.unitCode|default:'T104' }} 探方俯视交互画布">
+    <canvas id="trench-canvas"></canvas>
+
+    <div class="trench-tooltip" id="trench-tooltip" aria-hidden="true">
+      <div class="tt-meta">
+        <span class="tt-code"></span>
+        <span class="tt-kind"></span>
+      </div>
+      <div class="tt-title"></div>
+    </div>
+
+    <button class="survey-dot-btn" type="button" data-blueprint-open aria-label="展开探方总平面图" title="探方总平面图"></button>
+
+    <nav class="sr-only" aria-label="探方站点导航">
+      <a href="/{{ theme_config.postPath|default:"post" }}/">发掘简报</a>
+      <a href="/archives/">地层年表</a>
+      <a href="/memos/">田野手记</a>
+      <a href="/tags/">土质色卡</a>
+      <a href="/categories/">文化层位</a>
+      <a href="/links/">邻方馆藏</a>
+      <a href="/about/">基点铭牌</a>
+      <a href="/guestbook/">田野日志</a>
+    </nav>
+  </main>
+
+  <div class="blueprint-overlay" id="blueprint-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="探方总平面图">
+    <div class="blueprint-sheet">
+      <div class="bp-header">
+        <div>
+          <div class="bp-kicker">{{ site.customConfig.unitCode|default:"T104" }} · {{ site.customConfig.seasonLabel|default:"2026 秋季探方" }}</div>
+          <h2 class="bp-title">探方总平面图</h2>
+        </div>
+        <button class="bp-close" type="button" data-blueprint-close aria-label="关闭总平面图">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="bp-grid" aria-label="遗址导航">
+        <a class="bp-link" href="/{{ theme_config.postPath|default:"post" }}/">
+          <span class="bp-link-main">
+            <span class="bp-link-name">发掘简报</span>
+            <span class="bp-link-desc">全部出土遗物与研究报告</span>
+          </span>
+          <span class="bp-link-code">FINDS</span>
+        </a>
+        <a class="bp-link" href="/archives/">
+          <span class="bp-link-main">
+            <span class="bp-link-name">地层年表</span>
+            <span class="bp-link-desc">按年份梳理的文化层序列</span>
+          </span>
+          <span class="bp-link-code">STRATA</span>
+        </a>
+        <a class="bp-link" href="/memos/">
+          <span class="bp-link-main">
+            <span class="bp-link-name">田野手记</span>
+            <span class="bp-link-desc">铅笔便笺与零散记录</span>
+          </span>
+          <span class="bp-link-code">SLIP</span>
+        </a>
+        <a class="bp-link" href="/categories/">
+          <span class="bp-link-main">
+            <span class="bp-link-name">文化层位</span>
+            <span class="bp-link-desc">表土、文化层、陶片与灰坑分类</span>
+          </span>
+          <span class="bp-link-code">LAYER</span>
+        </a>
+        <a class="bp-link" href="/tags/">
+          <span class="bp-link-main">
+            <span class="bp-link-name">土质色卡</span>
+            <span class="bp-link-desc">按遗物特征与器型检索</span>
+          </span>
+          <span class="bp-link-code">MUNSELL</span>
+        </a>
+        <a class="bp-link" href="/links/">
+          <span class="bp-link-main">
+            <span class="bp-link-name">邻方馆藏</span>
+            <span class="bp-link-desc">友好探方队与合作馆藏名录</span>
+          </span>
+          <span class="bp-link-code">MUSEUM</span>
+        </a>
+        <a class="bp-link" href="/about/">
+          <span class="bp-link-main">
+            <span class="bp-link-name">基点铭牌</span>
+            <span class="bp-link-desc">站点说明、坐标与发掘准则</span>
+          </span>
+          <span class="bp-link-code">DATUM</span>
+        </a>
+        <a class="bp-link" href="/guestbook/">
+          <span class="bp-link-main">
+            <span class="bp-link-name">田野日志</span>
+            <span class="bp-link-desc">摊开的防水日志与访客留言</span>
+          </span>
+          <span class="bp-link-code">LOG</span>
+        </a>
+      </nav>
+
+      <div class="bp-footer">
+        <span>{{ site.customConfig.siteCoords|default:"34°15′N · 108°56′E" }} · N ↑</span>
+        <div class="bp-actions">
+          <button class="bp-tool-btn" type="button" data-theme-toggle>明暗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script id="trench-data" type="application/json">{
+    "unitCode": "{{ site.customConfig.unitCode|default:'T104'|escapejs }}",
+    "coords": "{{ site.customConfig.siteCoords|default:'34°15′N · 108°56′E'|escapejs }}",
+    "season": "{{ site.customConfig.seasonLabel|default:'2026 秋季探方'|escapejs }}",
+    "tagsCount": {{ site.tags|length|default:0 }},
+    "catsCount": {{ site.categories|length|default:0 }},
+    "linksCount": {{ site.links|length|default:0 }},
+    "memosCount": {{ site.memos|length|default:0 }},
+    "years": [{% for yr in site.archives %}{% if forloop.Counter <= 4 %}"{{ yr.Year|escapejs }}"{% if not forloop.Last and forloop.Counter < 4 %},{% endif %}{% endif %}{% endfor %}],
+    "posts": [{% for post in site.posts %}{% if forloop.Counter <= 6 %}{"title":"{{ post.title|escapejs }}","slug":"{{ post.fileName|default:''|escapejs }}","url":"{{ post.link|default:post.url|default:'/post/'|escapejs }}","code":"{{ site.customConfig.unitCode|default:'T104'|escapejs }}③:{{ forloop.Counter|stringformat:'%02d' }}","layer":"{% if post.categories %}{{ post.categories.0.name|default:'③ 文化层'|escapejs }}{% else %}③ 文化层{% endif %}"}{% if not forloop.Last and forloop.Counter < 6 %},{% endif %}{% endif %}{% endfor %}]
+  }</script>
+
+  <script src="/js/site.js" defer></script>
+  <script src="/js/trench-grid.js" defer></script>
+</body>
+</html>

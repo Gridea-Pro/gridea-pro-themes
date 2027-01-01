@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+  <title>随记检定单 · {{ theme_config.siteName|default:"知予札记" }}</title>
+</head>
+<body class="caliber-inner-body">
+  {% include "partials/header.html" %}
+
+  <main class="caliber-shell">
+    <header class="caliber-plate-header">
+      <div class="caliber-spec-kicker">
+        <span>03 · WAXED SERVICE SLIPS</span>
+        <span>MEMO LOG</span>
+      </div>
+      <h1 class="caliber-plate-title">蜡纸随记检定单</h1>
+      <p class="caliber-plate-desc">钉在工作垫边缘的短小蜡纸便签，记下瞬时灵感、尺寸误差与调校心得。</p>
+    </header>
+
+    <section class="caliber-slips-grid" aria-label="随记列表">
+      {% for memo in memos %}
+        <article class="caliber-slip">
+          <div class="caliber-slip-date">
+            <span>SLIP-{{ forloop.Counter|stringformat:"%03d" }}</span>
+            <span>{{ memo.dateFormat }}</span>
+          </div>
+          <div class="caliber-slip-body">{{ memo.content|safe }}</div>
+        </article>
+      {% empty %}
+        <div class="caliber-comment-empty">工作台上暂无新的蜡纸检定单。</div>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/blueprint.html" %}
+</body>
+</html>

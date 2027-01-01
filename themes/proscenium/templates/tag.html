@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ tag.name }} · 色纸标签 · {{ site.siteName|default:"舞台" }}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="page-inner">
+  {% include "partials/header.html" %}
+
+  <main class="stage-shell">
+    <header class="act-header">
+      <p class="act-kicker">FILTERED BY GEL · 滤光检索</p>
+      <h1 class="act-title"><span class="gel-dot gel-amber" aria-hidden="true"></span>{{ tag.name }}</h1>
+      <p class="act-desc">在此色温下显影的所有剧目场次与排练手记。</p>
+    </header>
+
+    <section class="cue-sheet-list" aria-label="标签下文章列表">
+      {% for post in posts %}
+      <a class="cue-sheet-row" href="{{ post.link }}">
+        <span class="cue-num">{{ theme_config.cuePrefix|default:"Q" }}{{ forloop.Counter|add:200 }}</span>
+        <div class="cue-row-main">
+          <h2 class="cue-row-title">{{ post.title }}</h2>
+          <p class="cue-row-excerpt">{{ post.abstract|default:post.content|strip_html|truncatechars:100 }}</p>
+        </div>
+        <span class="cue-row-date">{{ post.dateFormat|default:"" }}</span>
+      </a>
+      {% empty %}
+      <div class="empty-state">该色纸下暂无场次记录。</div>
+      {% endfor %}
+    </section>
+  </main>
+
+  {% include "partials/footer.html" %}
+  {% include "partials/blueprint.html" %}
+  <script src="/js/app.js"></script>
+</body>
+</html>

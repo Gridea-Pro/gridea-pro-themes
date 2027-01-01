@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ site.siteName|default:"辞书" }}</title>
+  <link rel="stylesheet" href="/css/lexicon.css">
+</head>
+<body class="lex-desk-body">
+  <canvas id="lexicon-desk-canvas" aria-label="俯视学者辞书校样台：点击钉压引文卡片阅读词条，点击书脊进入编年归档，点击右下角暗酒红丝带圆点打开辞书索引蓝图"></canvas>
+
+  <div id="lexicon-hover-pill" class="lex-hover-pill" aria-hidden="true">
+    <span id="lexicon-hover-title" class="lex-hover-title"></span>
+    <span id="lexicon-hover-meta" class="lex-hover-meta"></span>
+  </div>
+
+  <button type="button" class="lex-bookmark-dot" data-lexicon-blueprint-toggle aria-label="打开辞书索引总图" title="索引总图"></button>
+
+  <div id="lexicon-blueprint" class="lex-blueprint" aria-hidden="true" role="dialog" aria-modal="true" aria-label="辞书索引蓝图">
+    <div class="lex-blueprint-sheet">
+      <div class="lex-bp-head">
+        <div>
+          <div class="lex-bp-kicker">LEXICON · INDEX BLUEPRINT</div>
+          <h2 class="lex-bp-title">{{ site.siteName|default:"辞书" }} · 索引总图</h2>
+        </div>
+        <button class="lex-icon-btn" type="button" data-lexicon-blueprint-close aria-label="关闭索引蓝图">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <ul class="lex-bp-grid">
+        <li><a href="/{{ theme_config.postPath|default:"post" }}/"><span>全部词条汇编</span><span class="lex-bp-code">ENTRIES</span></a></li>
+        <li><a href="/archives/"><span>编年布面卷帙</span><span class="lex-bp-code">ARCHIVES</span></a></li>
+        <li><a href="/memos/"><span>页边批注随记</span><span class="lex-bp-code">MEMOS</span></a></li>
+        <li><a href="/categories/"><span>词源与译笔门类</span><span class="lex-bp-code">CATEGORIES</span></a></li>
+        <li><a href="/tags/"><span>丝带标签谱系</span><span class="lex-bp-code">TAGS</span></a></li>
+        <li><a href="/links/"><span>参引辞书与译友</span><span class="lex-bp-code">LINKS</span></a></li>
+        <li><a href="/about/"><span>黄铜版权铭牌</span><span class="lex-bp-code">ABOUT</span></a></li>
+        <li><a href="/guestbook/"><span>勘误与读者札记</span><span class="lex-bp-code">GUESTBOOK</span></a></li>
+      </ul>
+      <div class="lex-bp-foot">
+        <span>{{ site.customConfig.colophonNote|default:"字句有源，译笔无尽。" }}</span>
+        <span>M / Space / Esc</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__LEXICON_DATA__ = {
+      siteTitle: "{{ site.siteName|default:"辞书"|escapejs }}",
+      editionLabel: "{{ site.customConfig.editionLabel|default:"第壹编 · 校样台"|escapejs }}",
+      blotterTone: "{{ site.customConfig.blotterTone|default:"burgundy"|escapejs }}",
+      posts: [
+        {% for p in site.posts %}{% if forloop.Counter <= 8 %}{"title":"{{ p.title|escapejs }}","url":"{{ p.link|escapejs }}","date":"{{ p.dateFormat|escapejs }}","category":"{% if p.categories.0 %}{{ p.categories.0.name|escapejs }}{% endif %}"}{% if not forloop.Last and forloop.Counter < 8 %},{% endif %}{% endif %}{% endfor %}
+      ],
+      archiveYears: [
+        {% for y in site.archives %}{% if forloop.Counter <= 4 %}"{{ y.Year|escapejs }}"{% if not forloop.Last and forloop.Counter < 4 %},{% endif %}{% endif %}{% endfor %}
+      ]
+    };
+  </script>
+  <script src="/js/lexicon-desk.js"></script>
+  <script src="/js/lexicon-app.js"></script>
+</body>
+</html>

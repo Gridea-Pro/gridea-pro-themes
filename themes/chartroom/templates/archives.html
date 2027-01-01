@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <title>归档卷筒 · {{ site.siteName|default:"知予札记" }}</title>
+  {% include "partials/head.html" %}
+</head>
+<body class="is-chart-inner">
+  {% include "partials/chrome.html" with is_home=false %}
+  <main class="chart-folio">
+    <header class="folio-header">
+      <div class="folio-kicker">
+        <span>FOLIO 02 · 归档卷筒</span>
+        <span>{{ theme_config.homeMeridian|default:"31°14′N · 121°28′E" }}</span>
+      </div>
+      <h1 class="folio-title">归档卷筒</h1>
+      <p class="folio-subtitle">按年份捆扎保存的历史航志与水深测绘记录。</p>
+    </header>
+
+    {% for group in site.archives %}
+    <section class="archive-year-block">
+      <h2 class="archive-year-heading">
+        <span>{{ group.Year }}</span>
+        <span class="archive-year-badge">{{ group.Posts|length }} 篇</span>
+      </h2>
+      <ul class="log-list">
+        {% for post in group.Posts %}
+        <li class="log-row">
+          <span class="log-row__coord">LOG · {{ forloop.Counter|stringformat:"%02d" }}</span>
+          <div class="log-row__main">
+            <a class="log-row__title" href="{{ post.link }}">{{ post.title }}</a>
+          </div>
+          <span class="log-row__date">{{ post.dateFormat|default:post.date }}</span>
+        </li>
+        {% empty %}
+        <li class="log-empty">该年份卷筒暂无航志。</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% empty %}
+    <div class="log-empty">尚未创建任何年份归档卷筒。</div>
+    {% endfor %}
+
+    <div class="folio-colophon">
+      <span>{{ site.siteName|default:"知予札记" }}</span>
+      <span><a href="/{{ theme_config.postPath|default:"post" }}/">查看全部航志</a></span>
+    </div>
+  </main>
+</body>
+</html>

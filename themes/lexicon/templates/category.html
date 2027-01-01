@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ category.name }} — {{ site.siteName|default:"辞书" }}</title>
+  <link rel="stylesheet" href="/css/lexicon.css">
+</head>
+<body class="lex-inner-body">
+  {% include "partials/header.html" %}
+  <main class="lex-folio">
+    <span class="lex-folio-ribbon" aria-hidden="true"></span>
+    <header class="lex-folio-head">
+      <div class="lex-running-kicker">DIVISION ENTRY</div>
+      <h1 class="lex-folio-title">{{ category.name }}</h1>
+      <p class="lex-folio-sub">收录于「{{ category.name }}」部类下的词条。</p>
+    </header>
+
+    <section class="lex-dict-cols">
+      {% for post in posts %}
+        <article class="lex-entry-item">
+          <h2 class="lex-entry-headword"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+          <div class="lex-entry-meta"><span>{{ post.dateFormat }}</span></div>
+          <p class="lex-entry-excerpt">{{ post.content|strip_html|truncatechars:110 }}</p>
+        </article>
+      {% empty %}
+        <p class="lex-folio-sub">此门类下暂无词条。</p>
+      {% endfor %}
+    </section>
+  </main>
+  <footer class="lex-folio-foot">
+    <span>{{ site.siteName|default:"辞书" }}</span>
+    <a href="/categories/">返回全部门类</a>
+  </footer>
+  <script src="/js/lexicon-app.js"></script>
+</body>
+</html>

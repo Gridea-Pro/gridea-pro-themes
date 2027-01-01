@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN" data-theme="{{ theme_config.defaultTheme|default:"dark" }}" data-default-theme="{{ theme_config.defaultTheme|default:"dark" }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ post.title|default:"文章" }} · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/comment.css" />
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+  <!-- Vertical Bus / Line-Number Scroll Gauge -->
+  <aside class="bus-gauge" aria-hidden="true">
+    <span class="bus-gauge-num" id="bus-gauge-num">L001</span>
+    <div class="bus-gauge-line">
+      <div class="bus-gauge-fill" id="bus-gauge-fill"></div>
+      <div class="bus-gauge-head" id="bus-gauge-head"></div>
+    </div>
+    <span class="bus-gauge-num">GND</span>
+  </aside>
+
+  <main class="pcb-shell pcb-shell--narrow">
+    <article class="pcb-board" id="post-article">
+      <header class="sheet-header">
+        <div class="silk-kicker">
+          <span class="dot" aria-hidden="true"></span>
+          <span>DATASHEET // {{ post.dateFormat|default:post.date|slice:":10" }}</span>
+        </div>
+        <h1 class="sheet-title">{{ post.title }}</h1>
+        <div class="sheet-stats">
+          {% if post.content %}
+          <span>WORDS: <strong>{{ post.content|word_count }}</strong></span>
+          <span>EST: <strong>{{ post.content|reading_time }}</strong> min</span>
+          {% endif %}
+          {% for cat in post.categories|slice:":1" %}
+          <span>CAT: <a href="/category/{{ cat.slug }}/"><strong>{{ cat.name }}</strong></a></span>
+          {% endfor %}
+        </div>
+        {% if post.tags %}
+        <div class="bus-tags" style="margin-top: 12px;">
+          {% for tag in post.tags %}
+          <a class="pin-tag" href="/tag/{{ tag.slug }}/">#{{ tag.name }}</a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </header>
+
+      {% if post.feature %}
+      <figure class="post-feature">
+        <img src="{{ post.feature }}" alt="{{ post.title }}" />
+      </figure>
+      {% endif %}
+
+      <div class="prose">
+        {{ post.content|safe }}
+      </div>
+
+      {% if post.prevPost or post.nextPost %}
+      <nav class="post-nav" aria-label="相邻文章">
+        {% if post.prevPost %}
+        <a class="post-nav-card" href="/post/{{ post.prevPost.slug }}/">
+          <span class="lbl">← PREV NODE</span>
+          <span class="ttl">{{ post.prevPost.title }}</span>
+        </a>
+        {% else %}
+        <div></div>
+        {% endif %}
+        {% if post.nextPost %}
+        <a class="post-nav-card is-next" href="/post/{{ post.nextPost.slug }}/">
+          <span class="lbl">NEXT NODE →</span>
+          <span class="ttl">{{ post.nextPost.title }}</span>
+        </a>
+        {% endif %}
+      </nav>
+      {% endif %}
+
+      {% include "partials/comment.html" %}
+
+      <div class="sheet-tail">
+        <a href="/{{ theme_config.postPath|default:"post" }}/">← 返回全部文章</a>
+        <a href="/">3D 电路台首页</a>
+      </div>
+    </article>
+  </main>
+
+  <script src="/js/site.js"></script>
+</body>
+</html>

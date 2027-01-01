@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html data-post-list="/{{ theme_config.postPath|default:"post" }}/" lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="page-inner" data-default-theme="{{ site.customConfig.defaultAppearance|default:'dark' }}">
+  {% include "partials/header.html" %}
+
+  <main class="sonar-main">
+    <header class="telemetry-header">
+      <span class="telemetry-code">03 · HYDROPHONE WATCH-NOTE SLIPS</span>
+      <h1 class="telemetry-title">水听随记</h1>
+      <p class="telemetry-subtitle">值守期间摘录的瞬时回波、短句与水下观测片段。</p>
+    </header>
+
+    <div class="memo-grid">
+      {% for memo in memos %}
+        <article class="memo-slip">
+          <div class="memo-slip-head">
+            <span>SLIP #{{ forloop.Counter|stringformat:"%02d" }}</span>
+            <time>{{ memo.dateFormat|default:memo.date }}</time>
+          </div>
+          <div class="memo-slip-body">
+            {{ memo.content|safe }}
+          </div>
+        </article>
+      {% empty %}
+        <div class="empty-echo">NO ECHO · 暂无水听随记纸条</div>
+      {% endfor %}
+    </div>
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>
