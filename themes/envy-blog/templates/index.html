@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="ev-wrap"><div class="ev-tbl">
+  <main class="ev-main">
+    {% for post in posts|slice:":3" %}
+    <article class="ev-epost">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <div class="ev-ebody">
+        <div class="ev-meta" style="margin:0 0 6px;">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p style="margin:0;font-size:14px;color:var(--muted);line-height:1.8;">{{ post.abstract }}</p>
+      </div>
+    </article>
+    {% empty %}<p class="ev-meta">暂无文章。</p>{% endfor %}
+  </main>
+  <aside class="ev-side">
+    <div class="ev-sbox"><h3>关于知予札记</h3><p style="margin:0;font-size:13px;color:var(--muted);line-height:1.7;">陈知予 (Chloe) · 暖金刊头与衬线排印的双栏慢读博客。</p></div>
+    <div class="ev-sbox"><h3>专题栏目</h3><ul class="ev-ulist">{% for cat in categories|slice:":5" %}<li><a href="{{ cat.link }}">{{ cat.name }} ({{ cat.count }})</a></li>{% endfor %}</ul></div>
+    <div class="ev-sbox"><h3>近期发布</h3><ul class="ev-ulist">{% for r in posts|slice:":5" %}<li><a href="{{ r.link }}">{{ r.title }}</a></li>{% endfor %}</ul></div>
+  </aside>
+</div></div>
+  <footer class="ev-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Envy Serif（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

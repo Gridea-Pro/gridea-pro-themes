@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="as-wrap"><div class="as-tbl">
+  <aside class="as-rail">
+    <div class="as-profile">
+      <div class="as-av">知</div>
+      <h3>陈知予 (Chloe)</h3>
+      <p>关注设计、写作与个人网站的独立创作者。</p>
+    </div>
+    <div class="as-profile" style="text-align:left;">
+      <h3 style="color:var(--accent);font-size:13px;margin-bottom:8px;">近期分类</h3>
+      {% for cat in categories|slice:":5" %}<div style="font-size:12.5px;padding:4px 0;border-bottom:1px dashed var(--border);"><a href="{{ cat.link }}" style="color:var(--ink);text-decoration:none;">{{ cat.name }}</a></div>{% endfor %}
+    </div>
+  </aside>
+  <main class="as-main">
+    {% for post in posts|slice:":4" %}
+    <article class="as-apost"><div class="as-arow">
+      {% if post.feature %}<div class="as-aimg"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>{% endif %}
+      <div class="as-abody">
+        <div class="as-meta" style="margin:0 0 5px;">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+        <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+        <p>{{ post.abstract|slice:":72" }}</p>
+      </div>
+    </div></article>
+    {% empty %}<p class="as-meta">暂无文章。</p>{% endfor %}
+  </main>
+</div></div>
+  <footer class="as-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Artem Rail（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

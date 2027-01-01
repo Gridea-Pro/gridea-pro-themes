@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="wl-wrap"><div class="wl-tbl">
+  <aside class="wl-rail">
+    <h2>知予札记</h2>
+    <p>陈知予 (Chloe) · 炭黑侧栏与珊瑚橙强调色的经典双栏阅读日志。</p>
+    <h3>栏目</h3>
+    <ul>
+      <li><a href="/{{ theme_config.postPath|default:"post" }}/">全部文章</a></li>
+      <li><a href="/archives">时间归档</a></li>
+      <li><a href="/categories">专题分类</a></li>
+      <li><a href="/links">友情链接</a></li>
+      <li><a href="/guestbook">留言板</a></li>
+    </ul>
+    <h3>近期发布</h3>
+    <ul>{% for r in posts|slice:":4" %}<li><a href="{{ r.link }}">{{ r.title }}</a></li>{% endfor %}</ul>
+  </aside>
+  <main class="wl-main">
+    {% for post in posts|slice:":3" %}
+    <article class="wl-wpost">
+      <div class="wl-wtag">{{ post.dateFormat }}</div>
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      <div class="wl-meta">{{ post.stats.text }}</div>
+      <p>{{ post.abstract }}</p>
+    </article>
+    {% empty %}<p class="wl-meta">暂无文章。</p>{% endfor %}
+  </main>
+</div></div>
+  <footer class="wl-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Wilson Rail（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

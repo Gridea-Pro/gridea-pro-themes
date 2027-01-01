@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="vd-wrap">
+  <div class="vd-hero-card">
+    <h1>知予札记</h1>
+    <p>陈知予 (Chloe) · 写作、设计、书影与日常散步</p>
+    <div>{% for cat in categories|slice:":5" %}<a class="vd-chip" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</div>
+  </div>
+  {% for post in posts|slice:":3" %}
+  <article class="vd-vcard">
+    {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+    <div class="vd-vbody">
+      <h2 style="margin:0 0 6px;font-size:18.5px;"><a href="{{ post.link }}" style="color:var(--ink);text-decoration:none;">{{ post.title }}</a></h2>
+      <div class="vd-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <p style="margin:0;font-size:13.5px;color:var(--muted);">{{ post.abstract }}</p>
+    </div>
+  </article>
+  {% empty %}<p class="vd-meta">暂无文章。</p>{% endfor %}
+</div>
+  <footer class="vd-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · vCards Studio（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

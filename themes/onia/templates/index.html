@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="on-wrap">
+  <div class="on-intro">
+    <div style="font-size:11px;letter-spacing:2px;color:var(--accent);margin-bottom:6px;text-transform:uppercase;">Onia · Minimal Journal</div>
+    知予札记 · 安静的排版与克制的阅读空间。没有冗余装饰，只留下日期、标题与正文。
+    <div style="margin-top:10px;font-size:12px;">{% for cat in categories|slice:":4" %}<a href="{{ cat.link }}" style="color:var(--muted);text-decoration:none;margin-right:12px;">/ {{ cat.name }}</a>{% endfor %}</div>
+  </div>
+  {% for post in posts|slice:":6" %}
+  <article class="on-opost">
+    <div class="on-odate">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+    <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+    <p>{{ post.abstract }}</p>
+    <div style="margin-top:8px;font-size:12px;"><a href="{{ post.link }}" style="color:var(--accent);text-decoration:none;">阅读全文 →</a></div>
+  </article>
+  {% empty %}<p class="on-meta">暂无文章。</p>{% endfor %}
+</div>
+  <footer class="on-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Onia Quiet（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

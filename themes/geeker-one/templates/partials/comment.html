@@ -1,0 +1,21 @@
+<section class="geeker-one-comments" aria-label="评论区">
+  {% if commentSetting and commentSetting.showComment %}
+    {% if commentSetting.commentPlatform|lower == "waline" %}
+      <div id="geeker-one-waline"></div>
+      {% if commentSetting.serverURLs %}
+      <script type="module">
+        import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+        init({ el: "#geeker-one-waline", serverURL: "{{ commentSetting.serverURLs|escapejs }}", dark: 'html[data-theme="dark"]' });
+      </script>
+      {% endif %}
+    {% elif commentSetting.commentPlatform|lower == "twikoo" %}
+      <div id="geeker-one-twikoo"></div>
+    {% elif commentSetting.commentPlatform|lower == "giscus" %}
+      <div id="geeker-one-giscus"></div>
+    {% else %}
+      <div class="geeker-one-comment-hint">评论系统暂未配置。</div>
+    {% endif %}
+  {% else %}
+    <div class="geeker-one-comment-hint">当前未开启评论。</div>
+  {% endif %}
+</section>

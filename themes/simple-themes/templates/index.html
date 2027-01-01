@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="st-wrap">
+  <div class="st-notice">$ whoami → chloe@zhiyu-notes · indie blog &amp; notes</div>
+  <div class="st-tbl">
+    <main class="st-cell-main">
+      {% for post in posts|slice:":3" %}
+      <article class="st-spost">
+        {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+        <h2 style="margin:0 0 4px;font-size:17.5px;"><a href="{{ post.link }}" style="color:var(--accent);text-decoration:none;">{{ post.title }}</a></h2>
+        <div class="st-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+        <p style="margin:0;font-size:13px;color:var(--muted);">{{ post.abstract }}</p>
+      </article>
+      {% empty %}<p class="st-meta">暂无文章。</p>{% endfor %}
+    </main>
+    <aside class="st-cell-side">
+      <div class="st-sside"><strong style="font-size:13px;"># about</strong><p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);">知予札记 · 陈知予 (Chloe)</p></div>
+      <div class="st-sside"><strong style="font-size:13px;"># categories</strong><div style="margin-top:8px;">{% for cat in categories|slice:":6" %}<a class="st-chip" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</div></div>
+      <div class="st-sside"><strong style="font-size:13px;"># recent</strong><ul class="st-ulist" style="margin-top:6px;">{% for r in posts|slice:":4" %}<li><a href="{{ r.link }}">{{ r.title }}</a></li>{% endfor %}</ul></div>
+    </aside>
+  </div>
+</div>
+  <footer class="st-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Simple Sec（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

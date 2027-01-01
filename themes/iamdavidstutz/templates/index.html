@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="ds-wrap"><div class="ds-tbl">
+  <main class="ds-main">
+    <div class="ds-note"><strong>关于知予札记</strong> · 记录阅读、写作、工具思考与前端排版的个人学术型日志。</div>
+    {% for post in posts|slice:":3" %}
+    <article class="ds-entry">
+      <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      <div class="ds-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.7;">{{ post.abstract }}</p>
+    </article>
+    {% empty %}<p class="ds-meta">暂无文章。</p>{% endfor %}
+  </main>
+  <aside class="ds-side">
+    <div class="ds-box"><h3>作者简介</h3><p style="margin:0;font-size:13px;color:var(--muted);line-height:1.65;">陈知予 (Chloe)，关注独立博客设计、信息排印与长文写作。</p></div>
+    <div class="ds-box"><h3>专题分类</h3><ul class="ds-ulist">{% for cat in categories|slice:":5" %}<li><a href="{{ cat.link }}">{{ cat.name }} ({{ cat.count }})</a></li>{% endfor %}</ul></div>
+    <div class="ds-box"><h3>近期更新</h3><ul class="ds-ulist">{% for r in posts|slice:":4" %}<li><a href="{{ r.link }}">{{ r.title }}</a></li>{% endfor %}</ul></div>
+  </aside>
+</div></div>
+  <footer class="ds-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Stutz Academic（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

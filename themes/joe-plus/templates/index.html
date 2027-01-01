@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="jp-wrap"><div class="jp-tbl">
+  <main class="jp-cell-main">
+    {% for post in posts|slice:":1" %}
+    <article class="jp-jbanner">
+      {% if post.feature %}<div class="jp-jb-img"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>{% endif %}
+      <div class="jp-jb-txt">
+        <span style="display:inline-block;background:var(--accent);color:#fff;font-size:11px;padding:2px 8px;border-radius:4px;margin-bottom:6px;">置顶推荐</span>
+        <h2 style="margin:0 0 6px;font-size:19px;"><a href="{{ post.link }}" style="color:var(--ink);text-decoration:none;">{{ post.title }}</a></h2>
+        <div class="jp-meta">{{ post.dateFormat }}</div>
+        <p style="margin:0;font-size:13px;color:var(--muted);">{{ post.abstract|slice:":48" }}</p>
+      </div>
+    </article>
+    {% empty %}{% endfor %}
+    {% for post in posts|slice:"1:5" %}
+    <article class="jp-jlist">
+      {% if post.feature %}<div class="jp-jl-img"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>{% endif %}
+      <div class="jp-jl-txt">
+        <h3 style="margin:0 0 4px;font-size:16.5px;"><a href="{{ post.link }}" style="color:var(--ink);text-decoration:none;">{{ post.title }}</a></h3>
+        <div class="jp-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+        <p style="margin:0;font-size:12.5px;color:var(--muted);">{{ post.abstract|slice:":54" }}</p>
+      </div>
+    </article>
+    {% empty %}{% endfor %}
+  </main>
+  <aside class="jp-cell-side">
+    <div class="jp-jside"><h3>博主名片</h3><p style="margin:0;font-size:13px;color:var(--muted);">知予札记 · 陈知予 (Chloe)<br>分享设计、阅读与工具思考。</p></div>
+    <div class="jp-jside"><h3>分类频道</h3>{% for cat in categories|slice:":6" %}<a class="jp-chip" href="{{ cat.link }}">{{ cat.name }}</a>{% endfor %}</div>
+    <div class="jp-jside"><h3>热门标签</h3>{% for tag in tags|slice:":10" %}<a class="jp-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+  </aside>
+</div></div>
+  <footer class="jp-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Joe Plus（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

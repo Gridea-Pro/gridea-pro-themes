@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="wx-wrap">
+  <div class="wx-bundle">
+    {% for post in posts|slice:":1" %}
+    <div class="wx-lead">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <div class="wx-lead-cap">
+        <h2 style="margin:0 0 4px;font-size:18px;"><a href="{{ post.link }}" style="color:var(--ink);text-decoration:none;">{{ post.title }}</a></h2>
+        <div class="wx-meta" style="margin:0;">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      </div>
+    </div>
+    {% empty %}{% endfor %}
+    {% for post in posts|slice:"1:5" %}
+    <div class="wx-sub">
+      <div class="wx-sub-txt">
+        <a href="{{ post.link }}" style="color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;">{{ post.title }}</a>
+        <div class="wx-meta" style="margin:4px 0 0;">{{ post.dateFormat }}</div>
+      </div>
+      {% if post.feature %}<div class="wx-sub-img"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>{% endif %}
+    </div>
+    {% empty %}{% endfor %}
+  </div>
+</div>
+  <footer class="wx-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · WeChat Digest（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

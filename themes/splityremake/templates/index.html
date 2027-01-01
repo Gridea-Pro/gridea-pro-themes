@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="sr-wrap">
+  {% for post in posts|slice:":1" %}
+  <div class="sr-split">
+    <div class="sr-sp-l">
+      <h1>{{ post.title }}</h1>
+      <p>{{ post.dateFormat }} · {{ post.abstract|slice:":54" }}</p>
+    </div>
+    {% if post.feature %}<div class="sr-sp-r"><img src="{{ post.feature }}" alt="{{ post.title }}"></div>{% endif %}
+  </div>
+  {% empty %}{% endfor %}
+  {% for post in posts|slice:"1:5" %}
+  <article class="sr-spost">
+    <h2 style="margin:0 0 4px;font-size:18.5px;"><a href="{{ post.link }}" style="color:var(--ink);text-decoration:none;">{{ post.title }}</a></h2>
+    <div class="sr-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+    <p style="margin:0;font-size:13.5px;color:var(--muted);">{{ post.abstract }}</p>
+  </article>
+  {% empty %}{% endfor %}
+</div>
+  <footer class="sr-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Splity Dual（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

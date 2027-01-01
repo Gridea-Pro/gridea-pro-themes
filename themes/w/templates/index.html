@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="ww-wrap">
+  {% for post in posts|slice:":3" %}
+  <article class="ww-witem">
+    <span class="ww-wdate">{{ post.dateFormat }}</span>
+    {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+    <h2 style="margin:0 0 6px;font-size:21px;"><a href="{{ post.link }}" style="color:var(--ink);text-decoration:none;">{{ post.title }}</a></h2>
+    <p style="margin:0;font-size:14px;color:var(--muted);">{{ post.abstract }}</p>
+  </article>
+  {% empty %}<p class="ww-meta">暂无文章。</p>{% endfor %}
+</div>
+  <footer class="ww-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · W Editorial（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

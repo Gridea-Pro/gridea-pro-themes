@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="dv-wrap"><div class="dv-tbl">
+  <aside class="dv-rail">
+    <div class="dv-railcard">
+      <h3>$ whoami</h3>
+      <p>陈知予 (Chloe)<br>独立博客设计与开发记录者。</p>
+      <a href="/about">→ 查看简历与关于</a>
+    </div>
+    <div class="dv-railcard">
+      <h3># stack &amp; tags</h3>
+      <div>{% for tag in tags|slice:":8" %}<a class="dv-chip" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+    </div>
+  </aside>
+  <main class="dv-main">
+    {% for post in posts|slice:":4" %}
+    <article class="dv-post">
+      <div class="dv-meta" style="margin:0 0 4px;">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <p>{{ post.abstract }}</p>
+    </article>
+    {% empty %}<p class="dv-meta">暂无文章。</p>{% endfor %}
+  </main>
+</div></div>
+  <footer class="dv-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Developr Rail（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

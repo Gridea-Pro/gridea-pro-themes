@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="mx-wrap"><div class="mx-tbl">
+  <main class="mx-main">
+    {% for post in posts|slice:":3" %}
+    <article class="mx-post">
+      <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
+      <div class="mx-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.7;">{{ post.abstract }}</p>
+    </article>
+    {% empty %}<p class="mx-meta">暂无文章。</p>{% endfor %}
+  </main>
+  <aside class="mx-side">
+    <div class="mx-wbox"><h3>关于本站</h3><p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.65;">知予札记 · 复古橄榄绿经典双栏个人日志。</p></div>
+    <div class="mx-wbox"><h3>分类目录</h3><ul class="mx-ulist">{% for cat in categories|slice:":5" %}<li><a href="{{ cat.link }}">{{ cat.name }} ({{ cat.count }})</a></li>{% endfor %}</ul></div>
+    <div class="mx-wbox"><h3>近期发布</h3><ul class="mx-ulist">{% for r in posts|slice:":5" %}<li><a href="{{ r.link }}">{{ r.title }}</a></li>{% endfor %}</ul></div>
+  </aside>
+</div></div>
+  <footer class="mx-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · MyMinyx Classic（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

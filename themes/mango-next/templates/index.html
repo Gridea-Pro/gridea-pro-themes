@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · {{ site.siteName|default:"知予札记" }}</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <div class="mg-wrap"><div class="mg-mlay">
+  <aside class="mg-mrail">
+    <h2 style="margin:0 0 6px;font-size:19px;color:var(--accent);">知予札记</h2>
+    <p style="margin:0 0 14px;font-size:12.5px;color:var(--muted);">温暖琥珀调左侧栏独立博客。</p>
+    <a href="/">首页</a><a href="/{{ theme_config.postPath|default:"post" }}/">全部文章</a><a href="/archives">归档</a><a href="/categories">分类</a><a href="/tags">标签</a><a href="/links">友链</a><a href="/about">关于</a>
+    <div style="margin-top:14px;">{% for tag in tags|slice:":6" %}<a class="mg-chip" style="display:inline-block;border:none;" href="{{ tag.link }}">{{ tag.name }}</a>{% endfor %}</div>
+  </aside>
+  <main class="mg-mmain">
+    {% for post in posts|slice:":3" %}
+    <article class="mg-mpost">
+      {% if post.feature %}<img src="{{ post.feature }}" alt="{{ post.title }}">{% endif %}
+      <h2 style="margin:0 0 6px;font-size:19px;"><a href="{{ post.link }}" style="color:var(--ink);text-decoration:none;">{{ post.title }}</a></h2>
+      <div class="mg-meta">{{ post.dateFormat }} · {{ post.stats.text }}</div>
+      <p style="margin:0;font-size:13.5px;color:var(--muted);">{{ post.abstract }}</p>
+    </article>
+    {% empty %}<p class="mg-meta">暂无文章。</p>{% endfor %}
+  </main>
+</div></div>
+  <footer class="mg-ftr">© 2026 {{ site.siteName|default:"知予札记" }} · Mango Amber（洁净室原创 · <a href="https://chloe-card.vercel.app/">陈知予 (Chloe)</a>）</footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>
