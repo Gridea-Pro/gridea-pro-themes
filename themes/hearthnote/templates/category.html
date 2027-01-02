@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ category.name }} · {{ config.siteName|default:'晴室' }}</title>
+  <meta name="description" content="栏目「{{ category.name }}」下的全部文章。">
+  <link rel="canonical" href="{{ category.link }}">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+  <main class="hn-shell hn-main">
+    <div class="hn-read">
+      <header class="hn-page-head">
+        <h1>{{ category.name }}</h1>
+        <p>该栏目下的全部文章。</p>
+      </header>
+
+      <div class="hn-post-list">
+        {% for post in category.posts|default:site.posts %}
+          <article class="hn-post-row{% if post.status == 'expired' or post.lifecycleStatus == 'expired' %} is-expired{% elif post.status == 'superseded' or post.lifecycleStatus == 'superseded' %} is-superseded{% endif %}">
+            <div>
+              <div class="hn-post-row-meta">
+                <time datetime="{{ post.date }}">{{ post.date }}</time>
+                {% include "partials/lifecycle-badge.html" %}
+              </div>
+              <h2 class="hn-post-row-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+              {% if post.abstract %}
+                <p class="hn-post-row-excerpt">{{ post.abstract|strip_html|truncatechars:120 }}</p>
+              {% endif %}
+            </div>
+          </article>
+        {% empty %}
+          <p>该分类下暂无文章。</p>
+        {% endfor %}
+      </div>
+    </div>
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>

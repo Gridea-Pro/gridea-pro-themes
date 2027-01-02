@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>随记 · {{ config.siteName|default:'晴室' }}</title>
+  <meta name="description" content="{{ config.siteName|default:'晴室' }}的日常随记与闪念。">
+  <link rel="canonical" href="{{ config.siteUrl|default:'' }}/memos/">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+  <main class="hn-shell hn-main">
+    <div class="hn-read">
+      <header class="hn-page-head">
+        <h1>随记</h1>
+        <p>短的、还没长大的想法，先记在这里。</p>
+      </header>
+
+      <div class="hn-memos-list">
+        {% for memo in site.memos %}
+          <article class="hn-memo-card">
+            <time datetime="{{ memo.date }}">{{ memo.date }}</time>
+            <div class="hn-memo-body">{{ memo.content|safe }}</div>
+          </article>
+        {% empty %}
+          <p>暂无随记。</p>
+        {% endfor %}
+      </div>
+    </div>
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>

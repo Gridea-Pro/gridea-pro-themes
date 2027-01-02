@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>全部文章 · {{ config.siteName|default:'晴室' }}</title>
+  <meta name="description" content="{{ config.siteName|default:'晴室' }}的全部文章列表。">
+  <link rel="canonical" href="{{ config.siteUrl|default:'' }}/post/">
+  <link rel="alternate" type="application/rss+xml" title="{{ config.siteName|default:'晴室' }} RSS" href="/feed.xml">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+  <main class="hn-shell hn-main">
+    <div class="hn-read">
+      <header class="hn-page-head">
+        <h1>全部文章</h1>
+        <p>按发布时间排列，长文均内置摘要与目录，期刊类内容标注有效期状态。</p>
+      </header>
+
+      <div class="hn-post-list">
+        {% for post in site.posts %}
+          <article class="hn-post-row{% if post.feature %} has-cover{% endif %}{% if post.status == 'expired' or post.lifecycleStatus == 'expired' %} is-expired{% elif post.status == 'superseded' or post.lifecycleStatus == 'superseded' %} is-superseded{% endif %}">
+            <div>
+              <div class="hn-post-row-meta">
+                <time datetime="{{ post.date }}">{{ post.date }}</time>
+                {% if post.categories and post.categories.0 %}
+                  <a class="hn-cat-pill" href="{{ post.categories.0.link }}">{{ post.categories.0.name }}</a>
+                {% endif %}
+                {% include "partials/lifecycle-badge.html" %}
+              </div>
+              <h2 class="hn-post-row-title"><a href="{{ post.link }}">{{ post.title }}</a></h2>
+              {% if post.abstract %}
+                <p class="hn-post-row-excerpt">{{ post.abstract|strip_html|truncatechars:120 }}</p>
+              {% elif post.description %}
+                <p class="hn-post-row-excerpt">{{ post.description|strip_html|truncatechars:120 }}</p>
+              {% endif %}
+            </div>
+            {% if post.feature %}
+              <a class="hn-post-row-thumb" href="{{ post.link }}" tabindex="-1" aria-hidden="true">
+                <img src="{{ post.feature }}" alt="{{ post.title }}" width="368" height="245" loading="lazy" decoding="async">
+              </a>
+            {% endif %}
+          </article>
+        {% empty %}
+          <p>暂无文章。</p>
+        {% endfor %}
+      </div>
+
+      {% if pagination %}
+        <nav class="hn-pagination" aria-label="分页导航">
+          {% if pagination.prev %}<a href="{{ pagination.prev }}">← 上一页</a>{% else %}<span></span>{% endif %}
+          {% if pagination.next %}<a href="{{ pagination.next }}">下一页 →</a>{% endif %}
+        </nav>
+      {% endif %}
+    </div>
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>
