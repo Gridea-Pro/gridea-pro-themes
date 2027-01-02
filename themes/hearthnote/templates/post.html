@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ post.title }} · {{ config.siteName|default:'晴室' }}</title>
+  <meta name="description" content="{{ post.description|default:post.abstract|strip_html|truncatechars:155 }}">
+  <link rel="canonical" href="{{ post.link }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ config.siteName|default:'晴室' }} RSS" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="{{ config.siteName|default:'晴室' }}">
+  <meta property="og:title" content="{{ post.title }}">
+  <meta property="og:description" content="{{ post.description|default:post.abstract|strip_html|truncatechars:155 }}">
+  <meta property="og:url" content="{{ post.link }}">
+  {% if post.feature %}<meta property="og:image" content="{{ post.feature }}">{% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ post.title }}">
+  <meta name="twitter:description" content="{{ post.description|default:post.abstract|strip_html|truncatechars:155 }}">
+  {% if post.feature %}<meta name="twitter:image" content="{{ post.feature }}">{% endif %}
+  <link rel="stylesheet" href="/styles/main.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "{{ post.title|escapejs }}",
+    "url": "{{ post.link|escapejs }}",
+    "mainEntityOfPage": "{{ post.link|escapejs }}",
+    "inLanguage": "zh-CN",
+    "description": "{{ post.description|default:post.abstract|strip_html|truncatechars:160|escapejs }}",
+    {% if post.feature %}"image": "{{ post.feature|escapejs }}",{% endif %}
+    {% if post.categories and post.categories.0 %}"articleSection": "{{ post.categories.0.name|escapejs }}",{% endif %}
+    "datePublished": "{{ post.date|escapejs }}",
+    "dateModified": "{{ post.updatedAt|default:post.date|escapejs }}",
+    "author": {
+      "@type": "Person",
+      "@id": "{{ config.siteUrl|default:''|escapejs }}/#author",
+      "name": "{{ config.siteName|default:'晴室'|escapejs }}",
+      "url": "{{ config.siteUrl|default:''|escapejs }}/about/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "{{ config.siteName|default:'晴室'|escapejs }}",
+        "item": "{{ config.siteUrl|default:'/'|escapejs }}"
+      }{% if post.categories and post.categories.0 %},
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "{{ post.categories.0.name|escapejs }}",
+        "item": "{{ post.categories.0.link|escapejs }}"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "{{ post.title|escapejs }}",
+        "item": "{{ post.link|escapejs }}"
+      }{% else %},
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "{{ post.title|escapejs }}",
+        "item": "{{ post.link|escapejs }}"
+      }{% endif %}
+    ]
+  }
+  </script>
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+  <main class="hn-shell hn-main">
+    <article>
+      <nav class="hn-breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        {% if post.categories and post.categories.0 %}
+          <a href="{{ post.categories.0.link }}">{{ post.categories.0.name }}</a>
+          <span>/</span>
+        {% endif %}
+        <span>正文</span>
+      </nav>
+
+      <header class="hn-article-head">
+        <h1 class="hn-article-title">{{ post.title }}</h1>
+        <div class="hn-article-meta">
+          <time datetime="{{ post.date }}">发布于 {{ post.date }}</time>
+          {% if post.verifiedAt %}
+            <time datetime="{{ post.verifiedAt }}">核验于 {{ post.verifiedAt }}</time>
+          {% elif post.updatedAt and post.updatedAt != post.date %}
+            <time datetime="{{ post.updatedAt }}">更新于 {{ post.updatedAt }}</time>
+          {% endif %}
+          {% if post.expiresAt %}
+            <time datetime="{{ post.expiresAt }}">有效至 {{ post.expiresAt }}</time>
+          {% endif %}
+          {% if post.categories and post.categories.0 %}
+            <a class="hn-cat-pill" href="{{ post.categories.0.link }}">{{ post.categories.0.name }}</a>
+          {% endif %}
+          {% if post.stats %}
+            <span>{{ post.stats.text|default:'' }}</span>
+          {% endif %}
+        </div>
+      </header>
+
+      {% if post.feature %}
+        <figure class="hn-cover-figure">
+          <img src="{{ post.feature }}" alt="{{ post.title }}" width="1200" height="675" fetchpriority="high" decoding="async">
+        </figure>
+      {% endif %}
+
+      <div class="hn-article-grid">
+        <div>
+          {% include "partials/lifecycle-banner.html" %}
+
+          {% if post.abstract %}
+            <aside class="hn-tldr" aria-label="先说结论">
+              <div class="hn-tldr-label">先说结论</div>
+              <p>{{ post.abstract|strip_html }}</p>
+            </aside>
+          {% endif %}
+
+          <details class="hn-toc-mobile" id="hn-toc-mobile">
+            <summary>本文目录</summary>
+            <ul class="hn-toc-list" id="hn-toc-mobile-list"></ul>
+          </details>
+
+          <div class="hn-prose" id="hn-prose">
+            {{ post.content|safe }}
+          </div>
+
+          {% if post.tags %}
+            <div class="hn-post-tags" aria-label="文章标签">
+              {% for tag in post.tags %}
+                <a class="hn-tag-chip" href="{{ tag.link }}">#{{ tag.name }}</a>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          {% if post.seriesName or post.latestLink %}
+            <div class="hn-series-back" aria-label="同系列期刊导航">
+              <span>{% if post.seriesName %}所属期刊：{{ post.seriesName }}{% if post.issueNumber %} · 第 {{ post.issueNumber }} 期{% endif %}{% else %}系列期刊归档{% endif %}</span>
+              {% if post.latestLink %}
+                <a href="{{ post.latestLink }}">返回本系列最新一期 →</a>
+              {% elif post.categories and post.categories.0 %}
+                <a href="{{ post.categories.0.link }}">返回「{{ post.categories.0.name }}」全部期号 →</a>
+              {% endif %}
+            </div>
+          {% endif %}
+
+          {% if site.posts %}
+            <section class="hn-related" aria-label="同类延伸阅读">
+              <h2>延伸阅读</h2>
+              <div class="hn-related-grid">
+                {% for item in site.posts|slice:":4" %}
+                  {% if item.link != post.link %}
+                    <a class="hn-related-card" href="{{ item.link }}">
+                      <strong>{{ item.title }}</strong>
+                      <span>{{ item.date }}</span>
+                    </a>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </section>
+          {% endif %}
+
+          {% if post.prevPost or post.nextPost %}
+            <nav class="hn-post-nav" aria-label="{% if post.seriesName %}上下期{% else %}上下篇{% endif %}">
+              {% if post.prevPost %}
+                <a href="{{ post.prevPost.link }}">
+                  <small>{% if post.seriesName %}← 上一期{% else %}← 上一篇{% endif %}</small>
+                  <strong>{{ post.prevPost.title }}</strong>
+                </a>
+              {% endif %}
+              {% if post.nextPost %}
+                <a href="{{ post.nextPost.link }}">
+                  <small>{% if post.seriesName %}下一期 →{% else %}下一篇 →{% endif %}</small>
+                  <strong>{{ post.nextPost.title }}</strong>
+                </a>
+              {% endif %}
+            </nav>
+          {% endif %}
+
+          {% include "partials/comment.html" %}
+        </div>
+
+        <aside class="hn-toc-desktop" id="hn-toc-desktop" aria-label="本文目录">
+          <div class="hn-toc-title">本文目录</div>
+          <ul class="hn-toc-list" id="hn-toc-desktop-list"></ul>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>

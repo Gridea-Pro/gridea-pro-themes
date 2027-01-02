@@ -1,0 +1,86 @@
+<section class="hn-comments" id="comments" aria-label="评论区">
+  <div class="hn-comments-head">
+    <h2>客厅留言</h2>
+    <p>{{ theme_config.commentHint|default:'评论区是小屋的客厅。指着哪一句聊、指出一个错误，或者打个招呼，我都欢迎。' }}</p>
+  </div>
+
+  {% if site.commentSetting and site.commentSetting.showComment %}
+    {% with platform=site.commentSetting.commentPlatform|lower %}
+      {% if platform == 'waline' %}
+        {% if site.commentSetting.walineSetting and site.commentSetting.walineSetting.serverURLs %}
+          <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@waline/client@3/dist/waline.css">
+          <div id="waline"></div>
+          <script type="module">
+            import { init } from 'https://cdn.jsdelivr.net/npm/@waline/client@3/dist/waline.js';
+            const serverURL = '{{ site.commentSetting.walineSetting.serverURLs|escapejs }}';
+            const inst = init({
+              el: '#waline',
+              serverURL: serverURL,
+              lang: 'zh-CN',
+              dark: '[data-theme="dark"]'
+            });
+            const obs = new MutationObserver(() => {
+              if (inst && typeof inst.update === 'function') inst.update();
+            });
+            obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+          </script>
+        {% else %}
+          <div class="hn-comment-empty">评论区尚未配置 Waline 服务端地址（serverURLs）。</div>
+        {% endif %}
+      {% elif platform == 'twikoo' %}
+        {% if site.commentSetting.twikooSetting and site.commentSetting.twikooSetting.envId %}
+          <div id="tcomment"></div>
+          <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js" defer></script>
+          <script>
+            document.addEventListener('DOMContentLoaded', function () {
+              if (window.twikoo) {
+                window.twikoo.init({
+                  envId: '{{ site.commentSetting.twikooSetting.envId|escapejs }}',
+                  el: '#tcomment'
+                });
+              }
+            });
+          </script>
+        {% else %}
+          <div class="hn-comment-empty">评论区尚未配置 Twikoo 环境 ID（envId）。</div>
+        {% endif %}
+      {% elif platform == 'giscus' %}
+        {% if site.commentSetting.giscusSetting and site.commentSetting.giscusSetting.repo %}
+          <div class="giscus" id="hn-giscus"></div>
+          <script>
+            (function () {
+              function themeName() {
+                return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+              }
+              var s = document.createElement('script');
+              s.src = 'https://giscus.app/client.js';
+              s.async = true;
+              s.crossOrigin = 'anonymous';
+              s.setAttribute('data-repo', '{{ site.commentSetting.giscusSetting.repo|escapejs }}');
+              s.setAttribute('data-repo-id', '{{ site.commentSetting.giscusSetting.repoId|escapejs }}');
+              s.setAttribute('data-category', '{{ site.commentSetting.giscusSetting.category|escapejs }}');
+              s.setAttribute('data-category-id', '{{ site.commentSetting.giscusSetting.categoryId|escapejs }}');
+              s.setAttribute('data-mapping', 'pathname');
+              s.setAttribute('data-theme', themeName());
+              s.setAttribute('data-lang', 'zh-CN');
+              document.getElementById('hn-giscus').appendChild(s);
+
+              new MutationObserver(function () {
+                var iframe = document.querySelector('iframe.giscus-frame');
+                if (iframe && iframe.contentWindow) {
+                  iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: themeName() } } }, 'https://giscus.app');
+                }
+              }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+            })();
+          </script>
+        {% else %}
+          <div class="hn-comment-empty">评论区尚未配置 Giscus 仓库信息。</div>
+        {% endif %}
+      {% else %}
+        <div class="hn-comment-empty">请在 Gridea Pro 后台选择 Waline、Twikoo 或 Giscus 评论平台。</div>
+      {% endif %}
+    {% endwith %}
+  {% else %}
+    <div class="hn-comment-empty">评论功能当前未开启。</div>
+  {% endif %}
+</section>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>归档 · {{ config.siteName|default:'晴室' }}</title>
+  <meta name="description" content="{{ config.siteName|default:'晴室' }}的全部文章按年份归档。">
+  <link rel="canonical" href="{{ config.siteUrl|default:'' }}/archives/">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+  <main class="hn-shell hn-main">
+    <div class="hn-read">
+      <header class="hn-page-head">
+        <h1>归档</h1>
+        <p>按年份倒序索引全部公开文章。</p>
+      </header>
+
+      {% for group in site.archives %}
+        <section class="hn-archive-group">
+          <h2 class="hn-archive-year">{{ group.Year }}</h2>
+          <ul class="hn-archive-list">
+            {% for post in group.Posts %}
+              <li>
+                <a href="{{ post.link }}">{{ post.title }}</a>
+                <time datetime="{{ post.date }}">{{ post.date }}</time>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% empty %}
+        <p>暂无归档记录。</p>
+      {% endfor %}
+    </div>
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>

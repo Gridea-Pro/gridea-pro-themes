@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关于 · {{ config.siteName|default:'晴室' }}</title>
+  <meta name="description" content="{{ theme_config.authorBio|default:config.siteDescription }}">
+  <link rel="canonical" href="{{ config.siteUrl|default:'' }}/about/">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "{{ config.siteUrl|default:''|escapejs }}/about/",
+    "inLanguage": "zh-CN",
+    "mainEntity": {
+      "@type": "Person",
+      "@id": "{{ config.siteUrl|default:''|escapejs }}/#author",
+      "name": "{{ config.siteName|default:'晴室'|escapejs }}",
+      "description": "{{ theme_config.authorBio|default:config.siteDescription|escapejs }}",
+      "url": "{{ config.siteUrl|default:''|escapejs }}/about/"{% if theme_config.socialX or theme_config.socialGithub %},
+      "sameAs": [
+        {% if theme_config.socialX %}"{{ theme_config.socialX|escapejs }}"{% if theme_config.socialGithub %},{% endif %}{% endif %}
+        {% if theme_config.socialGithub %}"{{ theme_config.socialGithub|escapejs }}"{% endif %}
+      ]{% endif %}
+    }
+  }
+  </script>
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+  <main class="hn-shell hn-main">
+    <div class="hn-read">
+      <header class="hn-page-head">
+        <h1>关于</h1>
+        <p>{{ theme_config.authorBio|default:config.siteDescription }}</p>
+      </header>
+
+      <div class="hn-prose">
+        {% if post and post.content %}
+          {{ post.content|safe }}
+        {% elif page and page.content %}
+          {{ page.content|safe }}
+        {% else %}
+          <p>这里是独立写作与长期记录的地方。欢迎订阅 RSS，也欢迎在下面的客厅留言区打个招呼。</p>
+        {% endif %}
+      </div>
+
+      {% include "partials/comment.html" %}
+    </div>
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>

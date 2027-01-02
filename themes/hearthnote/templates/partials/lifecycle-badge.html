@@ -1,0 +1,26 @@
+<!-- Lightweight lifecycle status label for list views (blog.html / index.html / category.html). Renders ONLY when explicitly set or matched via tag fallback. -->
+{% if post.status == "expired" or post.lifecycleStatus == "expired" %}
+  <span class="hn-lifecycle-meta is-expired">已过期 / 存档{% if post.expiresAt %} · {{ post.expiresAt }}{% endif %}</span>
+{% elif post.status == "expiring" or post.lifecycleStatus == "expiring" %}
+  <span class="hn-lifecycle-meta is-expiring">即将截止{% if post.expiresAt %} · {{ post.expiresAt }}{% endif %}</span>
+{% elif post.status == "superseded" or post.lifecycleStatus == "superseded" %}
+  <span class="hn-lifecycle-meta is-superseded">已替代 / 见新期</span>
+{% elif post.status == "active" or post.lifecycleStatus == "active" %}
+  <span class="hn-lifecycle-meta is-active">进行中 / 有效</span>
+{% elif post.status == "evergreen" or post.lifecycleStatus == "evergreen" %}
+  <span class="hn-lifecycle-meta is-evergreen">常青参考</span>
+{% else %}
+  {% for t in post.tags %}
+    {% if t.name == "已过期" or t.name == "过期" or t.name == "已归档" or t.name|lower == "expired" or t.name|lower == "archived" %}
+      <span class="hn-lifecycle-meta is-expired">已过期 / 存档</span>
+    {% elif t.name == "即将截止" or t.name|lower == "expiring" %}
+      <span class="hn-lifecycle-meta is-expiring">即将截止</span>
+    {% elif t.name == "已替代" or t.name == "见新期" or t.name|lower == "superseded" %}
+      <span class="hn-lifecycle-meta is-superseded">已替代 / 见新期</span>
+    {% elif t.name == "进行中" or t.name == "有效" or t.name|lower == "active" %}
+      <span class="hn-lifecycle-meta is-active">进行中 / 有效</span>
+    {% elif t.name == "常青" or t.name|lower == "evergreen" %}
+      <span class="hn-lifecycle-meta is-evergreen">常青参考</span>
+    {% endif %}
+  {% endfor %}
+{% endif %}

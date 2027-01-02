@@ -1,0 +1,126 @@
+<!-- Warm-paper lifecycle banner for post.html. Supports explicit frontmatter fields AND Gridea Pro 1.4.0 tag fallback. -->
+{% if post.status == "expired" or post.lifecycleStatus == "expired" %}
+  <aside class="hn-lifecycle-banner is-expired" aria-label="期号存档提示">
+    <div class="hn-lifecycle-banner-top">
+      <span class="hn-lifecycle-meta is-expired">已过期 / 存档</span>
+      <div class="hn-lifecycle-dates">
+        {% if post.seriesName %}<span>系列：{{ post.seriesName }}{% if post.issueNumber %} · 第 {{ post.issueNumber }} 期{% endif %}</span>{% endif %}
+        {% if post.date %}<span>发布：{{ post.date }}</span>{% endif %}
+        {% if post.verifiedAt %}<span>最后核验：{{ post.verifiedAt }}</span>{% elif post.updatedAt and post.updatedAt != post.date %}<span>最后更新：{{ post.updatedAt }}</span>{% endif %}
+        {% if post.expiresAt %}<span>失效日期：{{ post.expiresAt }}</span>{% endif %}
+      </div>
+    </div>
+    <p>{% if post.expiresAt %}本期内容已于 {{ post.expiresAt }} 过期，仅供历史存档参考，不构成当前有效优惠或建议。{% else %}本期内容已归档过期，仅供历史参考，请以最新刊发为准。{% endif %}</p>
+    {% if post.latestLink %}<a class="hn-lifecycle-action" href="{{ post.latestLink }}">前往本系列最新一期 →</a>{% endif %}
+  </aside>
+{% elif post.status == "expiring" or post.lifecycleStatus == "expiring" %}
+  <aside class="hn-lifecycle-banner is-expiring" aria-label="即将截止提示">
+    <div class="hn-lifecycle-banner-top">
+      <span class="hn-lifecycle-meta is-expiring">即将截止</span>
+      <div class="hn-lifecycle-dates">
+        {% if post.seriesName %}<span>系列：{{ post.seriesName }}{% if post.issueNumber %} · 第 {{ post.issueNumber }} 期{% endif %}</span>{% endif %}
+        {% if post.date %}<span>发布：{{ post.date }}</span>{% endif %}
+        {% if post.verifiedAt %}<span>最后核验：{{ post.verifiedAt }}</span>{% elif post.updatedAt and post.updatedAt != post.date %}<span>最后更新：{{ post.updatedAt }}</span>{% endif %}
+        {% if post.expiresAt %}<span>截止日期：{{ post.expiresAt }}</span>{% endif %}
+      </div>
+    </div>
+    <p>{% if post.expiresAt %}本期记录将于 {{ post.expiresAt }} 截止或失效，如需使用请尽早核实最新规则。{% else %}本期部分信息即将截止，请留意文内有效期限。{% endif %}</p>
+    {% if post.latestLink %}<a class="hn-lifecycle-action" href="{{ post.latestLink }}">查看本系列最新一期 →</a>{% endif %}
+  </aside>
+{% elif post.status == "superseded" or post.lifecycleStatus == "superseded" %}
+  <aside class="hn-lifecycle-banner is-superseded" aria-label="版本替代提示">
+    <div class="hn-lifecycle-banner-top">
+      <span class="hn-lifecycle-meta is-superseded">已替代 / 见新期</span>
+      <div class="hn-lifecycle-dates">
+        {% if post.seriesName %}<span>系列：{{ post.seriesName }}{% if post.issueNumber %} · 第 {{ post.issueNumber }} 期{% endif %}</span>{% endif %}
+        {% if post.date %}<span>发布：{{ post.date }}</span>{% endif %}
+        {% if post.verifiedAt %}<span>最后核验：{{ post.verifiedAt }}</span>{% endif %}
+      </div>
+    </div>
+    <p>本期内容已被后续新期覆盖或修订，建议直接阅读最新一期以获取准确信息。</p>
+    {% if post.latestLink %}<a class="hn-lifecycle-action" href="{{ post.latestLink }}">跳转至最新一期 →</a>{% endif %}
+  </aside>
+{% elif post.status == "active" or post.lifecycleStatus == "active" %}
+  <aside class="hn-lifecycle-banner is-active" aria-label="有效状态提示">
+    <div class="hn-lifecycle-banner-top">
+      <span class="hn-lifecycle-meta is-active">进行中 / 有效</span>
+      <div class="hn-lifecycle-dates">
+        {% if post.seriesName %}<span>系列：{{ post.seriesName }}{% if post.issueNumber %} · 第 {{ post.issueNumber }} 期{% endif %}</span>{% endif %}
+        {% if post.date %}<span>发布：{{ post.date }}</span>{% endif %}
+        {% if post.verifiedAt %}<span>最后核验：{{ post.verifiedAt }}</span>{% elif post.updatedAt and post.updatedAt != post.date %}<span>最后更新：{{ post.updatedAt }}</span>{% endif %}
+        {% if post.expiresAt %}<span>有效期至：{{ post.expiresAt }}</span>{% endif %}
+      </div>
+    </div>
+    <p>本期内容目前处于有效状态{% if post.verifiedAt %}（最近核验于 {{ post.verifiedAt }}）{% endif %}。</p>
+  </aside>
+{% elif post.status == "evergreen" or post.lifecycleStatus == "evergreen" %}
+  <aside class="hn-lifecycle-banner is-evergreen" aria-label="常青参考提示">
+    <div class="hn-lifecycle-banner-top">
+      <span class="hn-lifecycle-meta is-evergreen">常青参考</span>
+      <div class="hn-lifecycle-dates">
+        {% if post.seriesName %}<span>系列：{{ post.seriesName }}{% if post.issueNumber %} · 第 {{ post.issueNumber }} 期{% endif %}</span>{% endif %}
+        {% if post.date %}<span>首次发布：{{ post.date }}</span>{% endif %}
+        {% if post.verifiedAt %}<span>最近校订：{{ post.verifiedAt }}</span>{% elif post.updatedAt and post.updatedAt != post.date %}<span>最近更新：{{ post.updatedAt }}</span>{% endif %}
+      </div>
+    </div>
+    <p>这是一篇持续维护的常青参考文档，不设固定过期时间。</p>
+  </aside>
+{% else %}
+  {% for t in post.tags %}
+    {% if t.name == "已过期" or t.name == "过期" or t.name == "已归档" or t.name|lower == "expired" or t.name|lower == "archived" %}
+      <aside class="hn-lifecycle-banner is-expired" aria-label="期号存档提示">
+        <div class="hn-lifecycle-banner-top">
+          <span class="hn-lifecycle-meta is-expired">已过期 / 存档</span>
+          <div class="hn-lifecycle-dates">
+            {% if post.date %}<span>发布：{{ post.date }}</span>{% endif %}
+            {% if post.updatedAt and post.updatedAt != post.date %}<span>最后更新：{{ post.updatedAt }}</span>{% endif %}
+          </div>
+        </div>
+        <p>本期内容已归档过期，仅供历史参考，不构成当前有效优惠或建议。</p>
+        {% if post.categories and post.categories.0 %}<a class="hn-lifecycle-action" href="{{ post.categories.0.link }}">返回「{{ post.categories.0.name }}」查看最新一期 →</a>{% endif %}
+      </aside>
+    {% elif t.name == "即将截止" or t.name|lower == "expiring" %}
+      <aside class="hn-lifecycle-banner is-expiring" aria-label="即将截止提示">
+        <div class="hn-lifecycle-banner-top">
+          <span class="hn-lifecycle-meta is-expiring">即将截止</span>
+          <div class="hn-lifecycle-dates">
+            {% if post.date %}<span>发布：{{ post.date }}</span>{% endif %}
+            {% if post.updatedAt and post.updatedAt != post.date %}<span>最后更新：{{ post.updatedAt }}</span>{% endif %}
+          </div>
+        </div>
+        <p>本期部分信息即将截止，请留意文内有效期限并核实最新规则。</p>
+      </aside>
+    {% elif t.name == "已替代" or t.name == "见新期" or t.name|lower == "superseded" %}
+      <aside class="hn-lifecycle-banner is-superseded" aria-label="版本替代提示">
+        <div class="hn-lifecycle-banner-top">
+          <span class="hn-lifecycle-meta is-superseded">已替代 / 见新期</span>
+          <div class="hn-lifecycle-dates">
+            {% if post.date %}<span>发布：{{ post.date }}</span>{% endif %}
+          </div>
+        </div>
+        <p>本期内容已被后续新期覆盖或修订，建议直接阅读本系列最新一期。</p>
+        {% if post.categories and post.categories.0 %}<a class="hn-lifecycle-action" href="{{ post.categories.0.link }}">查看「{{ post.categories.0.name }}」最新一期 →</a>{% endif %}
+      </aside>
+    {% elif t.name == "进行中" or t.name == "有效" or t.name|lower == "active" %}
+      <aside class="hn-lifecycle-banner is-active" aria-label="有效状态提示">
+        <div class="hn-lifecycle-banner-top">
+          <span class="hn-lifecycle-meta is-active">进行中 / 有效</span>
+          <div class="hn-lifecycle-dates">
+            {% if post.date %}<span>发布：{{ post.date }}</span>{% endif %}
+          </div>
+        </div>
+        <p>本期内容目前处于有效状态。</p>
+      </aside>
+    {% elif t.name == "常青" or t.name|lower == "evergreen" %}
+      <aside class="hn-lifecycle-banner is-evergreen" aria-label="常青参考提示">
+        <div class="hn-lifecycle-banner-top">
+          <span class="hn-lifecycle-meta is-evergreen">常青参考</span>
+          <div class="hn-lifecycle-dates">
+            {% if post.date %}<span>首次发布：{{ post.date }}</span>{% endif %}
+          </div>
+        </div>
+        <p>这是一篇持续维护的常青参考文档，不设固定过期时间。</p>
+      </aside>
+    {% endif %}
+  {% endfor %}
+{% endif %}
