@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>随记 · {{ config.siteName|default:"雪笺" }}</title>
+  <script>(function(){try{var t=localStorage.getItem('snowkeep-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body id="top">
+  {% include "partials/header.html" %}
+
+  <main id="main">
+    <div class="wrap">
+      <div class="layout">
+        <aside class="rail">
+          <h1 class="page-title">随记</h1>
+          <p class="page-lead">不成篇的念头、摘抄与日常瞬间。</p>
+          <dl class="meta">
+            <div>
+              <dt>条数</dt>
+              <dd class="num">{{ memos|length }} 条</dd>
+            </div>
+          </dl>
+        </aside>
+
+        <section aria-label="随记时间线">
+          <ol class="timeline">
+            {% for m in memos %}
+              <li class="moment">
+                <div class="moment-meta num">
+                  <time>{{ m.dateFormat|default:m.createdAt }}</time>
+                </div>
+                <div class="moment-body">
+                  {{ m.content|safe }}
+                </div>
+                {% if m.tags %}
+                  <div class="moment-tags">
+                    {% for t in m.tags %}<span>#{{ t }}</span>{% endfor %}
+                  </div>
+                {% endif %}
+              </li>
+            {% empty %}
+              <li class="moment">
+                <div class="moment-meta num"><time>2027-01-01</time></div>
+                <div class="moment-body">新的一页刚铺开，慢慢写下一些短句与瞬间。</div>
+              </li>
+            {% endfor %}
+          </ol>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>

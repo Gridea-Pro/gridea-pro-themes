@@ -1,0 +1,107 @@
+<section class="comments" id="comments" aria-label="评论区">
+  <div class="comments-head">
+    <h2>评论与留言</h2>
+    <span class="comments-sub">欢迎留下一句话</span>
+  </div>
+
+  {% if commentSetting.showComment %}
+    {% if commentSetting.commentPlatform|lower == "waline" %}
+      {% if commentSetting.walineSetting.serverURLs %}
+        <div id="waline"></div>
+        <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+        <script type="module">
+          import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+          const walineEl = document.getElementById('waline');
+          const isDark = () => {
+            const t = document.documentElement.getAttribute('data-theme');
+            if (t === 'dark') return true;
+            if (t === 'light') return false;
+            return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          };
+          const inst = init({
+            el: walineEl,
+            serverURL: '{{ commentSetting.walineSetting.serverURLs|escapejs }}',
+            path: location.pathname,
+            lang: 'zh-CN',
+            dark: isDark(),
+            meta: ['nick', 'mail', 'link'],
+            pageSize: 10
+          });
+          const observer = new MutationObserver(() => {
+            if (inst && typeof inst.update === 'function') {
+              inst.update({ dark: isDark() });
+            }
+          });
+          observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        </script>
+      {% else %}
+        <div class="comment-hint">尚未填写 Waline 服务端地址（<code>serverURLs</code>），在后台评论设置中填入后即可启用评论。</div>
+      {% endif %}
+    {% elif commentSetting.commentPlatform|lower == "twikoo" %}
+      {% if commentSetting.twikooSetting.envId %}
+        <div id="twikoo"></div>
+        <script src="https://cdn.staticfile.net/twikoo/1.6.39/twikoo.all.min.js" defer></script>
+        <script>
+          window.addEventListener('DOMContentLoaded', function () {
+            if (window.twikoo) {
+              window.twikoo.init({
+                envId: '{{ commentSetting.twikooSetting.envId|escapejs }}',
+                el: '#twikoo',
+                path: location.pathname
+              });
+            }
+            const syncDark = () => {
+              const t = document.documentElement.getAttribute('data-theme');
+              const dark = t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+              document.getElementById('twikoo')?.classList.toggle('is-dark', dark);
+            };
+            syncDark();
+            new MutationObserver(syncDark).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+          });
+        </script>
+      {% else %}
+        <div class="comment-hint">尚未填写 Twikoo 环境地址（<code>envId</code>），在后台评论设置中填入后即可启用评论。</div>
+      {% endif %}
+    {% elif commentSetting.commentPlatform|lower == "giscus" %}
+      {% if commentSetting.giscusSetting.repository %}
+        <div id="giscus-container"></div>
+        <script>
+          (function () {
+            const getTheme = () => {
+              const t = document.documentElement.getAttribute('data-theme');
+              if (t === 'dark') return 'noborder_dark';
+              if (t === 'light') return 'noborder_light';
+              return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'noborder_dark' : 'noborder_light';
+            };
+            const s = document.createElement('script');
+            s.src = 'https://giscus.app/client.js';
+            s.setAttribute('data-repo', '{{ commentSetting.giscusSetting.repository|escapejs }}');
+            s.setAttribute('data-repo-id', '{{ commentSetting.giscusSetting.repositoryId|escapejs }}');
+            s.setAttribute('data-category', '{{ commentSetting.giscusSetting.category|escapejs }}');
+            s.setAttribute('data-category-id', '{{ commentSetting.giscusSetting.categoryId|escapejs }}');
+            s.setAttribute('data-mapping', 'pathname');
+            s.setAttribute('data-reactions-enabled', '1');
+            s.setAttribute('data-theme', getTheme());
+            s.setAttribute('data-lang', 'zh-CN');
+            s.crossOrigin = 'anonymous';
+            s.async = true;
+            document.getElementById('giscus-container').appendChild(s);
+
+            new MutationObserver(() => {
+              const iframe = document.querySelector('iframe.giscus-frame');
+              if (iframe && iframe.contentWindow) {
+                iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: getTheme() } } }, 'https://giscus.app');
+              }
+            }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+          })();
+        </script>
+      {% else %}
+        <div class="comment-hint">尚未填写 Giscus 仓库信息，在后台评论设置中填入后即可启用评论。</div>
+      {% endif %}
+    {% else %}
+      <div class="comment-hint">当前评论平台暂未配置，请在后台启用 Waline、Twikoo 或 Giscus。</div>
+    {% endif %}
+  {% else %}
+    <div class="comment-hint">评论功能暂未开启。</div>
+  {% endif %}
+</section>

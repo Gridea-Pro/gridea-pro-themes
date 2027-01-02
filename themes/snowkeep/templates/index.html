@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ config.siteName|default:"雪笺" }} — {{ config.siteDescription|default:"写字，读书，拍照，把想明白的事记下来。" }}</title>
+  <meta name="description" content="{{ config.siteDescription|default:"写字，读书，拍照，把想明白的事记下来。" }}">
+  <meta name="author" content="{{ config.siteAuthor|default:"程念 (Vivian)" }}">
+  <script>(function(){try{var t=localStorage.getItem('snowkeep-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body id="top">
+  {% include "partials/header.html" %}
+
+  <main id="main">
+    <div class="wrap">
+      <section class="hero" aria-label="站点导言">
+        <div class="eyebrow">
+          <span>{{ site.customConfig.eyebrow|default:"独立博客 / 宣纸阅读 / 长期记录" }}</span>
+        </div>
+
+        <h1 class="headline">
+          <span class="line">{{ site.customConfig.heroTitleLine1|default:"字落纸上" }}</span>
+          <span class="line">{{ site.customConfig.heroTitleLine2|default:"慢存光阴" }}<span class="stop">。</span></span>
+        </h1>
+
+        <p class="lede">{{ site.customConfig.heroLead|default:config.siteDescription|default:"写字，读书，拍照，记下想明白的事。在喧嚣之外留一张安静的纸，慢慢安放日常的观察与长文。" }}</p>
+
+        <div class="actions">
+          <a class="btn primary" href="/blog/">
+            <span>浏览全部文章</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+          <a class="btn" href="/about/">关于作者</a>
+        </div>
+
+        <div class="inscription">
+          <span class="motto">{{ site.customConfig.motto|default:"雪落无声，字留微温。" }}</span>
+          <span class="plumb" aria-hidden="true"></span>
+          <span class="stamp" aria-hidden="true">{{ site.customConfig.sealText|default:"雪笺" }}</span>
+        </div>
+      </section>
+
+      <nav class="index-strip" aria-label="站点索引">
+        <a class="index-cell" href="/blog/">
+          <span class="count num">{{ posts|length }}</span>
+          <span class="label">文章 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></span>
+          <span class="note">按年份整理的记录</span>
+        </a>
+        <a class="index-cell" href="/categories/">
+          <span class="count num">{{ categories|length }}</span>
+          <span class="label">分类 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></span>
+          <span class="note">归置不同主题</span>
+        </a>
+        <a class="index-cell" href="/tags/">
+          <span class="count num">{{ tags|length }}</span>
+          <span class="label">标签 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></span>
+          <span class="note">串联零散线索</span>
+        </a>
+        <a class="index-cell" href="/links/">
+          <span class="count num">{{ links|length }}</span>
+          <span class="label">友链 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></span>
+          <span class="note">常去串门的地方</span>
+        </a>
+      </nav>
+
+      <section class="block" aria-labelledby="sec-posts">
+        <div class="block-head">
+          <span class="ord">一</span>
+          <h2 id="sec-posts">最近文章</h2>
+          <p>写下来的思考与笔记</p>
+          <a class="more" href="/blog/">全部文章 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        </div>
+
+        <div class="home-posts-grid">
+          {% for p in posts|slice:":1" %}
+            <article class="lead-card">
+              {% if p.feature %}
+                <a class="lead-cover" href="{{ p.link }}">
+                  <img src="{{ p.feature }}" alt="{{ p.title }}" loading="eager">
+                </a>
+              {% endif %}
+              <div class="lead-meta">
+                <time datetime="{{ p.dateFormat }}">{{ p.dateFormat }}</time>
+                {% if p.readingTime %}<span>{{ p.readingTime }}</span>{% endif %}
+              </div>
+              <h3><a href="{{ p.link }}">{{ p.title }}</a></h3>
+              {% if p.abstract %}
+                <p class="lead-excerpt">{{ p.abstract|strip_html|excerpt:120 }}</p>
+              {% endif %}
+            </article>
+          {% empty %}
+            <p class="empty-note">暂未发布文章。</p>
+          {% endfor %}
+
+          <ul class="home-recent-list">
+            {% for p in posts|slice:"1:6" %}
+              <li class="home-recent-item">
+                <a href="{{ p.link }}">
+                  <span class="title">{{ p.title }}</span>
+                  <time datetime="{{ p.dateFormat }}">{{ p.dateFormat|slice:"5:10" }}</time>
+                  {% if p.abstract %}<span class="summary">{{ p.abstract|strip_html|excerpt:72 }}</span>{% endif %}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="sec-memos">
+        <div class="block-head">
+          <span class="ord">二</span>
+          <h2 id="sec-memos">近况随记</h2>
+          <p>片刻留痕与短句</p>
+          <a class="more" href="/memos/">全部随记 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        </div>
+
+        <div class="memo-strip">
+          {% for m in memos|slice:":3" %}
+            <article class="memo-card">
+              <time>{{ m.dateFormat|default:m.createdAt }}</time>
+              <p>{{ m.content|strip_html|excerpt:85 }}</p>
+            </article>
+          {% empty %}
+            <article class="memo-card">
+              <time>2027-01-01</time>
+              <p>新的一年，继续在宣纸底色上慢慢记下日常与思考。</p>
+            </article>
+            <article class="memo-card">
+              <time>2026-12-28</time>
+              <p>整理完旧书架，顺手记下几篇关于排版与留白的心得。</p>
+            </article>
+            <article class="memo-card">
+              <time>2026-12-20</time>
+              <p>冬日傍晚光线柔和，很适合关掉消息安静读两章书。</p>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="sec-more">
+        <div class="block-head">
+          <span class="ord">三</span>
+          <h2 id="sec-more">漫游入口</h2>
+          <p>归档、友链与留言板</p>
+        </div>
+
+        <div class="quick-links">
+          <a class="quick-link" href="/archives/">
+            <div>
+              <strong>时间归档</strong>
+              <span>按年份回望全部篇章</span>
+            </div>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+          <a class="quick-link" href="/links/">
+            <div>
+              <strong>友情链接</strong>
+              <span>同行者的独立角落</span>
+            </div>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+          <a class="quick-link" href="/guestbook/">
+            <div>
+              <strong>留言板</strong>
+              <span>路过不妨留一句话</span>
+            </div>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>

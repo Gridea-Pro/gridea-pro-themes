@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ post.title }} · {{ config.siteName|default:"雪笺" }}</title>
+  <meta name="description" content="{{ post.abstract|strip_html|excerpt:120 }}">
+  <script>(function(){try{var t=localStorage.getItem('snowkeep-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body id="top">
+  {% include "partials/header.html" %}
+
+  <main id="main">
+    <div class="wrap">
+      <article class="layout has-toc">
+        <aside class="rail">
+          <div class="kicker">文章</div>
+          <dl class="meta">
+            <div>
+              <dt>发布</dt>
+              <dd class="num">{{ post.dateFormat }}</dd>
+            </div>
+            <div>
+              <dt>阅读</dt>
+              <dd class="num">{% if post.readingTime %}{{ post.readingTime }}{% else %}{{ post.content|reading_time }}{% endif %}</dd>
+            </div>
+            <div>
+              <dt>字数</dt>
+              <dd class="num">{{ post.content|word_count }}</dd>
+            </div>
+            {% if post.tags %}
+              <div>
+                <dt>标签</dt>
+                <dd>
+                  <ul class="tags">
+                    {% for tag in post.tags %}
+                      <li><a href="{{ tag.link }}">{{ tag.name }}</a></li>
+                    {% endfor %}
+                  </ul>
+                </dd>
+              </div>
+            {% endif %}
+          </dl>
+        </aside>
+
+        <div>
+          <header class="article-head">
+            {% if post.categories %}
+              <div class="kicker">{{ post.categories.0.name }}</div>
+            {% endif %}
+            <h1>{{ post.title }}</h1>
+          </header>
+
+          {% if post.feature %}
+            <figure class="article-cover">
+              <img src="{{ post.feature }}" alt="{{ post.title }}">
+            </figure>
+          {% endif %}
+
+          <details class="toc toc-fold">
+            <summary>目录</summary>
+            <ul class="toc-list" data-toc-list></ul>
+          </details>
+
+          <div class="prose" data-post-prose>
+            {{ post.content|safe }}
+          </div>
+
+          <nav class="pager" aria-label="相邻文章">
+            {% if post.prevPost %}
+              <a class="prev" href="{{ post.prevPost.link }}">
+                <span class="dir">← 上一篇</span>
+                <span class="label">{{ post.prevPost.title }}</span>
+              </a>
+            {% endif %}
+            {% if post.nextPost %}
+              <a class="next" href="{{ post.nextPost.link }}">
+                <span class="dir">下一篇 →</span>
+                <span class="label">{{ post.nextPost.title }}</span>
+              </a>
+            {% endif %}
+          </nav>
+
+          {% include "partials/comment.html" %}
+        </div>
+
+        <aside class="toc toc-side" aria-label="文章目录">
+          <div class="toc-title">目录</div>
+          <ul class="toc-list" data-toc-list></ul>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>
