@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>分类：{{ category.name }} · {{ config.siteName|default:"雪笺" }}</title>
+  <script>(function(){try{var t=localStorage.getItem('snowkeep-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body id="top">
+  {% include "partials/header.html" %}
+
+  <main id="main">
+    <div class="wrap">
+      <div class="layout">
+        <aside class="rail">
+          <h1 class="page-title">{{ category.name }}</h1>
+          <p class="page-lead">该分类下的全部文章。</p>
+          <dl class="meta">
+            <div>
+              <dt>篇数</dt>
+              <dd class="num">{{ category.posts|length }} 篇</dd>
+            </div>
+            <div>
+              <dt>返回</dt>
+              <dd><a href="/categories/">全部分类 →</a></dd>
+            </div>
+          </dl>
+        </aside>
+
+        <section aria-label="分类文章列表">
+          <ul class="entries">
+            {% for p in category.posts %}
+              <li class="entry">
+                <a href="{{ p.link }}">
+                  <span class="title">{{ p.title }}</span>
+                  <time datetime="{{ p.dateFormat }}">{{ p.dateFormat }}</time>
+                  {% if p.abstract %}<span class="summary">{{ p.abstract|strip_html|excerpt:95 }}</span>{% endif %}
+                </a>
+              </li>
+            {% empty %}
+              <li class="empty-note">该分类下暂无文章。</li>
+            {% endfor %}
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>留言 · {{ config.siteName|default:"雪笺" }}</title>
+  <script>(function(){try{var t=localStorage.getItem('snowkeep-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body id="top">
+  {% include "partials/header.html" %}
+
+  <main id="main">
+    <div class="wrap">
+      <div class="layout">
+        <aside class="rail">
+          <h1 class="page-title">留言</h1>
+          <p class="page-lead">路过便留一句话吧。</p>
+          <dl class="meta">
+            <div>
+              <dt>友链</dt>
+              <dd><a href="/links/">交换须知 →</a></dd>
+            </div>
+          </dl>
+        </aside>
+
+        <section aria-label="留言板内容">
+          <div class="prose">
+            {% if post and post.content %}
+              {{ post.content|safe }}
+            {% else %}
+              <p>{{ site.customConfig.guestbookIntro|default:"路过便坐一会儿，聊聊近况、文章，或者交换一个友链。" }}</p>
+            {% endif %}
+          </div>
+
+          {% include "partials/comment.html" %}
+        </section>
+      </div>
+    </div>
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>

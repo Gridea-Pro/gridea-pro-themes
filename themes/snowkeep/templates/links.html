@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>友链 · {{ config.siteName|default:"雪笺" }}</title>
+  <script>(function(){try{var t=localStorage.getItem('snowkeep-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body id="top">
+  {% include "partials/header.html" %}
+
+  <main id="main">
+    <div class="wrap">
+      <div class="layout">
+        <aside class="rail">
+          <h1 class="page-title">友链</h1>
+          <p class="page-lead">常去串门的一些独立站点。</p>
+          <dl class="meta">
+            <div>
+              <dt>数量</dt>
+              <dd class="num">{{ links|length }} 位</dd>
+            </div>
+            <div>
+              <dt>交换</dt>
+              <dd><a href="/guestbook/">前往留言 →</a></dd>
+            </div>
+          </dl>
+        </aside>
+
+        <section aria-label="友情链接">
+          <ul class="friend-grid">
+            {% for item in links %}
+              <li class="friend">
+                <a class="friend-link" href="{{ item.siteLink }}" target="_blank" rel="noopener noreferrer">
+                  <div class="avatar tone-{% if forloop.Counter|divisibleby:4 %}3{% elif forloop.Counter|divisibleby:3 %}2{% elif forloop.Counter|divisibleby:2 %}1{% else %}0{% endif %}">
+                    {% if item.avatar %}
+                      <img src="{{ item.avatar }}" alt="{{ item.siteName }}" loading="lazy">
+                    {% else %}
+                      <span>{{ item.siteName|slice:":1" }}</span>
+                    {% endif %}
+                  </div>
+                  <div class="name">{{ item.siteName }}</div>
+                  {% if item.description %}<div class="desc">{{ item.description }}</div>{% endif %}
+                  <div class="host">{{ item.siteLink }}</div>
+                </a>
+              </li>
+            {% empty %}
+              <li class="empty-note">暂未添加友链。</li>
+            {% endfor %}
+          </ul>
+
+          <div class="exchange">
+            <h2>交换友链</h2>
+            <p class="page-lead" style="margin-top:0;">希望你的站点是持续更新的个人博客，有原创内容且能正常访问。欢迎在留言板留下你的站点信息：</p>
+            <pre id="my-link-info">名称：{{ config.siteName|default:"雪笺" }}
+简介：{{ config.siteDescription|default:"写字，读书，拍照，把想明白的事记下来。" }}
+地址：{{ config.domain|default:"https://example.com" }}</pre>
+            <button class="btn" type="button" data-copy-target="my-link-info">复制本站信息</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  {% include "partials/footer.html" %}
+</body>
+</html>
